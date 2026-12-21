@@ -1,0 +1,17 @@
+{
+  "task_id": "DF6-W14-DUAL-RESULTS-OFFLINE-DELIVERY-CANDIDATE-167",
+  "status": "PASS_FOUR_FILE_DUAL_RESULTS_CANDIDATE_ARCHIVE_ONLY",
+  "candidate": "892ea7d73eb2f37f602e8889f30582f636acd4f3",
+  "work_branch": "work/w14-dual-results-offline-delivery-candidate-167",
+  "run_id": 50900596422,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "candidate": "892ea7d73eb2f37f602e8889f30582f636acd4f3",
+    "run_id": 50900596422,
+    "windows_job": 157119789064,
+    "linux_job": 157120010459,
+    "outer_sha256": "a7a59ac1d6e30053f34ff37121a80ee99b27a0e1f8cbdd3180864111c4b46eef",
+    "native_install": "NOT_RUN_166_REUSED",
+    "release": false
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "archive_base": "b602b0fe61842a5326313f9e99eeaeaf64495a29",
+  "task_id": "DF6-W14-DUAL-RESULTS-OFFLINE-DELIVERY-CANDIDATE-167",
+  "receipt": ".handoff/checkpoints/DF6-W14-DUAL-RESULTS-OFFLINE-DELIVERY-CANDIDATE-167/integration-receipt.json",
+  "work_branch": "work/w14-dual-results-offline-delivery-candidate-167",
+  "work_head": "892ea7d73eb2f37f602e8889f30582f636acd4f3",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "round150_independent_work",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "round150_independent_work",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "acceptance_design",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "acceptance_design",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Cold pass. Final reviewer requires decision-bearing diff before confirmation and one retained observation rather than simply chaining two CLI processes."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Remove one manual digest transfer from reviewing and confirming an offline draft revision.",
+      "value": "One product session without transcription, with no change to independently supplied pins or explicit consent.",
+      "cost": "Small local/hosted synthetic change; no fees.",
+      "validation": "Hosted regression for guarded positive, negative, cancellation and uncertain outcomes; no formal qualification.",
+      "resume": "Read exact existing guarded review/revise source and reuse without changing protected routes.",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "acceptance_design",
+        "prompt_sha256": "33fa90097f43ebf38cda704316c260f5db1f199165720acfe972d16a754652ec",
+        "review_sha256": "2c19026610259050026a1b32a543bcd5afaeff833d0795e8cc262f5a360f98ff"
+      }
+    }
+  ]
+}

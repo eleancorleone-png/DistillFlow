@@ -1,0 +1,19 @@
+{
+  "windows": 157119789064,
+  "linux": 157120010459,
+  "archive_cli": "VERIFIED_NOT_INSTALLED",
+  "candidate_bytes": 1341854,
+  "entries": [
+    "INSTALL.md",
+    "bundle_installer.py",
+    "distillflow-product.zip",
+    "kit-manifest.json"
+  ],
+  "outer_sha256": "a7a59ac1d6e30053f34ff37121a80ee99b27a0e1f8cbdd3180864111c4b46eef",
+  "inner_sha256": "5ed603d1c411f0a894ca34ce0e97e9979c1fbacafedb9d528f1bbd2f9840e5b7",
+  "installer_sha256": "792a3b7ab82e3d42f7c81b57c2a135f55a38cd9f21c55b578aee0a7122cace32",
+  "guide_sha256": "a55d88e3b4f3a542ceaad5c7ea3f980f28f82976b911cc00e6780c5c9023cd39",
+  "old_inner_new_guide_rejected": true,
+  "temp_absent": true,
+  "upload": false
+}
