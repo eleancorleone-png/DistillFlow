@@ -1,0 +1,37 @@
+name: W09 Windows cleanup receipt portable contract
+on:
+  push:
+    branches: [work/w09-windows-cleanup-receipt-153]
+    paths:
+      - .github/workflows/w09-windows-cleanup-receipt-153.yml
+      - tools/run_windows_ordinary_companion_origin_152.ps1
+      - tools/windows_cleanup_receipt_153.ps1
+      - tests/test_windows_cleanup_receipt_153.ps1
+permissions:
+  contents: read
+jobs:
+  portable:
+    if: >-
+      github.run_attempt == 1 &&
+      github.repository == 'eleancorleone-png/DistillFlow' &&
+      github.event.before == 'a3d743803b3ec5f5cfe8f8e60d540ca504cc64e8' &&
+      !github.event.created && !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify portable cleanup receipt and integrated Windows source
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          if ($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or !$IsLinux) { throw 'DF153_HOST' }
+          $parents = git show -s --format=%P HEAD
+          if ($LASTEXITCODE -ne 0 -or $parents -cne 'a3d743803b3ec5f5cfe8f8e60d540ca504cc64e8') {
+            throw 'DF153_SOURCE_SOLE_PARENT'
+          }
+          Write-Output ('DF153_PWSH_VERSION=' + $PSVersionTable.PSVersion)
+          ./tests/test_windows_cleanup_receipt_153.ps1

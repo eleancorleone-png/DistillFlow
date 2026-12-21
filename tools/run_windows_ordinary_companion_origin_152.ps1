@@ -37,7 +37,12 @@ $procs = [Collections.Generic.List[object]]::new()
 $reason = 'NONE'
 $fixtureCreated = $false
 $expectedProfile = $null
-$cleanupOk = $true
+. (Join-Path $PSScriptRoot 'windows_cleanup_receipt_153.ps1')
+$cleanup=New-DF153CleanupReceipt
+$accountAttempted=$false
+$profilePathPlanned=$false
+$fixtureAttempted=$false
+$aclAttempted=$false
 $phase = 'account'
 $passed = $false
 $report = $null
@@ -64,6 +69,7 @@ try {
     foreach ($b in $random) { $secret.AppendChar($alphabet[$b % $alphabet.Length]) }
     [Array]::Clear($random, 0, $random.Length)
     $secret.MakeReadOnly()
+    $accountAttempted=$true
     $account = New-LocalUser -Name $userName -Password $secret -Description 'Disposable DistillFlow CI witness' -AccountExpires ((Get-Date).AddHours(1))
     if (!(Get-LocalGroupMember -SID $users | Where-Object { $_.SID.Value -eq $account.SID.Value })) {
         Add-LocalGroupMember -SID $users -Member $account
@@ -84,7 +90,9 @@ try {
         throw 'DF120_PREEXISTING_PROFILE'
     }
     $expectedProfile = $plannedProfile
+    $profilePathPlanned=$true
     $phase = 'fixture'
+    $fixtureAttempted=$true
     $null=New-Item -Path $root -ItemType Directory
     $fixtureCreated=$true
     $inputs=Join-Path $root 'inputs'
@@ -110,6 +118,7 @@ try {
     [IO.File]::Copy($archive,(Join-Path $inputs 'candidate.zip'),$false)
     $checkoutAcl=Get-Acl -LiteralPath $repository
     $checkoutSddl=$checkoutAcl.GetSecurityDescriptorSddlForm($aclSections)
+    $aclAttempted=$true
     Set-PrivateDirectory $repository '' $inherit
 
     $phase='ordinary-verify'
@@ -166,75 +175,109 @@ try {
         $passed=$true
     }
 } finally {
-    foreach ($handle in $procs) {
-        try {
-            if ($handle.Started -and !$handle.P.HasExited) {
-                $handle.P.Kill($true)
-                if (!$handle.P.WaitForExit(10000)) { throw 'DF120_STOP_CLEANUP' }
-            }
-        } catch { $cleanupOk=$false }
-        try { $handle.P.Dispose() } catch { $cleanupOk=$false }
-    }
-    if ($null -ne $checkoutAcl) {
-        try {
-            Set-Acl -LiteralPath $repository -AclObject $checkoutAcl
-            $liveAcl=Get-Acl -LiteralPath $repository
-            if ($null -eq $checkoutSddl -or
-                $liveAcl.GetSecurityDescriptorSddlForm($aclSections) -cne $checkoutSddl) {
-                throw 'DF152_CHECKOUT_ACL_RESTORE'
-            }
-        } catch { $cleanupOk=$false }
-    }
-    if ($null -ne $expectedProfile -and $null -ne $account) {
-        try {
-            for ($i = 1; $i -le 5; $i++) {
-                $matchesProfile = @(Get-CimInstance -ClassName Win32_UserProfile -Filter $filter -OperationTimeoutSec 4)
-                if ($matchesProfile.Count -ne 1 -or !$matchesProfile[0].Loaded) { break }
-                Start-Sleep -Milliseconds 400
-            }
-            if ($matchesProfile.Count -eq 0) {
-                if (Test-Path -LiteralPath $expectedProfile) { throw 'DF120_UNOWNED_PROFILE' }
-            } else {
-                if ($matchesProfile.Count -ne 1 -or $matchesProfile[0].SID -cne $account.SID.Value -or
-                    $matchesProfile[0].Special -ne $false -or $matchesProfile[0].Loaded -ne $false -or
-                    $matchesProfile[0].LocalPath -ine $expectedProfile) { throw 'DF120_AMBIGUOUS_PROFILE' }
-                $profile = Get-Item -LiteralPath $expectedProfile -Force
-                if (!$profile.PSIsContainer -or ($profile.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
-                    throw 'DF120_UNSAFE_PROFILE'
+    Invoke-DF153CleanupCheck $cleanup direct_process {
+        if ($procs.Count -eq 0) { return 'NOT_CREATED' }
+        $stopFailure=$false
+        $stopTimeout=$false
+        foreach ($handle in $procs) {
+            try {
+                if (!$handle.Started) { $stopFailure=$true; continue }
+                if (!$handle.P.HasExited) {
+                    $handle.P.Kill($true)
+                    if (!$handle.P.WaitForExit(10000)) { $stopTimeout=$true; continue }
                 }
-                Remove-CimInstance -InputObject $matchesProfile[0] -OperationTimeoutSec 4
-                if ((Test-Path -LiteralPath $expectedProfile) -or
-                    @(Get-CimInstance -ClassName Win32_UserProfile -Filter $filter -OperationTimeoutSec 4).Count) {
-                    throw 'DF120_PROFILE_CLEANUP'
-                }
-            }
-        } catch { $cleanupOk = $false }
+                if (!$handle.P.HasExited) { $stopFailure=$true }
+            } catch { $stopFailure=$true }
+        }
+        if ($stopTimeout) { throw [TimeoutException]::new() }
+        if ($stopFailure) { return 'UNKNOWN' }
+        return 'VERIFIED'
     }
-    if ($null -ne $account) {
-        try {
-            Remove-LocalUser -SID $account.SID
-            if (Get-LocalUser | Where-Object { $_.SID.Value -eq $account.SID.Value }) {
-                throw 'DF152_ACCOUNT_CLEANUP'
-            }
-        } catch { $cleanupOk = $false }
+    Invoke-DF153CleanupCheck $cleanup process_handle {
+        if ($procs.Count -eq 0) { return 'NOT_CREATED' }
+        $disposeFailure=$false
+        foreach ($handle in $procs) {
+            try { $handle.P.Dispose() } catch { $disposeFailure=$true }
+        }
+        if ($disposeFailure) { return 'UNKNOWN' }
+        return 'DISPOSE_COMPLETED'
     }
-    if ($fixtureCreated) {
-        try {
-            $junction = Join-Path $root 'scratch\selected-workspace\distillflow-companion-candidate@0.1.0\payload'
-            $node = Get-Item -LiteralPath $junction -Force -ErrorAction SilentlyContinue
-            if ($null -ne $node -and ($node.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
-                throw 'DF152_UNREMOVED_REPARSE'
-            }
-            [IO.Directory]::Delete($root, $true)
-            if (Test-Path -LiteralPath $root) { throw 'DF152_FIXTURE_CLEANUP' }
-        } catch { $cleanupOk = $false }
+    Invoke-DF153CleanupCheck $cleanup checkout_acl {
+        if (!$aclAttempted) { return 'NOT_CREATED' }
+        if ($null -eq $checkoutAcl -or $null -eq $checkoutSddl) { return 'UNKNOWN' }
+        Set-Acl -LiteralPath $repository -AclObject $checkoutAcl
+        $liveAcl=Get-Acl -LiteralPath $repository
+        if ($liveAcl.GetSecurityDescriptorSddlForm($aclSections) -cne $checkoutSddl) { return 'RESTORE_MISMATCH' }
+        return 'VERIFIED'
     }
-    [Array]::Clear($random,0,$random.Length)
-    try { $secret.Dispose() } catch { $cleanupOk=$false }
-    try { $runner.Dispose() } catch { $cleanupOk=$false }
-    Write-Output ('DF152_CLEANUP_OK=' + $cleanupOk)
+    Invoke-DF153CleanupCheck $cleanup profile {
+        if (!$accountAttempted) { return 'NOT_CREATED' }
+        if (!$profilePathPlanned -or $null -eq $expectedProfile -or $null -eq $account) { return 'UNKNOWN' }
+        for ($i = 1; $i -le 5; $i++) {
+            $matchesProfile = @(Get-CimInstance -ClassName Win32_UserProfile -Filter $filter -OperationTimeoutSec 4)
+            if ($matchesProfile.Count -ne 1 -or !$matchesProfile[0].Loaded) { break }
+            Start-Sleep -Milliseconds 400
+        }
+        if ($matchesProfile.Count -eq 0) {
+            if (Test-Path -LiteralPath $expectedProfile) { return 'UNSAFE_OBJECT' }
+        } else {
+            if ($matchesProfile.Count -ne 1 -or $matchesProfile[0].SID -cne $account.SID.Value -or
+                $matchesProfile[0].Special -ne $false -or $matchesProfile[0].Loaded -ne $false -or
+                $matchesProfile[0].LocalPath -ine $expectedProfile) { return 'UNSAFE_OBJECT' }
+            $profile = Get-Item -LiteralPath $expectedProfile -Force
+            if (!$profile.PSIsContainer -or ($profile.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                return 'UNSAFE_OBJECT'
+            }
+            Remove-CimInstance -InputObject $matchesProfile[0] -OperationTimeoutSec 4
+            if ((Test-Path -LiteralPath $expectedProfile) -or
+                @(Get-CimInstance -ClassName Win32_UserProfile -Filter $filter -OperationTimeoutSec 4).Count) {
+                return 'STILL_PRESENT'
+            }
+        }
+        return 'VERIFIED'
+    }
+    Invoke-DF153CleanupCheck $cleanup local_account {
+        if (!$accountAttempted) { return 'NOT_CREATED' }
+        if ($null -eq $account) { return 'UNKNOWN' }
+        Remove-LocalUser -SID $account.SID
+        if (Get-LocalUser | Where-Object { $_.SID.Value -eq $account.SID.Value }) {
+            return 'STILL_PRESENT'
+        }
+        return 'VERIFIED'
+    }
+    Invoke-DF153CleanupCheck $cleanup fixture_root {
+        if (!$fixtureAttempted) { return 'NOT_CREATED' }
+        if (!$fixtureCreated) { return 'UNKNOWN' }
+        $junction = Join-Path $root 'scratch\selected-workspace\distillflow-companion-candidate@0.1.0\payload'
+        $node = $null
+        try { $node = Get-Item -LiteralPath $junction -Force -ErrorAction Stop }
+        catch [System.Management.Automation.ItemNotFoundException] {}
+
+        if ($null -ne $node -and ($node.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+            return 'UNSAFE_OBJECT'
+        }
+        [IO.Directory]::Delete($root, $true)
+        if (Test-Path -LiteralPath $root) { return 'STILL_PRESENT' }
+        return 'VERIFIED'
+    }
+    Invoke-DF153CleanupCheck $cleanup password_buffer {
+        [Array]::Clear($random,0,$random.Length)
+        foreach ($byte in $random) { if ($byte -ne 0) { return 'UNKNOWN' } }
+        return 'VERIFIED'
+    }
+    Invoke-DF153CleanupCheck $cleanup credential_handle {
+        $secret.Dispose()
+        return 'DISPOSE_COMPLETED'
+    }
+    Invoke-DF153CleanupCheck $cleanup runner_identity_handle {
+        $runner.Dispose()
+        return 'DISPOSE_COMPLETED'
+    }
+    $cleanupReceipt=Get-DF153CleanupReceipt $cleanup
+    Write-Output ('DF153_CLEANUP ' + ($cleanupReceipt | ConvertTo-Json -Depth 5 -Compress))
+    Write-Output ('DF152_CLEANUP_OK=' + ($cleanupReceipt.overall -ceq 'VERIFIED'))
 }
 if ($null -ne $report) { Write-Output $report }
-if (!$cleanupOk) { throw 'DF152_CLEANUP_HOLD' }
+if ($cleanupReceipt.overall -cne 'VERIFIED') { throw 'DF152_CLEANUP_HOLD' }
 if ($structuredHold) { throw 'DF152_NATIVE_JUNCTION_NOT_RUN' }
 if (!$passed) { throw 'DF152_WITNESS_HOLD' }
