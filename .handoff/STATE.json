@@ -6,10 +6,10 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "latest_w07_personal_index_status": "dated_history_only",
-    "latest_checkpoint": "checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161/README.md",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
@@ -97,16 +97,16 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160",
-    "status": "PASS_NATIVE_ORDINARY_WINDOWS_READ_ONLY_RESUME_AND_CLEANUP",
-    "receipt": "checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/README.md",
-    "receipt_sha256": "f63b5bd7a771a4e0ec735dd3ec102fd7195c8643bea23fe222d687c1ecd63f5d",
-    "checkpoint_sha256": "2e45c6d940b6bf3136d57f9d61509323cbed4f158d9d05de7c1842d32a5d0919",
-    "candidate_commit": "e58939892f9e503c19c1cfeb2e9d799b194cc79d",
-    "candidate_branch": "work/w14-fixed-installer-native-resume-proof-160",
+    "task_id": "DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161",
+    "status": "PASS_ORDINARY_WINDOWS_INSTALLED_GUIDED_KEEP_SYNTHETIC",
+    "receipt": "checkpoints/DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161/README.md",
+    "receipt_sha256": "91a9ee2654aba0d3c9d54406d48f6b32a0efdcb89349bef2b4f3fb8189eb88a6",
+    "checkpoint_sha256": "94b831d117ae70b6b90e210f7203c9e9d931569ace4bc3cd8c33cdc937dc25a3",
+    "candidate_commit": "fa5f55f837c49b363aa267ebaecbbc5622438c9e",
+    "candidate_branch": "work/w14-ordinary-windows-guided-keep-161",
     "formal_acceptance_delta": 0,
-    "run_id": 50895435084
+    "run_id": 50896121194
   },
   "authority_record": {
     "bootstrap_task": "HANDOFF-BOOTSTRAP-002",
@@ -921,7 +921,7 @@
         "formal_acceptance_delta": 0
       }
     },
-    "as_of": "2026-12-22T04:48:54+08:00",
+    "as_of": "2026-12-22T04:52:42+08:00",
     "capability_progression": {
       "status": "DEVELOPMENT_AND_BOUNDED_SYNTHETIC_INTEGRATION_ONLY",
       "policy": ".handoff/governance/stage-six-capability-progression-and-deadlock-policy.md",
@@ -935,12 +935,12 @@
       "stage_seven_authorized": false
     },
     "current_engineering": {
-      "receipt": "checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/integration-receipt.json",
-      "result": "PASS_NATIVE_ORDINARY_WINDOWS_READ_ONLY_RESUME_AND_CLEANUP",
-      "next_task": "DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161",
+      "receipt": "checkpoints/DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161/integration-receipt.json",
+      "result": "PASS_ORDINARY_WINDOWS_INSTALLED_GUIDED_KEEP_SYNTHETIC",
+      "next_task": "DF6-W14-GUIDED-KEEP-OFFLINE-DELIVERY-CANDIDATE-162",
       "next_status": "PREPARATION_PENDING_READBACK",
       "formal_acceptance": "UNCHANGED",
-      "source": "9ff071e89f84f6c31c38333541ee57c185578a31"
+      "source": "8006b4f02de204d01d50e7aa5648d3f9f25574b3"
     }
   },
   "previous_current_task_r38": {
@@ -3566,19 +3566,19 @@
     "formal_W07_acceptance_delta": 0
   },
   "latest_next_engineering_preparation": {
-    "task_id": "DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161",
-    "goal": "Prove single guided current-only keep in the actual 159 package under ordinary Windows",
+    "task_id": "DF6-W14-GUIDED-KEEP-OFFLINE-DELIVERY-CANDIDATE-162",
+    "goal": "Assemble a fresh private offline candidate carrying the native-tested 159 product and matching user instructions",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Reduce manual use friction with direct actual native challenge and exactly one retained result plus honest re-open",
-    "cost": "One privately rebuilt disposable Windows run using proven 160 isolation and existing guided pieces",
-    "validation": "No write before single synthetic confirmation, one non-overwritten kept result, occupied refusal and read-only fresh current status, cleanup",
+    "value": "Finish actual shipping composition around the verified ordinary offline workflow, not another replay of the app",
+    "cost": "Reuse exact deterministic kit builder, one guide variant and scope-checked hosted comparison",
+    "validation": "Private four-member Windows/Linux identical bytes, external exact pins/metadata and actual guide/bundled CLI coverage",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
@@ -3624,20 +3624,20 @@
     "phase": "fixture_provision"
   },
   "round_source": {
-    "ref": "9ff071e89f84f6c31c38333541ee57c185578a31",
-    "decision": ".handoff/checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/decision.json",
-    "updated_at": "2026-12-22T04:48:54+08:00",
+    "ref": "8006b4f02de204d01d50e7aa5648d3f9f25574b3",
+    "decision": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161/decision.json",
+    "updated_at": "2026-12-22T04:52:42+08:00",
     "sha256": {
-      ".handoff/checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/decision.json": "77a53ab7d60532a7d536057a9d305c09aa1b3d2d2d4a94763c8b670bfc8928dd",
-      ".handoff/checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/actions-excerpts.json": "d92c60ff59eb7bf8e7ca58ea5882fedffe845dde85b3b993eb98f64824cc477d",
-      ".handoff/checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/self-evaluation.md": "3bcb07c14463f91477e8af0238dab91088b9d84ad048891a82d76e437296debb",
-      ".handoff/checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/independent-work-evaluation.md": "c35a19c188c7cfe51129138e63fca917f266770e59f008393f96eeb5836694fc",
-      ".handoff/checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/next-execution-draft.md": "71eb1384af11bcb0c503f48798d180bdb3e483c1d2b85c0153b5cbed4978afc1",
-      ".handoff/checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/next-prompt-review.md": "ddd37d9ba6f37834b02ece85f6f08a8dde96e2677452813ad7a282ff415e8ec7",
-      ".handoff/checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/next-execution-prompt.md": "d54fafa3867eb3b457031a82e4607047c2243f272bc0635cc608f441619b1ce9"
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161/decision.json": "f1e1dc071475047dcc8490e5ccb3acd4dc2f6052bbd6a9e85ebad71e79bcf433",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161/actions-excerpts.json": "9859ff2ce9866f372bc02595d8f941dad246117c927d8d4b757524a5505db614",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161/self-evaluation.md": "79c56f2fcec7633630f8cbfddd8aa1808bd6edbe51558342c46ac7188825d99e",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161/independent-work-evaluation.md": "0144265c04d6bb44ceca2d0cf054bfb894d6c4e1d846f9e3679f8b06647108cc",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161/next-execution-draft.md": "91c895edc2d5449ee6ecbd73288ba0d8515f7184f1591f85dcb7ad228faa6f0a",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161/next-prompt-review.md": "6e9b44340bfc8b3ebb9f6ea1fa2e090b1b5bea1443e38de71d323cb1ccca6786",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161/next-execution-prompt.md": "9eeddfb382d42b8ad2ae48cb590f964516c175cad943632e150f3afed5c8b7a6"
     },
-    "work_branch": "work/w14-fixed-installer-native-resume-proof-160",
-    "work_head": "e58939892f9e503c19c1cfeb2e9d799b194cc79d",
+    "work_branch": "work/w14-ordinary-windows-guided-keep-161",
+    "work_head": "fa5f55f837c49b363aa267ebaecbbc5622438c9e",
     "follow_up": null,
     "reviews": {
       "executor": "dot",
@@ -3646,39 +3646,39 @@
         "file": "self-evaluation.md"
       },
       "cold": {
-        "seat": "appcontainer_revision",
+        "seat": "round150_independent_work",
         "file": "independent-work-evaluation.md"
       },
       "draft": {
-        "seat": "appcontainer_revision",
+        "seat": "round150_independent_work",
         "file": "next-execution-draft.md"
       },
       "review": {
-        "seat": "architecture",
+        "seat": "acceptance_design",
         "file": "next-prompt-review.md"
       },
       "final": {
-        "seat": "architecture",
+        "seat": "acceptance_design",
         "file": "next-execution-prompt.md"
       },
       "platform_evidence": null,
-      "disagreement": "160 provides actual installed 157 read-only proof, neither root-cause conclusion of 158 nor native witness of 159. Next verifies genuine 159 current-only retention with its own explicit synthetic consent."
+      "disagreement": "Native 159 current-only keep now observed under one scripted synthetic confirmation, not actual user auth. Offline delivery package must still include this upgraded product and matching outer guide, preserve historical old kit."
     }
   },
   "next_engineering": {
-    "task_id": "DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161",
-    "goal": "Prove single guided current-only keep in the actual 159 package under ordinary Windows",
+    "task_id": "DF6-W14-GUIDED-KEEP-OFFLINE-DELIVERY-CANDIDATE-162",
+    "goal": "Assemble a fresh private offline candidate carrying the native-tested 159 product and matching user instructions",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Reduce manual use friction with direct actual native challenge and exactly one retained result plus honest re-open",
-    "cost": "One privately rebuilt disposable Windows run using proven 160 isolation and existing guided pieces",
-    "validation": "No write before single synthetic confirmation, one non-overwritten kept result, occupied refusal and read-only fresh current status, cleanup",
+    "value": "Finish actual shipping composition around the verified ordinary offline workflow, not another replay of the app",
+    "cost": "Reuse exact deterministic kit builder, one guide variant and scope-checked hosted comparison",
+    "validation": "Private four-member Windows/Linux identical bytes, external exact pins/metadata and actual guide/bundled CLI coverage",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
