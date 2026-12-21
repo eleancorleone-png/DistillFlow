@@ -1,0 +1,86 @@
+{
+  "archive_base": "94f7aa0c5e0535cbbb5181b1e508a3c04ec2aaf0",
+  "task_id": "DF6-W14-FINAL-OUTER-KIT-ORDINARY-INSTALL-183",
+  "receipt": ".handoff/checkpoints/DF6-W14-FINAL-OUTER-KIT-ORDINARY-INSTALL-183/integration-receipt.json",
+  "work_branch": "work/w14-final-outer-kit-ordinary-install-183",
+  "work_head": "3d7a8d7bdd862a4ef66b3a9ab306e6b8b39b16c7",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "appcontainer_revision",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "appcontainer_revision",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "acceptance_design",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "acceptance_design",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "183 is unchanged; 184 remains blocked. Distinct W11 source defect admits synthetic work."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W09-REAL-MODEL-ORIGIN-HOST-RECOVERY-184",
+      "owner_required": true,
+      "blockers": [
+        "No evidenced single eligible Windows runtime with authenticated model host and disposable writable scratch; new scoped authority required before live send"
+      ],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Identify a single actually eligible, ordinary, approved session before any one-shot synthetic real-model continuation.",
+      "value": "Deals directly with the remaining model-origin gap rather than adding another offline repetition.",
+      "cost": "No fee, transfer or model call now. Separate approval for any live execution or paid route.",
+      "validation": "Same session must jointly prove disposable permissions and actual supported/authenticated host, then receive a separate one-use authorization; no credential export.",
+      "resume": "HOLD the actual run until the same supported Windows session or equivalent satisfying fixed entry shows eligible auth, isolated writable scratch and a scoped grant. Original PC parked per user. Reopen independent custody separately.",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W09-REAL-MODEL-ORIGIN-HOST-RECOVERY-184",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "architecture",
+        "prompt_sha256": "b9d353a880ac06760177504b570bb752273341d99b2cd670a54a71e82ff0c087",
+        "review_sha256": "65174185162c8ad00e8d9a3bb3237ace99ec5b721b2ebd9c451ccaa2f4d936d5"
+      }
+    },
+    {
+      "task_id": "DF6-W11-DUAL-WIRE-CUSTODY-185",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Make the existing custody seal/readback recognize one explicit exact dual projection without widening legacy.",
+      "value": "Removes an independently confirmed 177-vs-current-W11 incompatibility, not an S3 replay.",
+      "cost": "Existing Windows/Linux hosted CI only; no upload, API or real provider.",
+      "validation": "New positive exact retained proof; cross-profile or wrong terminal, ID, digest or version UNKNOWN; old bytes unchanged; legacy live callbacks cannot qualify dual.",
+      "resume": "Use fixed 180 product, verify 177 evidence and old custody code; write pure verification only.",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W11-DUAL-WIRE-CUSTODY-185",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "acceptance_design",
+        "prompt_sha256": "a355cc12544c7052befde5c6a50af2b74ec39c00c36e4823e43183f92545f25d",
+        "review_sha256": "29ad8d3138639766a178479169650f20e80f7d0f58c8596d871c568d69f9c1a5"
+      }
+    }
+  ]
+}

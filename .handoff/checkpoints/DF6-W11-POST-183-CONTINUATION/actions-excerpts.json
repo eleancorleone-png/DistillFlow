@@ -1,0 +1,29 @@
+{
+  "existing_offline_183": [
+    "2026-12-21T22:34:15.0853678Z DF183_REBUILT_EXACT a45673687e37a33e1294813ce5c9a2a34a26df2e0c62180c17624936d007db2d",
+    "2026-12-21T22:34:15.1904375Z DF183_CHECKOUT_PRODUCT_SOURCE_ABSENT",
+    "2026-12-21T22:34:41.5211442Z DF153_CLEANUP {\"schema\":\"DF153-CLEANUP-1\",\"overall\":\"VERIFIED\",\"resources\":{\"direct_process\":{\"status\":\"VERIFIED\",\"reason\":\"READBACK_CONFIRMED\"},\"process_handle\":{\"status\":\"VERIFIED\",\"reason\":\"DISPOSE_COMPLETED\"},\"checkout_acl\":{\"status\":\"VERIFIED\",\"reason\":\"READBACK_CONFIRMED\"},\"profile\":{\"status\":\"VERIFIED\",\"reason\":\"READBACK_CONFIRMED\"},\"local_account\":{\"status\":\"VERIFIED\",\"reason\":\"READBACK_CONFIRMED\"},\"fixture_root\":{\"status\":\"VERIFIED\",\"reason\":\"READBACK_CONFIRMED\"},\"password_buffer\":{\"status\":\"VERIFIED\",\"reason\":\"READBACK_CONFIRMED\"},\"credential_handle\":{\"status\":\"VERIFIED\",\"reason\":\"DISPOSE_COMPLETED\"},\"runner_identity_handle\":{\"status\":\"VERIFIED\",\"reason\":\"DISPOSE_COMPLETED\"}}}",
+    "2026-12-21T22:34:41.5221503Z DF183_CLEANUP_OK=True",
+    "2026-12-21T22:34:41.5229678Z DF183_CASES {\"active_after_cleanup\": 0, \"inner_sha256\": \"b8b37aa385d9e72eb6c2cd93da574eee39d87ed1ef86d1e436784f3484aa1ec7\", \"install_status\": \"FILES_INSTALLED_NOT_EXECUTED\", \"installed_doctor\": \"INSTALLED_SOURCE_CONSISTENT\", \"installed_doctor_no_write\": true, \"installer_sha256\": \"792a3b7ab82e3d42f7c81b57c2a135f55a38cd9f21c55b578aee0a7122cace32\", \"members\": 4, \"native_job_total\": 9, \"natural_active_zero\": true, \"ordinary_sid\": true, \"outer_sha256\": \"a45673687e37a33e1294813ce5c9a2a34a26df2e0c62180c17624936d007db2d\", \"protected_tool_probe_denied\": true, \"status\": \"PASS_EXACT_OUTER_ORDINARY_INSTALLED_DOCTOR\", \"verify_scope\": \"PINNED_PACKAGE_TREE_AT_CHECK_TIME\", \"verify_status\": \"INSTALLED_TREE_MATCH\", \"worker_exit\": 0}",
+    "2026-12-21T22:34:41.5252159Z DF183_TRANSPORT_ABSENT",
+    "2026-12-21T22:34:41.5261890Z DF183_SHARED_ACL_UNCHANGED"
+  ],
+  "new_w11_basis": {
+    "host_source": "94301bc740a10aed2dacdb7379e102ca3e1664b1",
+    "host_run": 50909352493,
+    "host_job": 157149738939,
+    "host_expected": [
+      "status",
+      "current",
+      "draft_status",
+      "intent"
+    ],
+    "verifier_source": "f6351277ddf4ecf84cae634e133d237a1de50cf2",
+    "legacy_exact": [
+      "status",
+      "current",
+      "intent"
+    ],
+    "historical_cause": "UNPROVEN"
+  }
+}
