@@ -1,0 +1,3 @@
+# DF6-W14-ORDINARY-WINDOWS-DUAL-RETAINED-RESULTS-166
+
+[First actual Windows job](https://github.com/eleancorleone-png/DistillFlow/actions/runs/50899867383/job/157117289336) at exact 4416f21e9678c02102be1fd34d75e3bfaa2f989e installed fixed 165. Eleven typed preconditions, ordinary account and exact source denial observed. Three distinct scripted synthetic confirmations: original result, first revised draft, independently computed revised result. New result file only, old intact, occupied refusal and new/legacy wrong-view HOLD. Move three inputs then fresh pinned metadata ONLY and no state writes. Job 21 natural zero, typed cleanup verified, transport/source absent, shared ACL unchanged. Not an actual user grant or model/custody/release/formal qualification.

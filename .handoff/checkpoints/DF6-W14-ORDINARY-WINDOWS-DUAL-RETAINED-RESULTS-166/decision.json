@@ -1,0 +1,61 @@
+{
+  "archive_base": "20f4eae1866edf981f9358fe5fd58074629e6ab6",
+  "task_id": "DF6-W14-ORDINARY-WINDOWS-DUAL-RETAINED-RESULTS-166",
+  "receipt": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-DUAL-RETAINED-RESULTS-166/integration-receipt.json",
+  "work_branch": "work/w14-ordinary-windows-dual-retained-results-166",
+  "work_head": "4416f21e9678c02102be1fd34d75e3bfaa2f989e",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "appcontainer_revision",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "appcontainer_revision",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "architecture",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "architecture",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Native 165 dual result chain actually verified for one synthetic project, not real approval or formal. 167 integrates the already exact verified product into release-shaped but private offline candidate, no runtime behavior replay."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W14-DUAL-RESULTS-OFFLINE-DELIVERY-CANDIDATE-167",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Provide a reproducible offline candidate carrying the proven original and revised separate result flow with accurately paired guide",
+      "value": "Turn individual product evidence into exact actionable delivery inputs without silent stale guide/install mismatches",
+      "cost": "Reuse 162 candidate builder with explicit fresh guide variant and one deterministic hosted pair",
+      "validation": "Two original four-file match receipts; actual extracted `verify` only, separated user authorization/capabilities, no upload",
+      "resume": "Build and compare the reviewed explicit dual-results kit and matching concise guide",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W14-DUAL-RESULTS-OFFLINE-DELIVERY-CANDIDATE-167",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "architecture",
+        "prompt_sha256": "b4cdd587b63489cc267e80b1f7b3e11f21bea230c9d22255423f528ba33fa19e",
+        "review_sha256": "2a5e6d48457dd6ae7a29f7da66ccb1394a5cbe0984606ced450065adcc1c7309"
+      }
+    }
+  ]
+}
