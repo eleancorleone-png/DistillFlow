@@ -1,0 +1,20 @@
+{
+  "candidate": "3650d39bcc03ea83a9cf5e76a0f655c6d1a627ab",
+  "run_id": 50894839195,
+  "job_id": 157100084369,
+  "attempt": 1,
+  "new_tests": 7,
+  "resume_tests": 7,
+  "adjacent_tests": 21,
+  "actual_local_keeper": true,
+  "native_windows": "NOT_RUN",
+  "os_admission_console_and_fs_boundary": "SUBSTITUTED",
+  "original_158": "HOLD_UNCHANGED",
+  "markers": [
+    "2026-12-21T20:44:13.3984181Z Ran 7 tests in 0.083s",
+    "2026-12-21T20:44:13.6845177Z Ran 7 tests in 0.036s",
+    "2026-12-21T20:44:13.9789111Z Ran 21 tests in 0.050s",
+    "2026-12-21T20:44:13.9990046Z DF159_SCOPE=PORTABLE_REAL_KEEP_PROTOCOL_WITH_NATIVE_BOUNDARIES_SUBSTITUTED",
+    "2026-12-21T20:44:13.9990626Z DF159_NATIVE_INSTALLED_WINDOWS=NOT_RUN"
+  ]
+}

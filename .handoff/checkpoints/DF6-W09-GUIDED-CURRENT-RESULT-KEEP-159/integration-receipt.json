@@ -1,0 +1,21 @@
+{
+  "task_id": "DF6-W09-GUIDED-CURRENT-RESULT-KEEP-159",
+  "status": "PASS_PORTABLE_REAL_KEEP_PROTOCOL_NATIVE_BOUNDARIES_SUBSTITUTED",
+  "candidate": "3650d39bcc03ea83a9cf5e76a0f655c6d1a627ab",
+  "work_branch": "work/w14-guided-local-verify-retain-159",
+  "run_id": 50894839195,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "candidate": "3650d39bcc03ea83a9cf5e76a0f655c6d1a627ab",
+    "run_id": 50894839195,
+    "job_id": 157100084369,
+    "attempt": 1,
+    "new_tests": 7,
+    "resume_tests": 7,
+    "adjacent_tests": 21,
+    "actual_local_keeper": true,
+    "native_windows": "NOT_RUN",
+    "os_admission_console_and_fs_boundary": "SUBSTITUTED",
+    "original_158": "HOLD_UNCHANGED"
+  }
+}

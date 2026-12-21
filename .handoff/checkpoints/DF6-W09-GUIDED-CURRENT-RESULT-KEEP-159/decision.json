@@ -1,0 +1,61 @@
+{
+  "archive_base": "2c85a639fdff052c2024e284abd1e82ab03f6978",
+  "task_id": "DF6-W09-GUIDED-CURRENT-RESULT-KEEP-159",
+  "receipt": ".handoff/checkpoints/DF6-W09-GUIDED-CURRENT-RESULT-KEEP-159/integration-receipt.json",
+  "work_branch": "work/w14-guided-local-verify-retain-159",
+  "work_head": "3650d39bcc03ea83a9cf5e76a0f655c6d1a627ab",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "round150_independent_work",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "round150_independent_work",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "acceptance_design",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "acceptance_design",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "159 proves portable guarded consent flow but not native Windows. 160 will test the earlier exact 157 read-only contract using changed stable installer sourcing, not automatically qualify 159 or assume a specific 158 cause."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Verify the actual native Windows read-only resume path with immutable byte-exact installer staging and precise preconditions",
+      "value": "Removes one fragile trust input without broadening authority and makes further blocker local and diagnosable",
+      "cost": "One controlled hosted Windows attempt using current ordinary witness",
+      "validation": "Binary exact installer and product independent pins, guarded native ordinary setup, observed resume positive and rejected no-write wrong binding, clean owned resources",
+      "resume": "Run reviewed changed admission and actual installed read-only status if eligible",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "acceptance_design",
+        "prompt_sha256": "07cfd331bc9bc119aff3206c845f4ed164c8b843a5eacb462b6fe6228270f473",
+        "review_sha256": "66fb01fb614f90d6534f0bfbe4269645bf0bbb7c046b8f6e1a2728293f238011"
+      }
+    }
+  ]
+}
