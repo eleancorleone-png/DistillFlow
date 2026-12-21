@@ -18,6 +18,10 @@ _GUIDED_KEEP_GUIDE = "tools/OFFLINE_INSTALL_KIT_GUIDED_KEEP_162.md"
 _GUIDED_KEEP_CANDIDATE = "3650d39bcc03ea83a9cf5e76a0f655c6d1a627ab"
 _GUIDED_KEEP_INNER = "2f3caa3baccdfa53dc0bf386f3e41b0b63f75265b97e45053dae34daa4ab3309"
 _GUIDED_KEEP_INSTALLER = "792a3b7ab82e3d42f7c81b57c2a135f55a38cd9f21c55b578aee0a7122cace32"
+_DUAL_RESULTS_GUIDE = "tools/OFFLINE_INSTALL_KIT_DUAL_RESULTS_167.md"
+_DUAL_RESULTS_CANDIDATE = "18fbd014da03462ac90aff3066825eeb1208245f"
+_DUAL_RESULTS_INNER = "5ed603d1c411f0a894ca34ce0e97e9979c1fbacafedb9d528f1bbd2f9840e5b7"
+_DUAL_RESULTS_INSTALLER = "792a3b7ab82e3d42f7c81b57c2a135f55a38cd9f21c55b578aee0a7122cace32"
 INSTALLER_NAME = "bundle_installer.py"
 GUIDE_NAME = "INSTALL.md"
 PRODUCT_NAME = "distillflow-product.zip"
@@ -63,17 +67,23 @@ def _assemble(inner, receipt, installer, guide, kit_source_commit):
 
 
 def build(repo, output, candidate_commit, *, kit_source_commit=None,
-          kit_source_installer_sha256=None, guided_keep_guide=False):
+          kit_source_installer_sha256=None, guided_keep_guide=False, dual_results_guide=False):
     target = Path(os.path.abspath(output))
     bundle.plain_path(target.parent, directory=True)
     bundle.need(not os.path.lexists(target), "output already exists")
     bundle.need(type(candidate_commit) is str and product.OID.fullmatch(candidate_commit),
                 "inner product must be a full immutable Git commit")
+    bundle.need(not (guided_keep_guide and dual_results_guide), "choose one exact delivery guide variant")
+    if dual_results_guide:
+        bundle.need(candidate_commit == _DUAL_RESULTS_CANDIDATE
+                    and kit_source_installer_sha256 == _DUAL_RESULTS_INSTALLER,
+                    "dual-results guide requires the exact approved candidate and installer pin")
     if guided_keep_guide:
         bundle.need(candidate_commit == _GUIDED_KEEP_CANDIDATE
                     and kit_source_installer_sha256 == _GUIDED_KEEP_INSTALLER,
                     "guided keep guide requires the exact approved candidate and installer pin")
-    guide_source = _GUIDED_KEEP_GUIDE if guided_keep_guide else GUIDE_SOURCE
+    guide_source = (_DUAL_RESULTS_GUIDE if dual_results_guide else
+                    _GUIDED_KEEP_GUIDE if guided_keep_guide else GUIDE_SOURCE)
     source_override = kit_source_installer_sha256 is not None
     if source_override:
         bundle.need(type(kit_source_commit) is str and product.OID.fullmatch(kit_source_commit)
@@ -99,6 +109,9 @@ def build(repo, output, candidate_commit, *, kit_source_commit=None,
         inner = Path(scratch) / PRODUCT_NAME
         receipt = product.build(repo, inner, candidate_commit)
         inner_raw = bundle.small_file(inner, bundle.MAX_ARCHIVE)
+        if dual_results_guide:
+            bundle.need(receipt["sha256"] == _DUAL_RESULTS_INNER and bundle.digest(inner_raw) == _DUAL_RESULTS_INNER,
+                        "dual-results guide does not match the fixed inner candidate")
         if guided_keep_guide:
             bundle.need(receipt["sha256"] == _GUIDED_KEEP_INNER and bundle.digest(inner_raw) == _GUIDED_KEEP_INNER,
                         "guided keep guide does not match the fixed inner candidate")
@@ -133,6 +146,8 @@ def build(repo, output, candidate_commit, *, kit_source_commit=None,
         report["installer_source_commit"] = kit_source_commit
     if guided_keep_guide:
         report["guide_variant"] = "GUIDED_KEEP_159_CANDIDATE"
+    if dual_results_guide:
+        report["guide_variant"] = "DUAL_RETAINED_RESULTS_165_CANDIDATE"
     return report
 
 
@@ -145,6 +160,8 @@ def main(argv=None):
                         help="independent installer digest; requires an explicit full --kit-source-commit")
     parser.add_argument("--guided-keep-guide", action="store_true",
                         help="pair only the independently pinned 159 candidate and installer with its dedicated guide")
+    parser.add_argument("--dual-results-guide", action="store_true",
+                        help="pair only the independently pinned 165 candidate and installer with its dedicated guide")
     args = parser.parse_args(argv)
     try:
         ref = args.kit_source_commit
@@ -155,7 +172,7 @@ def main(argv=None):
             bundle.need(product.OID.fullmatch(ref), "Actions requires a full kit source commit ID")
         result = build(Path(__file__).resolve().parents[1], args.output, args.candidate_commit,
                        kit_source_commit=ref, kit_source_installer_sha256=args.kit_source_installer_sha256,
-                       guided_keep_guide=args.guided_keep_guide)
+                       guided_keep_guide=args.guided_keep_guide, dual_results_guide=args.dual_results_guide)
     except (ValueError, OSError, BadZipFile, RuntimeError) as exc:
         print(json.dumps({"status": "HOLD", "reason": str(exc)}, sort_keys=True), file=sys.stderr)
         return 2
