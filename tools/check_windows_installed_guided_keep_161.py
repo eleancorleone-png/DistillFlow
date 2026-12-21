@@ -13,7 +13,7 @@ TASK = (b"Goal: Count synthetic lantern tags.\r\nRequirement: Keep the west stac
         b"Requirement: Keep the north stack last.\r\nInference: Leave this out.\r\n")
 
 
-def worker(a, here, phase):
+def worker(a, here, phase, *, candidate=BASE, after_keep=None):
     import check_installed_local_confirmed_intent_preview_120 as known
     need = known.need
     phase("SOURCE_ISOLATION")
@@ -35,7 +35,7 @@ def worker(a, here, phase):
          checked["workspace_relative_path"] == LABEL and known.capture(work) == installed_before, "EXTERNAL_VERIFY")
     launcher = target / "preview" / "launch.py"
     provenance = known.row((target / "SOURCE-PROVENANCE.json").read_bytes())
-    need(provenance["candidate_commit"] == BASE and provenance["schema"] == "DF-PERSONAL-CLOUD-SOURCE/2",
+    need(provenance["candidate_commit"] == candidate and provenance["schema"] == "DF-PERSONAL-CLOUD-SOURCE/2",
          "EXACT_PROVENANCE")
 
     phase("APPROVED_SYNTHETIC_SEED")
@@ -91,6 +91,11 @@ def worker(a, here, phase):
     project_rel = project.relative_to(a.scratch).as_posix()
     need(set(after) == set(before) | {rel} and all(after[k] == v for k,v in before.items()
          if k != project_rel) and known.row(retained)["result"] == verdict, "EXACT_ONE_RETAINED_LEAF")
+
+    if after_keep is not None:
+        return after_keep(a=a, known=known, phase=phase, launcher=launcher, caller=caller,
+                          inputs=inputs, moved=moved, project=project, identity=identity,
+                          original_binding=binding, result_path=result_path, original_result=retained)
 
     phase("OCCUPIED_REFUSAL")
     # Keep every material present and unchanged for this refusal; occupancy
