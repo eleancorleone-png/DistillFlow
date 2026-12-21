@@ -1,0 +1,1 @@
+The product origin controls now have actual ordinary-account Windows evidence, but the CI witness is not a completed acceptance result: cleanup is not proven. I added cleanup readbacks but collapsed their failure into one Boolean, preventing precise correction after the run. Independently confirmed original log; no replay and no historic result changed.

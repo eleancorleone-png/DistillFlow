@@ -1,0 +1,10 @@
+{
+  "157084343897": [
+    "DF152_CASES {\"amended_member\":\"HOLD\",\"approved_read\":\"MATCH\",\"cross_root\":\"HOLD\",\"native_junction\":\"HOLD\",\"ordinary_sid\":true,\"overall\":\"PASS\",\"restored_read\":\"MATCH\",\"same_label_replacement\":\"HOLD\",\"unchanged_bytes\":true,\"wrong_pin\":\"HOLD\"}",
+    "DF152_CLEANUP_OK=False",
+    "DF152_CLEANUP_HOLD",
+    "Process completed with exit code 1."
+  ],
+  "attempt": 1,
+  "source": "a3d743803b3ec5f5cfe8f8e60d540ca504cc64e8"
+}

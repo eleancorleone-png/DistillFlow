@@ -1,0 +1,61 @@
+{
+  "archive_base": "5eb7a80a4cf196763c3f1f0c552ce5222aeba748",
+  "task_id": "DF6-W09-WINDOWS-ORDINARY-COMPANION-ORIGIN-152",
+  "receipt": ".handoff/checkpoints/DF6-W09-WINDOWS-ORDINARY-COMPANION-ORIGIN-152/integration-receipt.json",
+  "work_branch": "work/w09-windows-ordinary-companion-origin-152",
+  "work_head": "a3d743803b3ec5f5cfe8f8e60d540ca504cc64e8",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "appcontainer_revision",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "appcontainer_revision",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "architecture",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "architecture",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Native case results verified; overall cleanup failure remains HOLD. Review rejected the Linux draft as not a supported product entry; 153 retains fail-closed cleanup and makes real operation receipts diagnosable without replay."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W09-WINDOWS-COMPANION-CLEANUP-EVIDENCE-153",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Make actual failed Windows witness cleanups diagnosable without changing fail-closed behavior",
+      "value": "A future failure identifies the resource and preserved readback without exposing private data or requiring blind repeats",
+      "cost": "Small reused supervisor helper and synthetic tests only",
+      "validation": "Run production receipt and supervisor integration logic against portable scoped synthetic success, failure, missing-readback and continuation cases; no Windows replay",
+      "resume": "Implement the independently reviewed cleanup evidence path and a fresh portable injected-case CI job",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W09-WINDOWS-COMPANION-CLEANUP-EVIDENCE-153",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "architecture",
+        "prompt_sha256": "3b996716faedf23b2f41a0f96906a26ae509ddc878fc4ac8b65043d137679584",
+        "review_sha256": "ed8cdb467827f1b4c4e02d80824ed826843d16cb61361b169560ba51008517fd"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# DF6-W09-WINDOWS-COMPANION-CLEANUP-EVIDENCE-153
+
+From fixed a3d743803b3ec5f5cfe8f8e60d540ca504cc64e8, repair cleanup evidence in the existing Windows companion witness supervisor. First attempt 50890245760 / 157084343897 executed native ordinary-account install-origin cases, but a single cleanup False hides the failing resource. Preserve the original HOLD and do not replay this occurrence or infer the hidden cause.
+
+Record independent dispositions for process exit, checkout ACL restoration, profile and account removal, disposable fixture removal and handle disposal. Distinguish action from readback where applicable. Continue remaining cleanup after a single failure; only explicitly confirmed cleanup can pass, never a missing, unchecked or contradictory result. Do not enlarge deletion, permission or fault scope. Emit fixed redacted statuses only; no paths, identities, ACL text or exception strings. Preserve the original case result beside the cleanup result even on HOLD.
+
+Run the actual receipt logic with synthetic fixtures in the hosted cloud: all-confirmed, individual fail, missing readback, unexpected exception and later checks still run. Exercise its real supervisor wiring without native Windows witness replay; if using synthetic cleanup actions, distinguish those from Windows execution. Only ordinary fixed-scope synthetic work. No model, real data/host, owner device, protected interfaces, S3, distribution or formal qualification. The current Linux private reopen is not supported; no substitute host or stub.

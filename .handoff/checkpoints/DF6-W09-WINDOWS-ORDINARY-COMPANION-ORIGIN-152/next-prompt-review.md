@@ -1,0 +1,3 @@
+# Independent final-prompt review
+
+NO-GO for the Linux proposed private preview: exact a3d7438 preview/launch.py denies local-verify-result on Linux; real private entry requires native Windows. No sanctioned caller for a new trusted-origin bridge was established. Exact 152 original logs and current supervisor prove the actionable defect: cases are retained but all cleanup paths collapse to one Boolean. Select a small operational correction using the existing supervisor, keep HOLD on missing verification, test real logic synthetically without replay. Do not attribute an actual resource failure retroactively.

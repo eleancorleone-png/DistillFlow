@@ -1,0 +1,1 @@
+Independent job review: first attempt exact source and actual ordinary SID. Native controls all observed with full case marker and expected refusals; approved and restored MATCH unchanged. Cleanup false, terminal failure and HOLD; specific cleanup stage and leftovers unknown. No promotion to real host, protected custody, or acceptance.

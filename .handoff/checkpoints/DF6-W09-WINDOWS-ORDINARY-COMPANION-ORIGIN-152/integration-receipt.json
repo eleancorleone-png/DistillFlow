@@ -1,0 +1,30 @@
+{
+  "task_id": "DF6-W09-WINDOWS-ORDINARY-COMPANION-ORIGIN-152",
+  "status": "HOLD_CLEANUP_WITH_WINDOWS_ORIGIN_CASES_VERIFIED",
+  "candidate": "a3d743803b3ec5f5cfe8f8e60d540ca504cc64e8",
+  "work_branch": "work/w09-windows-ordinary-companion-origin-152",
+  "run_id": 50890245760,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "run_id": 50890245760,
+    "attempt": 1,
+    "job_id": 157084343897,
+    "source": "a3d743803b3ec5f5cfe8f8e60d540ca504cc64e8",
+    "workflow": "completed/failure",
+    "case_observations": {
+      "amended_member": "HOLD",
+      "approved_read": "MATCH",
+      "cross_root": "HOLD",
+      "native_junction": "HOLD",
+      "ordinary_sid": true,
+      "overall": "PASS",
+      "restored_read": "MATCH",
+      "same_label_replacement": "HOLD",
+      "unchanged_bytes": true,
+      "wrong_pin": "HOLD"
+    },
+    "cleanup_ok": false,
+    "failing_cleanup_phase": "UNKNOWN",
+    "process_exit": 1
+  }
+}
