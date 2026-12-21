@@ -1,32 +1,32 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-W09-WINDOWS-ORDINARY-COMPANION-ORIGIN-152",
+  "task_id": "DF6-W09-WINDOWS-COMPANION-CLEANUP-EVIDENCE-153",
   "status": "PREPARATION_PENDING_READBACK",
   "current_w07_personal": {
-    "task_id": "DF6-W09-INSTALLED-COMPANION-ORIGIN-151",
-    "status": "PASS_INSTALLED_COMPANION_ORIGIN_POSIX_ONLY",
-    "receipt": "checkpoints/DF6-W09-INSTALLED-COMPANION-ORIGIN-151/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W09-INSTALLED-COMPANION-ORIGIN-151/README.md",
-    "receipt_sha256": "c6225d3eea8fa506841e440ac52007faeaadea5cdf55bd639805627dc544b90d",
-    "checkpoint_sha256": "fbe7b49a5b1460ff26a716bbb7f756fa6342c29efdac5a2dad1e748c795bcd57",
-    "candidate_commit": "cde1288d5cc5c123eee2735e0e0ddc09009c41c1",
-    "candidate_branch": "work/w09-installed-companion-origin-151",
+    "task_id": "DF6-W09-WINDOWS-ORDINARY-COMPANION-ORIGIN-152",
+    "status": "HOLD_CLEANUP_WITH_WINDOWS_ORIGIN_CASES_VERIFIED",
+    "receipt": "checkpoints/DF6-W09-WINDOWS-ORDINARY-COMPANION-ORIGIN-152/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W09-WINDOWS-ORDINARY-COMPANION-ORIGIN-152/README.md",
+    "receipt_sha256": "8bd445906943e385ceff4f9ead553b467b4c89f3d51074e30619c455ea5dd6ea",
+    "checkpoint_sha256": "1af5ed2963eed094296022d913170960fb7cbecd3136619bb0c7280aace9f657",
+    "candidate_commit": "a3d743803b3ec5f5cfe8f8e60d540ca504cc64e8",
+    "candidate_branch": "work/w09-windows-ordinary-companion-origin-152",
     "formal_acceptance_delta": 0,
-    "run_id": 50889461750
+    "run_id": 50890245760
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W09-INSTALLED-COMPANION-ORIGIN-151/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W09-WINDOWS-ORDINARY-COMPANION-ORIGIN-152/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-INSTALLED-COMPANION-ORIGIN-151/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-WINDOWS-ORDINARY-COMPANION-ORIGIN-152/README.md",
     "latest_w07_personal_index_status": "dated_history_only",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
     "latest_kit_pin_regression_checkpoint": "checkpoints/DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115/README.md"
   },
-  "recommended_next": "Prove the production companion-origin guard under native Windows as an ordinary user",
+  "recommended_next": "Make actual failed Windows witness cleanups diagnosable without changing fail-closed behavior",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -2673,24 +2673,24 @@
   "continuation_disposition": {
     "status": "PREPARATION_PENDING_READBACK",
     "scope": "Real-model handoff and same-occurrence custody readiness only; no credentials, real data, dispatch, fees, deployment, formal acceptance or original PC operations",
-    "source": "checkpoints/DF6-W09-INSTALLED-COMPANION-ORIGIN-151/integration-receipt.json",
+    "source": "checkpoints/DF6-W09-WINDOWS-ORDINARY-COMPANION-ORIGIN-152/integration-receipt.json",
     "verified_latest_offline_receipt": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/integration-receipt.json",
     "gate": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "formal_acceptance_delta": 0,
     "next_engineering": {
-      "task_id": "DF6-W09-WINDOWS-ORDINARY-COMPANION-ORIGIN-152",
-      "goal": "Prove the production companion-origin guard under native Windows as an ordinary user",
+      "task_id": "DF6-W09-WINDOWS-COMPANION-CLEANUP-EVIDENCE-153",
+      "goal": "Make actual failed Windows witness cleanups diagnosable without changing fail-closed behavior",
       "owner_required": false,
       "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
       "dependencies": [
         "current_task"
       ],
-      "value": "Validates the missing target OS behavior without involving the user or running a helper",
-      "cost": "One disposable Windows job with a reused installer harness",
-      "validation": "Exact installed object positive and independent negative controls; explicit skipped cases and cleanup",
+      "value": "A future failure identifies the resource and preserved readback without exposing private data or requiring blind repeats",
+      "cost": "Small reused supervisor helper and synthetic tests only",
+      "validation": "Run production receipt and supervisor integration logic against portable scoped synthetic success, failure, missing-readback and continuation cases; no Windows replay",
       "blockers": [],
       "scope": "synthetic_offline_product_development",
-      "prompt": ".handoff/checkpoints/DF6-W09-INSTALLED-COMPANION-ORIGIN-151/next-execution-prompt.md",
+      "prompt": ".handoff/checkpoints/DF6-W09-WINDOWS-ORDINARY-COMPANION-ORIGIN-152/next-execution-prompt.md",
       "review_admission": "ordinary_synthetic_development",
       "platform_evidence_status": "ABSENT",
       "status": "PREPARATION_PENDING_READBACK",
@@ -2763,19 +2763,19 @@
     "checkpoint_sha256": "13634aa76143e264ccb4b150d37ba59c772bba2e821c9b5e4b3c7cfb0576e71e"
   },
   "latest_next_engineering_preparation": {
-    "task_id": "DF6-W09-WINDOWS-ORDINARY-COMPANION-ORIGIN-152",
-    "goal": "Prove the production companion-origin guard under native Windows as an ordinary user",
+    "task_id": "DF6-W09-WINDOWS-COMPANION-CLEANUP-EVIDENCE-153",
+    "goal": "Make actual failed Windows witness cleanups diagnosable without changing fail-closed behavior",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Validates the missing target OS behavior without involving the user or running a helper",
-    "cost": "One disposable Windows job with a reused installer harness",
-    "validation": "Exact installed object positive and independent negative controls; explicit skipped cases and cleanup",
+    "value": "A future failure identifies the resource and preserved readback without exposing private data or requiring blind repeats",
+    "cost": "Small reused supervisor helper and synthetic tests only",
+    "validation": "Run production receipt and supervisor integration logic against portable scoped synthetic success, failure, missing-readback and continuation cases; no Windows replay",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W09-INSTALLED-COMPANION-ORIGIN-151/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W09-WINDOWS-ORDINARY-COMPANION-ORIGIN-152/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
@@ -2812,20 +2812,20 @@
     "phase": "fixture_provision"
   },
   "round_source": {
-    "ref": "5edd4ca448ddf2451ae21aea0f7d93fd626b57e0",
-    "decision": ".handoff/checkpoints/DF6-W09-INSTALLED-COMPANION-ORIGIN-151/decision.json",
-    "updated_at": "2026-12-22T04:17:45+08:00",
+    "ref": "0d5633a129074c42bf605279061f4e9c9003c20c",
+    "decision": ".handoff/checkpoints/DF6-W09-WINDOWS-ORDINARY-COMPANION-ORIGIN-152/decision.json",
+    "updated_at": "2026-12-22T04:21:49+08:00",
     "sha256": {
-      ".handoff/checkpoints/DF6-W09-INSTALLED-COMPANION-ORIGIN-151/decision.json": "787a4bc440f0f4f790ccf6190b1eaf3e809572b1980ff04a67ee6cc03dad2b71",
-      ".handoff/checkpoints/DF6-W09-INSTALLED-COMPANION-ORIGIN-151/actions-excerpts.json": "eca8c6505f2a4b522a3dbb66dd33f073165d30bb6edc4085a598e682f65e962e",
-      ".handoff/checkpoints/DF6-W09-INSTALLED-COMPANION-ORIGIN-151/self-evaluation.md": "b6c19cde5e64eb533c7b838de8b804f5b3f3b5e13c352f0a991a2e384b0831db",
-      ".handoff/checkpoints/DF6-W09-INSTALLED-COMPANION-ORIGIN-151/independent-work-evaluation.md": "d52e57c271a94acd10fbee8a00fad02775cae95a5421271c9ffb06c43930b71f",
-      ".handoff/checkpoints/DF6-W09-INSTALLED-COMPANION-ORIGIN-151/next-execution-draft.md": "cba8d52edf62294a56eaa931ebc06287976a165ace64f9bf6e03cb05bd9f5b3b",
-      ".handoff/checkpoints/DF6-W09-INSTALLED-COMPANION-ORIGIN-151/next-prompt-review.md": "9fb08114d05fc1c1462210fdd0858c7d6ee3eb6805fcc3467ed830e655df04cc",
-      ".handoff/checkpoints/DF6-W09-INSTALLED-COMPANION-ORIGIN-151/next-execution-prompt.md": "f80918c750ef8edb872dd30f39b082f27d8be406366ee3a42067aa9bff730da7"
+      ".handoff/checkpoints/DF6-W09-WINDOWS-ORDINARY-COMPANION-ORIGIN-152/decision.json": "80bea27216db7a1fc884bdfd7bd55e8021203d1dae312cd4c184902f91b073e3",
+      ".handoff/checkpoints/DF6-W09-WINDOWS-ORDINARY-COMPANION-ORIGIN-152/actions-excerpts.json": "6cb1d49ff131d5ab0cc957ecbcc80e090d82a3315947481d155e3b257e56a55d",
+      ".handoff/checkpoints/DF6-W09-WINDOWS-ORDINARY-COMPANION-ORIGIN-152/self-evaluation.md": "5a38e33a7720fd3e45c0778cf9be013ed1a1578c59eaaec6bb771524fb52da67",
+      ".handoff/checkpoints/DF6-W09-WINDOWS-ORDINARY-COMPANION-ORIGIN-152/independent-work-evaluation.md": "3670bf313973a8a50de8f1148dd3a3d9db04778d3043f1641ce17925b1631b62",
+      ".handoff/checkpoints/DF6-W09-WINDOWS-ORDINARY-COMPANION-ORIGIN-152/next-execution-draft.md": "60c7441cf01e302c785f449aebf8157a6ca7c718b0406180103d7606e13b17f9",
+      ".handoff/checkpoints/DF6-W09-WINDOWS-ORDINARY-COMPANION-ORIGIN-152/next-prompt-review.md": "ed8cdb467827f1b4c4e02d80824ed826843d16cb61361b169560ba51008517fd",
+      ".handoff/checkpoints/DF6-W09-WINDOWS-ORDINARY-COMPANION-ORIGIN-152/next-execution-prompt.md": "3b996716faedf23b2f41a0f96906a26ae509ddc878fc4ac8b65043d137679584"
     },
-    "work_branch": "work/w09-installed-companion-origin-151",
-    "work_head": "cde1288d5cc5c123eee2735e0e0ddc09009c41c1",
+    "work_branch": "work/w09-windows-ordinary-companion-origin-152",
+    "work_head": "a3d743803b3ec5f5cfe8f8e60d540ca504cc64e8",
     "follow_up": null,
     "reviews": {
       "executor": "dot",
@@ -2834,39 +2834,39 @@
         "file": "self-evaluation.md"
       },
       "cold": {
-        "seat": "round151_independent_work",
+        "seat": "appcontainer_revision",
         "file": "independent-work-evaluation.md"
       },
       "draft": {
-        "seat": "round151_independent_work",
+        "seat": "appcontainer_revision",
         "file": "next-execution-draft.md"
       },
       "review": {
-        "seat": "acceptance_design",
+        "seat": "architecture",
         "file": "next-prompt-review.md"
       },
       "final": {
-        "seat": "acceptance_design",
+        "seat": "architecture",
         "file": "next-execution-prompt.md"
       },
       "platform_evidence": null,
-      "disagreement": "PASS is limited to non-root POSIX native and Windows portable refusal; the next prompt additionally requires test setup proof, preserved identity and explicit NOT_RUN."
+      "disagreement": "Native case results verified; overall cleanup failure remains HOLD. Review rejected the Linux draft as not a supported product entry; 153 retains fail-closed cleanup and makes real operation receipts diagnosable without replay."
     }
   },
   "next_engineering": {
-    "task_id": "DF6-W09-WINDOWS-ORDINARY-COMPANION-ORIGIN-152",
-    "goal": "Prove the production companion-origin guard under native Windows as an ordinary user",
+    "task_id": "DF6-W09-WINDOWS-COMPANION-CLEANUP-EVIDENCE-153",
+    "goal": "Make actual failed Windows witness cleanups diagnosable without changing fail-closed behavior",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Validates the missing target OS behavior without involving the user or running a helper",
-    "cost": "One disposable Windows job with a reused installer harness",
-    "validation": "Exact installed object positive and independent negative controls; explicit skipped cases and cleanup",
+    "value": "A future failure identifies the resource and preserved readback without exposing private data or requiring blind repeats",
+    "cost": "Small reused supervisor helper and synthetic tests only",
+    "validation": "Run production receipt and supervisor integration logic against portable scoped synthetic success, failure, missing-readback and continuation cases; no Windows replay",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W09-INSTALLED-COMPANION-ORIGIN-151/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W09-WINDOWS-ORDINARY-COMPANION-ORIGIN-152/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
