@@ -1,0 +1,16 @@
+{
+  "task_id": "DF6-W14-FIXED-CANDIDATE-OFFLINE-CONTINUATION-GUIDE-178",
+  "status": "PASS_DOCUMENTATION_ONLY_SCOPED",
+  "candidate": "6d0484bd9d7dfe7849fce1256c3d64c34dff85bd",
+  "work_branch": "work/w14-fixed-candidate-offline-continuation-guide-178",
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "candidate": "6d0484bd9d7dfe7849fce1256c3d64c34dff85bd",
+    "validated_local_source": "1fad667d04c37c18898d849a3f14e9a310440db6",
+    "guide": "docs/DF-0.91.0-fixed-172-offline-continuation.md",
+    "verification_scope": "EXACT_SOURCE_ONLY",
+    "host_runs_replayed": 0,
+    "product_changes": false,
+    "formal_acceptance": false
+  }
+}

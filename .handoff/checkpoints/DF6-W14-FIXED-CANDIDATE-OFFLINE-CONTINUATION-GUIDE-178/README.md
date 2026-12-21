@@ -1,0 +1,3 @@
+# 178 · Fixed candidate offline continuation guide
+
+Only the external companion guide changed: [fixed commit](https://github.com/eleancorleone-png/DistillFlow/blob/6d0484bd9d7dfe7849fce1256c3d64c34dff85bd/docs/DF-0.91.0-fixed-172-offline-continuation.md). The existing 172 shipped quickstart and exact existing parser were reused. Source-only verification and independent diff review passed. No new product executable, packaging, GitHub Windows job, editor, model, origination, cloud storage, release or acceptance. 177 remains one consumed success, not rerun. Model-origin and independent custody are separately unproven.

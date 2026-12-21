@@ -1,0 +1,10 @@
+{
+  "scope": "Source-only",
+  "check": "178 source-only contract PASS: 172 fixed parser option order, local status and pin provenance labels; no product or host launch.",
+  "first_check": "Static helper initially named a nonexistent revision module; corrected to the actual one_local_reviewed_revision.py and reran only the source comparison.",
+  "existing_runtime_evidence": [
+    50904378003,
+    50907767409,
+    50909352493
+  ]
+}

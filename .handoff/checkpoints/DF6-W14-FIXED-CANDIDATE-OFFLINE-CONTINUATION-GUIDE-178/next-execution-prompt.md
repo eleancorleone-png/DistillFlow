@@ -1,0 +1,3 @@
+# DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179
+
+HOLD: No admitted execution. Preserve the exact 177 host evidence. Do not repeat 177, use exchange keys, send real data or draw on prior model approval. Once a specifically approved model-enabled host/account and a genuine product/user-issued grant for the exact selected revision are established, design a single bounded synthetic request that actually originates from that model and verifies binding without re-transcription or replay. Keep outside storage, separately independent custody, original machine, spend, release and formal gates outside this authority. Do not interpret current HOLD as global prohibition on new, material offline development.

@@ -1,0 +1,63 @@
+{
+  "archive_base": "2038f90deb90a8738b69b1f29acf9800beb0f927",
+  "task_id": "DF6-W14-FIXED-CANDIDATE-OFFLINE-CONTINUATION-GUIDE-178",
+  "receipt": ".handoff/checkpoints/DF6-W14-FIXED-CANDIDATE-OFFLINE-CONTINUATION-GUIDE-178/integration-receipt.json",
+  "work_branch": "work/w14-fixed-candidate-offline-continuation-guide-178",
+  "work_head": "6d0484bd9d7dfe7849fce1256c3d64c34dff85bd",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "round151_independent_work",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "round151_independent_work",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "acceptance_design",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "acceptance_design",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "No disagreement on documentation. A new local probe is not a substitute for model initiation or custody."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179",
+      "owner_required": true,
+      "blockers": [
+        "No verified eligible model-origin host/account plus actual product or user scoped read grant; one-shot 177 permission already consumed"
+      ],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Prove one actual approved model can initiate a bounded read of the exact installed continuation using a legitimate product/user-issued grant.",
+      "value": "Distinguishes a real conversational continuation from 177 official editor harness tool invocation.",
+      "cost": "No approved cost or transfers at present; scope a concrete known host before any request.",
+      "validation": "One scoped request, exact binding, no replay, actual model initiation evidence; independent custody is separate.",
+      "resume": "Only when a supported host/account path, a product/user-issued exact private read grant and specific authority have been recorded.",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W09-APPROVED-MODEL-ORIGIN-HANDOFF-179",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "acceptance_design",
+        "prompt_sha256": "cc1536722a33fffeb0c9a91b3fbcaae79b514e5fec40978edd501c3e30e3b487",
+        "review_sha256": "9ab00134bd1a16d11aa8c3d059fe1225ce6768337835eff056df7a95127ac678"
+      }
+    }
+  ]
+}
