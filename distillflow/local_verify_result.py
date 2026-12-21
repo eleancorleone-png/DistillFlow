@@ -16,7 +16,7 @@ from .current_offline_draft_verify import (
     _read_current,
 )
 from .handoff_review_cli import _read_line
-from .one_local_reviewed_revision import _BASE, _EXTENDED
+from .one_local_reviewed_revision import _BASE, _EXTENDED, operate as _revision_operate
 from .personal_draft_workspace import (
     _MAX_PROJECT, _PROJECT, _PROJECT_SCHEMA, _SCOPE, _WriteUnknown, _document,
     _need, _project_id, _publish, _read_file,
@@ -82,7 +82,10 @@ def _validate_result(row, snapshot, roles):
 
 
 def _open_record(root, snapshot):
-    saved = _document(root / _LEAF, _LIMIT)
+    return _validated_record(_document(root / _LEAF, _LIMIT), snapshot)
+
+
+def _validated_record(saved, snapshot):
     _need(saved.keys() == {"schema", "workspace", "roles", "result", "result_sha256"}
           and saved["schema"] == _ENVELOPE and saved["workspace"] == snapshot)
     roles = saved["roles"]
@@ -95,6 +98,55 @@ def _open_record(root, snapshot):
     _need(len(wire) <= _MAX_RESULT and digest(wire) == saved["result_sha256"])
     _validate_result(result, snapshot, roles)
     return saved
+
+
+def _bound_retained_original(root, seal, project_id, binding):
+    # Exact original lineage, never relabel the old retained result as current
+    # even if this read occurs after an accepted later revision.
+    snapshot, _, active = _read_current(root, seal, project_id, _BASE)
+    _need(snapshot["current"] == "ORIGINAL" and active["status"] == "UNSENT")
+    raw, facts = _read_file(root / _LEAF, _LIMIT)
+    saved = json.loads(raw.decode("ascii"))
+    _need(type(saved) is dict and canonical(saved) == raw)
+    _need(compare_digest(_validated_record(saved, snapshot)["result"]["binding_sha256"], binding))
+    return raw, (facts.st_dev, facts.st_ino, facts.st_size, facts.st_mtime_ns, facts.st_ctime_ns)
+
+
+def _after_original_result(action, argv, installed_root, guard):
+    _need(len(argv) >= 6 and argv[:6:2] ==
+          ["--directory", "--project-id", "--expected-original-binding-sha256"])
+    raw, project_id, binding = argv[1:6:2]
+    project_id = _project_id(project_id)
+    _need(_HEX.fullmatch(binding))
+    directory = Path(raw)
+    if action == "open-revised-after-retained":
+        _need(len(argv) == 6)
+        layout = _EXTENDED | {_LEAF}
+        with guard(raw, installed_root, expected_entries=layout, personal_draft=True) as seal:
+            kept = _bound_retained_original(directory, seal, project_id, binding)
+            snapshot, _, active = _read_current(directory, seal, project_id, _EXTENDED)
+            _need(snapshot["current"] == "REVISION" and active["status"] == "UNSENT")
+            with guard(raw, installed_root, expected_entries=layout, personal_draft=True) as observed:
+                _need(observed == seal and _current_snapshot(directory, seal, project_id, _EXTENDED) == snapshot
+                      and _bound_retained_original(directory, seal, project_id, binding) == kept)
+        _emit(dict(schema="DF-LOCAL-REVISED-AFTER-RETAINED-ORIGINAL/1",
+                   status="LOCAL_REVISED_DRAFT_STATUS_ONLY", current="REVISION", draft_status="UNSENT",
+                   retained_result_scope="ORIGINAL", revision_result_status="NOT_RETAINED",
+                   task_completion="UNKNOWN"))
+        return 0
+
+    operation = action if action == "review-retained-original" else "retain"
+    result = _revision_operate([operation, *argv[:4], *argv[6:]], installed_root, guard=guard,
+                               retained_original=(_LEAF, binding, _bound_retained_original))
+    if action == "revise-retained-original":
+        result = dict(result, retained_original_preserved=True)
+        try:
+            _emit(result)
+        except (Exception, KeyboardInterrupt) as error:
+            raise _WriteUnknown from error
+    else:
+        _emit(result)
+    return 0
 
 
 def _confirmed_intent(active):
@@ -435,6 +487,8 @@ def main(argv, *, installed_root, guard):
             return _open(["--directory", directory, "--project-id", project,
                           "--continuation-preview", "--expected-binding-sha256", binding,
                           "--include-confirmed-intent"], installed_root, guard)
+        if argv[:1] in (["review-retained-original"], ["revise-retained-original"], ["open-revised-after-retained"]):
+            return _after_original_result(argv[0], argv[1:], installed_root, guard)
         if argv[:1] == ["open"]:
             return _open(argv[1:], installed_root, guard)
         if argv[:1] == ["register"]:

@@ -645,6 +645,42 @@ bound to the current verified lineage. No overwrite or second result is
 supported. Older exact-layout commands can refuse this extended layout.
 If any write or receipt is uncertain, do not replay the retain command.
 
+### Review and save one later draft while preserving the original result (Windows)
+
+If this same project still has its original draft and a retained **original**
+result, explicitly select the project, the independently recorded original
+result binding, and a separately pinned revised source. Keep it in a private
+local terminal: the comparison can display task differences, but never the old
+retained verdict body.
+
+```powershell
+py -3 -I -B -S "$Bundle\preview\launch.py" local-verify-result review-retained-original --directory "$PrivateFolder" --project-id "$ProjectId" --expected-original-binding-sha256 "$OriginalBindingSHA256" --revised-source "$RevisedFile" --revised-source-sha256 "$RevisedSHA256"
+```
+
+Read the comparison and take its `review_sha256` as `ReviewSHA256` only if
+you intend to keep that exact revision. Then request retention explicitly:
+
+```powershell
+py -3 -I -B -S "$Bundle\preview\launch.py" local-verify-result revise-retained-original --directory "$PrivateFolder" --project-id "$ProjectId" --expected-original-binding-sha256 "$OriginalBindingSHA256" --revised-source "$RevisedFile" --revised-source-sha256 "$RevisedSHA256" --review-sha256 "$ReviewSHA256"
+```
+
+Respond only to the fresh `CONFIRM REVISION` prompt if you agree. This writes one
+new revision without overwriting the original draft or retained original result.
+A changed record, input, review, wrong binding, or existing revision stops
+the operation. If the outcome is unknown, do not repeat it.
+
+Later, explicitly reopen metadata for this saved revision. This does not
+read out either draft or result body, re-evaluate, or save a revision result.
+
+```powershell
+py -3 -I -B -S "$Bundle\preview\launch.py" local-verify-result open-revised-after-retained --directory "$PrivateFolder" --project-id "$ProjectId" --expected-original-binding-sha256 "$OriginalBindingSHA256"
+```
+
+The original result remains original-only; it does not become current
+verification for the revision. The ordinary current-result resume path
+does not resume that old verdict as current. This feature does not yet
+create a second result or add a general revision history.
+
 ### Check resume status without opening private text (Windows)
 
 For a result already retained, use the exact binding SHA-256 independently

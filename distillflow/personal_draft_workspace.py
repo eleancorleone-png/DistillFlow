@@ -67,7 +67,7 @@ def _document(path, limit):
     return doc
 
 
-def _publish(root, name, raw, limit, entries, recheck, *, bind_staged_object=False):
+def _publish(root, name, raw, limit, entries, recheck, *, bind_staged_object=False, before_effect=None):
     """045-style create-new, flush, rebind, native no-replace, and read back."""
     target = root / name
     stage = root / (_PENDING + token_hex(16))
@@ -75,7 +75,15 @@ def _publish(root, name, raw, limit, entries, recheck, *, bind_staged_object=Fal
     _need(not os.path.lexists(target) and os.name == "nt")
     # Create empty first. Before writing any draft bytes, independently
     # verify the child's actual inherited private ACL and pinned root.
-    stream = stage.open("xb")
+    if before_effect is None:
+        stream = stage.open("xb")
+    else:
+        before_effect()
+        try:
+            stream = stage.open("xb")
+        except (Exception, KeyboardInterrupt) as error:
+            # Creation was attempted; do not infer absence or reuse the name.
+            raise _WriteUnknown from error
     try:
         with stream:
             initial = os.fstat(stream.fileno())
@@ -83,10 +91,14 @@ def _publish(root, name, raw, limit, entries, recheck, *, bind_staged_object=Fal
         vetted = recheck(entries | {stage.name})
         if bind_staged_object:
             _need(_plain_file(vetted) and os.path.samestat(vetted, initial) and vetted.st_size == 0)
-        with stage.open("r+b") as writable:
+        # The deadline-protected caller writes unbuffered so close cannot
+        # flush previously accepted bytes after the next admission check.
+        with stage.open("r+b", buffering=-1 if before_effect is None else 0) as writable:
             staged = os.fstat(writable.fileno())
             _need(_plain_file(staged) and os.path.samestat(staged, initial) and staged.st_size == 0
                   and (not bind_staged_object or os.path.samestat(staged, vetted)))
+            if before_effect is not None:
+                before_effect()
             _need(writable.write(raw) == len(raw))
             writable.flush()
             os.fsync(writable.fileno())
@@ -98,6 +110,8 @@ def _publish(root, name, raw, limit, entries, recheck, *, bind_staged_object=Fal
               and current.st_size == info.st_size and current.st_mtime_ns == info.st_mtime_ns
               and not os.path.lexists(target))
         # Windows os.rename rejects an already existing destination.
+        if before_effect is not None:
+            before_effect()
         os.rename(stage, target)
         recheck(entries | {name})
         saved, final = _read_file(target, limit)
