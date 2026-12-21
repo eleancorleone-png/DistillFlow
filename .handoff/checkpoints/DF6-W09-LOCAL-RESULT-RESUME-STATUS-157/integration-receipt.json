@@ -1,0 +1,22 @@
+{
+  "task_id": "DF6-W09-LOCAL-RESULT-RESUME-STATUS-157",
+  "status": "PASS_PORTABLE_PRODUCTION_VALIDATORS_WINDOWS_NATIVE_NOT_RUN",
+  "candidate": "9049702ffdd009c91ee09648d2f640dab4a3ce7e",
+  "work_branch": "work/w14-offline-resume-status-157",
+  "run_id": 50893554389,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "candidate": "9049702ffdd009c91ee09648d2f640dab4a3ce7e",
+    "run_id": 50893554389,
+    "job_id": 157095661287,
+    "attempt": 1,
+    "new_tests": 7,
+    "regressions": 21,
+    "actual_production_validators": true,
+    "uses_real_serialized_synthetic_data": true,
+    "native_installed_windows": "NOT_RUN",
+    "runner": "ubuntu-24.04",
+    "host_and_directory_boundary": "substituted",
+    "historical_156_cleanup": "HOLD_UNCHANGED"
+  }
+}

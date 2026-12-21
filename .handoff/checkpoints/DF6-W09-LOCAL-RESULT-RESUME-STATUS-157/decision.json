@@ -1,0 +1,61 @@
+{
+  "archive_base": "2c11619ad5e87559a4403c48fab62ed0b3a81c0b",
+  "task_id": "DF6-W09-LOCAL-RESULT-RESUME-STATUS-157",
+  "receipt": ".handoff/checkpoints/DF6-W09-LOCAL-RESULT-RESUME-STATUS-157/integration-receipt.json",
+  "work_branch": "work/w14-offline-resume-status-157",
+  "work_head": "9049702ffdd009c91ee09648d2f640dab4a3ce7e",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "round150_independent_work",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "round150_independent_work",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "acceptance_design",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "acceptance_design",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "157 real serialized fixtures/production validators pass under substituted native boundaries. Next verifies actual installed Windows without changing parent ACL, contingent on isolated run-owned setup. No historical cleanup status promoted."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W14-ORDINARY-WINDOWS-INSTALLED-RESUME-STATUS-158",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Verify the new exact-current metadata-only status through the actual installed Windows product using isolated runner-owned inputs",
+      "value": "Makes the 157 product change usable evidence, avoids the observed shared ACL restoration dependency without lowering isolation requirements",
+      "cost": "One hosted Windows synthetic ordinary test, reusing clean install and authorized retained fixture",
+      "validation": "Exact 157 package, genuine native guard, ordinary SID and independent binding from own retained workflow validated; correct vs wrong with no writes and cleanup",
+      "resume": "Use isolated Windows check and integrate the proof from the actual product entry",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W14-ORDINARY-WINDOWS-INSTALLED-RESUME-STATUS-158",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "acceptance_design",
+        "prompt_sha256": "315c9a0088b86899dec12f646821e83824c2110eb3bc3ad42789c885d8024ab6",
+        "review_sha256": "bc28645839cd3d8a0559472a5f06cee8e3bc8e3487b77ce5804039ed84b78d20"
+      }
+    }
+  ]
+}

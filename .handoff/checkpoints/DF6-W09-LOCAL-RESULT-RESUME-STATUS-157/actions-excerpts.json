@@ -1,0 +1,20 @@
+{
+  "candidate": "9049702ffdd009c91ee09648d2f640dab4a3ce7e",
+  "run_id": 50893554389,
+  "job_id": 157095661287,
+  "attempt": 1,
+  "new_tests": 7,
+  "regressions": 21,
+  "actual_production_validators": true,
+  "uses_real_serialized_synthetic_data": true,
+  "native_installed_windows": "NOT_RUN",
+  "runner": "ubuntu-24.04",
+  "host_and_directory_boundary": "substituted",
+  "historical_156_cleanup": "HOLD_UNCHANGED",
+  "lines": [
+    "2026-12-21T20:37:24.0836814Z Ran 7 tests in 0.022s",
+    "2026-12-21T20:37:24.3018400Z Ran 21 tests in 0.037s",
+    "2026-12-21T20:37:24.3194154Z DF157_SCOPE=PORTABLE_PRODUCTION_VALIDATORS_WITH_WINDOWS_BOUNDARY_SUBSTITUTION",
+    "2026-12-21T20:37:24.3194617Z DF157_NATIVE_INSTALLED_WINDOWS=NOT_RUN"
+  ]
+}
