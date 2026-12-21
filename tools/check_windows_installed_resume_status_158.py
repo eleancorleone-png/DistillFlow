@@ -14,6 +14,9 @@ INSTALLER = "792a3b7ab82e3d42f7c81b57c2a135f55a38cd9f21c55b578aee0a7122cace32"
 EXPECTED = {"schema":"DF-LOCAL-RESUME-STATUS/1", "status":"LOCAL_RESUME_STATUS_ONLY",
             "retained_result_binding":"MATCH", "draft_status":"UNSENT", "task_completion":"UNKNOWN"}
 PHASE = "HOST"
+REF158 = "refs/heads/work/w14-ordinary-windows-installed-resume-status-158"
+REF160 = "refs/heads/work/w14-fixed-installer-native-resume-proof-160"
+TAG = "DF160" if os.environ.get("GITHUB_REF") == REF160 else "DF158"
 
 
 def need(ok, tag):
@@ -99,7 +102,7 @@ def main():
     need(os.name == "nt" and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted" and
          os.environ.get("GITHUB_ACTIONS") == "true" and
          os.environ.get("GITHUB_REPOSITORY") == "eleancorleone-png/DistillFlow" and
-         os.environ.get("GITHUB_REF") == "refs/heads/work/w14-ordinary-windows-installed-resume-status-158"
+         os.environ.get("GITHUB_REF") in (REF158, REF160)
          and re.fullmatch(r"[a-f0-9]{64}", a.pin), "HOST")
     here = Path(__file__).resolve().parent
     sys.path.insert(0, str(here))
@@ -128,7 +131,7 @@ def main():
     need(active == 0 and total >= 8 and row.get("two_reads_workspace_unchanged") is True, "JOB")
     row.update(status="PASS_ORDINARY_INSTALLED_RESUME_STATUS_WITNESS", worker_exit=code,
                natural_active_zero=True, active_after_cleanup=active, native_job_total=total)
-    print("DF158_CASES " + json.dumps(row, sort_keys=True))
+    print(TAG + "_CASES " + json.dumps(row, sort_keys=True))
     return 0
 
 
@@ -136,5 +139,5 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except (Exception, KeyboardInterrupt):
-        print("DF158_HOLD:" + PHASE, file=sys.stderr)
+        print(TAG + "_HOLD:" + PHASE, file=sys.stderr)
         sys.exit(74)

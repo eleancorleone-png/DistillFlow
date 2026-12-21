@@ -4,14 +4,18 @@ param(
     [Parameter(Mandatory)][string]$PackagePin,
     [Parameter(Mandatory)][string]$InstallerPin,
     [string]$FixedKit156,
-    [string]$ResumeBundle158
+    [string]$ResumeBundle158,
+    [string]$PinnedInstaller160
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
 $kitMode=[bool]$FixedKit156
 $resumeMode=[bool]$ResumeBundle158
+$native160=[bool]$PinnedInstaller160
+if ($native160 -and !$resumeMode) { throw 'DF160_MODE' }
+$resumeTag=if ($native160) { 'DF160' } else { 'DF158' }
 if ($kitMode -and $resumeMode) { throw 'DF158_CONFLICTING_MODES' }
-$targetRef=if ($resumeMode) { 'refs/heads/work/w14-ordinary-windows-installed-resume-status-158' } elseif ($kitMode) { 'refs/heads/work/w14-ordinary-windows-fixed-offline-kit-156' } else {
+$targetRef=if ($native160) { 'refs/heads/work/w14-fixed-installer-native-resume-proof-160' } elseif ($resumeMode) { 'refs/heads/work/w14-ordinary-windows-installed-resume-status-158' } elseif ($kitMode) { 'refs/heads/work/w14-ordinary-windows-fixed-offline-kit-156' } else {
     'refs/heads/work/w09-windows-ordinary-companion-origin-152'
 }
 if ($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:GITHUB_ACTIONS -cne 'true' -or
@@ -21,7 +25,54 @@ $python=Get-Item -LiteralPath $PythonExe
 $repository=(Get-Item -LiteralPath (Split-Path -Parent $PSScriptRoot)).FullName
 $installer=Join-Path $PSScriptRoot 'bundle_installer.py'
 $driver=Join-Path $PSScriptRoot 'check_windows_ordinary_companion_origin_152.py'
-if ($resumeMode) {
+if ($native160) {
+    $driver=Join-Path $PSScriptRoot 'check_windows_installed_resume_status_158.py'
+    $installer=$PinnedInstaller160
+    $expectedName="df160-source-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+    $checks=[ordered]@{
+        CHECKOUT_PARENT={ (Get-Item -LiteralPath $repository).Parent.FullName -ieq
+                          (Get-Item -LiteralPath $env:GITHUB_WORKSPACE).FullName }
+        CHECKOUT_NAME={ (Get-Item -LiteralPath $repository).Name -ceq $expectedName }
+        CHECKOUT_OBJECT={
+            $s=Get-Item -LiteralPath $repository
+            $s.PSIsContainer -and -not ($s.Attributes -band [IO.FileAttributes]::ReparsePoint)
+        }
+        CHECKOUT_PROTECTED={(Get-Acl -LiteralPath $repository).AreAccessRulesProtected}
+        ARCHIVE_OBJECT={
+            $a=Get-Item -LiteralPath $ResumeBundle158
+            !$a.PSIsContainer -and -not ($a.Attributes -band [IO.FileAttributes]::ReparsePoint)
+        }
+        ARCHIVE_LENGTH={(Get-Item -LiteralPath $ResumeBundle158).Length -eq 1278533}
+        PACKAGE_PIN={$PackagePin -ceq '8beabc04d9e9137cfaef4a5e9e4de2dd503b5faf003b94b2a787b6287af9d505'}
+        INSTALLER_PIN={$InstallerPin -ceq '792a3b7ab82e3d42f7c81b57c2a135f55a38cd9f21c55b578aee0a7122cace32'}
+        ARCHIVE_BYTES={(Get-FileHash -LiteralPath $ResumeBundle158 -Algorithm SHA256).Hash.ToLowerInvariant() -ceq $PackagePin}
+        INSTALLER_OBJECT={
+            $i=Get-Item -LiteralPath $installer
+            !$i.PSIsContainer -and -not ($i.Attributes -band [IO.FileAttributes]::ReparsePoint)
+        }
+        INSTALLER_BLOB_BYTES={(Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant() -ceq $InstallerPin}
+    }
+    $admission=[ordered]@{}
+    foreach ($stage in $checks.Keys) {
+        # Never hash an ineligible object or use a caller-declared mismatched pin.
+        if (($stage -ceq 'CHECKOUT_PROTECTED' -and ($admission['CHECKOUT_OBJECT'] -cne 'PASS' -or
+                                                      $admission['CHECKOUT_PARENT'] -cne 'PASS' -or
+                                                      $admission['CHECKOUT_NAME'] -cne 'PASS')) -or
+            ($stage -ceq 'ARCHIVE_LENGTH' -and $admission['ARCHIVE_OBJECT'] -cne 'PASS') -or
+            ($stage -ceq 'ARCHIVE_BYTES' -and ($admission['ARCHIVE_OBJECT'] -cne 'PASS' -or $admission['ARCHIVE_LENGTH'] -cne 'PASS' -or $admission['PACKAGE_PIN'] -cne 'PASS')) -or
+            ($stage -ceq 'INSTALLER_BLOB_BYTES' -and ($admission['INSTALLER_OBJECT'] -cne 'PASS' -or $admission['INSTALLER_PIN'] -cne 'PASS'))) {
+            $admission[$stage]='NOT_RUN'
+            continue
+        }
+        try {
+            $observed=@(& $checks[$stage])
+            $admission[$stage]=if ($observed.Count -eq 1 -and $observed[0] -is [bool] -and $observed[0]) { 'PASS' } else { 'HOLD' }
+        } catch { $admission[$stage]='UNKNOWN' }
+    }
+    Write-Output ('DF160_ADMISSION ' + ($admission | ConvertTo-Json -Compress))
+    if (@($admission.Values | Where-Object { $_ -cne 'PASS' }).Count) { throw 'DF160_PRE_ADMISSION_HOLD' }
+    $resumeArchive=Get-Item -LiteralPath $ResumeBundle158
+} elseif ($resumeMode) {
     $driver=Join-Path $PSScriptRoot 'check_windows_installed_resume_status_158.py'
     $resumeArchive=Get-Item -LiteralPath $ResumeBundle158
     $source=Get-Item -LiteralPath $repository
@@ -142,7 +193,8 @@ try {
     if ($resumeMode) {
         [IO.File]::Copy($driver,(Join-Path $inputs 'witness.py'),$false)
         [IO.File]::Copy($resumeArchive.FullName,(Join-Path $inputs 'candidate.zip'),$false)
-        foreach ($name in @('bundle_installer.py','private_job.py','check_installed_local_confirmed_intent_preview_120.py',
+        [IO.File]::Copy($installer,(Join-Path $inputs 'bundle_installer.py'),$false)
+        foreach ($name in @('private_job.py','check_installed_local_confirmed_intent_preview_120.py',
                             'check_installed_local_result_registration_140.py','freeze_local_registration_host_140.py')) {
             [IO.File]::Copy((Join-Path $PSScriptRoot $name),(Join-Path $inputs $name),$false)
         }
@@ -217,11 +269,12 @@ try {
 
     if ($resumeMode) {
         if ($proc.ExitCode -ne 0 -or $err.Length -ne 0 -or $out.Trim().Length -gt 4096 -or
-            $out.Trim() -cnotmatch '\ADF158_CASES \{[^\r\n]+\}\z') {
-            if ($err -cmatch '\ADF158_HOLD:[A-Z0-9_]{1,60}\z') { throw $err }
-            throw 'DF158_HOLD:UNKNOWN'
+            $out.Trim() -cnotmatch ("\A" + $resumeTag + '_CASES \{[^\r\n]+\}\z')) {
+            if ($err -cmatch ("\A" + $resumeTag + '_HOLD:[A-Z0-9_]{1,60}\z')) { throw $err }
+            throw ($resumeTag + '_HOLD:UNKNOWN')
         }
-        $cases=$out.Trim().Substring('DF158_CASES '.Length) | ConvertFrom-Json -AsHashtable
+        $resultPrefix=$resumeTag + '_CASES '
+        $cases=$out.Trim().Substring($resultPrefix.Length) | ConvertFrom-Json -AsHashtable
         if ($cases['status'] -cne 'PASS_ORDINARY_INSTALLED_RESUME_STATUS_WITNESS' -or
             $cases['protected_checkout_denied'] -ne $true -or $cases['ordinary_sid'] -ne $true -or
             $cases['natural_active_zero'] -ne $true -or $cases['worker_exit'] -ne 0 -or
@@ -372,7 +425,7 @@ try {
     }
     $cleanupReceipt=Get-DF153CleanupReceipt $cleanup
     Write-Output ('DF153_CLEANUP ' + ($cleanupReceipt | ConvertTo-Json -Depth 5 -Compress))
-    $cleanupLabel=if ($resumeMode) { 'DF158_CLEANUP_OK=' } elseif ($kitMode) { 'DF156_CLEANUP_OK=' } else { 'DF152_CLEANUP_OK=' }
+    $cleanupLabel=if ($resumeMode) { $resumeTag + '_CLEANUP_OK=' } elseif ($kitMode) { 'DF156_CLEANUP_OK=' } else { 'DF152_CLEANUP_OK=' }
     Write-Output ($cleanupLabel + ($cleanupReceipt.overall -ceq 'VERIFIED'))
 }
 if ($null -ne $report) { Write-Output $report }
