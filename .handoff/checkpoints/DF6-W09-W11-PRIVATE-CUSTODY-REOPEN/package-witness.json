@@ -1,0 +1,15 @@
+{
+  "candidate_commit": "dff03d93c99af290a796febef1e4310da0b3e882",
+  "archive_bytes": 1267561,
+  "archive_sha256": "02d5a324f4011f672daeccfde5706d5e68d2a326a441b99e9d070282276a35b4",
+  "builds_byte_identical": 2,
+  "linux_non_root_install": "FILES_INSTALLED_NOT_EXECUTED",
+  "verified_file_count": 100,
+  "installed_tree": "INSTALLED_TREE_MATCH",
+  "installed_isolated_import": true,
+  "non_windows_reopen": "UNKNOWN_BEFORE_CALLBACK",
+  "windows_native_status": "NOT_RUN",
+  "actual_w09_capture": "NOT_RUN",
+  "live_s3_status": "NOT_RUN",
+  "formal_acceptance_delta": 0
+}
