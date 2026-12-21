@@ -1,0 +1,21 @@
+{
+  "task_id": "DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174",
+  "status": "HOLD_FIXED_HOST_STAGE_BEFORE_PRODUCT_BUILD",
+  "candidate": "c961ce3b3da881de1df17ce423feed750229e42d",
+  "work_branch": "work/w09-one-shot-synthetic-vscode-dual-read-174",
+  "run_id": 50907045581,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "candidate": "c961ce3b3da881de1df17ce423feed750229e42d",
+    "run_id": 50907045581,
+    "job_id": 157141810069,
+    "run_attempt": 1,
+    "phase": "FIXED_HOST_STAGE",
+    "product_build": "NOT_RUN",
+    "known_subcheck": "UNKNOWN",
+    "real_host": "NOT_RUN",
+    "real_model": "NOT_RUN",
+    "one_shot_consumed": true,
+    "retry": false
+  }
+}

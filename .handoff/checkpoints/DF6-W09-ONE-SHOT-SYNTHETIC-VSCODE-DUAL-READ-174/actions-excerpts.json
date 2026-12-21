@@ -1,0 +1,13 @@
+{
+  "transport_download_reached_next_command": true,
+  "stage_marker": "DF174_STAGE_HOLD",
+  "transport": "ABSENT",
+  "owned_source": "ABSENT",
+  "shared_acl": "UNCHANGED",
+  "ordinary_account_started": false,
+  "guarded_cli_test": "NOT_RUN",
+  "official_invokeTool": "NOT_RUN",
+  "writer": "NOT_RUN",
+  "job": "NOT_RUN",
+  "hypothesis_not_confirmed": "Windows working-tree SDK lock LF-vs-CRLF discrepancy; exact host log has no subcheck evidence"
+}

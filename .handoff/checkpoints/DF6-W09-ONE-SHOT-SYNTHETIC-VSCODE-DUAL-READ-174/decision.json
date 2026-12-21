@@ -1,0 +1,61 @@
+{
+  "archive_base": "3b3be4461d07c548df01ed8e41c569b7f6dfa63e",
+  "task_id": "DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174",
+  "receipt": ".handoff/checkpoints/DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174/integration-receipt.json",
+  "work_branch": "work/w09-one-shot-synthetic-vscode-dual-read-174",
+  "work_head": "c961ce3b3da881de1df17ce423feed750229e42d",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "round151_independent_work",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "round151_independent_work",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "round150_independent_work",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "round150_independent_work",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Cold recommended specific host asset provenance audit; final prioritizes distinct native installed product read proof (not asset replay) in existing scope, preserves the unconfirmed line-ending hypothesis as a future diagnostic."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W09-ORDINARY-INSTALLED-DUAL-INTENT-READ-175",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Verify the exact currently guarded three-pin continuation preview in an actual native ordinary Windows install, unblocked by VS Code setup.",
+      "value": "Separate native local product readiness from optional real host integration and stop using failed host setup as evidence against product behavior.",
+      "cost": "One synthetic hosted Windows job, no editor/SDK download, no fee.",
+      "validation": "One accepted dual synthetic fixture, exact correct current allowlist, wrong pin empty, old objects unchanged, native Job and scoped cleanup.",
+      "resume": "Use original immutable installed 172 product and independent external installer; 174 authorization is consumed.",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W09-ORDINARY-INSTALLED-DUAL-INTENT-READ-175",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "round150_independent_work",
+        "prompt_sha256": "b9e96b1a8ecf7600624f9914259f297590be1e9b7b03f1153bd5f000e1fdc221",
+        "review_sha256": "17e4ab5004dfd5ca508ec5424751568e7b25bbb42b164713bf81e066badc79f8"
+      }
+    }
+  ]
+}
