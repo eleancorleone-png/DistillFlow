@@ -1,32 +1,32 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-W14-ORDINARY-WINDOWS-REVISION-AFTER-RETAINED-ORIGINAL-164",
+  "task_id": "DF6-W14-RETAIN-REVIEWED-REVISION-RESULT-165",
   "status": "PREPARATION_PENDING_READBACK",
   "current_w07_personal": {
-    "task_id": "DF6-W09-REVIEWED-REVISION-AFTER-RETAINED-ORIGINAL-163",
-    "status": "PASS_PORTABLE_REVIEWED_REVISION_ORIGINAL_PRESERVED",
-    "receipt": "checkpoints/DF6-W09-REVIEWED-REVISION-AFTER-RETAINED-ORIGINAL-163/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W09-REVIEWED-REVISION-AFTER-RETAINED-ORIGINAL-163/README.md",
-    "receipt_sha256": "26a09e5503c151e46aa0b5be4c827f2fd050a37c20eae2853389de51f665ae7d",
-    "checkpoint_sha256": "0d7bc27ffb8e27bf78bc07bbe2be368056b557424fa2708e6f9388bff302503b",
-    "candidate_commit": "fac16f03d3553d30b58fc203c8d190234794c581",
-    "candidate_branch": "work/w14-revise-after-retained-original-163",
+    "task_id": "DF6-W14-ORDINARY-WINDOWS-REVISION-AFTER-RETAINED-ORIGINAL-164",
+    "status": "PASS_ORDINARY_WINDOWS_ACTUAL_FIRST_REVISION_AFTER_ORIGINAL",
+    "receipt": "checkpoints/DF6-W14-ORDINARY-WINDOWS-REVISION-AFTER-RETAINED-ORIGINAL-164/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W14-ORDINARY-WINDOWS-REVISION-AFTER-RETAINED-ORIGINAL-164/README.md",
+    "receipt_sha256": "f032b310b6a964486473aa51dd837bdebc171526eae183c7dfbd6038ba145d9a",
+    "checkpoint_sha256": "719e8132487a95b68cffaa87f297ef5c6d3c51015e4eabe63a497e34bda9d70e",
+    "candidate_commit": "25c2b69d188a3cc65ab88c7f36d99221b06c19be",
+    "candidate_branch": "work/w14-ordinary-windows-revision-after-retained-original-164",
     "formal_acceptance_delta": 0,
-    "run_id": 50897674849
+    "run_id": 50898418254
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W09-REVIEWED-REVISION-AFTER-RETAINED-ORIGINAL-163/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W14-ORDINARY-WINDOWS-REVISION-AFTER-RETAINED-ORIGINAL-164/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-REVIEWED-REVISION-AFTER-RETAINED-ORIGINAL-163/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W14-ORDINARY-WINDOWS-REVISION-AFTER-RETAINED-ORIGINAL-164/README.md",
     "latest_w07_personal_index_status": "dated_history_only",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
     "latest_kit_pin_regression_checkpoint": "checkpoints/DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115/README.md"
   },
-  "recommended_next": "Prove the new non-destructive original-to-first-revision flow through actual installed ordinary Windows",
+  "recommended_next": "Retain exactly one result for the already explicitly reviewed revision in the same chosen private project",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -2673,24 +2673,24 @@
   "continuation_disposition": {
     "status": "PREPARATION_PENDING_READBACK",
     "scope": "Real-model handoff and same-occurrence custody readiness only; no credentials, real data, dispatch, fees, deployment, formal acceptance or original PC operations",
-    "source": "checkpoints/DF6-W09-REVIEWED-REVISION-AFTER-RETAINED-ORIGINAL-163/integration-receipt.json",
+    "source": "checkpoints/DF6-W14-ORDINARY-WINDOWS-REVISION-AFTER-RETAINED-ORIGINAL-164/integration-receipt.json",
     "verified_latest_offline_receipt": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/integration-receipt.json",
     "gate": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "formal_acceptance_delta": 0,
     "next_engineering": {
-      "task_id": "DF6-W14-ORDINARY-WINDOWS-REVISION-AFTER-RETAINED-ORIGINAL-164",
-      "goal": "Prove the new non-destructive original-to-first-revision flow through actual installed ordinary Windows",
+      "task_id": "DF6-W14-RETAIN-REVIEWED-REVISION-RESULT-165",
+      "goal": "Retain exactly one result for the already explicitly reviewed revision in the same chosen private project",
       "owner_required": false,
       "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
       "dependencies": [
         "current_task"
       ],
-      "value": "Finish new product proof before extending verified revision retention",
-      "cost": "One fixed narrow native fixture run on proven private checkout/SID/cleanup",
-      "validation": "Externally pinned original result, wrong binding pre-confirm HOLD, one actual revision retain and fresh metadata-only reopen/no overwrite/clean custody",
+      "value": "Finish everyday continuity without deleting original result, weakening guards or copying output into new work",
+      "cost": "One fixed second slot and two explicit guarded local actions, no generalized history",
+      "validation": "Exact original and revised lineage/matrices, fresh consent once, old bytes unchanged, metadata-only reopened, no migration or legacy broadening",
       "blockers": [],
       "scope": "synthetic_offline_product_development",
-      "prompt": ".handoff/checkpoints/DF6-W09-REVIEWED-REVISION-AFTER-RETAINED-ORIGINAL-163/next-execution-prompt.md",
+      "prompt": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-REVISION-AFTER-RETAINED-ORIGINAL-164/next-execution-prompt.md",
       "review_admission": "ordinary_synthetic_development",
       "platform_evidence_status": "ABSENT",
       "status": "PREPARATION_PENDING_READBACK",
@@ -2763,19 +2763,19 @@
     "checkpoint_sha256": "13634aa76143e264ccb4b150d37ba59c772bba2e821c9b5e4b3c7cfb0576e71e"
   },
   "latest_next_engineering_preparation": {
-    "task_id": "DF6-W14-ORDINARY-WINDOWS-REVISION-AFTER-RETAINED-ORIGINAL-164",
-    "goal": "Prove the new non-destructive original-to-first-revision flow through actual installed ordinary Windows",
+    "task_id": "DF6-W14-RETAIN-REVIEWED-REVISION-RESULT-165",
+    "goal": "Retain exactly one result for the already explicitly reviewed revision in the same chosen private project",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Finish new product proof before extending verified revision retention",
-    "cost": "One fixed narrow native fixture run on proven private checkout/SID/cleanup",
-    "validation": "Externally pinned original result, wrong binding pre-confirm HOLD, one actual revision retain and fresh metadata-only reopen/no overwrite/clean custody",
+    "value": "Finish everyday continuity without deleting original result, weakening guards or copying output into new work",
+    "cost": "One fixed second slot and two explicit guarded local actions, no generalized history",
+    "validation": "Exact original and revised lineage/matrices, fresh consent once, old bytes unchanged, metadata-only reopened, no migration or legacy broadening",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W09-REVIEWED-REVISION-AFTER-RETAINED-ORIGINAL-163/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-REVISION-AFTER-RETAINED-ORIGINAL-164/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
@@ -2812,20 +2812,20 @@
     "phase": "fixture_provision"
   },
   "round_source": {
-    "ref": "dd10a905210f8715cd275c21ae0675a060c05516",
-    "decision": ".handoff/checkpoints/DF6-W09-REVIEWED-REVISION-AFTER-RETAINED-ORIGINAL-163/decision.json",
-    "updated_at": "2026-12-22T05:00:29+08:00",
+    "ref": "920f8ad0c2c2b2835dac125409c47c8b01a2a629",
+    "decision": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-REVISION-AFTER-RETAINED-ORIGINAL-164/decision.json",
+    "updated_at": "2026-12-22T05:05:15+08:00",
     "sha256": {
-      ".handoff/checkpoints/DF6-W09-REVIEWED-REVISION-AFTER-RETAINED-ORIGINAL-163/decision.json": "810cb174d19a93b95b48e875b13883182ccb580a295fca229883818e422bd551",
-      ".handoff/checkpoints/DF6-W09-REVIEWED-REVISION-AFTER-RETAINED-ORIGINAL-163/actions-excerpts.json": "9d2df56e628b8e6609d3d0858b960f04ffb4643571bb98e62da1d00044f3148e",
-      ".handoff/checkpoints/DF6-W09-REVIEWED-REVISION-AFTER-RETAINED-ORIGINAL-163/self-evaluation.md": "4c1c14aa79fb7b4e38fe23114387db4b1d9d95868661402726394c1539a519db",
-      ".handoff/checkpoints/DF6-W09-REVIEWED-REVISION-AFTER-RETAINED-ORIGINAL-163/independent-work-evaluation.md": "b000a576a55b2b167bff41a33cf6b9af4cfb6830dfe3260d30225b6edf92c09a",
-      ".handoff/checkpoints/DF6-W09-REVIEWED-REVISION-AFTER-RETAINED-ORIGINAL-163/next-execution-draft.md": "9c8119d476d9c08b12b9ea7993dbcba885e6b6394fb65545d5be09419709ea9c",
-      ".handoff/checkpoints/DF6-W09-REVIEWED-REVISION-AFTER-RETAINED-ORIGINAL-163/next-prompt-review.md": "ba5bdce7a539a5b81da0bc3eb036291c03f1533d2b59dd4084397011178a25d3",
-      ".handoff/checkpoints/DF6-W09-REVIEWED-REVISION-AFTER-RETAINED-ORIGINAL-163/next-execution-prompt.md": "3eda45259e360f59f43065776684c3085349f7041ca8277f1328fea3775834cb"
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-REVISION-AFTER-RETAINED-ORIGINAL-164/decision.json": "71c095b4ea5e5565982d2935ec65481965bbb4377f384ae26614d410d5f52bf9",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-REVISION-AFTER-RETAINED-ORIGINAL-164/actions-excerpts.json": "dbddc664e4637e5aba43ba110a148754dc0335b5031a62091766b78dee08be9e",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-REVISION-AFTER-RETAINED-ORIGINAL-164/self-evaluation.md": "5b50b4a4791df0e4053cd2fb795ccdf3a31f913dde91322ee7b9eac7a8d8ac8f",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-REVISION-AFTER-RETAINED-ORIGINAL-164/independent-work-evaluation.md": "04d0e7f404fef4f803313c238aa9e13b5415221008bcc31d0bc075c7a0153ac5",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-REVISION-AFTER-RETAINED-ORIGINAL-164/next-execution-draft.md": "1c517889c4b0199d0d9ffc3744143e73cb4bea29c8545615cf925803d038155a",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-REVISION-AFTER-RETAINED-ORIGINAL-164/next-prompt-review.md": "5a25448b6edab91a0a8c0a743bedeac246cecbb599b8eabbff98666d2a7c43b4",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-REVISION-AFTER-RETAINED-ORIGINAL-164/next-execution-prompt.md": "4d9f7710e0cad4cc4949a72135c47808801620e822fd44ee0392c7a8adb95162"
     },
-    "work_branch": "work/w14-revise-after-retained-original-163",
-    "work_head": "fac16f03d3553d30b58fc203c8d190234794c581",
+    "work_branch": "work/w14-ordinary-windows-revision-after-retained-original-164",
+    "work_head": "25c2b69d188a3cc65ab88c7f36d99221b06c19be",
     "follow_up": null,
     "reviews": {
       "executor": "dot",
@@ -2834,39 +2834,39 @@
         "file": "self-evaluation.md"
       },
       "cold": {
-        "seat": "round150_independent_work",
+        "seat": "appcontainer_revision",
         "file": "independent-work-evaluation.md"
       },
       "draft": {
-        "seat": "round150_independent_work",
+        "seat": "appcontainer_revision",
         "file": "next-execution-draft.md"
       },
       "review": {
-        "seat": "acceptance_design",
+        "seat": "architecture",
         "file": "next-prompt-review.md"
       },
       "final": {
-        "seat": "acceptance_design",
+        "seat": "architecture",
         "file": "next-execution-prompt.md"
       },
       "platform_evidence": null,
-      "disagreement": "9 new and 35 related green in real protocol tests with platform substitution; no genuine installed Windows or second result. 164 verifies exact tested product on ordinary native Windows first, not a new trust policy."
+      "disagreement": "Actual 164 passes first revision after original, not second retained result. 165 explicit dual-layout result flow is only new scoped normal synthetic development; old result bytes and old guards remain unchanged."
     }
   },
   "next_engineering": {
-    "task_id": "DF6-W14-ORDINARY-WINDOWS-REVISION-AFTER-RETAINED-ORIGINAL-164",
-    "goal": "Prove the new non-destructive original-to-first-revision flow through actual installed ordinary Windows",
+    "task_id": "DF6-W14-RETAIN-REVIEWED-REVISION-RESULT-165",
+    "goal": "Retain exactly one result for the already explicitly reviewed revision in the same chosen private project",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Finish new product proof before extending verified revision retention",
-    "cost": "One fixed narrow native fixture run on proven private checkout/SID/cleanup",
-    "validation": "Externally pinned original result, wrong binding pre-confirm HOLD, one actual revision retain and fresh metadata-only reopen/no overwrite/clean custody",
+    "value": "Finish everyday continuity without deleting original result, weakening guards or copying output into new work",
+    "cost": "One fixed second slot and two explicit guarded local actions, no generalized history",
+    "validation": "Exact original and revised lineage/matrices, fresh consent once, old bytes unchanged, metadata-only reopened, no migration or legacy broadening",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W09-REVIEWED-REVISION-AFTER-RETAINED-ORIGINAL-163/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-REVISION-AFTER-RETAINED-ORIGINAL-164/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
