@@ -1,0 +1,7 @@
+# DF6-W11-ORDINARY-INSTALLED-PRIVATE-DUAL-REOPEN-187
+
+Cloud Windows ordinary-user installed private dual-retention reopen: **PASS_ORDINARY_INSTALLED_PRIVATE_DUAL_CUSTODY**. Code source `98b5e23a2026cab0dd3030f5fcfd6554865e98d8`; witness commit `2e77db852e036ea3a58b5348e796b59d49296b4f`; [Ubuntu package pin](https://github.com/eleancorleone-png/DistillFlow/actions/runs/50918740593/job/157181792747) and [Windows readback](https://github.com/eleancorleone-png/DistillFlow/actions/runs/50919013319/job/157182725316).
+
+- Fixed package/installer and all eleven admissions passed. A stale review pin opened no custody reader. The accepted review opened only the one simulated fixed version; four actual installed guards closed, original and revision stayed byte-identical, and private body was not emitted.
+- Actual native job became naturally inactive and all nine cleanup checks verified. Terminal facts inside the test envelope were fixture facts, not facts captured from that same native exchange. No AWS, service credentials, provider model, external custody, original computer, product release, or formal acceptance.
+- Reuse retained 185 dual wire and 186 guard, as well as 181/171 installed test runner. Do not repeat 177: it retained fingerprint/count, not originals. Preserve historical UNKNOWN. Next proposed step is a separate qualified fresh occurrence, held without authorization and capture/identity prerequisites. 184 remains independently held.

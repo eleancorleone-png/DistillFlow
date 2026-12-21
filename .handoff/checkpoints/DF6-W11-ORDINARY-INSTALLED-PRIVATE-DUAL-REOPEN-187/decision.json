@@ -1,0 +1,63 @@
+{
+  "archive_base": "2f54f2921e14bb8f5a2c9954e69eaa2556565843",
+  "task_id": "DF6-W11-ORDINARY-INSTALLED-PRIVATE-DUAL-REOPEN-187",
+  "receipt": ".handoff/checkpoints/DF6-W11-ORDINARY-INSTALLED-PRIVATE-DUAL-REOPEN-187/integration-receipt.json",
+  "work_branch": "work/w11-ordinary-installed-private-dual-reopen-187",
+  "work_head": "2e77db852e036ea3a58b5348e796b59d49296b4f",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "appcontainer_revision",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "appcontainer_revision",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "architecture",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "architecture",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Both seats agree local native reopen passed and this does not prove independent actual custody. External independence, custody venue and live readiness remain unverified."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W11-FRESH-OCCURRENCE-INDEPENDENT-CUSTODY-188",
+      "owner_required": true,
+      "blockers": [
+        "Verified fresh authorized native counted-frame capture with clean observed terminal; distinct qualified custody writer and exact-version reader; bounded external trial approval"
+      ],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Bind a fresh native exchange to an independent exact-version read after separate approval.",
+      "value": "Test the missing custody seam; the verified installed guard is reused as-is.",
+      "cost": "No operations or costs authorized by this archive. Future external writes and associated charges require separate approval.",
+      "validation": "Prove exact owned frames, clean observed terminal, one original-writer action, exact independent read, and guard binding. Preserve UNKNOWN without replay.",
+      "resume": "Close venue, role and authorization prerequisites in the reviewed 188 HOLD draft. Independently authenticate the writer and reader before any live action.",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W11-FRESH-OCCURRENCE-INDEPENDENT-CUSTODY-188",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "architecture",
+        "prompt_sha256": "9e1db543a11af9b696ff635fe70969d2c99f6320d78db42a708f5fc655a60a74",
+        "review_sha256": "4c60e2b3ec79added06522f68e583fcf60a926d48d6fc1f05451ac90c00d7aff"
+      }
+    }
+  ]
+}

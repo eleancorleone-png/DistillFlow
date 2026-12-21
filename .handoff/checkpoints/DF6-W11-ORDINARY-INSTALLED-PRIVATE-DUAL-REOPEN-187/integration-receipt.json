@@ -1,0 +1,33 @@
+{
+  "task_id": "DF6-W11-ORDINARY-INSTALLED-PRIVATE-DUAL-REOPEN-187",
+  "status": "PASS_ORDINARY_INSTALLED_PRIVATE_DUAL_CUSTODY",
+  "candidate": "2e77db852e036ea3a58b5348e796b59d49296b4f",
+  "work_branch": "work/w11-ordinary-installed-private-dual-reopen-187",
+  "run_id": 50919013319,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "candidate": "2e77db852e036ea3a58b5348e796b59d49296b4f",
+    "run_id": 50919013319,
+    "job_id": 157182725316,
+    "installed_source_commit": "98b5e23a2026cab0dd3030f5fcfd6554865e98d8",
+    "preparation_run_id": 50918740593,
+    "preparation_job_id": 157181792747,
+    "package_build_commit": "9d8905b3e97bd1494c00bf87266f614b9f160ec2",
+    "package_sha256": "69cac0df070350a90902776a33d246fc941648189632a88ba282d51bac1a5d6c",
+    "package_bytes": 1316012,
+    "package_entries": 102,
+    "actual_installed_native_guard": true,
+    "exact_version_adapter": "LOCAL_SYNTHETIC",
+    "actual_observed_terminal_for_envelope": false,
+    "wrong_review_reads": 0,
+    "right_review_reads": 1,
+    "native_guard_closes": 4,
+    "native_job_natural_active_zero": true,
+    "admissions_passed": 11,
+    "resources_cleanup_verified": 9,
+    "external_write": false,
+    "real_model": false,
+    "owner_pc": false,
+    "formal_acceptance_delta": 0
+  }
+}

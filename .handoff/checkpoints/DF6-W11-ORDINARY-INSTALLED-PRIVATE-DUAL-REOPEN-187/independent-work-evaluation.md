@@ -1,0 +1,3 @@
+# 187 cold evaluation (appcontainer_revision)
+
+Original package job and native job separately inspected read-only. PASS native local guard only: ordinary token, actual installed closures, exact fake callback once, wrong review zero, private output absent, originals unmodified, natural exit and verified cleanup. Bridge 177 retained request ID/type and reply counts/digests, not exact originals. Seal and read interfaces already exist; another generic local adapter would not solve ownership. HOLD for authorized fresh exact capture and qualified custody. Separate 184 unaffected. Platform isolation not independently authenticated.
