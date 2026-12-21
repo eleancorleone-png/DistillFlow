@@ -1,0 +1,12 @@
+{
+  "product": "84546b409bb62dfeacf6783c691311d07be33762",
+  "local_candidate_bundle_sha256": "8d918277e92713ed77c72b86476e5cdd1b3bc2d4909c6dd14ee0472988bfbb45",
+  "dispatch_wrapper": "843df70893b871b1a638af572f4aba7c02113371",
+  "prior_work_head": "8af1e61184c192417a3771361bca59c8855c52f0",
+  "archive_resume": "189cecc25179fe5e579681b587437f9296f00fc5",
+  "canonical_prompt_source": "96f733c486f81fbcda51e6b6941f7f5ea0a30b54",
+  "amendment": "Before dispatch a local non-root check proved the installer succeeds but returns a manifest larger than the former 8 KiB witness cap. The scoped wrapper allows at most 32 KiB, pins the original reviewed product object, and rejects any product/builder/installer diff. Independent scope check approved. No failed hosted occurrence to replay.",
+  "local_installed_probe": "PASS",
+  "windows": "NOT_RUN_AT_PREPARE",
+  "formal_acceptance_delta": 0
+}
