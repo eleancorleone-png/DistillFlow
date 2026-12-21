@@ -1,0 +1,13 @@
+{
+  "windows": {
+    "job": 157130314077,
+    "passed": 36
+  },
+  "linux": {
+    "job": 157130314686,
+    "passed": 36
+  },
+  "native_boundaries_substituted": true,
+  "live_model": false,
+  "release": false
+}

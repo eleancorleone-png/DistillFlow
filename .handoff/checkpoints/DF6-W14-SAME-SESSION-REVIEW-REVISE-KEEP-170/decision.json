@@ -1,0 +1,61 @@
+{
+  "archive_base": "90634e7465dbd0b6726b55fe024299a7704befa8",
+  "task_id": "DF6-W14-SAME-SESSION-REVIEW-REVISE-KEEP-170",
+  "receipt": ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-KEEP-170/integration-receipt.json",
+  "work_branch": "work/w14-same-session-review-revise-keep-170",
+  "work_head": "1c590c8f3575bff0c8ededb3bd8f9b937b46fd4f",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "acceptance_design",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "acceptance_design",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "round150_independent_work",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "round150_independent_work",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Both recommend actual 171 with two intentionally fresh occurrences only; final reviewer rejects scope creep to broader tests."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W14-ORDINARY-WINDOWS-TWO-DECISION-REVISION-RESULT-171",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Prove the real two-decision one-session interaction as an ordinary Windows installation, including a partial outcome when the second decision is declined.",
+      "value": "Exercise new native consent and effect order rather than another packager or prompt report.",
+      "cost": "One hosted job and two bounded synthetic attempts on separate local projects.",
+      "validation": "Exact product source and installer, positive and second-decision rejection, fresh metadata and typed cleanup.",
+      "resume": "Reuse 169/161 and independently re-verify each reviewed baseline and job permission.",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W14-ORDINARY-WINDOWS-TWO-DECISION-REVISION-RESULT-171",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "round150_independent_work",
+        "prompt_sha256": "a61e9488ebbf19ab044bfb22f3fe4f67e4eb2a3dcd2780c58ddbdaad13afebdb",
+        "review_sha256": "a9527a9500f8c42569309595697ccca41a8fed700645b551b37425a0d76bf73e"
+      }
+    }
+  ]
+}

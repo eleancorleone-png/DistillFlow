@@ -1,0 +1,21 @@
+{
+  "task_id": "DF6-W14-SAME-SESSION-REVIEW-REVISE-KEEP-170",
+  "status": "PASS_TWO_PHASE_OFFLINE_PORTABLE_REAL_PROTOCOL",
+  "candidate": "1c590c8f3575bff0c8ededb3bd8f9b937b46fd4f",
+  "work_branch": "work/w14-same-session-review-revise-keep-170",
+  "run_id": 50903666042,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "candidate": "1c590c8f3575bff0c8ededb3bd8f9b937b46fd4f",
+    "run_id": 50903666042,
+    "run_attempt": 1,
+    "windows_job": 157130314077,
+    "linux_job": 157130314686,
+    "case_counts_each": [
+      11,
+      17,
+      8
+    ],
+    "native_installed_windows": "NOT_RUN"
+  }
+}
