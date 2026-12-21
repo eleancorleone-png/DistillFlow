@@ -1,0 +1,7 @@
+# DF6-W09-GUIDED-CURRENT-RESULT-KEEP-159
+
+From 92611ce0fc636dd5349c34bed27511d0cb89f076, add explicit ordinary local `local-verify-result retain-current`: user still explicitly selects project workspace, exact ID and independently pinned three material files. Capture the exact current binding once within existing held guards, call the same pure evaluator and keeper without copying output, a second preview, silent rebinding or addition to private/MCP. Legacy retain and standalone --bound-evaluate still need an independent expected binding. Do not accept extra expected-binding argument on the new mode.
+
+Use unchanged truthful verdict then fresh separate exact CONFIRM KEEP challenge, same current project/draft/material/result recheck and expiry, at most one no-overwrite retention. Cancellation, stale or wrong challenge, preexisting result, ambiguity and changed material or draft must never write. Preserve real match/mismatch and post-write uncertainty semantics. Document separately confirmed version still needs the old external pin.
+
+Run real evaluator/keeper/publisher on hosted synthetic fixtures, verify no pre-confirm write, good once, wrong project/options, cancel/stale, changed material/draft, repeat refused and historical expected pin still mandatory. Native installed Windows only if already eligible, otherwise NOT_RUN. No 158 replay, original host, permission overhaul, real data/model, storage, spend, release or formal qualification.

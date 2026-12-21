@@ -1,0 +1,24 @@
+{
+  "candidate": "92611ce0fc636dd5349c34bed27511d0cb89f076",
+  "run_id": 50894127171,
+  "attempt": 1,
+  "job_id": 157097645856,
+  "rebuilt_package_sha256": "8beabc04d9e9137cfaef4a5e9e4de2dd503b5faf003b94b2a787b6287af9d505",
+  "terminal": "DF158_PROTECTED_CHECKOUT_OR_ARCHIVE",
+  "proven_failed_clause": "UNKNOWN",
+  "ordinary_account_launch": "NOT_RUN",
+  "installed_resume_status": "NOT_RUN",
+  "native_job": "NOT_RUN",
+  "native_153_cleanup_receipt": "NOT_RUN",
+  "transport_absent": true,
+  "owned_checkout_absent": true,
+  "shared_acl_unchanged": true,
+  "exit": 1,
+  "markers": [
+    "DF158_EXACT_PACKAGE 8beabc04d9e9137cfaef4a5e9e4de2dd503b5faf003b94b2a787b6287af9d505",
+    "DF158_PROTECTED_CHECKOUT_OR_ARCHIVE",
+    "DF158_TRANSPORT_ABSENT",
+    "DF158_SOURCE_CLEANUP source=ABSENT shared_acl=UNCHANGED",
+    "exit code 1"
+  ]
+}

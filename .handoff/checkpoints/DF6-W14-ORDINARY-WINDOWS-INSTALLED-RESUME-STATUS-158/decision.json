@@ -1,0 +1,61 @@
+{
+  "archive_base": "8d7f368830f355760ea6bd196e543cc44a733f74",
+  "task_id": "DF6-W14-ORDINARY-WINDOWS-INSTALLED-RESUME-STATUS-158",
+  "receipt": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-INSTALLED-RESUME-STATUS-158/integration-receipt.json",
+  "work_branch": "work/w14-ordinary-windows-installed-resume-status-158",
+  "work_head": "92611ce0fc636dd5349c34bed27511d0cb89f076",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "appcontainer_revision",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "appcontainer_revision",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "architecture",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "architecture",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Composite guard blocks 158 before ordinary install and identifies no exact failing clause. Distinct useful local flow may advance as 159; historical evidence is not replaced."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W09-GUIDED-CURRENT-RESULT-KEEP-159",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Verify and keep an explicitly selected current offline draft in a single native local interaction without transcribing a binding",
+      "value": "Reduces manual transfer while preserving independent materials, fresh exact consent and no overwrite",
+      "cost": "Reuse existing evaluator and keeper",
+      "validation": "Actual shared validators, keeper and publisher with synthetic success and refusal tests",
+      "resume": "Implement and test bounded native local current-result keep mode",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W09-GUIDED-CURRENT-RESULT-KEEP-159",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "architecture",
+        "prompt_sha256": "3cc77fa0ceb3c11591edfa4697acc617d0f74fd4b08045aeed6088806553a582",
+        "review_sha256": "4be05ababfa24453bb551e139d694fa9415868d09ae2398a4ff6ccba630c9f06"
+      }
+    }
+  ]
+}
