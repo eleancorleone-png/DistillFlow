@@ -6,10 +6,10 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "latest_w07_personal_index_status": "dated_history_only",
-    "latest_checkpoint": "checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/README.md",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
@@ -97,17 +97,17 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143",
-    "status": "HOLD_HOSTED_WORKER_BEFORE_POSTEXIT_VERIFICATION",
-    "receipt": "checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/README.md",
-    "receipt_sha256": "dd80c0d710f25b5daf4af5f4faa134aef17a316ac4a0b86dc7ae380ecb2bdfae",
-    "checkpoint_sha256": "58ceef6050f60e708cb001142fe998ae0fa43a457a2d36afd74107c101621602",
-    "candidate_commit": "92a64a5d97ac222bf5806e33634df019fc13080c",
-    "candidate_branch": "work/w09-editor-custody-reopen-framing-once",
+    "task_id": "DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144",
+    "status": "PASS_HOSTED_WINDOWS_SYNTHETIC_LOCAL_EXACT_REOPEN",
+    "receipt": "checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/README.md",
+    "receipt_sha256": "81b58c1ce10e062e2d5bc5773dca952fa81ea7eefab90d311b6bacc95f5d3738",
+    "checkpoint_sha256": "ec6796ee73f6cd60b61af89cd091d16534243f6f9299e98fae3b73f3932c2130",
+    "candidate_commit": "404a90de795aceb62b3d7623eb631578863ad598",
+    "candidate_branch": "work/w09-editor-custody-full-ref-once",
     "formal_acceptance_delta": 0,
-    "run_id": 50883063569,
-    "job_id": 157059444382
+    "run_id": 50883569068,
+    "job_id": 157061205621
   },
   "authority_record": {
     "bootstrap_task": "HANDOFF-BOOTSTRAP-002",
@@ -922,7 +922,7 @@
         "formal_acceptance_delta": 0
       }
     },
-    "as_of": "2026-12-22T03:46:34+08:00",
+    "as_of": "2026-12-22T03:48:56+08:00",
     "capability_progression": {
       "status": "DEVELOPMENT_AND_BOUNDED_SYNTHETIC_INTEGRATION_ONLY",
       "policy": ".handoff/governance/stage-six-capability-progression-and-deadlock-policy.md",
@@ -936,12 +936,12 @@
       "stage_seven_authorized": false
     },
     "current_engineering": {
-      "receipt": "checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/integration-receipt.json",
-      "result": "HOLD_HOSTED_WORKER_BEFORE_POSTEXIT_VERIFICATION",
-      "next_task": "DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144",
+      "receipt": "checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/integration-receipt.json",
+      "result": "PASS_HOSTED_WINDOWS_SYNTHETIC_LOCAL_EXACT_REOPEN",
+      "next_task": "DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145",
       "next_status": "PREPARATION_PENDING_READBACK",
       "formal_acceptance": "UNCHANGED",
-      "source": "7fddfe2a4ab56c461835401eb939a9fafdd2ed68"
+      "source": "26288a724cc28b9ad5f6fdd3184f9a66abf68cd3"
     }
   },
   "previous_current_task_r38": {
@@ -3567,19 +3567,19 @@
     "formal_W07_acceptance_delta": 0
   },
   "latest_next_engineering_preparation": {
-    "task_id": "DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144",
-    "goal": "Close the actual fixed new Windows hosted same-occurrence result; preserve old UNKNOWN",
+    "task_id": "DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145",
+    "goal": "Isolate reusable no-I/O exact-version verification from live reopen and exercise it in a fresh reader process",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Turns successful ordinary host evidence into a reviewed, traceable result",
-    "cost": "Read fixed existing run; no additional dispatch or infrastructure",
-    "validation": "Check exact job and fixed guard code; standard receipt and independent review",
+    "value": "Reusable after producer exit without widening authority or repeating editor",
+    "cost": "Small source change and existing dual-platform synthetic CI",
+    "validation": "Independent fixed pin; positive fresh read and wrong/missing/changed negative controls",
     "blockers": [],
-    "scope": "synthetic_readonly_diagnostic",
-    "prompt": ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/next-execution-prompt.md",
+    "scope": "synthetic_offline_product_development",
+    "prompt": ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
@@ -3625,20 +3625,20 @@
     "phase": "fixture_provision"
   },
   "round_source": {
-    "ref": "7fddfe2a4ab56c461835401eb939a9fafdd2ed68",
-    "decision": ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/decision.json",
-    "updated_at": "2026-12-22T03:46:34+08:00",
+    "ref": "26288a724cc28b9ad5f6fdd3184f9a66abf68cd3",
+    "decision": ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/decision.json",
+    "updated_at": "2026-12-22T03:48:56+08:00",
     "sha256": {
-      ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/decision.json": "19a577c19b0a68da94e97bde135a94563e8fbf14fabf74f08ca5fe623f1593e9",
-      ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/actions-excerpts.json": "f408a7ed2ebfc2472e8552c208a6c3d3b64e1c96156d066f9dcee27f0231861f",
-      ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/self-evaluation.md": "9606edfae41d34a2af887ded6c29d54d7861b8dbf3149fedb7261d66430fd4f6",
-      ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/independent-work-evaluation.md": "4e4385ccaa27e930d929c081b5ea7154f5b8c8beeb1644e7938e3b94c8d11707",
-      ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/next-execution-draft.md": "aa3cb378f4dad3315341aa1b0468d668821ce95d8c3ea48d174d5aaadffa1a46",
-      ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/next-prompt-review.md": "5b2da7020f36b9f9ac938a9cb6d910c4ee7eeaed7a8c291cfe59ca3d1da9f1b4",
-      ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/next-execution-prompt.md": "c32ae575cb58a4989b64f495667ebfcb2315c994598b29f77eb62ea7de3eebaa"
+      ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/decision.json": "263b549999e083fef2c3657f426f2600ef42577e685b5d1baf6d95085ccf20a8",
+      ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/actions-excerpts.json": "0f55eaf08168a5a9b97f5aea838fa50727a5145e5011d9e85239de4b93529644",
+      ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/self-evaluation.md": "31a65015db01e1049212464ed6a820b65abed202e89224384a8f69bf837227c9",
+      ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/independent-work-evaluation.md": "0d1f04451d624f397f3b4573355e628705c71ca03fd406739869beb77d82a73a",
+      ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/next-execution-draft.md": "2dd1fab15f69195f892b5e9ded8a2bbd24f6aa18fc48916571eb3e8a3a0b0c33",
+      ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/next-prompt-review.md": "ea3507de87500538550c692946c6b57083a56f9e84bbee419fe17847865c2586",
+      ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/next-execution-prompt.md": "b1a3c7b3563008ab56197e7a7ce7e15f903172b7bbb44b3a157ae9c1cb220a63"
     },
-    "work_branch": "work/w09-editor-custody-reopen-framing-once",
-    "work_head": "92a64a5d97ac222bf5806e33634df019fc13080c",
+    "work_branch": "work/w09-editor-custody-full-ref-once",
+    "work_head": "404a90de795aceb62b3d7623eb631578863ad598",
     "follow_up": null,
     "reviews": {
       "executor": "dot",
@@ -3647,39 +3647,39 @@
         "file": "self-evaluation.md"
       },
       "cold": {
-        "seat": "round143_work_evaluation",
+        "seat": "round144_work_evaluation",
         "file": "independent-work-evaluation.md"
       },
       "draft": {
-        "seat": "round143_work_evaluation",
+        "seat": "round144_work_evaluation",
         "file": "next-execution-draft.md"
       },
       "review": {
-        "seat": "standard_round_recovery",
+        "seat": "custody_resume_review",
         "file": "next-prompt-review.md"
       },
       "final": {
-        "seat": "standard_round_recovery",
+        "seat": "custody_resume_review",
         "file": "next-execution-prompt.md"
       },
       "platform_evidence": null,
-      "disagreement": "No disagreement on UNKNOWN or scope. Reviewer revised execution to verify the already-run successor only, not repeat dispatch or claim repaired automatic start."
+      "disagreement": "Both accept bounded hosted local success. Prompt is narrowed to a pure verifier and actual fresh-process consumer, no new file path/CLI or custodial claim."
     }
   },
   "next_engineering": {
-    "task_id": "DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144",
-    "goal": "Close the actual fixed new Windows hosted same-occurrence result; preserve old UNKNOWN",
+    "task_id": "DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145",
+    "goal": "Isolate reusable no-I/O exact-version verification from live reopen and exercise it in a fresh reader process",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Turns successful ordinary host evidence into a reviewed, traceable result",
-    "cost": "Read fixed existing run; no additional dispatch or infrastructure",
-    "validation": "Check exact job and fixed guard code; standard receipt and independent review",
+    "value": "Reusable after producer exit without widening authority or repeating editor",
+    "cost": "Small source change and existing dual-platform synthetic CI",
+    "validation": "Independent fixed pin; positive fresh read and wrong/missing/changed negative controls",
     "blockers": [],
-    "scope": "synthetic_readonly_diagnostic",
-    "prompt": ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/next-execution-prompt.md",
+    "scope": "synthetic_offline_product_development",
+    "prompt": ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
