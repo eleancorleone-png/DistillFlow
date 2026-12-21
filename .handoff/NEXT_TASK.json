@@ -8,8 +8,8 @@
     "status": "PASS_ORDINARY_INSTALLED_SAME_SESSION_REVIEW_REVISION",
     "receipt": "checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/integration-receipt.json",
     "checkpoint": "checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/README.md",
-    "receipt_sha256": "5ce52a5db6d2c0e6f3ece0673ac4aa80e28e8754b6f849276520c581b3ecc640",
-    "checkpoint_sha256": "96ee354cca8238840749f8aa02f50684248d3a7e5a12b7ec1d67bebcc70f4f6a",
+    "receipt_sha256": "db5ed00cbc93a24d4ad567edc36edacdaed4be0049312afae43126954b50fea8",
+    "checkpoint_sha256": "7799a4301f8d5be6403fc8aa276e1edc3ef086a55f7dca68b8ec4a84aec335a0",
     "candidate_commit": "2c574288c889a5a985f546547ee4f0a045272100",
     "candidate_branch": "work/w14-ordinary-windows-same-session-review-revision-169",
     "formal_acceptance_delta": 0,
@@ -2685,9 +2685,9 @@
       "dependencies": [
         "current_task"
       ],
-      "value": "One continuous ordinary-local flow with two clear independent decisions and no controller transfer of original result content.",
+      "value": "Continuous ordinary-local flow with two independent decisions and no controller transfer of original result content.",
       "cost": "Bounded synthetic tests, no spend or new service.",
-      "validation": "Prove exact continuity and independent consent, mismatch return, partial outcome, expiry and UNKNOWN; no replay.",
+      "validation": "Prove exact continuity, independent consent, mismatch, expiry and UNKNOWN; no replay.",
       "blockers": [],
       "scope": "synthetic_offline_product_development",
       "prompt": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/next-execution-prompt.md",
@@ -2770,9 +2770,9 @@
     "dependencies": [
       "current_task"
     ],
-    "value": "One continuous ordinary-local flow with two clear independent decisions and no controller transfer of original result content.",
+    "value": "Continuous ordinary-local flow with two independent decisions and no controller transfer of original result content.",
     "cost": "Bounded synthetic tests, no spend or new service.",
-    "validation": "Prove exact continuity and independent consent, mismatch return, partial outcome, expiry and UNKNOWN; no replay.",
+    "validation": "Prove exact continuity, independent consent, mismatch, expiry and UNKNOWN; no replay.",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
     "prompt": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/next-execution-prompt.md",
@@ -2812,16 +2812,16 @@
     "phase": "fixture_provision"
   },
   "round_source": {
-    "ref": "b1c7aada5ab39e11bd4d0161d8c28ec741e47f7e",
+    "ref": "2934d36bbab89bca1ff4c7d875fb7750ce82df49",
     "decision": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/decision.json",
-    "updated_at": "2026-12-22T05:25:04+08:00",
+    "updated_at": "2026-12-22T05:28:38+08:00",
     "sha256": {
-      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/decision.json": "5a511b0bb39ac432c2d587cf5218f55b14c0bb20c220ad30938443c872ea31db",
-      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/actions-excerpts.json": "1cb34105ccbfc30083771d146e04ecf2edd00d528aa58ba511da7e9f7ef4b1b2",
-      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/self-evaluation.md": "db8f920f197caa28ccb2bd02ea768a104a532ebc98dc84b057f3bad8883267ef",
-      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/independent-work-evaluation.md": "dd5c65d9ba0ce7ac8829d778777df6e88d904dcd1e1f798a90bd84213185f306",
-      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/next-execution-draft.md": "21dd920d8f21f8d957587119f0853bc1a01d02639f9ca88b15a539dd62ba2654",
-      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/next-prompt-review.md": "01dbe49ccd8fdb8de70d4e39534fa5e6ef8372dcca148a24c8313687406858b4",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/decision.json": "545baf359d7a11f0d6e26243d95bd911b6351c0523f9bcd266ad10fabe64a4f7",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/actions-excerpts.json": "62e49b68387579c7c1443ecc1ca65d233ff92c81362e6c05d93dfe3b5d8a96ba",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/self-evaluation.md": "a79ece844cc540236092a28fe25e4d808d5969005cbcedf6bfeb685136da8e1b",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/independent-work-evaluation.md": "096e3839506358ccf2774ce24129035131a3181096b0f0abb34304892dcb21be",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/next-execution-draft.md": "9e097c1c767e0d62f16b8bf90f005fbce2c7763be7463a81df16563f1180681e",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/next-prompt-review.md": "80d2956264bc90284632157f9fb282243727c6535f2e82a86999cfd604efe0d2",
       ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/next-execution-prompt.md": "634bed43ebe842e214856dc7b918908dcb611e1f31bd2a8fd0cc090b886bbc25"
     },
     "work_branch": "work/w14-ordinary-windows-same-session-review-revision-169",
@@ -2834,23 +2834,23 @@
         "file": "self-evaluation.md"
       },
       "cold": {
-        "seat": "round150_independent_work",
+        "seat": "round151_independent_work",
         "file": "independent-work-evaluation.md"
       },
       "draft": {
-        "seat": "round150_independent_work",
+        "seat": "round151_independent_work",
         "file": "next-execution-draft.md"
       },
       "review": {
-        "seat": "architecture",
+        "seat": "appcontainer_revision",
         "file": "next-prompt-review.md"
       },
       "final": {
-        "seat": "architecture",
+        "seat": "appcontainer_revision",
         "file": "next-execution-prompt.md"
       },
       "platform_evidence": null,
-      "disagreement": "Final reviewer agreed with reuse but requires same freshly published file identity and raw digest, not just review SHA. Final receipt cannot claim both operations atomic."
+      "disagreement": "Append-only metadata correction; previous cold and final gates and raw outcomes are preserved at the exact predecessor. No new product execution; two new independent reviewers re-read scope before normal projection."
     }
   },
   "next_engineering": {
@@ -2861,9 +2861,9 @@
     "dependencies": [
       "current_task"
     ],
-    "value": "One continuous ordinary-local flow with two clear independent decisions and no controller transfer of original result content.",
+    "value": "Continuous ordinary-local flow with two independent decisions and no controller transfer of original result content.",
     "cost": "Bounded synthetic tests, no spend or new service.",
-    "validation": "Prove exact continuity and independent consent, mismatch return, partial outcome, expiry and UNKNOWN; no replay.",
+    "validation": "Prove exact continuity, independent consent, mismatch, expiry and UNKNOWN; no replay.",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
     "prompt": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/next-execution-prompt.md",
