@@ -1,0 +1,16 @@
+## Job 156454180586
+2026-12-21T00:41:48.2033032Z STOP oidc ClientError
+2026-12-21T00:41:48.2034207Z 403 46ec1e2b-e03e-4d10-9de5-59ac0c26e021
+
+## Job 156456582368
+2026-12-21T00:48:21.5337036Z OIDC+STS verified aws-custody-writer Writer session=custody-50703194272-Writer
+2026-12-21T00:48:22.4215676Z {"bytes": 1829, "checksum": "MATCH", "etag": "\"a7e1406745d4cfe3c9242133d81796b0\"", "http": 200, "occurrence": "48081f630472b18fbbb1f110f6840c4e", "request_id": "K5FEQ396012BXMAX", "retries": 0, "role": "Writer", "sha256": "687a0b27b069ff89fc651ae974d64100dd9dc8d332fa886d09218d7694fc304c", "sse": "AES256", "terminal": "CLEAN", "version_hash": "46e3ecd0aa0a47a372784ba9f033bedb381eb936749abf710c95dbc0dbc751ae"}
+2026-12-21T00:48:22.6396512Z writer-version-read 403 AccessDenied K5F3XEXZMP2V33W0
+2026-12-21T00:48:22.6406066Z PASS Writer session isolation
+
+## Job 156456856938
+2026-12-21T00:49:08.6664862Z OIDC+STS verified aws-custody-reader Reader session=custody-50703194272-Reader
+2026-12-21T00:49:09.2939557Z {"bytes": 1829, "checksum": "MATCH", "etag": "\"a7e1406745d4cfe3c9242133d81796b0\"", "http": 200, "occurrence": "48081f630472b18fbbb1f110f6840c4e", "request_id": "WQVC27A9EFMQZZKZ", "retries": 0, "role": "Reader", "sha256": "687a0b27b069ff89fc651ae974d64100dd9dc8d332fa886d09218d7694fc304c", "sse": "AES256", "terminal": "CLEAN", "version_hash": "46e3ecd0aa0a47a372784ba9f033bedb381eb936749abf710c95dbc0dbc751ae"}
+2026-12-21T00:49:09.4678384Z reader-unversioned 403 AccessDenied WQV4P7Y2CTKWEM5J
+2026-12-21T00:49:09.6524888Z reader-conditional-create 403 AccessDenied WQVAPCRBY15BD35N
+2026-12-21T00:49:09.6530675Z PASS Reader session isolation
