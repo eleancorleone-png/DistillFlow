@@ -1,0 +1,35 @@
+name: CP314 offline managed slot preflight only
+on:
+  push:
+    branches: [work/v1-cp314-managed-slot-preflight-once]
+permissions: {}
+jobs:
+  snapshot:
+    if: github.repository == 'eleancorleone-png/DistillFlow' && github.event.before == 'd7b6961da475f211ad269168eeca416e8c210ef1' && github.event.created == false && github.event.deleted == false && github.run_attempt == 1
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - name: Verify exact source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$GITHUB_REF" = refs/heads/work/v1-cp314-managed-slot-preflight-once
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          git init -q .
+          git -c credential.helper= fetch --quiet --no-tags https://github.com/eleancorleone-png/DistillFlow "$GITHUB_SHA" 2>/dev/null
+          git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD 2>/dev/null
+          test "$(git rev-list --parents -1 HEAD)" = "$GITHUB_SHA d7b6961da475f211ad269168eeca416e8c210ef1"
+          test "$(git rev-parse HEAD^1^{tree})" = d62cc30acf04cfe05197c4709afaadcad1b3e0c5
+          test "$(git diff --no-renames --name-only HEAD^ HEAD)" = "$(printf '%s\n' .github/workflows/managed-slot-once.yml tools/check_managed_slot.ps1 tools/managed_slot.ps1)"
+          for f in tools/{check_managed_slot.ps1,managed_slot.ps1,sdk_fetch_builder.py,windows-cp314-wheels.lock,sdk-runtime.inventory.json}; do
+            test "$(git hash-object "$f")" = "$(git rev-parse "HEAD:$f")"
+          done
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Check isolated runtime and SDK snapshots and direct refusal
+        shell: pwsh
+        run: |
+          & ./tools/check_managed_slot.ps1
