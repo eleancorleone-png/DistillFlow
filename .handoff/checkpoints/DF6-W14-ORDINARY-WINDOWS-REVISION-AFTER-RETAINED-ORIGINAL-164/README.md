@@ -1,0 +1,3 @@
+# DF6-W14-ORDINARY-WINDOWS-REVISION-AFTER-RETAINED-ORIGINAL-164
+
+[Original Windows first attempt](https://github.com/eleancorleone-png/DistillFlow/actions/runs/50898418254/job/157112322947) at exact 25c2b69d188a3cc65ab88c7f36d99221b06c19be: fixed 163 product, exact admission, genuine ordinary SID and source denial. Actual synthetic original retain once, wrong binding refused before any prompt, reviewed/confirmed one different native revised draft; original draft and result unchanged. Revised source moved and fresh metadata-only reopen reports current REVISION and revision result NOT_RETAINED. Job 18 and natural zero, nine typed resources clean, shared ACL intact, source/transport absent. No real human consent, second result, publication or formal qualification.

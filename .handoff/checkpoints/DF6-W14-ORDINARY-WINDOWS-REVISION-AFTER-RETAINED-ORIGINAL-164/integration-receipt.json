@@ -1,0 +1,103 @@
+{
+  "task_id": "DF6-W14-ORDINARY-WINDOWS-REVISION-AFTER-RETAINED-ORIGINAL-164",
+  "status": "PASS_ORDINARY_WINDOWS_ACTUAL_FIRST_REVISION_AFTER_ORIGINAL",
+  "candidate": "25c2b69d188a3cc65ab88c7f36d99221b06c19be",
+  "work_branch": "work/w14-ordinary-windows-revision-after-retained-original-164",
+  "run_id": 50898418254,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "candidate": "25c2b69d188a3cc65ab88c7f36d99221b06c19be",
+    "run_id": 50898418254,
+    "attempt": 1,
+    "job_id": 157112322947,
+    "admission": {
+      "CHECKOUT_PARENT": "PASS",
+      "CHECKOUT_NAME": "PASS",
+      "CHECKOUT_OBJECT": "PASS",
+      "CHECKOUT_PROTECTED": "PASS",
+      "ARCHIVE_OBJECT": "PASS",
+      "ARCHIVE_LENGTH": "PASS",
+      "PACKAGE_PIN": "PASS",
+      "INSTALLER_PIN": "PASS",
+      "ARCHIVE_BYTES": "PASS",
+      "INSTALLER_OBJECT": "PASS",
+      "INSTALLER_BLOB_BYTES": "PASS"
+    },
+    "cases": {
+      "active_after_cleanup": 0,
+      "actual_review_no_write": true,
+      "externally_verified": true,
+      "metadata": {
+        "current": "REVISION",
+        "draft_status": "UNSENT",
+        "retained_result_scope": "ORIGINAL",
+        "revision_result_status": "NOT_RETAINED",
+        "schema": "DF-LOCAL-REVISED-AFTER-RETAINED-ORIGINAL/1",
+        "status": "LOCAL_REVISED_DRAFT_STATUS_ONLY",
+        "task_completion": "UNKNOWN"
+      },
+      "native_job_total": 18,
+      "natural_active_zero": true,
+      "new_revision_count": 1,
+      "ordinary_sid": true,
+      "original_draft_unchanged": true,
+      "original_keep_confirmations": 1,
+      "original_result_unchanged": true,
+      "package_sha256": "0c2d4ce4f8da7a8d00ea8745ad314268412d6574b06d6df589b362c666a2588e",
+      "product_commit": "fac16f03d3553d30b58fc203c8d190234794c581",
+      "protected_checkout_denied": true,
+      "revised_source_absent": true,
+      "revision_confirmations": 1,
+      "status": "PASS_ORDINARY_INSTALLED_RETAINED_REVISION_WITNESS",
+      "worker_exit": 0,
+      "wrong_original_binding_exit": 2,
+      "wrong_original_binding_no_prompt_no_write": true
+    },
+    "cleanup": {
+      "schema": "DF153-CLEANUP-1",
+      "overall": "VERIFIED",
+      "resources": {
+        "direct_process": {
+          "status": "VERIFIED",
+          "reason": "READBACK_CONFIRMED"
+        },
+        "process_handle": {
+          "status": "VERIFIED",
+          "reason": "DISPOSE_COMPLETED"
+        },
+        "checkout_acl": {
+          "status": "VERIFIED",
+          "reason": "READBACK_CONFIRMED"
+        },
+        "profile": {
+          "status": "VERIFIED",
+          "reason": "READBACK_CONFIRMED"
+        },
+        "local_account": {
+          "status": "VERIFIED",
+          "reason": "READBACK_CONFIRMED"
+        },
+        "fixture_root": {
+          "status": "VERIFIED",
+          "reason": "READBACK_CONFIRMED"
+        },
+        "password_buffer": {
+          "status": "VERIFIED",
+          "reason": "READBACK_CONFIRMED"
+        },
+        "credential_handle": {
+          "status": "VERIFIED",
+          "reason": "DISPOSE_COMPLETED"
+        },
+        "runner_identity_handle": {
+          "status": "VERIFIED",
+          "reason": "DISPOSE_COMPLETED"
+        }
+      }
+    },
+    "transport_absent": true,
+    "owned_checkout_absent": true,
+    "shared_acl_unchanged": true,
+    "real_consent": false
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "archive_base": "55acc3233e0bfedabc523daa493c611ef9c980d0",
+  "task_id": "DF6-W14-ORDINARY-WINDOWS-REVISION-AFTER-RETAINED-ORIGINAL-164",
+  "receipt": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-REVISION-AFTER-RETAINED-ORIGINAL-164/integration-receipt.json",
+  "work_branch": "work/w14-ordinary-windows-revision-after-retained-original-164",
+  "work_head": "25c2b69d188a3cc65ab88c7f36d99221b06c19be",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "appcontainer_revision",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "appcontainer_revision",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "architecture",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "architecture",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Actual 164 passes first revision after original, not second retained result. 165 explicit dual-layout result flow is only new scoped normal synthetic development; old result bytes and old guards remain unchanged."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W14-RETAIN-REVIEWED-REVISION-RESULT-165",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Retain exactly one result for the already explicitly reviewed revision in the same chosen private project",
+      "value": "Finish everyday continuity without deleting original result, weakening guards or copying output into new work",
+      "cost": "One fixed second slot and two explicit guarded local actions, no generalized history",
+      "validation": "Exact original and revised lineage/matrices, fresh consent once, old bytes unchanged, metadata-only reopened, no migration or legacy broadening",
+      "resume": "Implement reviewed dedicated scoped revision-result path and test actual protocol on synthetic fixtures",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W14-RETAIN-REVIEWED-REVISION-RESULT-165",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "architecture",
+        "prompt_sha256": "4d9f7710e0cad4cc4949a72135c47808801620e822fd44ee0392c7a8adb95162",
+        "review_sha256": "5a25448b6edab91a0a8c0a743bedeac246cecbb599b8eabbff98666d2a7c43b4"
+      }
+    }
+  ]
+}
