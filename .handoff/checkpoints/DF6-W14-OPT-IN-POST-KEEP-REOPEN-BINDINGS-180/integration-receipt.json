@@ -1,0 +1,20 @@
+{
+  "task_id": "DF6-W14-OPT-IN-POST-KEEP-REOPEN-BINDINGS-180",
+  "status": "PASS_PORTABLE_LOCAL_ACK_ONLY",
+  "candidate": "f6351277ddf4ecf84cae634e133d237a1de50cf2",
+  "work_branch": "work/w14-opt-in-post-keep-reopen-bindings-180",
+  "run_id": 50913008374,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "candidate": "f6351277ddf4ecf84cae634e133d237a1de50cf2",
+    "run_id": 50913008374,
+    "windows_job_id": 157162249240,
+    "linux_job_id": 157162249656,
+    "windows": 20,
+    "linux": 20,
+    "native_install": "NOT_RUN",
+    "model": "NOT_RUN",
+    "custody": "NOT_RUN",
+    "formal_acceptance": false
+  }
+}

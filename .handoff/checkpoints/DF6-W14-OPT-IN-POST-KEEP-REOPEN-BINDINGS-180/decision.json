@@ -1,0 +1,61 @@
+{
+  "archive_base": "872d598bf2cbcc3d09eb7c3243e6868e1684fec0",
+  "task_id": "DF6-W14-OPT-IN-POST-KEEP-REOPEN-BINDINGS-180",
+  "receipt": ".handoff/checkpoints/DF6-W14-OPT-IN-POST-KEEP-REOPEN-BINDINGS-180/integration-receipt.json",
+  "work_branch": "work/w14-opt-in-post-keep-reopen-bindings-180",
+  "work_head": "f6351277ddf4ecf84cae634e133d237a1de50cf2",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "appcontainer_revision",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "appcontainer_revision",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "architecture",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "architecture",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Package-only comparison does not establish actual installed re-open; use one ordinary hosted Windows native flow, no model or separate historical host probes."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W14-NATIVE-INSTALLED-REOPEN-BINDINGS-181",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Verify through an installed ordinary Windows candidate that the one receipt supplies a fresh-process read-only reopen.",
+      "value": "Turns portable evidence into one product-side native occurrence for the offline user.",
+      "cost": "Existing hosted Windows/Linux runners only, no new resources.",
+      "validation": "Exact 180 source and verified package; independently pinned installer; ordinary Windows, both existing consents, grouped three pins feed fresh real installed read, same originals, read-only, native cleanup; no editor/model or cloud custody.",
+      "resume": "Reuse exact 171/175 bounded native harness. Only adjust explicitly for the new receipt and source/digest pin; not another 177 or 179. No publication.",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W14-NATIVE-INSTALLED-REOPEN-BINDINGS-181",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "architecture",
+        "prompt_sha256": "9671091f84dbd06b36baf5479e853269babb25661bafc4a47d0c9b419f892bf4",
+        "review_sha256": "9982b46e7cb98e7e4701b06b915b98464e00e642829db50cfbf7990ad5bc6826"
+      }
+    }
+  ]
+}
