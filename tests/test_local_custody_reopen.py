@@ -1,10 +1,13 @@
 from contextlib import contextmanager
 import json
+from pathlib import Path
+import subprocess
+import sys
 import unittest
 from unittest.mock import patch
 
 from distillflow import local_verify_result as installed
-from distillflow.local_custody_reopen import verify_reopened_evidence
+from distillflow.local_custody_reopen import verify_reopened_evidence, verify_retained_version
 from distillflow.state import canonical, digest
 
 
@@ -57,6 +60,47 @@ class CustodyReopenTests(unittest.TestCase):
                     get_exact_version=self.get)
         args.update(kw)
         return verify_reopened_evidence(**args)
+
+    def test_fresh_reader_after_writer_exit_requires_exact_unchanged_version(self):
+        # Separate transport effects from authorization: these bytes are wholly
+        # synthetic, the child receives no project path and emits only a verdict.
+        writer = subprocess.run([sys.executable, "-I", "-B", "-S", "-c",
+                                 "import sys; sys.stdout.buffer.write(bytes.fromhex(sys.argv[1]))",
+                                 self.raw.hex()], stdout=subprocess.PIPE,
+                                stderr=subprocess.PIPE, stdin=subprocess.DEVNULL, timeout=5)
+        self.assertEqual((writer.returncode, writer.stderr, writer.stdout), (0, b"", self.raw))
+        code = (
+            "import json,sys; sys.path.insert(0,sys.argv[1]); "
+            "from distillflow.local_custody_reopen import verify_retained_version; "
+            "x=json.loads(sys.stdin.buffer.read(65536)); "
+            "x['raw']=bytes.fromhex(x['raw']); "
+            "print(verify_retained_version(**x))"
+        )
+        root = str(Path(__file__).resolve().parents[1])
+        fields = dict(pin=self.pin, reserve=self.reserve,
+                      version=self.pin["version"], raw=writer.stdout.hex())
+        for override, expected in (
+            ({}, b"LOCAL_RETAINED_VERSION_MATCH"),
+            ({"version": "different-version"}, b"UNKNOWN"),
+            ({"raw": writer.stdout[:-1].hex()}, b"UNKNOWN"),
+            ({"raw": (b"?" + writer.stdout[1:]).hex()}, b"UNKNOWN"),
+            ({"version": None}, b"UNKNOWN"),
+            ({"pin": self.pin | {"occurrence": "f"*32}}, b"UNKNOWN"),
+        ):
+            with self.subTest(override=sorted(override)):
+                reader = subprocess.run([sys.executable,"-I","-B","-S","-c",code,root],
+                                        input=canonical(fields|override), stdout=subprocess.PIPE,
+                                        stderr=subprocess.PIPE, timeout=5)
+                self.assertEqual((reader.returncode,reader.stderr,reader.stdout.strip()),
+                                 (0,b"",expected))
+        self.assertEqual((self.open_calls,self.calls), (0,[]))
+
+    def test_retained_verification_does_not_substitute_for_reopen(self):
+        self.assertEqual(verify_retained_version(pin=self.pin,reserve=self.reserve,
+                         version=self.pin["version"],raw=self.raw),"LOCAL_RETAINED_VERSION_MATCH")
+        self.reopen["current"] = "ORIGINAL"
+        self.assertEqual(self.verify(), "UNKNOWN")
+        self.assertEqual(self.calls, [])
 
     def test_exact_once_and_rechecks_current(self):
         self.assertEqual(self.verify(), "LOCAL_EXACT_VERSION_MATCH")

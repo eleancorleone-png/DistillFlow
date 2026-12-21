@@ -2,7 +2,7 @@ name: W09 W11 native owned child terminal
 on:
   push:
     branches: [work/w09-w11-observed-terminal-seal]
-    paths: [.github/workflows/w09-w11-owned-terminal.yml, distillflow/local_custody_owned_wait.py, distillflow/local_custody_reopen.py, tests/test_local_custody_owned_wait.py, tests/test_local_custody_seal.py]
+    paths: [.github/workflows/w09-w11-owned-terminal.yml, distillflow/local_custody_owned_wait.py, distillflow/local_custody_reopen.py, tests/test_local_custody_owned_wait.py, tests/test_local_custody_seal.py, tests/test_local_custody_reopen.py]
 permissions:
   contents: read
 jobs:

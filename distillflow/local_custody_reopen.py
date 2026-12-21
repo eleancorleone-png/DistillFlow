@@ -105,6 +105,42 @@ def _verify(raw, reserve, expected):
     _pair(request, response, reserve)
 
 
+def _validated_pins(pin, reserve):
+    _need(type(pin) is dict and pin.keys() == _PIN_FIELDS
+          and type(reserve) is dict and reserve.keys() == _RESERVE_FIELDS)
+    pin, reserve = dict(pin), dict(reserve)
+    _need(_hex(pin["version"], _VERSION) and _text(pin["key"], 1024)
+          and pin["version"] != "null" and type(pin["size"]) is int and 0 < pin["size"] <= _MAX
+          and all(_hex(pin[x]) for x in ("version_sha256", "sha256", "binding"))
+          and _hex(reserve["expected_body_sha256"])
+          and _hex(pin["occurrence"], _OCCURRENCE)
+          and digest(pin["version"].encode("utf-8")) == pin["version_sha256"]
+          and pin["current"] in ("ORIGINAL", "REVISION"))
+    _project_id(pin["project_id"])
+    _need(all(pin[x] == reserve[x] for x in ("project_id", "current", "binding", "occurrence")))
+    return pin, reserve
+
+
+def _retained_version(pin, reserve, version, raw):
+    _need(type(version) is str and version == pin["version"]
+          and type(raw) is bytes and len(raw) == pin["size"])
+    _verify(raw, reserve, pin["sha256"])
+
+
+def verify_retained_version(*, pin, reserve, version, raw):
+    """Validate one already-obtained exact version, without I/O or authority.
+
+    The caller must obtain its expected pin and raw bytes separately. This
+    result provides no proof of live project state or custodian identity.
+    """
+    try:
+        pin, reserve = _validated_pins(pin, reserve)
+        _retained_version(pin, reserve, version, raw)
+    except _CAUGHT:
+        return "UNKNOWN"
+    return "LOCAL_RETAINED_VERSION_MATCH"
+
+
 def verify_reopened_evidence(*, pin, reserve, open_current, get_exact_version):
     """Return controller metadata, never authorize or retry a handoff.
 
@@ -113,18 +149,7 @@ def verify_reopened_evidence(*, pin, reserve, open_current, get_exact_version):
     it must not discover the latest version, upload, or resend a task.
     """
     try:
-        _need(type(pin) is dict and pin.keys() == _PIN_FIELDS
-              and type(reserve) is dict and reserve.keys() == _RESERVE_FIELDS)
-        pin, reserve = dict(pin), dict(reserve)
-        _need(_hex(pin["version"], _VERSION) and _text(pin["key"], 1024)
-              and pin["version"] != "null" and type(pin["size"]) is int and 0 < pin["size"] <= _MAX
-              and all(_hex(pin[x]) for x in ("version_sha256", "sha256", "binding"))
-              and _hex(reserve["expected_body_sha256"])
-              and _hex(pin["occurrence"], _OCCURRENCE)
-              and digest(pin["version"].encode("utf-8")) == pin["version_sha256"]
-              and pin["current"] in ("ORIGINAL", "REVISION"))
-        _project_id(pin["project_id"])
-        _need(all(pin[x] == reserve[x] for x in ("project_id", "current", "binding", "occurrence")))
+        pin, reserve = _validated_pins(pin, reserve)
         def current_matches(row):
             return (type(row) is dict
                     and row.keys() == {"status", "project_id", "current", "binding_sha256", "nonce"}
@@ -136,9 +161,7 @@ def verify_reopened_evidence(*, pin, reserve, open_current, get_exact_version):
         item = get_exact_version(pin["key"], pin["version"])
         _need(type(item) is tuple and len(item) == 2)
         version, raw = item
-        _need(type(version) is str and version == pin["version"]
-              and type(raw) is bytes and len(raw) == pin["size"])
-        _verify(raw, reserve, pin["sha256"])
+        _retained_version(pin, reserve, version, raw)
         # Guarded read again rather than reporting success for a draft replaced during retrieval.
         _need(current_matches(open_current()))
     except _CAUGHT:
