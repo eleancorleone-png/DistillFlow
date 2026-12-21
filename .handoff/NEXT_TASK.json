@@ -1,32 +1,32 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160",
+  "task_id": "DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161",
   "status": "PREPARATION_PENDING_READBACK",
   "current_w07_personal": {
-    "task_id": "DF6-W09-GUIDED-CURRENT-RESULT-KEEP-159",
-    "status": "PASS_PORTABLE_REAL_KEEP_PROTOCOL_NATIVE_BOUNDARIES_SUBSTITUTED",
-    "receipt": "checkpoints/DF6-W09-GUIDED-CURRENT-RESULT-KEEP-159/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W09-GUIDED-CURRENT-RESULT-KEEP-159/README.md",
-    "receipt_sha256": "17ba805478efce1abe560db9e057f0eb197c97b0dbb66ce15e5f2a897b754ff8",
-    "checkpoint_sha256": "a2c9fbdf8e6d9d3a348df536fcd9ebe6c6dbaeeb2a08b252557b6b9ca7f422d8",
-    "candidate_commit": "3650d39bcc03ea83a9cf5e76a0f655c6d1a627ab",
-    "candidate_branch": "work/w14-guided-local-verify-retain-159",
+    "task_id": "DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160",
+    "status": "PASS_NATIVE_ORDINARY_WINDOWS_READ_ONLY_RESUME_AND_CLEANUP",
+    "receipt": "checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/README.md",
+    "receipt_sha256": "f63b5bd7a771a4e0ec735dd3ec102fd7195c8643bea23fe222d687c1ecd63f5d",
+    "checkpoint_sha256": "2e45c6d940b6bf3136d57f9d61509323cbed4f158d9d05de7c1842d32a5d0919",
+    "candidate_commit": "e58939892f9e503c19c1cfeb2e9d799b194cc79d",
+    "candidate_branch": "work/w14-fixed-installer-native-resume-proof-160",
     "formal_acceptance_delta": 0,
-    "run_id": 50894839195
+    "run_id": 50895435084
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W09-GUIDED-CURRENT-RESULT-KEEP-159/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-GUIDED-CURRENT-RESULT-KEEP-159/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/README.md",
     "latest_w07_personal_index_status": "dated_history_only",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
     "latest_kit_pin_regression_checkpoint": "checkpoints/DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115/README.md"
   },
-  "recommended_next": "Verify the actual native Windows read-only resume path with immutable byte-exact installer staging and precise preconditions",
+  "recommended_next": "Prove single guided current-only keep in the actual 159 package under ordinary Windows",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -2673,24 +2673,24 @@
   "continuation_disposition": {
     "status": "PREPARATION_PENDING_READBACK",
     "scope": "Real-model handoff and same-occurrence custody readiness only; no credentials, real data, dispatch, fees, deployment, formal acceptance or original PC operations",
-    "source": "checkpoints/DF6-W09-GUIDED-CURRENT-RESULT-KEEP-159/integration-receipt.json",
+    "source": "checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/integration-receipt.json",
     "verified_latest_offline_receipt": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/integration-receipt.json",
     "gate": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "formal_acceptance_delta": 0,
     "next_engineering": {
-      "task_id": "DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160",
-      "goal": "Verify the actual native Windows read-only resume path with immutable byte-exact installer staging and precise preconditions",
+      "task_id": "DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161",
+      "goal": "Prove single guided current-only keep in the actual 159 package under ordinary Windows",
       "owner_required": false,
       "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
       "dependencies": [
         "current_task"
       ],
-      "value": "Removes one fragile trust input without broadening authority and makes further blocker local and diagnosable",
-      "cost": "One controlled hosted Windows attempt using current ordinary witness",
-      "validation": "Binary exact installer and product independent pins, guarded native ordinary setup, observed resume positive and rejected no-write wrong binding, clean owned resources",
+      "value": "Reduce manual use friction with direct actual native challenge and exactly one retained result plus honest re-open",
+      "cost": "One privately rebuilt disposable Windows run using proven 160 isolation and existing guided pieces",
+      "validation": "No write before single synthetic confirmation, one non-overwritten kept result, occupied refusal and read-only fresh current status, cleanup",
       "blockers": [],
       "scope": "synthetic_offline_product_development",
-      "prompt": ".handoff/checkpoints/DF6-W09-GUIDED-CURRENT-RESULT-KEEP-159/next-execution-prompt.md",
+      "prompt": ".handoff/checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/next-execution-prompt.md",
       "review_admission": "ordinary_synthetic_development",
       "platform_evidence_status": "ABSENT",
       "status": "PREPARATION_PENDING_READBACK",
@@ -2763,19 +2763,19 @@
     "checkpoint_sha256": "13634aa76143e264ccb4b150d37ba59c772bba2e821c9b5e4b3c7cfb0576e71e"
   },
   "latest_next_engineering_preparation": {
-    "task_id": "DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160",
-    "goal": "Verify the actual native Windows read-only resume path with immutable byte-exact installer staging and precise preconditions",
+    "task_id": "DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161",
+    "goal": "Prove single guided current-only keep in the actual 159 package under ordinary Windows",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Removes one fragile trust input without broadening authority and makes further blocker local and diagnosable",
-    "cost": "One controlled hosted Windows attempt using current ordinary witness",
-    "validation": "Binary exact installer and product independent pins, guarded native ordinary setup, observed resume positive and rejected no-write wrong binding, clean owned resources",
+    "value": "Reduce manual use friction with direct actual native challenge and exactly one retained result plus honest re-open",
+    "cost": "One privately rebuilt disposable Windows run using proven 160 isolation and existing guided pieces",
+    "validation": "No write before single synthetic confirmation, one non-overwritten kept result, occupied refusal and read-only fresh current status, cleanup",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W09-GUIDED-CURRENT-RESULT-KEEP-159/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
@@ -2812,20 +2812,20 @@
     "phase": "fixture_provision"
   },
   "round_source": {
-    "ref": "c35d6fd3a5cedbe697d0b0a7298c7a28652b851d",
-    "decision": ".handoff/checkpoints/DF6-W09-GUIDED-CURRENT-RESULT-KEEP-159/decision.json",
-    "updated_at": "2026-12-22T04:45:31+08:00",
+    "ref": "9ff071e89f84f6c31c38333541ee57c185578a31",
+    "decision": ".handoff/checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/decision.json",
+    "updated_at": "2026-12-22T04:48:54+08:00",
     "sha256": {
-      ".handoff/checkpoints/DF6-W09-GUIDED-CURRENT-RESULT-KEEP-159/decision.json": "1af8f134387c5bd4041e3ff976a8cde01075461df52a30f603c6411748154425",
-      ".handoff/checkpoints/DF6-W09-GUIDED-CURRENT-RESULT-KEEP-159/actions-excerpts.json": "f5ab133b1dec57be93b774cf07a220b56504265d36aa9861fed184c58dac7222",
-      ".handoff/checkpoints/DF6-W09-GUIDED-CURRENT-RESULT-KEEP-159/self-evaluation.md": "6a8bb7530e811fa841623458105cd4df6d3a706b648bd7f8bc8dd771cca4c70c",
-      ".handoff/checkpoints/DF6-W09-GUIDED-CURRENT-RESULT-KEEP-159/independent-work-evaluation.md": "fc30d81d677c284ae5f275b6e9184a50020133496b37d75f691b20d50c126349",
-      ".handoff/checkpoints/DF6-W09-GUIDED-CURRENT-RESULT-KEEP-159/next-execution-draft.md": "efada97552217e8052fedc0cb152482f51f070b97a565a7b6da8a4021c283561",
-      ".handoff/checkpoints/DF6-W09-GUIDED-CURRENT-RESULT-KEEP-159/next-prompt-review.md": "66fb01fb614f90d6534f0bfbe4269645bf0bbb7c046b8f6e1a2728293f238011",
-      ".handoff/checkpoints/DF6-W09-GUIDED-CURRENT-RESULT-KEEP-159/next-execution-prompt.md": "07cfd331bc9bc119aff3206c845f4ed164c8b843a5eacb462b6fe6228270f473"
+      ".handoff/checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/decision.json": "77a53ab7d60532a7d536057a9d305c09aa1b3d2d2d4a94763c8b670bfc8928dd",
+      ".handoff/checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/actions-excerpts.json": "d92c60ff59eb7bf8e7ca58ea5882fedffe845dde85b3b993eb98f64824cc477d",
+      ".handoff/checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/self-evaluation.md": "3bcb07c14463f91477e8af0238dab91088b9d84ad048891a82d76e437296debb",
+      ".handoff/checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/independent-work-evaluation.md": "c35a19c188c7cfe51129138e63fca917f266770e59f008393f96eeb5836694fc",
+      ".handoff/checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/next-execution-draft.md": "71eb1384af11bcb0c503f48798d180bdb3e483c1d2b85c0153b5cbed4978afc1",
+      ".handoff/checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/next-prompt-review.md": "ddd37d9ba6f37834b02ece85f6f08a8dde96e2677452813ad7a282ff415e8ec7",
+      ".handoff/checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/next-execution-prompt.md": "d54fafa3867eb3b457031a82e4607047c2243f272bc0635cc608f441619b1ce9"
     },
-    "work_branch": "work/w14-guided-local-verify-retain-159",
-    "work_head": "3650d39bcc03ea83a9cf5e76a0f655c6d1a627ab",
+    "work_branch": "work/w14-fixed-installer-native-resume-proof-160",
+    "work_head": "e58939892f9e503c19c1cfeb2e9d799b194cc79d",
     "follow_up": null,
     "reviews": {
       "executor": "dot",
@@ -2834,39 +2834,39 @@
         "file": "self-evaluation.md"
       },
       "cold": {
-        "seat": "round150_independent_work",
+        "seat": "appcontainer_revision",
         "file": "independent-work-evaluation.md"
       },
       "draft": {
-        "seat": "round150_independent_work",
+        "seat": "appcontainer_revision",
         "file": "next-execution-draft.md"
       },
       "review": {
-        "seat": "acceptance_design",
+        "seat": "architecture",
         "file": "next-prompt-review.md"
       },
       "final": {
-        "seat": "acceptance_design",
+        "seat": "architecture",
         "file": "next-execution-prompt.md"
       },
       "platform_evidence": null,
-      "disagreement": "159 proves portable guarded consent flow but not native Windows. 160 will test the earlier exact 157 read-only contract using changed stable installer sourcing, not automatically qualify 159 or assume a specific 158 cause."
+      "disagreement": "160 provides actual installed 157 read-only proof, neither root-cause conclusion of 158 nor native witness of 159. Next verifies genuine 159 current-only retention with its own explicit synthetic consent."
     }
   },
   "next_engineering": {
-    "task_id": "DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160",
-    "goal": "Verify the actual native Windows read-only resume path with immutable byte-exact installer staging and precise preconditions",
+    "task_id": "DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161",
+    "goal": "Prove single guided current-only keep in the actual 159 package under ordinary Windows",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Removes one fragile trust input without broadening authority and makes further blocker local and diagnosable",
-    "cost": "One controlled hosted Windows attempt using current ordinary witness",
-    "validation": "Binary exact installer and product independent pins, guarded native ordinary setup, observed resume positive and rejected no-write wrong binding, clean owned resources",
+    "value": "Reduce manual use friction with direct actual native challenge and exactly one retained result plus honest re-open",
+    "cost": "One privately rebuilt disposable Windows run using proven 160 isolation and existing guided pieces",
+    "validation": "No write before single synthetic confirmation, one non-overwritten kept result, occupied refusal and read-only fresh current status, cleanup",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W09-GUIDED-CURRENT-RESULT-KEEP-159/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W14-FIXED-INSTALLER-NATIVE-RESUME-PROOF-160/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
