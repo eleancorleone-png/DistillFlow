@@ -2,7 +2,7 @@ name: W09 W11 native owned child terminal
 on:
   push:
     branches: [work/w09-w11-observed-terminal-seal]
-    paths: [.github/workflows/w09-w11-owned-terminal.yml, distillflow/local_custody_owned_wait.py, distillflow/local_custody_reopen.py, tests/test_local_custody_owned_wait.py, tests/test_local_custody_seal.py, tests/test_local_custody_reopen.py]
+    paths: [.github/workflows/w09-w11-owned-terminal.yml, distillflow/local_custody_owned_wait.py, distillflow/local_custody_reopen.py, tests/test_local_custody_owned_wait.py, tests/test_local_custody_seal.py, tests/test_local_custody_reopen.py, tools/check_packaged_retained_reader_146.py]
 permissions:
   contents: read
 jobs:
@@ -18,6 +18,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11.9'
@@ -28,3 +30,8 @@ jobs:
           if ($env:RUNNER_ENVIRONMENT -cne 'github-hosted') { throw 'HOSTED_ONLY' }
           python -B -S -m unittest discover -s tests -p 'test_local_custody*.py' -v
           if ($LASTEXITCODE -ne 0) { throw 'CUSTODY_NATIVE_FIXTURE_FAILED' }
+      - name: Load the retained-version validator from the verified product bundle
+        shell: pwsh
+        run: |
+          python -B -S tools/check_packaged_retained_reader_146.py
+          if ($LASTEXITCODE -ne 0) { throw 'PACKAGED_READER_FAILED' }
