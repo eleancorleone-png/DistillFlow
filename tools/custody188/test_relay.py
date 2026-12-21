@@ -6,6 +6,7 @@ import sys
 import unittest
 
 import relay
+import reader_ready
 
 AGE, KEYGEN = map(Path, sys.argv[1:3])
 sys.argv[1:3] = []
@@ -64,6 +65,16 @@ class RelayInterop(unittest.TestCase):
         broken = base64.urlsafe_b64encode(raw[:-1] + bytes([raw[-1] ^ 1])).decode()
         with self.assertRaises(relay.Hold):
             relay.unwrap(AGE, self.identity, broken, **self.context)
+
+    def test_ready_matches_actual_key_and_run(self):
+        options = dict(repo="synthetic", ref="synthetic", source=self.context["source"])
+        def check(key, run):
+            return reader_ready.self_check(AGE, KEYGEN, self.recipient, key, run=run, **options)
+        a = check(self.identity, "1234")
+        self.assertEqual(a, check(self.identity, "1234"))
+        self.assertNotEqual(a, check(self.identity, "1235"))
+        with self.assertRaises(relay.Hold):
+            check(self.other, "1234")
 
 
 if __name__ == "__main__":
