@@ -1,0 +1,3 @@
+# DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161
+
+[Original first attempt](https://github.com/eleancorleone-png/DistillFlow/actions/runs/50896121194/job/157104453524) verified exact 159 product in the actual ordinary Windows account. Verified all 11 admission checks and source denial; actual verdict precedes fresh challenge, no pre-confirm write, exactly one scripted synthetic confirmation/one kept result, occupied refused without overwrite. Original result and resume status reopened in new processes after input paths were removed. Job count 17 and pre-cleanup natural zero; all typed resources and transport/source cleanup verified, shared ACL unchanged. No actual human consent, model, release or qualification.

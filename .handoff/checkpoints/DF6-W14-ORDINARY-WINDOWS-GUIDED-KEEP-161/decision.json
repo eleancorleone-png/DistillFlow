@@ -1,0 +1,61 @@
+{
+  "archive_base": "15a0d8ca12d5b66302176a205a02af2f4198d01f",
+  "task_id": "DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161",
+  "receipt": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161/integration-receipt.json",
+  "work_branch": "work/w14-ordinary-windows-guided-keep-161",
+  "work_head": "fa5f55f837c49b363aa267ebaecbbc5622438c9e",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "round150_independent_work",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "round150_independent_work",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "acceptance_design",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "acceptance_design",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Native 159 current-only keep now observed under one scripted synthetic confirmation, not actual user auth. Offline delivery package must still include this upgraded product and matching outer guide, preserve historical old kit."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W14-GUIDED-KEEP-OFFLINE-DELIVERY-CANDIDATE-162",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Assemble a fresh private offline candidate carrying the native-tested 159 product and matching user instructions",
+      "value": "Finish actual shipping composition around the verified ordinary offline workflow, not another replay of the app",
+      "cost": "Reuse exact deterministic kit builder, one guide variant and scope-checked hosted comparison",
+      "validation": "Private four-member Windows/Linux identical bytes, external exact pins/metadata and actual guide/bundled CLI coverage",
+      "resume": "Build and compare one fixed guided private kit candidate without publishing",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W14-GUIDED-KEEP-OFFLINE-DELIVERY-CANDIDATE-162",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "acceptance_design",
+        "prompt_sha256": "9eeddfb382d42b8ad2ae48cb590f964516c175cad943632e150f3afed5c8b7a6",
+        "review_sha256": "6e9b44340bfc8b3ebb9f6ea1fa2e090b1b5bea1443e38de71d323cb1ccca6786"
+      }
+    }
+  ]
+}

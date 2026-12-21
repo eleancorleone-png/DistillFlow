@@ -1,0 +1,97 @@
+{
+  "task_id": "DF6-W14-ORDINARY-WINDOWS-GUIDED-KEEP-161",
+  "status": "PASS_ORDINARY_WINDOWS_INSTALLED_GUIDED_KEEP_SYNTHETIC",
+  "candidate": "fa5f55f837c49b363aa267ebaecbbc5622438c9e",
+  "work_branch": "work/w14-ordinary-windows-guided-keep-161",
+  "run_id": 50896121194,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "candidate": "fa5f55f837c49b363aa267ebaecbbc5622438c9e",
+    "run_id": 50896121194,
+    "job_id": 157104453524,
+    "attempt": 1,
+    "admission": {
+      "CHECKOUT_PARENT": "PASS",
+      "CHECKOUT_NAME": "PASS",
+      "CHECKOUT_OBJECT": "PASS",
+      "CHECKOUT_PROTECTED": "PASS",
+      "ARCHIVE_OBJECT": "PASS",
+      "ARCHIVE_LENGTH": "PASS",
+      "PACKAGE_PIN": "PASS",
+      "INSTALLER_PIN": "PASS",
+      "ARCHIVE_BYTES": "PASS",
+      "INSTALLER_OBJECT": "PASS",
+      "INSTALLER_BLOB_BYTES": "PASS"
+    },
+    "cases": {
+      "active_after_cleanup": 0,
+      "exact_verdict_first": true,
+      "externally_verified": true,
+      "fresh_original_readback": true,
+      "fresh_prompt": true,
+      "fresh_resume_status": true,
+      "native_job_total": 17,
+      "natural_active_zero": true,
+      "no_write_before_confirmation": true,
+      "occupied_exit": 2,
+      "occupied_no_overwrite": true,
+      "old_material_paths_absent": true,
+      "ordinary_sid": true,
+      "package_sha256": "2f3caa3baccdfa53dc0bf386f3e41b0b63f75265b97e45053dae34daa4ab3309",
+      "prior_binding_preview": false,
+      "product_commit": "3650d39bcc03ea83a9cf5e76a0f655c6d1a627ab",
+      "protected_checkout_denied": true,
+      "retained_leaf_count": 1,
+      "status": "PASS_ORDINARY_INSTALLED_GUIDED_KEEP_WITNESS",
+      "synthetic_confirmations": 1,
+      "worker_exit": 0
+    },
+    "cleanup": {
+      "schema": "DF153-CLEANUP-1",
+      "overall": "VERIFIED",
+      "resources": {
+        "direct_process": {
+          "status": "VERIFIED",
+          "reason": "READBACK_CONFIRMED"
+        },
+        "process_handle": {
+          "status": "VERIFIED",
+          "reason": "DISPOSE_COMPLETED"
+        },
+        "checkout_acl": {
+          "status": "VERIFIED",
+          "reason": "READBACK_CONFIRMED"
+        },
+        "profile": {
+          "status": "VERIFIED",
+          "reason": "READBACK_CONFIRMED"
+        },
+        "local_account": {
+          "status": "VERIFIED",
+          "reason": "READBACK_CONFIRMED"
+        },
+        "fixture_root": {
+          "status": "VERIFIED",
+          "reason": "READBACK_CONFIRMED"
+        },
+        "password_buffer": {
+          "status": "VERIFIED",
+          "reason": "READBACK_CONFIRMED"
+        },
+        "credential_handle": {
+          "status": "VERIFIED",
+          "reason": "DISPOSE_COMPLETED"
+        },
+        "runner_identity_handle": {
+          "status": "VERIFIED",
+          "reason": "DISPOSE_COMPLETED"
+        }
+      }
+    },
+    "transport_absent": true,
+    "owned_checkout_absent": true,
+    "shared_acl_unchanged": true,
+    "real_user_consent": false,
+    "release": false
+  }
+}
