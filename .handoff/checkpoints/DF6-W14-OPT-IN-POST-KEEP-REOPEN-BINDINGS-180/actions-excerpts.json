@@ -1,0 +1,22 @@
+{
+  "windows": [
+    "2026-12-21T22:20:23.0329612Z test_interrupt_after_guarded_publish_before_opt_in_ack_is_unknown (test_same_session_review_revise_keep_170.SameSessionReviewKeep.test_interrupt_after_guarded_publish_before_opt_in_ack_is_unknown) ... ok",
+    "2026-12-21T22:20:23.9043522Z test_opt_in_reopen_bindings_group_exact_existing_values (test_same_session_review_revise_keep_170.SameSessionReviewKeep.test_opt_in_reopen_bindings_group_exact_existing_values) ... ok",
+    "2026-12-21T22:20:26.8290683Z Ran 16 tests in 4.442s",
+    "2026-12-21T22:20:26.8290924Z OK",
+    "2026-12-21T22:20:27.8441143Z Ran 4 tests in 0.752s",
+    "2026-12-21T22:20:27.8441325Z OK",
+    "2026-12-21T22:20:27.9306863Z DF180_SCOPE=PORTABLE_LOCAL_ACK_ONLY",
+    "2026-12-21T22:20:27.9309865Z DF180_NATIVE_INSTALL_HOST_MODEL_CUSTODY_NOT_RUN"
+  ],
+  "linux": [
+    "2026-12-21T22:20:09.7606600Z test_interrupt_after_guarded_publish_before_opt_in_ack_is_unknown (test_same_session_review_revise_keep_170.SameSessionReviewKeep.test_interrupt_after_guarded_publish_before_opt_in_ack_is_unknown) ... ok",
+    "2026-12-21T22:20:09.8686184Z test_opt_in_reopen_bindings_group_exact_existing_values (test_same_session_review_revise_keep_170.SameSessionReviewKeep.test_opt_in_reopen_bindings_group_exact_existing_values) ... ok",
+    "2026-12-21T22:20:10.0349955Z Ran 16 tests in 0.325s",
+    "2026-12-21T22:20:10.0350389Z OK",
+    "2026-12-21T22:20:10.4005041Z Ran 4 tests in 0.171s",
+    "2026-12-21T22:20:10.4005290Z OK",
+    "2026-12-21T22:20:11.9718998Z DF180_SCOPE=PORTABLE_LOCAL_ACK_ONLY",
+    "2026-12-21T22:20:11.9721318Z DF180_NATIVE_INSTALL_HOST_MODEL_CUSTODY_NOT_RUN"
+  ]
+}

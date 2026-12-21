@@ -1,0 +1,3 @@
+# Independent next review · round151_independent_work
+
+GO pending exact gate. Reviewed 180 original Windows and Linux logs independently. Precompute exact 180 candidate ZIP pin and verify separate immutable installer, compare Windows staged bytes rather than self-reported outputs. Fresh installed reopen must use the three values actually parsed from the grouped acknowledgement, no fallback. Reuse 171 exactly one positive, held original bytes/identity, confirmed ordinary SID, natural Job zero and typed cleanup. No model/editor/custody/PC or release. Do not substitute packaging for native occurrence.
