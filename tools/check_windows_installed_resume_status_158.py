@@ -21,8 +21,9 @@ REF164 = "refs/heads/work/w14-ordinary-windows-revision-after-retained-original-
 REF169 = "refs/heads/work/w14-ordinary-windows-same-session-review-revision-169"
 REF171 = "refs/heads/work/w14-ordinary-windows-two-decision-revision-result-171"
 REF174 = "refs/heads/work/w09-one-shot-synthetic-vscode-dual-read-174"
+REF175 = "refs/heads/work/w09-ordinary-installed-dual-intent-read-175"
 REF = os.environ.get("GITHUB_REF")
-TAG = {REF160: "DF160", REF161: "DF161", REF164: "DF164", REF169: "DF169", REF171: "DF171", REF174: "DF174"}.get(REF, "DF158")
+TAG = {REF160: "DF160", REF161: "DF161", REF164: "DF164", REF169: "DF169", REF171: "DF171", REF174: "DF174", REF175: "DF175"}.get(REF, "DF158")
 
 
 def set_phase(label):
@@ -113,14 +114,17 @@ def main():
     need(os.name == "nt" and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted" and
          os.environ.get("GITHUB_ACTIONS") == "true" and
          os.environ.get("GITHUB_REPOSITORY") == "eleancorleone-png/DistillFlow" and
-         os.environ.get("GITHUB_REF") in (REF158, REF160, REF161, REF164, REF169, REF171, REF174)
+         os.environ.get("GITHUB_REF") in (REF158, REF160, REF161, REF164, REF169, REF171, REF174, REF175)
          and re.fullmatch(r"[a-f0-9]{64}", a.pin), "HOST")
     here = Path(__file__).resolve().parent
     sys.path.insert(0, str(here))
     receipt = a.scratch / "witness-receipt.json"
     if a.worker:
         try:
-            if REF == REF174:
+            if REF == REF175:
+                from check_native_dual_intent_175 import worker as native_preview
+                row = native_preview(a, here, set_phase)
+            elif REF == REF174:
                 from check_installed_synthetic_vscode_dual_174 import worker as synthetic_host
                 row = synthetic_host(a, here, set_phase)
             elif REF == REF171:
@@ -156,9 +160,14 @@ def main():
                                    "APPROVED_SYNTHETIC_SEED","READ_ONLY_STATUS","GUIDED_KEEP_ONE_CONSENT",
                                    "OCCUPIED_REFUSAL","FRESH_ORIGINAL_READBACK","REVIEW_RETAINED_ORIGINAL",
                                    "WRONG_ORIGINAL_BINDING","ONE_EXPLICIT_REVISION_CONSENT","SECOND_RESULT_DECISION","FRESH_REVISED_METADATA",
-                                   "HOST_STAGE","HOST_RUN_AND_RECEIPT") else "WORKER_EXIT"
+                                   "HOST_STAGE","HOST_RUN_AND_RECEIPT","FRESH_NATIVE_DUAL_PREVIEW","WRONG_DUAL_PIN") else "WORKER_EXIT"
         raise RuntimeError("WORKER_HOLD")
-    if REF == REF174:
+    if REF == REF175:
+        need(active == 0 and total >= 10 and row.get("fresh_actual_cli") is True
+             and row.get("objects_unchanged") is True and row.get("wrong_empty_stdout") is True
+             and row.get("revised_confirmed_only") is True, "JOB")
+        outcome = "PASS_ORDINARY_INSTALLED_DUAL_INTENT_READ"
+    elif REF == REF174:
         need(active == 0 and total >= 15 and row.get("host_fixture_grant") is True
              and row.get("native_eof") is True and row.get("request_bound") is True
              and row.get("wrong_pin_empty") is True and row.get("body_attempts")==1
