@@ -1,34 +1,33 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142",
-  "status": "HOLD",
+  "task_id": "DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144",
+  "status": "PREPARATION_PENDING_READBACK",
   "current_w07_personal": {
-    "task_id": "DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142",
-    "status": "PASS_SYNTHETIC_LINUX_SAME_ADMIN_DOMAIN_ONLY",
-    "receipt": "checkpoints/DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142/README.md",
-    "receipt_sha256": "84961c866a82e4d733c29bfdfb22fc4aa4e7f917535203b11d81c95249c6e53f",
-    "checkpoint_sha256": "87429c4ec2e9bd1e1c55b780cdf140873596e1da9d235fabdf576d6c9bbd2490",
+    "task_id": "DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143",
+    "status": "HOLD_HOSTED_WORKER_BEFORE_POSTEXIT_VERIFICATION",
+    "receipt": "checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/README.md",
+    "receipt_sha256": "dd80c0d710f25b5daf4af5f4faa134aef17a316ac4a0b86dc7ae380ecb2bdfae",
+    "checkpoint_sha256": "58ceef6050f60e708cb001142fe998ae0fa43a457a2d36afd74107c101621602",
+    "candidate_commit": "92a64a5d97ac222bf5806e33634df019fc13080c",
+    "candidate_branch": "work/w09-editor-custody-reopen-framing-once",
     "formal_acceptance_delta": 0,
-    "run": 50618883459,
-    "job": 156191763223,
-    "source": "e8d0871f66b9df8cd7942965b0253b10679c2cee",
-    "workflow_commit": "7849ac8826cf9a35cfe93110840838b7799bc695",
-    "phase": "hosted_ubuntu_synthetic_same_admin_direct_capture"
+    "run_id": 50883063569,
+    "job_id": 157059444382
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/README.md",
     "latest_w07_personal_index_status": "dated_history_only",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
     "latest_kit_pin_regression_checkpoint": "checkpoints/DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115/README.md"
   },
-  "recommended_next": "HOLD",
+  "recommended_next": "Close the actual fixed new Windows hosted same-occurrence result; preserve old UNKNOWN",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -2673,22 +2672,30 @@
     "formal_W07_acceptance_delta": 0
   },
   "continuation_disposition": {
-    "status": "HOLD",
+    "status": "PREPARATION_PENDING_READBACK",
     "scope": "Real-model handoff and same-occurrence custody readiness only; no credentials, real data, dispatch, fees, deployment, formal acceptance or original PC operations",
-    "source": "checkpoints/DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142/integration-receipt.json",
+    "source": "checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/integration-receipt.json",
     "verified_latest_offline_receipt": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/integration-receipt.json",
-    "gate": "Reassess documented blockers and current authority",
+    "gate": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "formal_acceptance_delta": 0,
     "next_engineering": {
-      "task_id": "DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142",
-      "goal": "HOLD",
-      "owner_required": null,
-      "resume": "Reassess documented blockers and current authority",
-      "dependencies": [],
-      "status": "HOLD",
-      "missing": [
-        "platform_evidence"
+      "task_id": "DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144",
+      "goal": "Close the actual fixed new Windows hosted same-occurrence result; preserve old UNKNOWN",
+      "owner_required": false,
+      "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
+      "dependencies": [
+        "current_task"
       ],
+      "value": "Turns successful ordinary host evidence into a reviewed, traceable result",
+      "cost": "Read fixed existing run; no additional dispatch or infrastructure",
+      "validation": "Check exact job and fixed guard code; standard receipt and independent review",
+      "blockers": [],
+      "scope": "synthetic_readonly_diagnostic",
+      "prompt": ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/next-execution-prompt.md",
+      "review_admission": "ordinary_synthetic_development",
+      "platform_evidence_status": "ABSENT",
+      "status": "PREPARATION_PENDING_READBACK",
+      "missing": [],
       "launch_verified": false,
       "execution_authorized": false,
       "platform_independence": "UNVERIFIED",
@@ -2757,15 +2764,23 @@
     "checkpoint_sha256": "13634aa76143e264ccb4b150d37ba59c772bba2e821c9b5e4b3c7cfb0576e71e"
   },
   "latest_next_engineering_preparation": {
-    "task_id": "DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142",
-    "goal": "HOLD",
-    "owner_required": null,
-    "resume": "Reassess documented blockers and current authority",
-    "dependencies": [],
-    "status": "HOLD",
-    "missing": [
-      "platform_evidence"
+    "task_id": "DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144",
+    "goal": "Close the actual fixed new Windows hosted same-occurrence result; preserve old UNKNOWN",
+    "owner_required": false,
+    "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
+    "dependencies": [
+      "current_task"
     ],
+    "value": "Turns successful ordinary host evidence into a reviewed, traceable result",
+    "cost": "Read fixed existing run; no additional dispatch or infrastructure",
+    "validation": "Check exact job and fixed guard code; standard receipt and independent review",
+    "blockers": [],
+    "scope": "synthetic_readonly_diagnostic",
+    "prompt": ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/next-execution-prompt.md",
+    "review_admission": "ordinary_synthetic_development",
+    "platform_evidence_status": "ABSENT",
+    "status": "PREPARATION_PENDING_READBACK",
+    "missing": [],
     "launch_verified": false,
     "execution_authorized": false,
     "platform_independence": "UNVERIFIED",
@@ -2798,20 +2813,20 @@
     "phase": "fixture_provision"
   },
   "round_source": {
-    "ref": "c01098b54feae777a6172cb146fb624520225613",
-    "decision": ".handoff/checkpoints/DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142/decision.json",
-    "updated_at": "2026-12-20T19:34:41+08:00",
+    "ref": "7fddfe2a4ab56c461835401eb939a9fafdd2ed68",
+    "decision": ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/decision.json",
+    "updated_at": "2026-12-22T03:46:34+08:00",
     "sha256": {
-      ".handoff/checkpoints/DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142/decision.json": "e1b6a200d09ed3bfd536bbf22d691cb85b886a811511fb417e9a34a5378b0ee7",
-      ".handoff/checkpoints/DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142/actions-excerpts.json": "0cd4dfc2702f69f64963a6df6eddce2b8d85fb3f46157f3b1419ef06b8db91ab",
-      ".handoff/checkpoints/DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142/self-evaluation.md": "93997c634668c0e56e5d48f688ea78dd319580dd5e7fdfac8ad3f2d8525ab22b",
-      ".handoff/checkpoints/DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142/independent-work-evaluation.md": "64c79389353fa86a592dc381e85fc6b644c78cae7b0a3206fa192103f45ef290",
-      ".handoff/checkpoints/DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142/next-execution-draft.md": "c5d98b71f6193ba8af4511c3658355b5c9362463844a661583ddf2a2ea2857ee",
-      ".handoff/checkpoints/DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142/next-prompt-review.md": "652cafe15d2378dce5ee11ba8ec542e9d65a1551e4c8c6e605b20fca662fc8ef",
-      ".handoff/checkpoints/DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142/next-execution-prompt.md": "969f4c31cdea6900b0d0276f5fb9d7473bb8c687d4fa2cbe66f513cfbbf01d11"
+      ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/decision.json": "19a577c19b0a68da94e97bde135a94563e8fbf14fabf74f08ca5fe623f1593e9",
+      ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/actions-excerpts.json": "f408a7ed2ebfc2472e8552c208a6c3d3b64e1c96156d066f9dcee27f0231861f",
+      ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/self-evaluation.md": "9606edfae41d34a2af887ded6c29d54d7861b8dbf3149fedb7261d66430fd4f6",
+      ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/independent-work-evaluation.md": "4e4385ccaa27e930d929c081b5ea7154f5b8c8beeb1644e7938e3b94c8d11707",
+      ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/next-execution-draft.md": "aa3cb378f4dad3315341aa1b0468d668821ce95d8c3ea48d174d5aaadffa1a46",
+      ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/next-prompt-review.md": "5b2da7020f36b9f9ac938a9cb6d910c4ee7eeaed7a8c291cfe59ca3d1da9f1b4",
+      ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/next-execution-prompt.md": "c32ae575cb58a4989b64f495667ebfcb2315c994598b29f77eb62ea7de3eebaa"
     },
-    "work_branch": "work/w11-ubuntu-ordinary-occurrence-142",
-    "work_head": "7849ac8826cf9a35cfe93110840838b7799bc695",
+    "work_branch": "work/w09-editor-custody-reopen-framing-once",
+    "work_head": "92a64a5d97ac222bf5806e33634df019fc13080c",
     "follow_up": null,
     "reviews": {
       "executor": "dot",
@@ -2820,35 +2835,43 @@
         "file": "self-evaluation.md"
       },
       "cold": {
-        "seat": "closure-live-142-evaluator",
+        "seat": "round143_work_evaluation",
         "file": "independent-work-evaluation.md"
       },
       "draft": {
-        "seat": "closure-live-142-evaluator",
+        "seat": "round143_work_evaluation",
         "file": "next-execution-draft.md"
       },
       "review": {
-        "seat": "df139-142-host-cold",
+        "seat": "standard_round_recovery",
         "file": "next-prompt-review.md"
       },
       "final": {
-        "seat": "df139-142-host-cold",
+        "seat": "standard_round_recovery",
         "file": "next-execution-prompt.md"
       },
       "platform_evidence": null,
-      "disagreement": "Both agree the actual fixture passes within one admin domain. No independent custody, actual host or promotion. Independent reviews of fixture and future limitations are distinct from platform attestation."
+      "disagreement": "No disagreement on UNKNOWN or scope. Reviewer revised execution to verify the already-run successor only, not repeat dispatch or claim repaired automatic start."
     }
   },
   "next_engineering": {
-    "task_id": "DF6-W11-UBUNTU-ORDINARY-OCCURRENCE-142",
-    "goal": "HOLD",
-    "owner_required": null,
-    "resume": "Reassess documented blockers and current authority",
-    "dependencies": [],
-    "status": "HOLD",
-    "missing": [
-      "platform_evidence"
+    "task_id": "DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144",
+    "goal": "Close the actual fixed new Windows hosted same-occurrence result; preserve old UNKNOWN",
+    "owner_required": false,
+    "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
+    "dependencies": [
+      "current_task"
     ],
+    "value": "Turns successful ordinary host evidence into a reviewed, traceable result",
+    "cost": "Read fixed existing run; no additional dispatch or infrastructure",
+    "validation": "Check exact job and fixed guard code; standard receipt and independent review",
+    "blockers": [],
+    "scope": "synthetic_readonly_diagnostic",
+    "prompt": ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-ADMISSION-143/next-execution-prompt.md",
+    "review_admission": "ordinary_synthetic_development",
+    "platform_evidence_status": "ABSENT",
+    "status": "PREPARATION_PENDING_READBACK",
+    "missing": [],
     "launch_verified": false,
     "execution_authorized": false,
     "platform_independence": "UNVERIFIED",
