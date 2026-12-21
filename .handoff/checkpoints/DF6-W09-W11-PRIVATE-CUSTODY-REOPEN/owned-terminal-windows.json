@@ -1,0 +1,19 @@
+{
+  "source": "3c74240343a2b88102a2ef8265f76bfa0c7f76a4",
+  "run": 50708049558,
+  "job": 156471996456,
+  "status": "PASS_WINDOWS_OWNED_SYNTHETIC_CHILD_WAIT_ONLY",
+  "linux_focused_tests": 14,
+  "windows_focused_tests": 14,
+  "actual_responder_exit_codes": [
+    0,
+    23
+  ],
+  "reply_bytes_identical": true,
+  "nonzero_and_forced_cleanup": "UNKNOWN",
+  "job_count_source": "SYNTHETIC_CALLBACK",
+  "actual_installed_editor_capture": false,
+  "live_s3": false,
+  "formal_acceptance_delta": 0,
+  "next": "Connect an admitted real editor subprocess through a fixed witness-owned launcher or process handle. Preserve the exact inherited stdio and prior no-argument/approval rules. If Stop terminates the observer before wait, record UNKNOWN; don't infer a clean exit from Job zero. Reuse run 50706462174 reopen controls, no live AWS."
+}
