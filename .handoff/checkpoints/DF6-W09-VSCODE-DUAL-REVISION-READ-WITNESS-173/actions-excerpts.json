@@ -1,0 +1,22 @@
+{
+  "kind": "source_admission_evidence",
+  "status": "HOLD_NO_ADMITTED_DUAL_HOST_ROUTE",
+  "witness_previous_commit": "d593e218ec8836d32682c7004eefa92789f760b3",
+  "witness_previous_run": 50887735895,
+  "exact_local_source": "1fad667d04c37c18898d849a3f14e9a310440db6",
+  "selected_local_package_series": "0.91.0",
+  "legacy_registered_package_series": "0.92.0",
+  "legacy_admits_dual_layout": false,
+  "dedicated_dual_read_is_cli_local": true,
+  "synthetic_test_only_authority_approved": false,
+  "host_run": "NOT_DISPATCHED",
+  "grant_issued": false,
+  "production_authority_changed": false,
+  "replay": false,
+  "checks": [
+    "ordinary_installed_editor_harness.py exact host/package and old selection",
+    "installed_read_launcher.py exact selected-folder and native register-v2",
+    "production_read_session.py bind_confirmed requires held registration descriptor",
+    "distillflow/local_verify_result.py legacy _open and _register only accept old entry layouts; explicit guarded three-pin continuation is local only"
+  ]
+}

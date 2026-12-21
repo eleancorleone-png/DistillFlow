@@ -1,0 +1,15 @@
+{
+  "task_id": "DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173",
+  "status": "HOLD_NO_ELIGIBLE_DUAL_VSCODE_ADMISSION",
+  "candidate": "227250856733191fc8810f556b65942475e262bc",
+  "work_branch": "work/w09-vscode-dual-revision-read-witness-173",
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "candidate": "227250856733191fc8810f556b65942475e262bc",
+    "scope": "fixed_source_admission_only",
+    "prior_host_witness": "d593e218ec8836d32682c7004eefa92789f760b3",
+    "validated_local_source": "1fad667d04c37c18898d849a3f14e9a310440db6",
+    "host_runtime": "NOT_DISPATCHED",
+    "no_grant": true
+  }
+}

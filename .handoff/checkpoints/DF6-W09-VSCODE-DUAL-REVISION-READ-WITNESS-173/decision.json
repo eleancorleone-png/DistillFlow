@@ -1,0 +1,61 @@
+{
+  "archive_base": "c8e1d7eb94120c560b8ee22b70fd2cec68caabeb",
+  "task_id": "DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173",
+  "receipt": ".handoff/checkpoints/DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173/integration-receipt.json",
+  "work_branch": "work/w09-vscode-dual-revision-read-witness-173",
+  "work_head": "227250856733191fc8810f556b65942475e262bc",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "architecture",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "architecture",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "appcontainer_revision",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "appcontainer_revision",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "173 conditional existing production reuse stops before grant. Owner subsequently approved a separately scoped one-time synthetic trial, reviewed here and opened as 174, not a reopened attempt or durable authority."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Test the exact newly revised synthetic workspace through a real VS Code local tool under distinct one-time test authority.",
+      "value": "Verify real editor compatibility without reusing legacy product access or making a provider request.",
+      "cost": "Exactly one hosted Windows first-attempt synthetic pilot, no fees, no original machine.",
+      "validation": "Actual installed 172 wrong-pin refusal first; one real official host invoke and exact sole issuer native output; cleanup and no production integration claim.",
+      "resume": "Exact immutable artifacts, ordinary synthetic, distinct test-only authority recently approved; no real model, credentials or protected sources.",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W09-ONE-SHOT-SYNTHETIC-VSCODE-DUAL-READ-174",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "appcontainer_revision",
+        "prompt_sha256": "98cdf8fb9fce4559617c91f28e998d320419704b8ec24eb17a8041418149644c",
+        "review_sha256": "f8c293b7e91cdc6f0335f154cef12b83f61d807825389582493b98cb42da5a12"
+      }
+    }
+  ]
+}
