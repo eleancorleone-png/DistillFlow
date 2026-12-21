@@ -1,0 +1,14 @@
+{
+  "windows": {
+    "job": 157135825373,
+    "new": 4,
+    "legacy": 8
+  },
+  "linux": {
+    "job": 157135826053,
+    "new": 4,
+    "legacy": 8
+  },
+  "scope": "portable exact guarded dual local read, native boundaries substituted",
+  "release": false
+}

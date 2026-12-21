@@ -1,0 +1,22 @@
+{
+  "task_id": "DF6-W09-DUAL-PINNED-CONTINUATION-PREVIEW-172",
+  "status": "PASS_PORTABLE_DUAL_PINNED_LOCAL_CONTINUATION",
+  "candidate": "1fad667d04c37c18898d849a3f14e9a310440db6",
+  "work_branch": "work/w09-dual-pinned-continuation-preview-172",
+  "run_id": 50905294561,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "candidate": "1fad667d04c37c18898d849a3f14e9a310440db6",
+    "run_id": 50905294561,
+    "run_attempt": 1,
+    "windows_job": 157135825373,
+    "linux_job": 157135826053,
+    "cases_each": [
+      4,
+      8
+    ],
+    "native_host": "NOT_RUN",
+    "real_model": "NOT_RUN",
+    "independent_custody": "NOT_RUN"
+  }
+}

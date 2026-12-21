@@ -1,0 +1,61 @@
+{
+  "archive_base": "a5c455fbe05cf859f7374bba940e523c12143596",
+  "task_id": "DF6-W09-DUAL-PINNED-CONTINUATION-PREVIEW-172",
+  "receipt": ".handoff/checkpoints/DF6-W09-DUAL-PINNED-CONTINUATION-PREVIEW-172/integration-receipt.json",
+  "work_branch": "work/w09-dual-pinned-continuation-preview-172",
+  "work_head": "1fad667d04c37c18898d849a3f14e9a310440db6",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "acceptance_design",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "acceptance_design",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "round150_independent_work",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "round150_independent_work",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Both recommend one distinct real hosted editor boundary, final conditional on exact existing official host/transport reuse without widened authority."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Prove a verified current dual draft from actual installed product can reach a real existing local editor transport without an older result or a model.",
+      "value": "One full new host-facing local link after 172, not an installation/packaging repetition; useful for later separately authorized model handoff.",
+      "cost": "A bounded Windows hosted synthetic validation, existing tool stack, no fee.",
+      "validation": "Pin product and host controls; one real host accepted exact current projection, one wrong pin safe refusal, sole counted writer, natural zero and typed cleanup.",
+      "resume": "Reuse request/ticket and exact pinned projected state without exposing approvals; if condition demonstrably unreplaceable HOLD before grant.",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W09-VSCODE-DUAL-REVISION-READ-WITNESS-173",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "round150_independent_work",
+        "prompt_sha256": "225f171ee9ef44b43a123a8fcaf41753cd0fb1880e67a4d3ff4142883de70ee6",
+        "review_sha256": "4e9b96624c75c3bb23df3fbc8705368cbac55eeb26bd811c80a9946240243474"
+      }
+    }
+  ]
+}
