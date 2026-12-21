@@ -1,33 +1,32 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145",
+  "task_id": "DF6-W09-W11-PACKAGED-EXACT-VERSION-READER-146",
   "status": "PREPARATION_PENDING_READBACK",
   "current_w07_personal": {
-    "task_id": "DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144",
-    "status": "PASS_HOSTED_WINDOWS_SYNTHETIC_LOCAL_EXACT_REOPEN",
-    "receipt": "checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/README.md",
-    "receipt_sha256": "81b58c1ce10e062e2d5bc5773dca952fa81ea7eefab90d311b6bacc95f5d3738",
-    "checkpoint_sha256": "ec6796ee73f6cd60b61af89cd091d16534243f6f9299e98fae3b73f3932c2130",
-    "candidate_commit": "404a90de795aceb62b3d7623eb631578863ad598",
-    "candidate_branch": "work/w09-editor-custody-full-ref-once",
+    "task_id": "DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145",
+    "status": "PASS_FRESH_SYNTHETIC_RETAINED_VERSION_VALIDATION_DUAL_PLATFORM",
+    "receipt": "checkpoints/DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145/README.md",
+    "receipt_sha256": "73a6d4a7ca4791f768348ca857f1e20f9c3b99126e100639570f79b303b950f6",
+    "checkpoint_sha256": "847b0cf07e356a71b927bba6d64c7ffaa9fecd0c70d3bff52a9fe4f4157a101b",
+    "candidate_commit": "8af1e61184c192417a3771361bca59c8855c52f0",
+    "candidate_branch": "work/w09-w11-observed-terminal-seal",
     "formal_acceptance_delta": 0,
-    "run_id": 50883569068,
-    "job_id": 157061205621
+    "run_id": 50884956081
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145/README.md",
     "latest_w07_personal_index_status": "dated_history_only",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
     "latest_kit_pin_regression_checkpoint": "checkpoints/DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115/README.md"
   },
-  "recommended_next": "Isolate reusable no-I/O exact-version verification from live reopen and exercise it in a fresh reader process",
+  "recommended_next": "Verify the exact reader loads from a fixed sealed product candidate without source fallback",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -2674,24 +2673,24 @@
   "continuation_disposition": {
     "status": "PREPARATION_PENDING_READBACK",
     "scope": "Real-model handoff and same-occurrence custody readiness only; no credentials, real data, dispatch, fees, deployment, formal acceptance or original PC operations",
-    "source": "checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/integration-receipt.json",
+    "source": "checkpoints/DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145/integration-receipt.json",
     "verified_latest_offline_receipt": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/integration-receipt.json",
     "gate": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "formal_acceptance_delta": 0,
     "next_engineering": {
-      "task_id": "DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145",
-      "goal": "Isolate reusable no-I/O exact-version verification from live reopen and exercise it in a fresh reader process",
+      "task_id": "DF6-W09-W11-PACKAGED-EXACT-VERSION-READER-146",
+      "goal": "Verify the exact reader loads from a fixed sealed product candidate without source fallback",
       "owner_required": false,
       "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
       "dependencies": [
         "current_task"
       ],
-      "value": "Reusable after producer exit without widening authority or repeating editor",
-      "cost": "Small source change and existing dual-platform synthetic CI",
-      "validation": "Independent fixed pin; positive fresh read and wrong/missing/changed negative controls",
+      "value": "Moves 145 beyond checkout to the real personal distribution packaging boundary",
+      "cost": "Existing hosted Windows/Linux CI, fixed synthetic package; no release",
+      "validation": "Verified ZIP reader on Windows, non-root installed-tree load on Linux, exact and refusal behavior",
       "blockers": [],
       "scope": "synthetic_offline_product_development",
-      "prompt": ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/next-execution-prompt.md",
+      "prompt": ".handoff/checkpoints/DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145/next-execution-prompt.md",
       "review_admission": "ordinary_synthetic_development",
       "platform_evidence_status": "ABSENT",
       "status": "PREPARATION_PENDING_READBACK",
@@ -2764,19 +2763,19 @@
     "checkpoint_sha256": "13634aa76143e264ccb4b150d37ba59c772bba2e821c9b5e4b3c7cfb0576e71e"
   },
   "latest_next_engineering_preparation": {
-    "task_id": "DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145",
-    "goal": "Isolate reusable no-I/O exact-version verification from live reopen and exercise it in a fresh reader process",
+    "task_id": "DF6-W09-W11-PACKAGED-EXACT-VERSION-READER-146",
+    "goal": "Verify the exact reader loads from a fixed sealed product candidate without source fallback",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Reusable after producer exit without widening authority or repeating editor",
-    "cost": "Small source change and existing dual-platform synthetic CI",
-    "validation": "Independent fixed pin; positive fresh read and wrong/missing/changed negative controls",
+    "value": "Moves 145 beyond checkout to the real personal distribution packaging boundary",
+    "cost": "Existing hosted Windows/Linux CI, fixed synthetic package; no release",
+    "validation": "Verified ZIP reader on Windows, non-root installed-tree load on Linux, exact and refusal behavior",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
@@ -2813,20 +2812,20 @@
     "phase": "fixture_provision"
   },
   "round_source": {
-    "ref": "26288a724cc28b9ad5f6fdd3184f9a66abf68cd3",
-    "decision": ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/decision.json",
-    "updated_at": "2026-12-22T03:48:56+08:00",
+    "ref": "506c8083be20aa1966a1725af9f6cac07dc68a76",
+    "decision": ".handoff/checkpoints/DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145/decision.json",
+    "updated_at": "2026-12-22T03:53:03+08:00",
     "sha256": {
-      ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/decision.json": "263b549999e083fef2c3657f426f2600ef42577e685b5d1baf6d95085ccf20a8",
-      ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/actions-excerpts.json": "0f55eaf08168a5a9b97f5aea838fa50727a5145e5011d9e85239de4b93529644",
-      ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/self-evaluation.md": "31a65015db01e1049212464ed6a820b65abed202e89224384a8f69bf837227c9",
-      ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/independent-work-evaluation.md": "0d1f04451d624f397f3b4573355e628705c71ca03fd406739869beb77d82a73a",
-      ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/next-execution-draft.md": "2dd1fab15f69195f892b5e9ded8a2bbd24f6aa18fc48916571eb3e8a3a0b0c33",
-      ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/next-prompt-review.md": "ea3507de87500538550c692946c6b57083a56f9e84bbee419fe17847865c2586",
-      ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/next-execution-prompt.md": "b1a3c7b3563008ab56197e7a7ce7e15f903172b7bbb44b3a157ae9c1cb220a63"
+      ".handoff/checkpoints/DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145/decision.json": "714dca9a7cd2e57151ec7976f6113a4a33bbeac4217eb019fc96774348482404",
+      ".handoff/checkpoints/DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145/actions-excerpts.json": "5cdde7bb834e35220160db7e524a04d0e0965be02f3e66f5a8d90be9421f00cd",
+      ".handoff/checkpoints/DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145/self-evaluation.md": "39561dab2db2f856f30ebf745d4e6d280fbd90ac517f8483bb47e6f5272e9ab9",
+      ".handoff/checkpoints/DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145/independent-work-evaluation.md": "ed15ce39f158da4df2c180c2c798b4da890b015b142be706675172b3d8bfa869",
+      ".handoff/checkpoints/DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145/next-execution-draft.md": "b95a983338cb663a5410d22f597f40a33d379578c908e0725b8912f036110833",
+      ".handoff/checkpoints/DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145/next-prompt-review.md": "7e67f6866159c794b4d035acd5366005645d26cac7f7158e97102ecf54bd062d",
+      ".handoff/checkpoints/DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145/next-execution-prompt.md": "b135d9819f1e3c5297468db1a8e5849b75a355a5193df45ca8640cae28f3e9b6"
     },
-    "work_branch": "work/w09-editor-custody-full-ref-once",
-    "work_head": "404a90de795aceb62b3d7623eb631578863ad598",
+    "work_branch": "work/w09-w11-observed-terminal-seal",
+    "work_head": "8af1e61184c192417a3771361bca59c8855c52f0",
     "follow_up": null,
     "reviews": {
       "executor": "dot",
@@ -2835,39 +2834,39 @@
         "file": "self-evaluation.md"
       },
       "cold": {
-        "seat": "round144_work_evaluation",
+        "seat": "round145_independent_work",
         "file": "independent-work-evaluation.md"
       },
       "draft": {
-        "seat": "round144_work_evaluation",
+        "seat": "round145_independent_work",
         "file": "next-execution-draft.md"
       },
       "review": {
-        "seat": "custody_resume_review",
+        "seat": "standard_round_recovery",
         "file": "next-prompt-review.md"
       },
       "final": {
-        "seat": "custody_resume_review",
+        "seat": "standard_round_recovery",
         "file": "next-execution-prompt.md"
       },
       "platform_evidence": null,
-      "disagreement": "Both accept bounded hosted local success. Prompt is narrowed to a pure verifier and actual fresh-process consumer, no new file path/CLI or custodial claim."
+      "disagreement": "Cold evaluator and reviewer agree on package gap; reviewer limits Windows to verified ZIP loading rather than claiming an ordinary install."
     }
   },
   "next_engineering": {
-    "task_id": "DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145",
-    "goal": "Isolate reusable no-I/O exact-version verification from live reopen and exercise it in a fresh reader process",
+    "task_id": "DF6-W09-W11-PACKAGED-EXACT-VERSION-READER-146",
+    "goal": "Verify the exact reader loads from a fixed sealed product candidate without source fallback",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Reusable after producer exit without widening authority or repeating editor",
-    "cost": "Small source change and existing dual-platform synthetic CI",
-    "validation": "Independent fixed pin; positive fresh read and wrong/missing/changed negative controls",
+    "value": "Moves 145 beyond checkout to the real personal distribution packaging boundary",
+    "cost": "Existing hosted Windows/Linux CI, fixed synthetic package; no release",
+    "validation": "Verified ZIP reader on Windows, non-root installed-tree load on Linux, exact and refusal behavior",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W09-W11-HOSTED-CUSTODY-FULL-REF-144/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W09-W11-ISOLATED-EXACT-VERSION-READER-145/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
