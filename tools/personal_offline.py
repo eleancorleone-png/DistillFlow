@@ -26,6 +26,17 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
+def system_root():
+    from ctypes import wintypes
+    system = ctypes.WinDLL("kernel32", winmode=0x800).GetSystemWindowsDirectoryW
+    system.argtypes = (wintypes.LPWSTR, wintypes.UINT)
+    system.restype = wintypes.UINT
+    buf = ctypes.create_unicode_buffer(260)
+    size = system(buf, len(buf))
+    need(0 < size < len(buf) and Path(buf.value).is_absolute())
+    return buf.value
+
+
 def first_review(launcher, workspace):
     # No caller-selected code, arguments, model, VS Code or project.
     base = b'raise RuntimeError("DO_NOT_EXECUTE")\ndef value(): return 17'
@@ -42,7 +53,7 @@ def first_review(launcher, workspace):
              "--proposal", str(change), "--proposal-sha256", digest(patch),
              "--target", "example.py", "--symbol", "value"],
             cwd=folder, stdin=subprocess.DEVNULL, capture_output=True, timeout=30,
-            env={"SYSTEMROOT": os.environ["SYSTEMROOT"]})
+            env={"SYSTEMROOT": system_root()})
         need(result.returncode == 0 and not result.stderr and len(result.stdout) <= 8192)
         row = json.loads(result.stdout)
         need(row["status"] == "STATIC_SCOPE_MATCH" and row["execution"] == "NOT_RUN"

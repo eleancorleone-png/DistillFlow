@@ -1,7 +1,7 @@
 # Derived from the pinned ordinary-account witness 120, only the v3 path remains.
 param([Parameter(Mandatory)][string]$PythonExe,[Parameter(Mandatory)][string]$Stage)
 $ErrorActionPreference='Stop'
-$targetRef='refs/heads/work/w09-personal-first-offline-once'
+$targetRef='refs/heads/work/w09-personal-outer-kit-once'
 if (!$IsWindows -or $env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or
     $env:GITHUB_EVENT_NAME -cne 'push' -or $env:GITHUB_REPOSITORY -cne 'eleancorleone-png/DistillFlow' -or
     $env:GITHUB_REF -cne $targetRef -or $env:GITHUB_RUN_ATTEMPT -cne '1' -or
@@ -9,7 +9,7 @@ if (!$IsWindows -or $env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT 
 $repository = (Get-Item -LiteralPath (Join-Path $PSScriptRoot '..')).FullName
 if ((& git -C $repository rev-parse HEAD) -cne $env:GITHUB_SHA -or $LASTEXITCODE -ne 0) { throw 'DF120_SOURCE' }
 $pinPath=Join-Path $PSScriptRoot 'native-hold-pins.json'
-if ((Get-FileHash -LiteralPath $pinPath).Hash -ne '73f5c45173364f0353ce1a8b7e41bca1893669be7af233b9b0fcd690aed879af') { throw 'DF3_PINS' }
+if ((Get-FileHash -LiteralPath $pinPath).Hash -ne 'a204d6ca041eaa28f9de291d31a1b9b4e2455835c04dc1751f02289de88762dd') { throw 'DF3_PINS' }
 $cfg=Get-Content -LiteralPath $pinPath -Raw | ConvertFrom-Json -AsHashtable
 function Assert-ExactFile([string]$Path,[hashtable]$Expected) {
     $item=Get-Item -LiteralPath $Path -Force
@@ -227,7 +227,7 @@ try {
     $phase='RECEIPT'
     $out=$pendingOut.GetAwaiter().GetResult()
     $err=$pendingErr.GetAwaiter().GetResult()
-    if ($proc.ExitCode -ne 0 -or $err.Length -ne 0 -or $out -cnotmatch '\ADF_PERSONAL_ORDINARY_JOB\r?\nDF_PERSONAL_WRONG_PIN_AND_MISSING_INSTALL_DENIED\r?\nDF_PERSONAL_INSTALL_AND_NO_OVERWRITE\r?\nDF_PERSONAL_INSTALLED_STATIC_REVIEW\r?\nDF_PERSONAL_VERIFY_START_HOLD_73\r?\nDF_PERSONAL_ALTERED_INSTALL_DENIED\r?\nDF_PERSONAL_NATURAL_JOB_ZERO\r?\n\z') {
+    if ($proc.ExitCode -ne 0 -or $err.Length -ne 0 -or $out -cnotmatch '\ADF_PERSONAL_ORDINARY_JOB\r?\nDF_PERSONAL_OUTER_AND_INNER_PINS_SYSTEM_API_OK\r?\nDF_PERSONAL_INSTALL_AND_NO_OVERWRITE\r?\nDF_PERSONAL_INSTALLED_STATIC_REVIEW\r?\nDF_PERSONAL_VERIFY_START_HOLD_73\r?\nDF_PERSONAL_ALTERED_INSTALL_DENIED\r?\nDF_PERSONAL_NATURAL_JOB_ZERO\r?\n\z') {
         if ($out -cmatch '\ADF_HOLD_CHECKPOINTS=([0-7])\r?\n\z') {
             [Console]::Out.WriteLine('DF_HOLD_CHECKPOINTS='+$Matches[1])
         }

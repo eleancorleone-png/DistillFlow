@@ -12,14 +12,14 @@ import time
 from types import ModuleType
 
 
-BRANCH = "refs/heads/work/w09-personal-first-offline-once"
+BRANCH = "refs/heads/work/w09-personal-outer-kit-once"
 PINS = {'bundle_installer.py': (24820, '6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba'), 'release_integrity.py': (7733, 'b5dc02ce6d1df77b672dd47f6aa523929f61693ed36a04334f8f5eb800a9472f')}
 WITNESS_PINS = {'check_installed_local_confirmed_intent_preview_120.py': '85b216e69273122aed302594a1ca2cec3e99771d1bcfffd19a171b269b231b9c', 'private_job.py': 'e168f82fe6f93de738caa81a8ab3afbb94158faad185adcbf7c90474f145235d'}
 ENV_KEYS = frozenset("SYSTEMROOT WINDIR SYSTEMDRIVE PATH TEMP TMP USERPROFILE LOCALAPPDATA APPDATA "
                      "RUNNER_ENVIRONMENT GITHUB_ACTIONS GITHUB_REPOSITORY GITHUB_EVENT_NAME GITHUB_REF "
                      "GITHUB_SHA GITHUB_RUN_ATTEMPT".split())
 CHILD = "_DF_W09_INSTALL_EDITOR_CHILD"
-WORKER_STAGES = ("DF_PERSONAL_ORDINARY_JOB", "DF_PERSONAL_WRONG_PIN_AND_MISSING_INSTALL_DENIED", "DF_PERSONAL_INSTALL_AND_NO_OVERWRITE", "DF_PERSONAL_INSTALLED_STATIC_REVIEW", "DF_PERSONAL_VERIFY_START_HOLD_73", "DF_PERSONAL_ALTERED_INSTALL_DENIED")
+WORKER_STAGES = ("DF_PERSONAL_ORDINARY_JOB", "DF_PERSONAL_OUTER_AND_INNER_PINS_SYSTEM_API_OK", "DF_PERSONAL_INSTALL_AND_NO_OVERWRITE", "DF_PERSONAL_INSTALLED_STATIC_REVIEW", "DF_PERSONAL_VERIFY_START_HOLD_73", "DF_PERSONAL_ALTERED_INSTALL_DENIED")
 def mark(stage, index):
     data = (WORKER_STAGES[index] + "\n").encode("ascii")
     with (stage/f"worker-stage-{index}").open("xb") as stream:
@@ -126,7 +126,32 @@ def worker(a):
     inputs = Path(__file__).resolve(strict=True).parents[1]
     check_package(inputs)
     mark(stage,0)
-    script = inputs/"personal_offline.py"
+    from zipfile import ZipFile, ZipInfo
+    kit = stage/"candidate.zip"
+    expected = "260b68da20f3da85c48591f35f8b3e11d89c09ac26f6ce484c9f95fa11a38336"
+    with ZipFile(kit,"x") as z:
+        for leaf in sorted([*PINS,"personal_offline.py","distillflow-personal-cloud-0.92.0.zip"]):
+            info = ZipInfo(leaf)
+            info.create_system = 0
+            z.writestr(info,(inputs/leaf).read_bytes())
+    folder = stage/"Verified Kit"
+    extract = "import hashlib, io, pathlib, sys, zipfile\nsource, target, expected = sys.argv[1:]\nwith open(source, \"rb\") as f:\n    raw = f.read(1298047)\nif len(raw) != 1298046 or hashlib.sha256(raw).hexdigest() != expected:\n    sys.exit(73)\ndest = pathlib.Path(target)\nif not dest.is_absolute() or dest.parent.resolve(strict=True) != dest.parent:\n    sys.exit(73)\nwith zipfile.ZipFile(io.BytesIO(raw)) as z:\n    if z.namelist() != [\"bundle_installer.py\", \"distillflow-personal-cloud-0.92.0.zip\", \"personal_offline.py\", \"release_integrity.py\"]:\n        sys.exit(73)\n    dest.mkdir()\n    for name in z.namelist():\n        with (dest/name).open(\"xb\") as out:\n            out.write(z.read(name))"
+    for pin, status in (("0"*64,73),(expected,0)):
+        unpack = subprocess.run([sys.executable,"-I","-B","-S","-c",extract,str(kit),str(folder),pin],
+                                cwd=stage,stdin=subprocess.DEVNULL,capture_output=True,timeout=20)
+        need(unpack.returncode==status and not unpack.stdout and not unpack.stderr)
+        need(folder.exists()==(status==0))
+    script = folder/"personal_offline.py"
+    for leaf in folder.iterdir():
+        need(leaf.read_bytes()==(inputs/leaf.name).read_bytes())
+    # Exercise system directory resolution with no environment override available.
+    probe=ModuleType("_verified_personal")
+    exec(compile(script.read_bytes(),str(script),"exec"),probe.__dict__)
+    saved=os.environ.pop("SYSTEMROOT")
+    try:
+        need(Path(probe.system_root())==Path(saved))
+    finally:
+        os.environ["SYSTEMROOT"]=saved
     product = "ecb7bd9898ba27b9a2ee5d3b5e83a5caf9f201266d59e4a2f1341ffea144ae11"
     dest = stage/"Personal Install"
     dest.mkdir()
@@ -149,7 +174,7 @@ def worker(a):
     invoke("first-review",b"PERSONAL_STATIC_REVIEW_OK_NO_DISPATCH")
     need(not list(dest.glob(".df-example-*")))
     mark(stage,3)
-    proc = subprocess.run([sys.executable,"-I","-B","-S",str(inputs/"release_integrity.py"),
+    proc = subprocess.run([sys.executable,"-I","-B","-S",str(folder/"release_integrity.py"),
                            "verify-start","--workspace",str(dest),"--expected-product-sha256",product],
                           cwd=stage,stdin=subprocess.DEVNULL,capture_output=True,timeout=45)
     need(proc.returncode==73 and not proc.stdout and
