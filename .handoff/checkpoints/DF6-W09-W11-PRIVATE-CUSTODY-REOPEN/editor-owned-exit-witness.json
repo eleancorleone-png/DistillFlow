@@ -1,0 +1,22 @@
+{
+  "scope": "HOSTED_WINDOWS_INSTALLED_REAL_VSCODE_SYNTHETIC_ONLY",
+  "source": "3bd73effb56ad94e708b5f2b6a7e407c0aaab5e2",
+  "product": "b20cee936a83f0686f36b775f03f07a7654ec72e",
+  "run": 50709363841,
+  "job": 156476103925,
+  "prior_preexecution_failure": 50709257352,
+  "prior_cause": "Entrypoint pin in the final PowerShell step was stale; no product or editor execution",
+  "result": "PASS",
+  "confirmed_editor_content": true,
+  "normal_owned_mcp_child_exit": 0,
+  "forced_observer_cleanup": false,
+  "terminal_native_eof": true,
+  "natural_job_zero": true,
+  "private_fixture_cleanup": true,
+  "approval": "SCRIPTED_SYNTHETIC_NOT_USER_CONSENT",
+  "actual_model_call": false,
+  "live_s3": false,
+  "independent_admin": false,
+  "formal_acceptance_delta": 0,
+  "next": "Bind exact native request/count-accepted response and waited terminal to the private W11 envelope, then use the existing exact-version reopen verifier in one synthetic occurrence. Do not rerun existing S3 probe."
+}
