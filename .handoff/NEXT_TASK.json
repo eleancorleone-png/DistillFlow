@@ -2862,11 +2862,11 @@
     "run": 50699066133,
     "next": {
       "status": "HOLD_NO_ELIGIBLE_STANDARD_USER_MANAGED_SLOT",
-      "resume": "Resume the single unconsumed trial only when an already authorized isolated standard-user session has writable disposable scratch and an independently provisioned protected control root, verifier, PowerShell 7, proof and slot matching the private tool contract. Preserve private custody and disposable-lab requirements. Verify independent hashes before any execution. No administrator substitution, relocation or repeated public checks.",
+      "resume": "Use the existing private transport and unchanged control kit only in an authorized disposable offline Windows lab. Manager verifies independent hashes before extraction, prepares fixed protected layout, trusted verifier and PowerShell 7, and controls the one-use deadline and cleanup. Ordinary execution needs read-execute on that layout and separate disposable profile/temp capacity pending measured runtime evidence. Preserve the exact guarded entry, both snapshots, refusal 73 and natural Job zero. No local or public substitute.",
       "missing": [
-        "writable disposable workspace under ordinary token",
-        "approved protected control layout and private input custody",
-        "same-package held direct refusal and natural Job zero"
+        "authorized private Windows manager and protected fixed layout verified on target",
+        "eligible ordinary runtime with separate disposable scratch",
+        "same-package direct refusal under continuous protection, natural Job zero and cleanup"
       ],
       "successor_checkpoint": ".handoff/checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/v1-cp314-private-companion-held-copy-20261221.json",
       "successor_sha256": "5649732c7673c2fdfe7089931bb5a4bd59314ca16241740e2c04f950e4a92528",
@@ -2884,6 +2884,12 @@
         "sha256": "e59a9319b7cc6e5437f9292539a0fc9bf3c30e88cdb238e2a1e87f6fe4562926",
         "status": "NOT_STARTED_HOLD",
         "attempts_consumed": 0
+      },
+      "private_transport": {
+        "checkpoint": ".handoff/checkpoints/DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141/v1-private-input-handoff-runtime-boundary.json",
+        "sha256": "0f84824857850f85e248d7203f1dd03e478c750d402a59c0d7c378c303d7932b",
+        "status": "PRIVATE_INPUT_TRANSPORT_VERIFIED_ONLY",
+        "source": "86225e43b7514f3653e295af0bf09286da18bc4a"
       }
     },
     "formal_acceptance_delta": 0

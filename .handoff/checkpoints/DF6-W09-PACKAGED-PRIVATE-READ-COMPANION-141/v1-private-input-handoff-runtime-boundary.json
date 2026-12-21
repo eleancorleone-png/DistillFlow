@@ -1,0 +1,20 @@
+{
+  "task_id": "DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141",
+  "basis": "3e1e62738a097e8210a6cc1ddca1a2e219960107",
+  "source": "86225e43b7514f3653e295af0bf09286da18bc4a",
+  "execution_status": "PRIVATE_INPUT_TRANSPORT_VERIFIED_ONLY",
+  "attempts_consumed": 0,
+  "manager": "Five fixed slot objects and three independent proof inputs were collected privately. All eight matched the existing pins before packaging and after byte-for-byte transport readback. Separate control kit unchanged. Extraction, Windows provisioning, independent target verification and cleanup remain with the authorized manager. No transfer to a Windows target.",
+  "runtime": "The original Python supervisor, Job worker and direct refusal use -I -B -S. No explicit workspace file write was identified on this path. Pipe output and an external receipt do not require writing the protected slot. The worker does not inherit general TEMP/profile settings. PowerShell 7 -NoProfile -NonInteractive does not guarantee zero runtime writes. A cache directory creation attempt can be optional and denied. Actual host version, profile resolution, OS logging and temporary writes were not observed. Keep disposable writable runtime space separate from all managed inputs. No evidence that the operator must install software or write the managed tree.",
+  "reference": "https://github.com/PowerShell/PowerShell/blob/v7.4.6/src/System.Management.Automation/engine/Modules/AnalysisCache.cs#L757-L769",
+  "scope": "Transport only. No host provisioning, Windows execution, refusal observation, personal consent, activation, release or acceptance. No change to launch gates.",
+  "next": {
+    "status": "HOLD_NO_ELIGIBLE_STANDARD_USER_MANAGED_SLOT",
+    "resume": "Use the existing private transport and unchanged control kit only in an authorized disposable offline Windows lab. Manager verifies independent hashes before extraction, prepares fixed protected layout, trusted verifier and PowerShell 7, and controls the one-use deadline and cleanup. Ordinary execution needs read-execute on that layout and separate disposable profile/temp capacity pending measured runtime evidence. Preserve the exact guarded entry, both snapshots, refusal 73 and natural Job zero. No local or public substitute.",
+    "missing": [
+      "authorized private Windows manager and protected fixed layout verified on target",
+      "eligible ordinary runtime with separate disposable scratch",
+      "same-package direct refusal under continuous protection, natural Job zero and cleanup"
+    ]
+  }
+}
