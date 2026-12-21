@@ -1,0 +1,7 @@
+# DF6-W09-LOCAL-RESULT-RESUME-STATUS-157
+
+Start at b87727d9a832859e130a7c1701dcc7ded5d5b67f. Existing local_verify_result._open_record requires the exact live guarded snapshot; a binding mismatch does not establish a stale revision. Do not add stale/history classification.
+
+Add explicit ordinary Windows offline `local-verify-result open --resume-status --expected-binding-sha256 <independently confirmed>`, exclusive of continuation preview/intent flags. Preserve existing Windows ordinary, directory, exact project identity, validated retained-result integrity, exact current binding and final snapshot recheck. Output only a fixed metadata status when the already approved current result matches, without bodies, result, paths, IDs, hashes or bindings; do not expand read rights or launch anything. Invalid, wrong project, mismatch, altered/missing record and unknown all stay one generic sanitized HOLD and exit 2. Preserve default open, private open-v1, MCP and writer behavior. No recomputation, rebind, disk writes or retention action.
+
+Use real installed isolated Windows ordinary synthetic workflows with a new process, known current retained result, negative generic/refusal controls, old interface compatibility, no evaluator and unchanged workspace; if actual scope not observed mark it NOT_RUN or HOLD. Do not rerun 156 or change its ACL evidence. No owner device, real data, models, external storage, costs, publishing or formal qualification.

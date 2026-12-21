@@ -1,0 +1,8 @@
+{
+  "157093393716": [
+    "DF156_CASES {\"active_after_cleanup\":0,\"init_status\":\"WORKSPACE_READY\",\"inner_sha256\":\"c899fde598dcc5609d60ea62f9f678e90ed095da08be097f3aa9f86ab3761982\",\"install_status\":\"FILES_INSTALLED_NOT_EXECUTED\",\"installer_sha256\":\"792a3b7ab82e3d42f7c81b57c2a135f55a38cd9f21c55b578aee0a7122cace32\",\"members\":4,\"native_job_total\":7,\"natural_active_zero\":true,\"ordinary_sid\":true,\"outer_sha256\":\"04543f78ac650a00dc8056acf060e04cee19711e6d60bbc3e7e9ee41a2eb07d2\",\"status\":\"PASS_FIXED_KIT_ORDINARY_WINDOWS_OBSERVED\",\"verify_scope\":\"PINNED_PACKAGE_TREE_AT_CHECK_TIME\",\"verify_status\":\"INSTALLED_TREE_MATCH\",\"worker_exit\":0,\"wrong_pin\":{\"next_action\":\"CHECK_ARCHIVE_AND_INDEPENDENT_PIN\",\"reason\":\"VERIFY_INSTALLED_ARCHIVE\",\"status\":\"HOLD\"},\"wrong_pin_exit\":2,\"wrong_pin_no_write\":true}",
+    "DF153_CLEANUP {\"schema\":\"DF153-CLEANUP-1\",\"overall\":\"HOLD\",\"resources\":{\"direct_process\":{\"status\":\"VERIFIED\",\"reason\":\"READBACK_CONFIRMED\"},\"process_handle\":{\"status\":\"VERIFIED\",\"reason\":\"DISPOSE_COMPLETED\"},\"checkout_acl\":{\"status\":\"HOLD\",\"reason\":\"RESTORE_MISMATCH\"},\"profile\":{\"status\":\"VERIFIED\",\"reason\":\"READBACK_CONFIRMED\"},\"local_account\":{\"status\":\"VERIFIED\",\"reason\":\"READBACK_CONFIRMED\"},\"fixture_root\":{\"status\":\"VERIFIED\",\"reason\":\"READBACK_CONFIRMED\"},\"password_buffer\":{\"status\":\"VERIFIED\",\"reason\":\"READBACK_CONFIRMED\"},\"credential_handle\":{\"status\":\"VERIFIED\",\"reason\":\"DISPOSE_COMPLETED\"},\"runner_identity_handle\":{\"status\":\"VERIFIED\",\"reason\":\"DISPOSE_COMPLETED\"}}}",
+    "DF156_TRANSPORT_ABSENT",
+    "Process completed with exit code 1."
+  ]
+}

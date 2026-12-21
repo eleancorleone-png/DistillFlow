@@ -1,0 +1,61 @@
+{
+  "archive_base": "ba60d868039b3288405f8470fd92280ec2eea9a1",
+  "task_id": "DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156",
+  "receipt": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/integration-receipt.json",
+  "work_branch": "work/w14-ordinary-windows-fixed-offline-kit-156",
+  "work_head": "b87727d9a832859e130a7c1701dcc7ded5d5b67f",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "appcontainer_revision",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "appcontainer_revision",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "architecture",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "architecture",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "156 proves actual ordinary installed CLI and natural scoped Job zero, not full cleanup. 157 draft proposed stale lineage, but independent source review proved no supported transition that establishes it. Final scope only confirms same current result or generic HOLD."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W09-LOCAL-RESULT-RESUME-STATUS-157",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Let a consenting local user determine if the selected offline result is the exact current retained result without exposing content",
+      "value": "Useful before reopening or resuming from a known binding, without making an existence or stale-history oracle",
+      "cost": "Narrow opt-in reuse of existing verified retained result and fixture",
+      "validation": "Current same project binding yields one fixed status, wrong/missing/stale-shaped cases share HOLD and disk remains unchanged",
+      "resume": "Implement exact metadata-only result status in the current guarded consumer",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W09-LOCAL-RESULT-RESUME-STATUS-157",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "architecture",
+        "prompt_sha256": "edf2660ace1a544edc966fec3da60e85214ad4189a7b8630eef8abba017185ee",
+        "review_sha256": "24a97b9db5cd984cc8f50b989d80974125ac27fb65f68e20bdf9cbb7a216b735"
+      }
+    }
+  ]
+}

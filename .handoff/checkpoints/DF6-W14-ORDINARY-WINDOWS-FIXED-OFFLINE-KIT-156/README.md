@@ -1,0 +1,3 @@
+# DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156
+
+[Original Windows job](https://github.com/eleancorleone-png/DistillFlow/actions/runs/50892886374/job/157093393716) rebuilt exact 155 outer and passed actual ordinary Windows installation, point-in-time verification and a wrong independent digest refusal without workspace writes. Native Job had seven processes and drained before cleanup. Transport and every measured cleanup resource apart from checkout ACL verified. Native checkout ACL readback returned RESTORE_MISMATCH, job exit 1; exact descriptor discrepancy and cause remain UNKNOWN. No conclusion about privilege leakage, no replay, no release, no formal gate.
