@@ -1,0 +1,26 @@
+{
+  "task_id": "DF6-W14-NATIVE-INSTALLED-REOPEN-BINDINGS-181",
+  "status": "PASS_ORDINARY_INSTALLED_GROUPED_BINDINGS_REOPEN",
+  "candidate": "d4c5a8f9fb9573ed9709cdad00417624cfd12abe",
+  "work_branch": "work/w14-native-installed-reopen-bindings-181",
+  "run_id": 50913970279,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "candidate": "d4c5a8f9fb9573ed9709cdad00417624cfd12abe",
+    "run_id": 50913970279,
+    "job_id": 157165537229,
+    "preparation_run_id": 50913795873,
+    "preparation_job_id": 157164954024,
+    "installed_source_commit": "f6351277ddf4ecf84cae634e133d237a1de50cf2",
+    "verified_inner_pin": "b8b37aa385d9e72eb6c2cd93da574eee39d87ed1ef86d1e436784f3484aa1ec7",
+    "package_bytes": 1312649,
+    "package_file_count": 102,
+    "grouped_bindings_used": true,
+    "ordinary_sid": true,
+    "job_total": 16,
+    "cleanup": "VERIFIED",
+    "model": "NOT_RUN",
+    "custody": "NOT_RUN",
+    "formal_acceptance": false
+  }
+}

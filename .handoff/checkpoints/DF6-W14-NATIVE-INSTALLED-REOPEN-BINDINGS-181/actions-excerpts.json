@@ -1,0 +1,16 @@
+{
+  "package": [
+    "2026-12-21T22:24:17.7073895Z DF160_EXTRACT_VERIFIED 792a3b7ab82e3d42f7c81b57c2a135f55a38cd9f21c55b578aee0a7122cace32",
+    "2026-12-21T22:24:18.3308170Z DF181_PACKAGE_PIN b8b37aa385d9e72eb6c2cd93da574eee39d87ed1ef86d1e436784f3484aa1ec7 1312649 102",
+    "2026-12-21T22:24:18.3309188Z DF181_PACKAGE_SCOPE VERIFIED_NOT_INSTALLED_NO_UPLOAD"
+  ],
+  "native": [
+    "2026-12-21T22:25:13.1240338Z DF181_EXACT_PACKAGE b8b37aa385d9e72eb6c2cd93da574eee39d87ed1ef86d1e436784f3484aa1ec7",
+    "2026-12-21T22:25:13.2593832Z DF181_ADMISSION {\"CHECKOUT_PARENT\":\"PASS\",\"CHECKOUT_NAME\":\"PASS\",\"CHECKOUT_OBJECT\":\"PASS\",\"CHECKOUT_PROTECTED\":\"PASS\",\"ARCHIVE_OBJECT\":\"PASS\",\"ARCHIVE_LENGTH\":\"PASS\",\"PACKAGE_PIN\":\"PASS\",\"INSTALLER_PIN\":\"PASS\",\"ARCHIVE_BYTES\":\"PASS\",\"INSTALLER_OBJECT\":\"PASS\",\"INSTALLER_BLOB_BYTES\":\"PASS\"}",
+    "2026-12-21T22:25:36.9191394Z DF153_CLEANUP {\"schema\":\"DF153-CLEANUP-1\",\"overall\":\"VERIFIED\",\"resources\":{\"direct_process\":{\"status\":\"VERIFIED\",\"reason\":\"READBACK_CONFIRMED\"},\"process_handle\":{\"status\":\"VERIFIED\",\"reason\":\"DISPOSE_COMPLETED\"},\"checkout_acl\":{\"status\":\"VERIFIED\",\"reason\":\"READBACK_CONFIRMED\"},\"profile\":{\"status\":\"VERIFIED\",\"reason\":\"READBACK_CONFIRMED\"},\"local_account\":{\"status\":\"VERIFIED\",\"reason\":\"READBACK_CONFIRMED\"},\"fixture_root\":{\"status\":\"VERIFIED\",\"reason\":\"READBACK_CONFIRMED\"},\"password_buffer\":{\"status\":\"VERIFIED\",\"reason\":\"READBACK_CONFIRMED\"},\"credential_handle\":{\"status\":\"VERIFIED\",\"reason\":\"DISPOSE_COMPLETED\"},\"runner_identity_handle\":{\"status\":\"VERIFIED\",\"reason\":\"DISPOSE_COMPLETED\"}}}",
+    "2026-12-21T22:25:36.9201588Z DF181_CLEANUP_OK=True",
+    "2026-12-21T22:25:36.9208044Z DF181_CASES {\"active_after_cleanup\": 0, \"externally_verified\": true, \"first_confirmations\": 1, \"fresh_metadata_exact\": true, \"grouped_bindings_used\": true, \"native_job_total\": 16, \"natural_active_zero\": true, \"no_earlier_pin_fallback\": true, \"ordinary_sid\": true, \"original_keep_confirmations\": 1, \"package_sha256\": \"b8b37aa385d9e72eb6c2cd93da574eee39d87ed1ef86d1e436784f3484aa1ec7\", \"product_commit\": \"f6351277ddf4ecf84cae634e133d237a1de50cf2\", \"protected_checkout_denied\": true, \"result_exit\": 0, \"same_originals\": true, \"second_confirmations\": 1, \"status\": \"PASS_ORDINARY_INSTALLED_GROUPED_BINDINGS_REOPEN\", \"worker_exit\": 0}",
+    "2026-12-21T22:25:36.9237160Z DF181_TRANSPORT_ABSENT",
+    "2026-12-21T22:25:37.3648838Z DF181_SOURCE_CLEANUP source=ABSENT shared_acl=UNCHANGED"
+  ]
+}
