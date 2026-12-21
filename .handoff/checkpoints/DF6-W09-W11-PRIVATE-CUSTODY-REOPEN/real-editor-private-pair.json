@@ -1,0 +1,15 @@
+{
+  "source": "4774bfc73b330a40047abb514e18214924c5a336",
+  "run": 50710754719,
+  "job": 156480447935,
+  "status": "PASS_REAL_EDITOR_PRIVATE_COUNTED_PAIR_AND_OWNED_EXIT",
+  "raw_frames": "ephemeral synthetic scratch only; no artifact",
+  "matched_request_id": true,
+  "native_count_matches_exact_response_bytes": true,
+  "owned_mcp_exit": 0,
+  "natural_job_zero": true,
+  "formal_acceptance_delta": 0,
+  "live_s3": false,
+  "next_same_occurrence_run": 50710993767,
+  "next_source": "49490720192223dbff581796bac3cb0c57d44052"
+}
