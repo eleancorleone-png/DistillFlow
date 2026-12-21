@@ -20,6 +20,8 @@ _BINDING = "DF-LOCAL-OFFLINE-DRAFT-DATA-BINDING/1"
 _RESULT = "DF-LOCAL-OFFLINE-DRAFT-DATA-RESULT/1"
 _PREVIEW = "--binding-preview"
 _VERIFY = "--bound-evaluate"
+_RETAINED_ORIGINAL_LEAF = ".df-personal-offline-verify-result.json"
+_REVISED_RESULT_LEAF = ".df-personal-offline-revision-1-verify-result.json"
 
 
 def _isolated_windows_entry():
@@ -61,19 +63,27 @@ def _binding_sha256(snapshot, roles):
     return digest(canonical(dict(domain=_BINDING, workspace=snapshot, verification_roles=roles)))
 
 
-def _evaluate(argv, installed_root, guard, *, keep=None, keep_reserved=None, bind_current_for_keep=False):
+def _evaluate(argv, installed_root, guard, *, keep=None, keep_reserved=None, bind_current_for_keep=False,
+              observe_reviewed_original=None):
     # Internal opt-in only for the existing local retention callback; never a
     # standalone evaluator option or a user-supplied expected pin substitute.
     _need(not bind_current_for_keep or (callable(keep) and keep_reserved is not None))
+    revision_keep = observe_reviewed_original is not None
+    _need(not revision_keep or (bind_current_for_keep and keep_reserved == _REVISED_RESULT_LEAF
+                                and callable(observe_reviewed_original)))
     mode, args = _arguments(argv, bind_current_for_keep=bind_current_for_keep)
     _need(keep is None or mode == _VERIFY)
     project_id, directory = _project_id(args["--project-id"]), args["--directory"]
     roles = [(role, args["--" + role + "-sha256"]) for role in _PROPOSAL_ROLES]
     _need(all(_HEX.fullmatch(pin) for _, pin in roles))
     root = Path(directory)
-    with guard(directory, installed_root, personal_draft=True,
-               expected_entry_sets=(_BASE, _EXTENDED)) as (seal, entries):
-        first = _current_snapshot(root, seal, project_id, entries)
+    admitted = (_EXTENDED | {_RETAINED_ORIGINAL_LEAF}) if revision_keep else None
+    scope_args = dict(expected_entries=admitted) if revision_keep else dict(expected_entry_sets=(_BASE, _EXTENDED))
+    with guard(directory, installed_root, personal_draft=True, **scope_args) as guarded:
+        seal, entries = (guarded, admitted) if revision_keep else guarded
+        lineage = _EXTENDED if revision_keep else entries
+        first = _current_snapshot(root, seal, project_id, lineage)
+        original_evidence = observe_reviewed_original(root, seal, project_id, first) if revision_keep else None
         binding_sha256 = _binding_sha256(first, roles)
         scope = dict(_SAFETY, origin="UNVERIFIED", scope=_SCOPE, project_id=project_id,
                      current=first["current"], binding_sha256=binding_sha256)
@@ -90,11 +100,13 @@ def _evaluate(argv, installed_root, guard, *, keep=None, keep_reserved=None, bin
             def select(value, installed):
                 chosen = _eligible_revision(value, installed, directory)
                 _need(_plain_file(chosen.lstat()))
-                if keep_reserved is not None:
-                    _need(chosen.name.casefold() != keep_reserved)
+                reserved = ((keep_reserved, _RETAINED_ORIGINAL_LEAF) if revision_keep else
+                            (() if keep_reserved is None else (keep_reserved,)))
+                for leaf in reserved:
+                    _need(chosen.name.casefold() != leaf)
                     for ancestor in chosen.parents:
                         try:
-                            (ancestor / keep_reserved).lstat()
+                            (ancestor / leaf).lstat()
                         except FileNotFoundError:
                             continue
                         _need(False)
@@ -121,7 +133,11 @@ def _evaluate(argv, installed_root, guard, *, keep=None, keep_reserved=None, bin
         wire = canonical(output) + b"\n"
         _need(len(wire) <= _MAX_RESULT)
         with guard(directory, installed_root, expected_entries=entries, personal_draft=True) as observed:
-            _need(observed == seal and _current_snapshot(root, seal, project_id, entries) == first)
+            _need(observed == seal and _current_snapshot(root, seal, project_id, lineage) == first)
+            if revision_keep:
+                _need(observe_reviewed_original(root, seal, project_id, first) == original_evidence)
+        if revision_keep:
+            return keep(root, first, entries, roles, wire, code, recheck_inputs, original_evidence)
         if keep is not None:
             return keep(root, first, entries, roles, wire, code, recheck_inputs)
         # Return while the original native root handle is still held; the

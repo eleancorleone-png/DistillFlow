@@ -13,10 +13,12 @@ from unicodedata import category
 
 from .current_offline_draft_verify import (
     _MAX_RESULT, _RESULT, _SAFETY, _VERIFY, _binding_sha256, _current_snapshot, _evaluate,
-    _read_current,
+    _read_current, _RETAINED_ORIGINAL_LEAF, _REVISED_RESULT_LEAF,
 )
 from .handoff_review_cli import _read_line
-from .one_local_reviewed_revision import _BASE, _EXTENDED, operate as _revision_operate
+from .one_local_reviewed_revision import (
+    _BASE, _EXTENDED, _REVISION, _LIMIT as _REVISION_LIMIT, operate as _revision_operate,
+)
 from .personal_draft_workspace import (
     _MAX_PROJECT, _PROJECT, _PROJECT_SCHEMA, _SCOPE, _WriteUnknown, _document,
     _need, _project_id, _publish, _read_file,
@@ -26,11 +28,13 @@ from .selected_integer_review import _MAX_CASES, _PROPOSAL_ROLES
 from .selected_task_intent import _HEX, _MAX_PACKET
 from .state import canonical, digest
 
-_LEAF = ".df-personal-offline-verify-result.json"
+_LEAF = _RETAINED_ORIGINAL_LEAF
 _ENVELOPE = "DF-LOCAL-OFFLINE-VERIFY-KEEP/1"
 _HOLD = "LOCAL_VERIFY_RESULT_HOLD"
 _UNKNOWN = "LOCAL_VERIFY_RESULT_WRITE_UNKNOWN"
 _LIMIT = _MAX_RESULT + 4096
+_REVISED_ENVELOPE = "DF-LOCAL-REVIEWED-REVISION-VERIFY-KEEP/1"
+_REVISED_RESULT_LIMIT = _LIMIT + 1024
 _SELECTION = "selection.json"
 _SELECTION_SCHEMA = "DF-LOCAL-PREVIEW-SELECTION/1"
 _SELECTION_LAUNCH_PIN = "6f5ef8fd094e1eacefee3c577bc127bee7644f7444dd16d8ff85024039f9123e"
@@ -464,6 +468,123 @@ def _keep(root, snapshot, entries, roles, wire, code, recheck_inputs, installed_
     return code
 
 
+def _review_sha_for_snapshot(root, snapshot):
+    _need(snapshot["current"] == "REVISION")
+    revision = _document(root / _REVISION, _REVISION_LIMIT)
+    pin = revision.get("review_sha256")
+    _need(type(pin) is str and _HEX.fullmatch(pin)
+          and digest(canonical(revision)) == snapshot["revision_envelope_sha256"])
+    return pin
+
+
+def _record_object(info):
+    # Used only within one guarded operation, never serialized as authority.
+    return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
+
+
+def _read_revised_record(root, snapshot, original_binding, original_raw, review_pin, revised_binding):
+    raw, info = _read_file(root / _REVISED_RESULT_LEAF, _REVISED_RESULT_LIMIT)
+    record = json.loads(raw.decode("ascii"))
+    base_keys = {"schema", "workspace", "roles", "result", "result_sha256"}
+    _need(type(record) is dict and canonical(record) == raw and record.keys() == base_keys |
+          {"review_sha256", "original_binding_sha256", "original_record_sha256"}
+          and record["schema"] == _REVISED_ENVELOPE
+          and record["review_sha256"] == review_pin == _review_sha_for_snapshot(root, snapshot)
+          and compare_digest(record["original_binding_sha256"], original_binding)
+          and compare_digest(record["original_record_sha256"], digest(original_raw)))
+    # Reuse the legacy result schema/binding validator; the revised envelope
+    # above remains a distinct selected record and never mutates the original.
+    shared = {k: record[k] for k in base_keys}
+    shared["schema"] = _ENVELOPE
+    validated = _validated_record(shared, snapshot)
+    _need(compare_digest(validated["result"]["binding_sha256"], revised_binding))
+    return raw, _record_object(info)
+
+
+def _keep_reviewed_revision(root, snapshot, entries, roles, wire, code, recheck_inputs, original,
+                            installed_root, guard, original_binding, review_pin, observe):
+    project = snapshot["project"]
+    project_id, seal = project["project_id"], project["root_binding"]
+    row = json.loads(wire)
+    _validate_result(row, snapshot, roles)
+    result_pin = digest(wire)
+    original_pin = digest(original[0])
+    envelope = canonical(dict(schema=_REVISED_ENVELOPE, workspace=snapshot, roles=roles, result=row,
+                              result_sha256=result_pin, original_binding_sha256=original_binding,
+                              original_record_sha256=original_pin, review_sha256=review_pin))
+    _need(len(envelope) <= _REVISED_RESULT_LIMIT)
+    _line(wire)
+    challenge = digest(canonical([_REVISED_ENVELOPE, original_binding, original_pin, review_pin,
+                                  snapshot, roles, result_pin, token_hex(32)]))
+    stop = monotonic() + 60
+    _emit(dict(status="CONFIRM_KEEP_LOCAL_REVIEWED_REVISION_RESULT", project_id=project_id,
+               challenge=challenge))
+    response = _read_line(stop - monotonic())
+    _need(type(response) is bytes and compare_digest(response, f"CONFIRM KEEP {challenge}".encode("ascii"))
+          and monotonic() < stop)
+
+    def still_live():
+        _need(monotonic() < stop)
+
+    def check(layout):
+        with guard(str(root), installed_root, personal_draft=True, expected_entries=layout) as current:
+            still_live()
+            _need(current == seal and _current_snapshot(root, seal, project_id, _EXTENDED) == snapshot
+                  and observe(root, seal, project_id, snapshot) == original)
+            recheck_inputs()
+            still_live()
+        still_live()
+
+    _publish(root, _REVISED_RESULT_LEAF, envelope, _REVISED_RESULT_LIMIT, entries, check,
+             before_effect=still_live)
+    try:
+        _emit(dict(status="LOCAL_REVIEWED_REVISION_RESULT_KEPT", project_id=project_id))
+    except (Exception, KeyboardInterrupt) as error:
+        raise _WriteUnknown from error
+    return code
+
+
+def _retain_reviewed_revision(argv, installed_root, guard):
+    _need(len(argv) >= 8 and argv[:8:2] ==
+          ["--directory", "--project-id", "--expected-original-binding-sha256", "--expected-review-sha256"])
+    original_binding, review_pin = argv[5], argv[7]
+    _need(_HEX.fullmatch(original_binding) and _HEX.fullmatch(review_pin))
+
+    def observe(root, seal, project_id, snapshot):
+        _need(compare_digest(_review_sha_for_snapshot(root, snapshot), review_pin))
+        return _bound_retained_original(root, seal, project_id, original_binding)
+
+    return _evaluate([_VERIFY, *argv[:4], *argv[8:]], installed_root, guard,
+                     keep=lambda *data: _keep_reviewed_revision(
+                         *data, installed_root, guard, original_binding, review_pin, observe),
+                     keep_reserved=_REVISED_RESULT_LEAF, bind_current_for_keep=True,
+                     observe_reviewed_original=observe)
+
+
+def _open_retained_revision_status(argv, installed_root, guard):
+    _need(len(argv) == 10 and argv[::2] ==
+          ["--directory", "--project-id", "--expected-original-binding-sha256",
+           "--expected-review-sha256", "--expected-revised-binding-sha256"])
+    directory, project_id, original_binding, review_pin, revised_binding = argv[1::2]
+    project_id = _project_id(project_id)
+    _need(all(_HEX.fullmatch(pin) for pin in (original_binding, review_pin, revised_binding)))
+    root = Path(directory)
+    layout = _EXTENDED | {_LEAF, _REVISED_RESULT_LEAF}
+    with guard(directory, installed_root, personal_draft=True, expected_entries=layout) as seal:
+        original = _bound_retained_original(root, seal, project_id, original_binding)
+        snapshot, _, active = _read_current(root, seal, project_id, _EXTENDED)
+        _need(snapshot["current"] == "REVISION" and active["status"] == "UNSENT")
+        revised = _read_revised_record(root, snapshot, original_binding, original[0], review_pin, revised_binding)
+        with guard(directory, installed_root, personal_draft=True, expected_entries=layout) as observed:
+            _need(observed == seal and _current_snapshot(root, seal, project_id, _EXTENDED) == snapshot
+                  and _bound_retained_original(root, seal, project_id, original_binding) == original
+                  and _read_revised_record(root, snapshot, original_binding, original[0], review_pin, revised_binding) == revised)
+    _emit(dict(schema="DF-LOCAL-RETAINED-REVISION-STATUS/1", status="LOCAL_RETAINED_REVISION_STATUS_ONLY",
+               current="REVISION", draft_status="UNSENT", original_result_scope="ORIGINAL",
+               revised_result_binding="MATCH", task_completion="UNKNOWN"))
+    return 0
+
+
 def main(argv, *, installed_root, guard):
     try:
         _need(_isolated_windows_entry())
@@ -487,6 +608,10 @@ def main(argv, *, installed_root, guard):
             return _open(["--directory", directory, "--project-id", project,
                           "--continuation-preview", "--expected-binding-sha256", binding,
                           "--include-confirmed-intent"], installed_root, guard)
+        if argv[:1] == ["retain-reviewed-revision"]:
+            return _retain_reviewed_revision(argv[1:], installed_root, guard)
+        if argv[:1] == ["open-reviewed-revision-result"]:
+            return _open_retained_revision_status(argv[1:], installed_root, guard)
         if argv[:1] in (["review-retained-original"], ["revise-retained-original"], ["open-revised-after-retained"]):
             return _after_original_result(argv[0], argv[1:], installed_root, guard)
         if argv[:1] == ["open"]:

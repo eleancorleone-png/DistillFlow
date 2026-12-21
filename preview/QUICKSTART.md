@@ -678,8 +678,43 @@ py -3 -I -B -S "$Bundle\preview\launch.py" local-verify-result open-revised-afte
 
 The original result remains original-only; it does not become current
 verification for the revision. The ordinary current-result resume path
-does not resume that old verdict as current. This feature does not yet
-create a second result or add a general revision history.
+does not resume that old verdict as current. This step does not itself create a second result; use the distinct explicit
+operation below if you need one. Neither step adds a general revision history.
+
+### Keep one separate result for the reviewed revision (Windows)
+
+In that same project, keep the independently recorded original-result binding
+and `ReviewSHA256` from the confirmed revision comparison. Explicitly choose
+the three separate ordinary verification input files outside the project and
+their independently held digests. The original result is checked and preserved;
+it does not become the revision's verdict.
+
+```powershell
+py -3 -I -B -S "$Bundle\preview\launch.py" local-verify-result retain-reviewed-revision --directory "$PrivateFolder" --project-id "$ProjectId" --expected-original-binding-sha256 "$OriginalBindingSHA256" --expected-review-sha256 "$ReviewSHA256" --baseline "$BaselineFile" --baseline-sha256 "$BaselineSHA256" --proposal "$ProposalFile" --proposal-sha256 "$ProposalSHA256" --policy "$PolicyFile" --policy-sha256 "$PolicySHA256"
+```
+
+Review the new verdict before responding to the separate
+`CONFIRM_KEEP_LOCAL_REVIEWED_REVISION_RESULT` prompt. Reply only if you want to
+keep it, with that prompt's `CONFIRM KEEP <challenge>` within 60 seconds. Only
+`LOCAL_REVIEWED_REVISION_RESULT_KEPT` confirms the new leaf. A changed pin,
+original result, reviewed revision, selected material, or an existing revised
+result stops retention. If the outcome is unknown, do not retry or remove a
+possibly authoritative file. There is no overwrite or automatic rebinding.
+
+Remember the revised result's `binding_sha256` from that displayed verdict
+independently of the stored result file. To reopen status later, explicitly
+supply it with the same original binding and review pin:
+
+```powershell
+py -3 -I -B -S "$Bundle\preview\launch.py" local-verify-result open-reviewed-revision-result --directory "$PrivateFolder" --project-id "$ProjectId" --expected-original-binding-sha256 "$OriginalBindingSHA256" --expected-review-sha256 "$ReviewSHA256" --expected-revised-binding-sha256 "$RevisedBindingSHA256"
+```
+
+Only this read checks both retained records in the exact dual layout, returning
+fixed metadata with no project identifiers, digests, draft or verdict body.
+It does not need the previous input files, re-run the evaluation, send content,
+or authorize another action. Older open and retention paths do not reinterpret
+the dual layout.
+
 
 ### Check resume status without opening private text (Windows)
 
