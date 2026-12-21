@@ -6,10 +6,10 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-ORDINARY-INSTALLED-DUAL-INTENT-READ-175/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-FIXED-HOST-ASSET-ADMISSION-DIAGNOSTICS-176/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "latest_w07_personal_index_status": "dated_history_only",
-    "latest_checkpoint": "checkpoints/DF6-W09-ORDINARY-INSTALLED-DUAL-INTENT-READ-175/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W09-FIXED-HOST-ASSET-ADMISSION-DIAGNOSTICS-176/README.md",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
@@ -97,16 +97,16 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W09-ORDINARY-INSTALLED-DUAL-INTENT-READ-175",
-    "status": "PASS_ORDINARY_INSTALLED_DUAL_INTENT_READ",
-    "receipt": "checkpoints/DF6-W09-ORDINARY-INSTALLED-DUAL-INTENT-READ-175/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W09-ORDINARY-INSTALLED-DUAL-INTENT-READ-175/README.md",
-    "receipt_sha256": "e3321a51b79584892363c32463c95e2d4b05431ae9611f7cfe1ab53b76905bad",
-    "checkpoint_sha256": "19bb1c5ecd9f5375acf972aef59a2d639eae24f33e0e22a0996b6fddab08898f",
-    "candidate_commit": "da0f677412f55e3dc6aa1fda8581055e440b4664",
-    "candidate_branch": "work/w09-ordinary-installed-dual-intent-read-175",
+    "task_id": "DF6-W09-FIXED-HOST-ASSET-ADMISSION-DIAGNOSTICS-176",
+    "status": "PASS_OFFLINE_HOST_ASSET_ADMISSION_DIAGNOSTICS",
+    "receipt": "checkpoints/DF6-W09-FIXED-HOST-ASSET-ADMISSION-DIAGNOSTICS-176/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W09-FIXED-HOST-ASSET-ADMISSION-DIAGNOSTICS-176/README.md",
+    "receipt_sha256": "79a1cb56f9d508f120f92a9bcfdd4bc36d6841d15c572f077848b0822842c2e9",
+    "checkpoint_sha256": "efbdb9303fcf769e141502f795dbbd423d74664a14dcf2f71a68c21da47634af",
+    "candidate_commit": "e2e9d719e92bf0e36b1e785f715392b80bd5b07c",
+    "candidate_branch": "work/w09-fixed-host-asset-admission-diagnostics-176",
     "formal_acceptance_delta": 0,
-    "run_id": 50907767409
+    "run_id": 50908609495
   },
   "authority_record": {
     "bootstrap_task": "HANDOFF-BOOTSTRAP-002",
@@ -921,7 +921,7 @@
         "formal_acceptance_delta": 0
       }
     },
-    "as_of": "2026-12-22T05:53:40+08:00",
+    "as_of": "2026-12-22T05:58:20+08:00",
     "capability_progression": {
       "status": "DEVELOPMENT_AND_BOUNDED_SYNTHETIC_INTEGRATION_ONLY",
       "policy": ".handoff/governance/stage-six-capability-progression-and-deadlock-policy.md",
@@ -935,12 +935,12 @@
       "stage_seven_authorized": false
     },
     "current_engineering": {
-      "receipt": "checkpoints/DF6-W09-ORDINARY-INSTALLED-DUAL-INTENT-READ-175/integration-receipt.json",
-      "result": "PASS_ORDINARY_INSTALLED_DUAL_INTENT_READ",
-      "next_task": "DF6-W09-FIXED-HOST-ASSET-ADMISSION-DIAGNOSTICS-176",
+      "receipt": "checkpoints/DF6-W09-FIXED-HOST-ASSET-ADMISSION-DIAGNOSTICS-176/integration-receipt.json",
+      "result": "PASS_OFFLINE_HOST_ASSET_ADMISSION_DIAGNOSTICS",
+      "next_task": "DF6-W09-ONE-SHOT-TYPED-VSCODE-DUAL-READ-177",
       "next_status": "PREPARATION_PENDING_READBACK",
       "formal_acceptance": "UNCHANGED",
-      "source": "94c8d9bce9862896cb7b43e89b9d85b8b4fa2d4f"
+      "source": "fe0d058ce78d3c53eda2beca95f7a37a2fbcd0a6"
     }
   },
   "previous_current_task_r38": {
@@ -3566,19 +3566,19 @@
     "formal_W07_acceptance_delta": 0
   },
   "latest_next_engineering_preparation": {
-    "task_id": "DF6-W09-FIXED-HOST-ASSET-ADMISSION-DIAGNOSTICS-176",
-    "goal": "Make typed host asset admission failures actionable and decouple exact SDK lock bytes from the Windows checkout.",
+    "task_id": "DF6-W09-ONE-SHOT-TYPED-VSCODE-DUAL-READ-177",
+    "goal": "Try one actual official VS Code synthetic current-revision read and distinguish any exact preparation failure.",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Repairs the actual reusable staging path without another host launch, making any later separately approved trial interpretable.",
-    "cost": "Offline synthetic portable fixtures only; no network/editor/model/expense.",
-    "validation": "Git binary lock+SHA; reject wrong lock, bad archive and known bad member at distinct gates without stage effects; return finite sanitized diagnostics.",
+    "value": "First real host result with the repaired and typed asset path; no more offline proxy.",
+    "cost": "One hosted Windows first attempt, existing assets, no fees or PC.",
+    "validation": "Pinned stage raw asset admission, wrong-binding no body, one correct official invokeTool and native confirmed response or typed terminal without replay.",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W09-ORDINARY-INSTALLED-DUAL-INTENT-READ-175/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W09-FIXED-HOST-ASSET-ADMISSION-DIAGNOSTICS-176/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
@@ -3624,20 +3624,20 @@
     "phase": "fixture_provision"
   },
   "round_source": {
-    "ref": "94c8d9bce9862896cb7b43e89b9d85b8b4fa2d4f",
-    "decision": ".handoff/checkpoints/DF6-W09-ORDINARY-INSTALLED-DUAL-INTENT-READ-175/decision.json",
-    "updated_at": "2026-12-22T05:53:40+08:00",
+    "ref": "fe0d058ce78d3c53eda2beca95f7a37a2fbcd0a6",
+    "decision": ".handoff/checkpoints/DF6-W09-FIXED-HOST-ASSET-ADMISSION-DIAGNOSTICS-176/decision.json",
+    "updated_at": "2026-12-22T05:58:20+08:00",
     "sha256": {
-      ".handoff/checkpoints/DF6-W09-ORDINARY-INSTALLED-DUAL-INTENT-READ-175/decision.json": "7ea90def28816404bbea297e5c123b12927508f38df0e33d6ce16635203dfc8f",
-      ".handoff/checkpoints/DF6-W09-ORDINARY-INSTALLED-DUAL-INTENT-READ-175/actions-excerpts.json": "9c8dacea486cf1bbe226e10e1a92af2dbcf3aa161f343de924f446e406c9d6f8",
-      ".handoff/checkpoints/DF6-W09-ORDINARY-INSTALLED-DUAL-INTENT-READ-175/self-evaluation.md": "efc6a1e5fd977aff7c71e1962cd231da01c24d570a176a3f7798d622419961ae",
-      ".handoff/checkpoints/DF6-W09-ORDINARY-INSTALLED-DUAL-INTENT-READ-175/independent-work-evaluation.md": "37f3c19af3648217f1f367e0e0c8fb27b2fe5f56a628f3cd881bec78fed7c595",
-      ".handoff/checkpoints/DF6-W09-ORDINARY-INSTALLED-DUAL-INTENT-READ-175/next-execution-draft.md": "c75ee0744effaf4d2c005ee48068025643c92694fcf70a9b3c910e9eaeada722",
-      ".handoff/checkpoints/DF6-W09-ORDINARY-INSTALLED-DUAL-INTENT-READ-175/next-prompt-review.md": "3d25216531dcd21f4fe680caab3bd2dba32b2658421e61252296ae7b30dd75ac",
-      ".handoff/checkpoints/DF6-W09-ORDINARY-INSTALLED-DUAL-INTENT-READ-175/next-execution-prompt.md": "bfbd112cc44ea444c7047287ef4d9b6afe7ab5a0e4d525628bf1fb692bf82354"
+      ".handoff/checkpoints/DF6-W09-FIXED-HOST-ASSET-ADMISSION-DIAGNOSTICS-176/decision.json": "90c53b7c1063a0869e05d80bba1efcfeb2c1dcb03c81a65fda3d3fa0c590d8fa",
+      ".handoff/checkpoints/DF6-W09-FIXED-HOST-ASSET-ADMISSION-DIAGNOSTICS-176/actions-excerpts.json": "5dacf3feed44295be21803cffe3bd71315f68e3d045ec47b284783f761b3826e",
+      ".handoff/checkpoints/DF6-W09-FIXED-HOST-ASSET-ADMISSION-DIAGNOSTICS-176/self-evaluation.md": "eb20af067ffbf1cf03826b7e48822770866de2480365d160e8359a0fb88af968",
+      ".handoff/checkpoints/DF6-W09-FIXED-HOST-ASSET-ADMISSION-DIAGNOSTICS-176/independent-work-evaluation.md": "7ffa878142ed3fa9cf0f5cbb652e281db46c9599f4b5b0e619bdee1f801512b9",
+      ".handoff/checkpoints/DF6-W09-FIXED-HOST-ASSET-ADMISSION-DIAGNOSTICS-176/next-execution-draft.md": "88e1b6e1dff570ad7fc63b006c1d2cf808f21a805d45a7fa5d0c2437ff5b0ed1",
+      ".handoff/checkpoints/DF6-W09-FIXED-HOST-ASSET-ADMISSION-DIAGNOSTICS-176/next-prompt-review.md": "85abc8c90626ea166fac734e2bbeb981094472f3fe6e0c861f4165f24976fc99",
+      ".handoff/checkpoints/DF6-W09-FIXED-HOST-ASSET-ADMISSION-DIAGNOSTICS-176/next-execution-prompt.md": "e1147f591ed5f959f4d0a83079dc934a46609a627068f459cbce0459a1727d6b"
     },
-    "work_branch": "work/w09-ordinary-installed-dual-intent-read-175",
-    "work_head": "da0f677412f55e3dc6aa1fda8581055e440b4664",
+    "work_branch": "work/w09-fixed-host-asset-admission-diagnostics-176",
+    "work_head": "e2e9d719e92bf0e36b1e785f715392b80bd5b07c",
     "follow_up": null,
     "reviews": {
       "executor": "dot",
@@ -3646,39 +3646,39 @@
         "file": "self-evaluation.md"
       },
       "cold": {
-        "seat": "acceptance_design",
+        "seat": "round151_independent_work",
         "file": "independent-work-evaluation.md"
       },
       "draft": {
-        "seat": "acceptance_design",
+        "seat": "round151_independent_work",
         "file": "next-execution-draft.md"
       },
       "review": {
-        "seat": "appcontainer_revision",
+        "seat": "round150_independent_work",
         "file": "next-prompt-review.md"
       },
       "final": {
-        "seat": "appcontainer_revision",
+        "seat": "round150_independent_work",
         "file": "next-execution-prompt.md"
       },
       "platform_evidence": null,
-      "disagreement": "Both agree to fix an independently observable host asset staging portability/diagnostic problem, not claim historical cause or repeat the consumed run."
+      "disagreement": "Both narrow to fresh case only under explicit Owner decision. Approval for one diagnostic trial received after offline terminal; the original 174 stays HOLD and no cause inferred."
     }
   },
   "next_engineering": {
-    "task_id": "DF6-W09-FIXED-HOST-ASSET-ADMISSION-DIAGNOSTICS-176",
-    "goal": "Make typed host asset admission failures actionable and decouple exact SDK lock bytes from the Windows checkout.",
+    "task_id": "DF6-W09-ONE-SHOT-TYPED-VSCODE-DUAL-READ-177",
+    "goal": "Try one actual official VS Code synthetic current-revision read and distinguish any exact preparation failure.",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Repairs the actual reusable staging path without another host launch, making any later separately approved trial interpretable.",
-    "cost": "Offline synthetic portable fixtures only; no network/editor/model/expense.",
-    "validation": "Git binary lock+SHA; reject wrong lock, bad archive and known bad member at distinct gates without stage effects; return finite sanitized diagnostics.",
+    "value": "First real host result with the repaired and typed asset path; no more offline proxy.",
+    "cost": "One hosted Windows first attempt, existing assets, no fees or PC.",
+    "validation": "Pinned stage raw asset admission, wrong-binding no body, one correct official invokeTool and native confirmed response or typed terminal without replay.",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W09-ORDINARY-INSTALLED-DUAL-INTENT-READ-175/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W09-FIXED-HOST-ASSET-ADMISSION-DIAGNOSTICS-176/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
