@@ -2,7 +2,7 @@ name: W09 W11 Windows installed custody reopen
 on:
   push:
     branches: [work/w09-w11-private-custody-reopen]
-    paths: [.github/workflows/w09-w11-private-custody-reopen.yml]
+    paths: [.github/workflows/w09-w11-private-custody-reopen.yml, tools/check_installed_custody_reopen.py]
 permissions:
   contents: read
 jobs:

@@ -38,7 +38,7 @@ def run(a):
     reg.mark("FIXTURE")
     sid = reg.current_windows_sid(a.scratch)
     caller, inputs, project_dir = (a.scratch / key for key in ("caller", "fixture", "workspace"))
-    for folder in (caller, inputs, project_dir):
+    for folder in (caller, inputs):
         folder.mkdir()
     reg.private(project_dir, sid)
     old = reg.put(inputs/"original.txt", reg.ORIGINAL)
