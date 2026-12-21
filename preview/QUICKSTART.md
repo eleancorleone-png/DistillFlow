@@ -897,3 +897,11 @@ second step does not undo the already saved revision. If the result step says
 `LOCAL_REVISION_KEPT_RESULT_WRITE_UNKNOWN`, do not rerun it; use read-only
 status to check what is present. A retained mismatch still has exit code 3
 and a successful result-retention receipt. Neither decision sends anything.
+
+To read the confirmed goal and requirements of the current revision after both
+results are retained, append `--continuation-intent-preview` to
+`local-verify-result open-reviewed-revision-result` with its three independently
+obtained digests. Without the flag, it still returns status only. This is a
+local read of the currently verified revision, not permission to transfer
+its text. The program does not redact arbitrary text you typed. It does not
+register a bridge, run a model, or send the project or results anywhere.

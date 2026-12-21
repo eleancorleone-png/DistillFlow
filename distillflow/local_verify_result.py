@@ -620,26 +620,47 @@ def _review_revise_keep(argv, installed_root, guard):
 
 
 def _open_retained_revision_status(argv, installed_root, guard):
-    _need(len(argv) == 10 and argv[::2] ==
+    preview = len(argv) == 11 and argv[-1] == "--continuation-intent-preview"
+    pins = argv[:-1] if preview else argv
+    _need(len(pins) == 10 and pins[::2] ==
           ["--directory", "--project-id", "--expected-original-binding-sha256",
            "--expected-review-sha256", "--expected-revised-binding-sha256"])
-    directory, project_id, original_binding, review_pin, revised_binding = argv[1::2]
+    directory, project_id, original_binding, review_pin, revised_binding = pins[1::2]
     project_id = _project_id(project_id)
     _need(all(_HEX.fullmatch(pin) for pin in (original_binding, review_pin, revised_binding)))
     root = Path(directory)
     layout = _EXTENDED | {_LEAF, _REVISED_RESULT_LEAF}
     with guard(directory, installed_root, personal_draft=True, expected_entries=layout) as seal:
+        controls = tuple(root / leaf for leaf in (_PROJECT, _DRAFT, _REVISION))
+        objects = tuple(_revision_input_identity(path) for path in controls) if preview else None
         original = _bound_retained_original(root, seal, project_id, original_binding)
         snapshot, _, active = _read_current(root, seal, project_id, _EXTENDED)
         _need(snapshot["current"] == "REVISION" and active["status"] == "UNSENT")
         revised = _read_revised_record(root, snapshot, original_binding, original[0], review_pin, revised_binding)
+        if preview:
+            verdict = json.loads(revised[0])["result"]["status"]
+            response = dict(schema="DF-LOCAL-CONTINUATION-INTENT-PREVIEW/1",
+                            status="LOCAL_PREVIEW_ONLY", current="REVISION",
+                            binding_sha256=revised_binding, draft_status="UNSENT",
+                            local_verdict=verdict, origin="UNVERIFIED",
+                            verification_scope="BOUNDED_LOCAL_INTEGER_CASES",
+                            task_completion="UNKNOWN", intent=_confirmed_intent(active))
+            wire = canonical(response) + b"\n"
+            _need(len(wire) <= 16_384)
         with guard(directory, installed_root, personal_draft=True, expected_entries=layout) as observed:
             _need(observed == seal and _current_snapshot(root, seal, project_id, _EXTENDED) == snapshot
                   and _bound_retained_original(root, seal, project_id, original_binding) == original
                   and _read_revised_record(root, snapshot, original_binding, original[0], review_pin, revised_binding) == revised)
-    _emit(dict(schema="DF-LOCAL-RETAINED-REVISION-STATUS/1", status="LOCAL_RETAINED_REVISION_STATUS_ONLY",
-               current="REVISION", draft_status="UNSENT", original_result_scope="ORIGINAL",
-               revised_result_binding="MATCH", task_completion="UNKNOWN"))
+            if preview:
+                _need(tuple(_revision_input_identity(path) for path in controls) == objects)
+    if preview:
+        # CLI-local projection, not a registration, an MCP capability, or a
+        # grant to transfer caller-authored text. No output before either close.
+        _line(wire)
+    else:
+        _emit(dict(schema="DF-LOCAL-RETAINED-REVISION-STATUS/1", status="LOCAL_RETAINED_REVISION_STATUS_ONLY",
+                   current="REVISION", draft_status="UNSENT", original_result_scope="ORIGINAL",
+                   revised_result_binding="MATCH", task_completion="UNKNOWN"))
     return 0
 
 

@@ -1,0 +1,45 @@
+name: W09 dual pinned local continuation preview
+on:
+  push:
+    branches: [work/w09-dual-pinned-continuation-preview-172]
+    paths:
+      - .github/workflows/w09-dual-pinned-continuation-preview-172.yml
+      - distillflow/local_verify_result.py
+      - preview/QUICKSTART.md
+      - tests/test_dual_pinned_continuation_preview_172.py
+permissions:
+  contents: read
+jobs:
+  portable:
+    if: >-
+      github.run_attempt == 1 && github.repository == 'eleancorleone-png/DistillFlow' &&
+      github.event.before == '4cee3b18d2e8063cffaf557549bb2ef9a9864b8c' && !github.event.created && !github.event.deleted
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+      - name: Exercise exact current local projection and fail-closed legacy boundary
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          if ($env:RUNNER_ENVIRONMENT -cne "github-hosted") { throw "DF172_HOST" }
+          if ($IsLinux -and (id -u) -eq "0") { throw "DF172_ROOT" }
+          $parent = git show -s --format=%P HEAD
+          if ($LASTEXITCODE -ne 0 -or $parent -cne '4cee3b18d2e8063cffaf557549bb2ef9a9864b8c') { throw "DF172_PARENT" }
+          python -B -m unittest discover -s tests -p 'test_dual_pinned_continuation_preview_172.py' -v
+          if ($LASTEXITCODE -ne 0) { throw "DF172_CURRENT" }
+          python -B -m unittest discover -s tests -p 'test_retain_reviewed_revision_result_165.py' -v
+          if ($LASTEXITCODE -ne 0) { throw "DF172_LEGACY" }
+          Write-Output "DF172_SCOPE=PORTABLE_REAL_EXACT_DUAL_LOCAL_READ_RECHECKED"
+          Write-Output "DF172_NATIVE_HOST_MODEL_CUSTODY_NOT_RUN"
