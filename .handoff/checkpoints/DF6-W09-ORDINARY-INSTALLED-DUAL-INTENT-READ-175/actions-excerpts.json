@@ -1,0 +1,16 @@
+{
+  "wrong_pin_exit": 2,
+  "wrong_empty_stdout": true,
+  "revised_confirmed_only": true,
+  "ordinary_sid": true,
+  "checkout_denied": true,
+  "exact_project_objects_unchanged": true,
+  "child_job_processes": 17,
+  "natural_zero": true,
+  "cleanup_verified": true,
+  "transport": "ABSENT",
+  "source": "ABSENT",
+  "shared_acl": "UNCHANGED",
+  "editor": false,
+  "real_model": false
+}

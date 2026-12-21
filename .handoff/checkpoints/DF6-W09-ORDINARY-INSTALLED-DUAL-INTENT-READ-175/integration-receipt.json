@@ -1,0 +1,17 @@
+{
+  "task_id": "DF6-W09-ORDINARY-INSTALLED-DUAL-INTENT-READ-175",
+  "status": "PASS_ORDINARY_INSTALLED_DUAL_INTENT_READ",
+  "candidate": "da0f677412f55e3dc6aa1fda8581055e440b4664",
+  "work_branch": "work/w09-ordinary-installed-dual-intent-read-175",
+  "run_id": 50907767409,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "candidate": "da0f677412f55e3dc6aa1fda8581055e440b4664",
+    "run_id": 50907767409,
+    "job_id": 157144287519,
+    "run_attempt": 1,
+    "installed_source_commit": "1fad667d04c37c18898d849a3f14e9a310440db6",
+    "package_sha256": "ffaaedb29ae25804c72498dbaf6b4e9e5d3cbe0175470387334f05a38c170f80",
+    "edition": "ordinary_native_local_exact_read"
+  }
+}

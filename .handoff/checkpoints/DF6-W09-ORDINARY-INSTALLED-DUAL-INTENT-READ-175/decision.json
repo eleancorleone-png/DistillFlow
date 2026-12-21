@@ -1,0 +1,61 @@
+{
+  "archive_base": "e7e66e3a6beeb2c42e42145f00e3e20db57750da",
+  "task_id": "DF6-W09-ORDINARY-INSTALLED-DUAL-INTENT-READ-175",
+  "receipt": ".handoff/checkpoints/DF6-W09-ORDINARY-INSTALLED-DUAL-INTENT-READ-175/integration-receipt.json",
+  "work_branch": "work/w09-ordinary-installed-dual-intent-read-175",
+  "work_head": "da0f677412f55e3dc6aa1fda8581055e440b4664",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "acceptance_design",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "acceptance_design",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "appcontainer_revision",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "appcontainer_revision",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Both agree to fix an independently observable host asset staging portability/diagnostic problem, not claim historical cause or repeat the consumed run."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W09-FIXED-HOST-ASSET-ADMISSION-DIAGNOSTICS-176",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Make typed host asset admission failures actionable and decouple exact SDK lock bytes from the Windows checkout.",
+      "value": "Repairs the actual reusable staging path without another host launch, making any later separately approved trial interpretable.",
+      "cost": "Offline synthetic portable fixtures only; no network/editor/model/expense.",
+      "validation": "Git binary lock+SHA; reject wrong lock, bad archive and known bad member at distinct gates without stage effects; return finite sanitized diagnostics.",
+      "resume": "Check pinned raw 149 SDK lock evidence, implementation wiring and absence of host-capable trigger.",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W09-FIXED-HOST-ASSET-ADMISSION-DIAGNOSTICS-176",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "appcontainer_revision",
+        "prompt_sha256": "bfbd112cc44ea444c7047287ef4d9b6afe7ab5a0e4d525628bf1fb692bf82354",
+        "review_sha256": "3d25216531dcd21f4fe680caab3bd2dba32b2658421e61252296ae7b30dd75ac"
+      }
+    }
+  ]
+}
