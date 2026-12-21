@@ -1,0 +1,20 @@
+{
+  "candidate": "dff03d93c99af290a796febef1e4310da0b3e882",
+  "sha256": "02d5a324f4011f672daeccfde5706d5e68d2a326a441b99e9d070282276a35b4",
+  "source": "8a1418f051dab2cb6fb84bd1a0876ac72c98632a",
+  "run": 50706462174,
+  "job": 156466968451,
+  "prior_failed_run": 50705636235,
+  "prior_stop": "Duplicate directory creation in witness fixture; candidate bytes had matched; no reopen yet.",
+  "status": "PASS_NATIVE_CUSTODY_REOPEN_FIXTURE_ONLY",
+  "ordinary": true,
+  "installed_guard": true,
+  "exact_version": "SYNTHETIC_CALLBACK_ONLY",
+  "nonzero_terminal": "UNKNOWN",
+  "wrong_version": "UNKNOWN",
+  "stale_binding": "UNKNOWN_BEFORE_RETRIEVAL",
+  "actual_editor_capture": false,
+  "live_s3": false,
+  "formal_acceptance_delta": 0,
+  "next": "Bind real installed editor pipe frames and separately observed natural process end to the existing evidence envelope; feature remains unqualified."
+}
