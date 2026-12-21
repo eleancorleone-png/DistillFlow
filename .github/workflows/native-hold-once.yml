@@ -1,11 +1,11 @@
-name: DistillFlow ordinary Windows native handle lifetime only
+name: DistillFlow ordinary personal offline install and static review
 on:
   push:
-    branches: [work/w09-native-hold-lifetime-once]
+    branches: [work/w09-personal-first-offline-once]
 permissions: {}
 jobs:
   witness:
-    if: github.event.before == '87ea420d24bdbc50bf741b4c8cec821704152889' && github.event.created == false && github.event.deleted == false && github.run_attempt == 1 && github.repository == 'eleancorleone-png/DistillFlow'
+    if: github.event.before == '86225e43b7514f3653e295af0bf09286da18bc4a' && github.event.created == false && github.event.deleted == false && github.run_attempt == 1 && github.repository == 'eleancorleone-png/DistillFlow'
     runs-on: windows-2022
     timeout-minutes: 25
     steps:
@@ -59,7 +59,7 @@ jobs:
           $made=@()
           try {
               if (!$IsWindows -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or
-                  $env:GITHUB_REF -cne 'refs/heads/work/w09-native-hold-lifetime-once' -or $env:GITHUB_RUN_ATTEMPT -cne '1' -or
+                  $env:GITHUB_REF -cne 'refs/heads/work/w09-personal-first-offline-once' -or $env:GITHUB_RUN_ATTEMPT -cne '1' -or
                   $env:GITHUB_EVENT_NAME -cne 'push' -or $env:GITHUB_REPOSITORY -cne 'eleancorleone-png/DistillFlow') { throw 'guard' }
               if (!([Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent())).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'role' }
               $before=(Get-DfWorkspace) -join ','
@@ -119,7 +119,7 @@ jobs:
           trap 'echo DF3_SOURCE_HOLD' ERR
           test "$RUNNER_ENVIRONMENT" = github-hosted
           test "$GITHUB_EVENT_NAME" = push
-          test "$GITHUB_REF" = refs/heads/work/w09-native-hold-lifetime-once
+          test "$GITHUB_REF" = refs/heads/work/w09-personal-first-offline-once
           test "$GITHUB_RUN_ATTEMPT" = 1
           test "$GITHUB_REPOSITORY" = eleancorleone-png/DistillFlow
           [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
@@ -130,20 +130,25 @@ jobs:
           git -c credential.helper= fetch --quiet --no-tags https://github.com/eleancorleone-png/DistillFlow "$GITHUB_SHA" 2>/dev/null
           git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD 2>/dev/null
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-list --parents -1 HEAD)" = "$GITHUB_SHA 87ea420d24bdbc50bf741b4c8cec821704152889"
+          test "$(git rev-list --parents -1 HEAD)" = "$GITHUB_SHA 86225e43b7514f3653e295af0bf09286da18bc4a"
           test "$(git rev-parse HEAD^{tree}:tools/ordinary_native_hold.py)" = "$(git hash-object tools/ordinary_native_hold.py)"
-          test "$(git rev-parse HEAD^1^{tree})" = c780880de69c69f50993026265a0cb8847c2b7c4
-          test "$(git rev-parse HEAD^^)" = 0bb82bf41ae7f321cf1dafd4c77fdd528ba907d4
+          test "$(git rev-parse HEAD^1^{tree})" = b9dfc316507465384762e1645fba247ed4829de8
+          test "$(git rev-parse HEAD^^)" = 87ea420d24bdbc50bf741b4c8cec821704152889
           test "$(git rev-parse --is-shallow-repository)" = false
-          test "$(git diff --no-renames --name-only HEAD^ HEAD)" = "$(printf '%s\n' .github/workflows/native-hold-once.yml tools/native-hold-ordinary.ps1 tools/native-hold-pins.json tools/ordinary_native_hold.py)"
-          echo '4dea8ef3d9e8f53ea4010a16b20ad2e7003c23034c1c2cd6ba7788e471c004f5  tools/native-hold-ordinary.ps1' | sha256sum --check --status
-          echo 'a7436285c04f9fe049d5cb324458f9610ad723a0663ac13f3c3ed4350397f0b3  tools/native-hold-pins.json' | sha256sum --check --status
-          echo '88739349375fe0bfa47887f1214fc812b6224e16ff727ec174d1c31c3545aff1  tools/ordinary_native_hold.py' | sha256sum --check --status
+          test "$(git diff --no-renames --name-only HEAD^ HEAD)" = "$(printf '%s\n' .github/workflows/native-hold-once.yml tools/native-hold-ordinary.ps1 tools/native-hold-pins.json tools/ordinary_native_hold.py tools/personal_offline.py)"
+          echo '68ee4895ab0fe263b9c1f6d287553337c9554a78325fa6057c60261db4a32b29  tools/native-hold-ordinary.ps1' | sha256sum --check --status
+          echo '73f5c45173364f0353ce1a8b7e41bca1893669be7af233b9b0fcd690aed879af  tools/native-hold-pins.json' | sha256sum --check --status
+          echo 'e495099f7a299d8f080f12b58dfa1c3f1462ef7b42a05b74219482c61f4312b3  tools/ordinary_native_hold.py' | sha256sum --check --status
+          echo 'bd66a9386d07646f79842259ee52bd76dcd66c0bdf91eff056418e7650e3af8b  tools/personal_offline.py' | sha256sum --check --status
+          echo 'd62d4e475967f7b275ce8cf2d3c65a5b48c484120899ab2934b415104886fae0  tools/build_personal_cloud_bundle.py' | sha256sum --check --status
+          echo '6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba  tools/bundle_installer.py' | sha256sum --check --status
+          test "$(git rev-parse b20cee936a83f0686f36b775f03f07a7654ec72e^{tree})" = 257d2899beda36bc02ed24d5af78a44210ae9d8f
+          git merge-base --is-ancestor b20cee936a83f0686f36b775f03f07a7654ec72e HEAD
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11.9'
           architecture: x64
-      - name: Run one synthetic ordinary-account lifetime witness and clean up
+      - name: Run one synthetic personal install witness and clean up
         if: always() && steps.reserve.outcome == 'success'
         env:
           DF_READY: ${{ job.status }}
@@ -228,8 +233,13 @@ jobs:
             $env:PYTHONHOME=$null
             $env:PYTHONSAFEPATH=$null
             $py=(Get-Item -LiteralPath (Join-Path $env:pythonLocation 'python.exe')).FullName
+            $phase='PACKAGE'
+            $archive=Join-Path $stage 'product.zip'
+            $null=& $py -B -S tools/build_personal_cloud_bundle.py --registration-candidate --candidate-commit b20cee936a83f0686f36b775f03f07a7654ec72e --output $archive 2>$null
+            if ($LASTEXITCODE -ne 0 -or (Get-FileHash $archive).Hash -ine 'ecb7bd9898ba27b9a2ee5d3b5e83a5caf9f201266d59e4a2f1341ffea144ae11' -or (Get-Item $archive).Length -ne 1259554) { throw 'package' }
+            Write-Output 'DF_PERSONAL_FIXED_PUBLIC_PACKAGE_OK'
             $phase='ORDINARY'
-            if ((Get-FileHash tools/native-hold-ordinary.ps1).Hash -ne '4dea8ef3d9e8f53ea4010a16b20ad2e7003c23034c1c2cd6ba7788e471c004f5') { throw 'runner' }
+            if ((Get-FileHash tools/native-hold-ordinary.ps1).Hash -ne '68ee4895ab0fe263b9c1f6d287553337c9554a78325fa6057c60261db4a32b29') { throw 'runner' }
             $result=@(& ./tools/native-hold-ordinary.ps1 -PythonExe $py -Stage $stage)
             if ($result.Count -ne 1 -or $result[0] -cne 'DF3_ORDINARY_CLEAN') { throw 'result' }
             Write-Output 'DF3_ORDINARY_AND_READBACK_OK'
@@ -259,4 +269,4 @@ jobs:
           if (!$pass) { Write-Output ('DF3_HOLD_'+$phase) }
           if (!$pass -or $buildState -cne 'PASS' -or $sourceState -cne 'PASS' -or
               $ws -cne 'PASS') { Write-Output 'DF3_HOLD'; exit 1 }
-          Write-Output 'DF_NATIVE_HOLD_LIFETIME_AND_CLEANUP_OK'
+          Write-Output 'DF_PERSONAL_OFFLINE_AND_CLEANUP_OK'

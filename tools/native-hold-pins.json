@@ -13,8 +13,12 @@
       "sha256": "b5dc02ce6d1df77b672dd47f6aa523929f61693ed36a04334f8f5eb800a9472f"
     },
     "ordinary_native_hold.py": {
-      "bytes": 12441,
-      "sha256": "88739349375fe0bfa47887f1214fc812b6224e16ff727ec174d1c31c3545aff1"
+      "bytes": 9424,
+      "sha256": "e495099f7a299d8f080f12b58dfa1c3f1462ef7b42a05b74219482c61f4312b3"
+    },
+    "personal_offline.py": {
+      "bytes": 5048,
+      "sha256": "bd66a9386d07646f79842259ee52bd76dcd66c0bdf91eff056418e7650e3af8b"
     }
   },
   "source_files": {
@@ -22,5 +26,9 @@
       "bytes": 24820,
       "sha256": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba"
     }
+  },
+  "product": {
+    "bytes": 1259554,
+    "sha256": "ecb7bd9898ba27b9a2ee5d3b5e83a5caf9f201266d59e4a2f1341ffea144ae11"
   }
 }

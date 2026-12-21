@@ -1,4 +1,4 @@
-"""Windows native handle lifetime, synthetic data only; no publication."""
+"""Windows ordinary personal offline install and review, synthetic data only; no publication."""
 import argparse
 import ctypes
 from ctypes import wintypes
@@ -12,14 +12,14 @@ import time
 from types import ModuleType
 
 
-BRANCH = "refs/heads/work/w09-native-hold-lifetime-once"
+BRANCH = "refs/heads/work/w09-personal-first-offline-once"
 PINS = {'bundle_installer.py': (24820, '6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba'), 'release_integrity.py': (7733, 'b5dc02ce6d1df77b672dd47f6aa523929f61693ed36a04334f8f5eb800a9472f')}
 WITNESS_PINS = {'check_installed_local_confirmed_intent_preview_120.py': '85b216e69273122aed302594a1ca2cec3e99771d1bcfffd19a171b269b231b9c', 'private_job.py': 'e168f82fe6f93de738caa81a8ab3afbb94158faad185adcbf7c90474f145235d'}
 ENV_KEYS = frozenset("SYSTEMROOT WINDIR SYSTEMDRIVE PATH TEMP TMP USERPROFILE LOCALAPPDATA APPDATA "
                      "RUNNER_ENVIRONMENT GITHUB_ACTIONS GITHUB_REPOSITORY GITHUB_EVENT_NAME GITHUB_REF "
                      "GITHUB_SHA GITHUB_RUN_ATTEMPT".split())
 CHILD = "_DF_W09_INSTALL_EDITOR_CHILD"
-WORKER_STAGES = ("DF_HOLD_ORDINARY_JOB", "DF_HOLD_WRITE_DELETE_BASELINE", "DF_HOLD_CONFLICT_AND_MISMATCH_NO_START", "DF_HOLD_BEFORE_START", "DF_HOLD_LIVE_CHILD", "DF_HOLD_EXIT_ZERO_STILL_LOCKED", "DF_HOLD_RELEASE_REOPEN")
+WORKER_STAGES = ("DF_PERSONAL_ORDINARY_JOB", "DF_PERSONAL_WRONG_PIN_AND_MISSING_INSTALL_DENIED", "DF_PERSONAL_INSTALL_AND_NO_OVERWRITE", "DF_PERSONAL_INSTALLED_STATIC_REVIEW", "DF_PERSONAL_VERIFY_START_HOLD_73", "DF_PERSONAL_ALTERED_INSTALL_DENIED")
 def mark(stage, index):
     data = (WORKER_STAGES[index] + "\n").encode("ascii")
     with (stage/f"worker-stage-{index}").open("xb") as stream:
@@ -112,7 +112,7 @@ def worker(a):
 
     stage=Path(a.stage)
     need(stage.is_absolute() and stage.resolve(strict=True)==stage
-         and {p.name for p in stage.iterdir()}==set(PINS))
+         and not any(stage.iterdir()))
     need(legacy.checkout_unavailable(a.checkout_probe)
          and legacy.current_windows_sid(stage)==a.expected_sid
          and not ctypes.WinDLL("shell32",winmode=0x800).IsUserAnAdmin())
@@ -122,135 +122,46 @@ def worker(a):
     in_job.restype,in_job.argtypes=wintypes.BOOL,(wintypes.HANDLE,wintypes.HANDLE,ctypes.POINTER(wintypes.BOOL))
     inherited=wintypes.BOOL()
     need(in_job(process(),None,ctypes.byref(inherited)) and inherited.value)
-    check_package(stage)
-    mark(stage,0)
-
-    source=stage/"release_integrity.py"
-    raw=file_bytes(source,PINS[source.name][1],PINS[source.name][0])
-    entry=ModuleType("_df_ci_only_windows_launch_witness")
-    entry.__file__=str(source)
-    # Use exact release-disabled bytes; this fixture never enables the user path.
-    exec(compile(raw,entry.__file__,"exec"),entry.__dict__)
-    need(entry._WINDOWS_START_WITNESSED is False and sys.version_info[:3]==(3,11,9))
-    installer=entry.load_installer(stage)
     import subprocess
-    root = stage/"synthetic"
-    folder = root/"nested"
-    folder.mkdir(parents=True)
-    payload = folder/"payload.txt"
-    data = b"fixed non-executable fixture\n"
-    payload.write_bytes(data)
-    sentinel = root/"first.txt"
-    sentinel.write_bytes(b"first\n")
-    pins = {"first.txt":hashlib.sha256(b"first\n").hexdigest(),
-            "nested/payload.txt":hashlib.sha256(data).hexdigest()}
-    started = stage/"child-started"
-    native = ctypes.WinDLL("kernel32", winmode=0x800, use_last_error=True)
-    create = native.CreateFileW
-    create.argtypes = (wintypes.LPCWSTR,wintypes.DWORD,wintypes.DWORD,
-                       wintypes.LPVOID,wintypes.DWORD,wintypes.DWORD,wintypes.HANDLE)
-    create.restype = wintypes.HANDLE
-    close = native.CloseHandle
-    close.argtypes,close.restype = (wintypes.HANDLE,),wintypes.BOOL
+    inputs = Path(__file__).resolve(strict=True).parents[1]
+    check_package(inputs)
+    mark(stage,0)
+    script = inputs/"personal_offline.py"
+    product = "ecb7bd9898ba27b9a2ee5d3b5e83a5caf9f201266d59e4a2f1341ffea144ae11"
+    dest = stage/"Personal Install"
+    dest.mkdir()
 
-    @contextlib.contextmanager
-    def access(path, right, blocked):
-        # OPEN_EXISTING, share all, no truncation or delete disposition.
-        flags = 0x00200000 | (0x02000000 if path.is_dir() else 0)
-        ctypes.set_last_error(0)
-        handle = create(str(path),right,7,None,3,flags,None)
-        error = ctypes.get_last_error()
-        if handle == ctypes.c_void_p(-1).value:
-            need(blocked and error == 32)
-            yield
+    def invoke(verb, expected=None, pin=product):
+        proc = subprocess.run([sys.executable,"-I","-B","-S",str(script),verb,str(dest),pin],
+                              cwd=stage,stdin=subprocess.DEVNULL,capture_output=True,timeout=75)
+        if expected is None:
+            need(proc.returncode==73 and not proc.stdout and proc.stderr.splitlines()==[b"PERSONAL_OFFLINE_HOLD"])
         else:
-            try:
-                need(not blocked)
-                yield
-            finally:
-                need(close(handle))
+            need(proc.returncode==0 and not proc.stderr and proc.stdout.splitlines()==[expected])
 
-    def controls(blocked):
-        for p in (root,folder,sentinel,payload):
-            with access(p,0x10000,blocked):
-                pass
-        for p in (sentinel,payload):
-            with access(p,0x40000000,blocked):
-                pass
-        for name,pin in pins.items():
-            file_bytes(root/name,pin)
-
-    controls(False)
+    invoke("install",pin="0"*64)
+    invoke("first-review")
+    need(not list(dest.iterdir()))
     mark(stage,1)
-    # Never execute data from the writable test directory.
-    child = r"""
-from pathlib import Path
-import sys
-with Path('child-started').open('xb') as stream:
-    stream.write(b'once')
-p = Path('synthetic/nested/payload.txt')
-if p.read_bytes() != b'fixed non-executable fixture\n':
-    raise SystemExit(2)
-sys.stdout.buffer.write(b'READY\n')
-sys.stdout.buffer.flush()
-if sys.stdin.buffer.read(2) != b'Y' or p.read_bytes() != b'fixed non-executable fixture\n':
-    raise SystemExit(3)
-sys.stdout.buffer.write(b'DONE\n')
-"""
-    attempts = []
-    def invoke():
-        with entry.held_windows_source(installer,root,pins):
-            for name,pin in pins.items():
-                file_bytes(root/name,pin)
-            controls(True)
-            mark(stage,3)
-            attempts.append(1)
-            with subprocess.Popen([sys.executable,"-I","-B","-S","-c",child],
-                    cwd=stage,stdin=subprocess.PIPE,stdout=subprocess.PIPE,
-                    stderr=subprocess.PIPE) as proc:
-                # Read is bounded by the existing independent Windows Job supervisor.
-                try:
-                    need(proc.stdout.readline(16)==b"READY\n" and proc.poll() is None)
-                    controls(True)
-                    need(proc.poll() is None and started.read_bytes()==b"once")
-                    mark(stage,4)
-                    out,err=proc.communicate(b"Y",timeout=15)
-                    need(proc.returncode==0 and out==b"DONE\n" and not err)
-                finally:
-                    if proc.poll() is None:
-                        proc.kill()
-                        proc.wait(timeout=5)
-            controls(True)
-            mark(stage,5)
-
-    # Second leaf conflicts after the first has been held; partial acquisition
-    # must unwind without crossing the common process creation site.
-    with access(payload,0x40000000,False):
-        try:
-            invoke()
-        except installer._VerifyInstalledHold:
-            pass
-        else:
-            need(False)
-    need(not attempts and not started.exists())
-    controls(False)
-    payload.write_bytes(b"wrong\n")
-    try:
-        invoke()
-    except ValueError as exc:
-        need(str(exc)=="DF_W09_ORDINARY_HOLD")
-    else:
-        need(False)
-    need(not attempts and not started.exists())
-    payload.write_bytes(data)
-    controls(False)
+    invoke("install",b"PERSONAL_INSTALLED_NOT_STARTED")
+    invoke("install")
     mark(stage,2)
-    invoke()
-    need(attempts==[1] and started.read_bytes()==b"once")
-    controls(False)
-    need(entry._WINDOWS_START_WITNESSED is False and legacy.current_windows_sid(stage)==a.expected_sid)
-    check_package(stage)
-    mark(stage,6)
+    invoke("first-review",b"PERSONAL_STATIC_REVIEW_OK_NO_DISPATCH")
+    need(not list(dest.glob(".df-example-*")))
+    mark(stage,3)
+    proc = subprocess.run([sys.executable,"-I","-B","-S",str(inputs/"release_integrity.py"),
+                           "verify-start","--workspace",str(dest),"--expected-product-sha256",product],
+                          cwd=stage,stdin=subprocess.DEVNULL,capture_output=True,timeout=45)
+    need(proc.returncode==73 and not proc.stdout and
+         proc.stderr.splitlines()==[b"CANDIDATE_INTEGRITY_OR_PLATFORM_HOLD"])
+    mark(stage,4)
+    launch = dest/"distillflow-personal-cloud@0.92.0"/"preview"/"launch.py"
+    with launch.open("ab") as f:
+        f.write(b"\n# synthetic altered copy\n")
+    invoke("first-review")
+    check_package(inputs)
+    need(legacy.current_windows_sid(stage)==a.expected_sid)
+    mark(stage,5)
     return 0
 
 
@@ -302,7 +213,7 @@ def main(argv=None):
         return 74
     for label in observed:
         print(label, flush=True)
-    print("DF_HOLD_NATURAL_JOB_ZERO", flush=True)
+    print("DF_PERSONAL_NATURAL_JOB_ZERO", flush=True)
     return 0
 
 

@@ -1,7 +1,7 @@
 # Derived from the pinned ordinary-account witness 120, only the v3 path remains.
 param([Parameter(Mandatory)][string]$PythonExe,[Parameter(Mandatory)][string]$Stage)
 $ErrorActionPreference='Stop'
-$targetRef='refs/heads/work/w09-native-hold-lifetime-once'
+$targetRef='refs/heads/work/w09-personal-first-offline-once'
 if (!$IsWindows -or $env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or
     $env:GITHUB_EVENT_NAME -cne 'push' -or $env:GITHUB_REPOSITORY -cne 'eleancorleone-png/DistillFlow' -or
     $env:GITHUB_REF -cne $targetRef -or $env:GITHUB_RUN_ATTEMPT -cne '1' -or
@@ -9,7 +9,7 @@ if (!$IsWindows -or $env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT 
 $repository = (Get-Item -LiteralPath (Join-Path $PSScriptRoot '..')).FullName
 if ((& git -C $repository rev-parse HEAD) -cne $env:GITHUB_SHA -or $LASTEXITCODE -ne 0) { throw 'DF120_SOURCE' }
 $pinPath=Join-Path $PSScriptRoot 'native-hold-pins.json'
-if ((Get-FileHash -LiteralPath $pinPath).Hash -ne 'a7436285c04f9fe049d5cb324458f9610ad723a0663ac13f3c3ed4350397f0b3') { throw 'DF3_PINS' }
+if ((Get-FileHash -LiteralPath $pinPath).Hash -ne '73f5c45173364f0353ce1a8b7e41bca1893669be7af233b9b0fcd690aed879af') { throw 'DF3_PINS' }
 $cfg=Get-Content -LiteralPath $pinPath -Raw | ConvertFrom-Json -AsHashtable
 function Assert-ExactFile([string]$Path,[hashtable]$Expected) {
     $item=Get-Item -LiteralPath $Path -Force
@@ -25,7 +25,8 @@ foreach ($key in $cfg.witness.Keys) {
     $files[$key]=@((Join-Path $PSScriptRoot $key),$cfg.witness[$key])
 }
 $files['bundle_installer.py']=@((Join-Path $PSScriptRoot 'bundle_installer.py'),$cfg.source_files['tools/bundle_installer.py'])
-if ($files.Count -ne 5) { throw 'DF3_COUNT' }
+$files['distillflow-personal-cloud-0.92.0.zip']=@((Join-Path $Stage 'product.zip'),$cfg.product)
+if ($files.Count -ne 7) { throw 'DF3_COUNT' }
 foreach ($pair in $files.Values) { Assert-ExactFile $pair[0] $pair[1] }
 $checkoutAcl=$null
 $checkoutBefore=$null
@@ -52,11 +53,11 @@ function Get-DfPrimaryLine([bool]$Passed,[bool]$Launched,[string]$Step,[string]$
     if ($Step -cnotin $steps -or $Reason -cnotin $reasons -or
         ($Passed -and (!$Launched -or $Step -cne 'RECEIPT' -or $Reason -cne 'OK')) -or
         (!$Passed -and $Reason -ceq 'OK')) {
-        return 'DF3_PRIMARY=UNKNOWN STEP=UNKNOWN REASON=UNKNOWN PINNED_INPUT_CHANGE=UNKNOWN NATIVE_HOLD_LIFETIME=UNKNOWN FIXED_SOURCE_RECHECK=UNKNOWN'
+        return 'DF3_PRIMARY=UNKNOWN STEP=UNKNOWN REASON=UNKNOWN PINNED_INPUT_CHANGE=UNKNOWN PERSONAL_OFFLINE=UNKNOWN FIXED_SOURCE_RECHECK=UNKNOWN'
     }
-    if ($Passed) { return 'DF3_PRIMARY=PASS STEP=RECEIPT REASON=OK PINNED_INPUT_CHANGE=NONE NATIVE_HOLD_LIFETIME=PASS FIXED_SOURCE_RECHECK=PASS' }
+    if ($Passed) { return 'DF3_PRIMARY=PASS STEP=RECEIPT REASON=OK PINNED_INPUT_CHANGE=NONE PERSONAL_OFFLINE=PASS FIXED_SOURCE_RECHECK=PASS' }
     $effect=if ($Launched) {'UNKNOWN'} else {'NOT_STARTED'}
-    return ('DF3_PRIMARY=FAIL STEP='+$Step+' REASON='+$Reason+' PINNED_INPUT_CHANGE='+$effect+' NATIVE_HOLD_LIFETIME=UNKNOWN FIXED_SOURCE_RECHECK=UNKNOWN')
+    return ('DF3_PRIMARY=FAIL STEP='+$Step+' REASON='+$Reason+' PINNED_INPUT_CHANGE='+$effect+' PERSONAL_OFFLINE=UNKNOWN FIXED_SOURCE_RECHECK=UNKNOWN')
 }
 function New-DfChecks {
     return [ordered]@{
@@ -89,14 +90,14 @@ function Get-DfVerdict([string]$Primary,[string]$Cleanup) {
         if ($Cleanup.StartsWith('DF3_CLEANUP=FAIL ')) { return 'DF3_CLEANUP' }
         return 'DF3_UNKNOWN'
     }
-    if ($Primary -cne 'DF3_PRIMARY=PASS STEP=RECEIPT REASON=OK PINNED_INPUT_CHANGE=NONE NATIVE_HOLD_LIFETIME=PASS FIXED_SOURCE_RECHECK=PASS') { return 'DF3_PRIMARY' }
+    if ($Primary -cne 'DF3_PRIMARY=PASS STEP=RECEIPT REASON=OK PINNED_INPUT_CHANGE=NONE PERSONAL_OFFLINE=PASS FIXED_SOURCE_RECHECK=PASS') { return 'DF3_PRIMARY' }
     return 'DF3_ORDINARY_CLEAN'
 }
 # END PURE DIAGNOSTICS
 
 $checks=New-DfChecks
 $mayHaveStarted=$false
-$primaryLine='DF3_PRIMARY=UNKNOWN STEP=UNKNOWN REASON=UNKNOWN PINNED_INPUT_CHANGE=UNKNOWN NATIVE_HOLD_LIFETIME=UNKNOWN FIXED_SOURCE_RECHECK=UNKNOWN'
+$primaryLine='DF3_PRIMARY=UNKNOWN STEP=UNKNOWN REASON=UNKNOWN PINNED_INPUT_CHANGE=UNKNOWN PERSONAL_OFFLINE=UNKNOWN FIXED_SOURCE_RECHECK=UNKNOWN'
 $detail='ERROR'
 $procs = [Collections.Generic.List[object]]::new()
 
@@ -165,7 +166,7 @@ try {
         [IO.File]::Copy($pair[0],$dest,$false)
         Assert-ExactFile $dest $pair[1]
     }
-    if (@(Get-ChildItem -LiteralPath $inputs -Force).Count -ne 5) { throw 'DF3_COUNT' }
+    if (@(Get-ChildItem -LiteralPath $inputs -Force).Count -ne 7) { throw 'DF3_COUNT' }
     $phase='GUARD_INPUTS'
     $harness=Join-Path $inputs 'ordinary-harness'
     $fixtureStage=Join-Path $scratch ('df-v1-guard-'+$nonce)
@@ -177,11 +178,6 @@ try {
         $target=Join-Path $harness $name
         [IO.File]::Copy((Join-Path $inputs $name),$target,$false)
         Assert-ExactFile $target $cfg.witness[$name]
-    }
-    foreach ($name in @('bundle_installer.py','release_integrity.py')) {
-        $target=Join-Path $fixtureStage $name
-        [IO.File]::Copy((Join-Path $inputs $name),$target,$false)
-        Assert-ExactFile $target $files[$name][1]
     }
     $phase='ISOLATE'
     $checkoutAcl=Get-Acl -LiteralPath $repository -ErrorAction Stop
@@ -231,7 +227,7 @@ try {
     $phase='RECEIPT'
     $out=$pendingOut.GetAwaiter().GetResult()
     $err=$pendingErr.GetAwaiter().GetResult()
-    if ($proc.ExitCode -ne 0 -or $err.Length -ne 0 -or $out -cnotmatch '\ADF_HOLD_ORDINARY_JOB\r?\nDF_HOLD_WRITE_DELETE_BASELINE\r?\nDF_HOLD_CONFLICT_AND_MISMATCH_NO_START\r?\nDF_HOLD_BEFORE_START\r?\nDF_HOLD_LIVE_CHILD\r?\nDF_HOLD_EXIT_ZERO_STILL_LOCKED\r?\nDF_HOLD_RELEASE_REOPEN\r?\nDF_HOLD_NATURAL_JOB_ZERO\r?\n\z') {
+    if ($proc.ExitCode -ne 0 -or $err.Length -ne 0 -or $out -cnotmatch '\ADF_PERSONAL_ORDINARY_JOB\r?\nDF_PERSONAL_WRONG_PIN_AND_MISSING_INSTALL_DENIED\r?\nDF_PERSONAL_INSTALL_AND_NO_OVERWRITE\r?\nDF_PERSONAL_INSTALLED_STATIC_REVIEW\r?\nDF_PERSONAL_VERIFY_START_HOLD_73\r?\nDF_PERSONAL_ALTERED_INSTALL_DENIED\r?\nDF_PERSONAL_NATURAL_JOB_ZERO\r?\n\z') {
         if ($out -cmatch '\ADF_HOLD_CHECKPOINTS=([0-7])\r?\n\z') {
             [Console]::Out.WriteLine('DF_HOLD_CHECKPOINTS='+$Matches[1])
         }
@@ -239,6 +235,10 @@ try {
         throw 'DF120_ORDINARY_EXIT'
     }
     foreach ($line in ($out.TrimEnd() -split '\r?\n')) { [Console]::Out.WriteLine($line) }
+    foreach ($key in $files.Keys) {
+        Assert-ExactFile (Join-Path $inputs $key) $files[$key][1]
+    }
+    [Console]::Out.WriteLine('DF_PERSONAL_MANAGER_READBACK_OK')
     $passed=$true
     $detail='OK'
     # Only this exact success receipt implies the pinned Job accounting check passed.
