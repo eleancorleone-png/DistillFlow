@@ -1,0 +1,12 @@
+{
+  "stage": "LOCAL_CODEC_ENGINEERING_TESTED_ONLY",
+  "baseline": "ca72e7ce8ea7937e6ac883da0250d2513f9c4e5b",
+  "focused_tests": 12,
+  "actual_nonzero_child_exit": 23,
+  "fault_result": "UNKNOWN",
+  "reader_format_compatible": true,
+  "native_observer_wired": false,
+  "actual_editor_capture": false,
+  "live_s3": false,
+  "next": "Connect admitted native counted write and separately observed real process EOF and Job-zero to this codec; run one cloud synthetic capture and reopen using exact candidate. No AWS rerun or public raw evidence; preserve UNKNOWN without replay."
+}
