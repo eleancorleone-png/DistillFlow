@@ -1,0 +1,58 @@
+{
+  "task_id": "DF6-W09-PACKAGED-PRIVATE-READ-COMPANION-141",
+  "basis": "98f92dfefa4abe30b4f3e0b515107d8adae43312",
+  "previous": "0ee23c10a16a12cdb9a92b9c989cf543cb7b3948",
+  "branch": "work/w09-native-hold-lifetime-once",
+  "source": "86225e43b7514f3653e295af0bf09286da18bc4a",
+  "tree": "b9dfc316507465384762e1645fba247ed4829de8",
+  "parent": "87ea420d24bdbc50bf741b4c8cec821704152889",
+  "sha256": {
+    ".github/workflows/native-hold-once.yml": "5cd2cc70b1751890cfe9307781d771998c3930ec0e277c72ba6c90ecd4a1a05e",
+    "tools/native-hold-ordinary.ps1": "4dea8ef3d9e8f53ea4010a16b20ad2e7003c23034c1c2cd6ba7788e471c004f5",
+    "tools/native-hold-pins.json": "a7436285c04f9fe049d5cb324458f9610ad723a0663ac13f3c3ed4350397f0b3",
+    "tools/ordinary_native_hold.py": "88739349375fe0bfa47887f1214fc812b6224e16ff727ec174d1c31c3545aff1",
+    "tools/release_integrity.py": "b5dc02ce6d1df77b672dd47f6aa523929f61693ed36a04334f8f5eb800a9472f",
+    "tools/bundle_installer.py": "6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba",
+    "tools/private_job.py": "e168f82fe6f93de738caa81a8ab3afbb94158faad185adcbf7c90474f145235d",
+    "tools/held_companion.py": "20a70d0d9366bf0ae4c82cc4f9b0f6bd37b7f919fda54fd43428b60c59ca9860"
+  },
+  "run": 50700582541,
+  "job": 156448261642,
+  "attempt": 1,
+  "execution_status": "PASS_WINDOWS_STANDARD_USER_NATIVE_HOLD_LIFETIME_SYNTHETIC_ONLY",
+  "evidence": [
+    "2026-12-21T00:24:13.0841704Z DF3_PRIVATE_ACL_SEMANTIC_OK",
+    "2026-12-21T00:24:41.1373039Z DF_HOLD_ORDINARY_JOB",
+    "2026-12-21T00:24:41.1373760Z DF_HOLD_WRITE_DELETE_BASELINE",
+    "2026-12-21T00:24:41.1374233Z DF_HOLD_CONFLICT_AND_MISMATCH_NO_START",
+    "2026-12-21T00:24:41.1374571Z DF_HOLD_BEFORE_START",
+    "2026-12-21T00:24:41.1374809Z DF_HOLD_LIVE_CHILD",
+    "2026-12-21T00:24:41.1375108Z DF_HOLD_EXIT_ZERO_STILL_LOCKED",
+    "2026-12-21T00:24:41.1375756Z DF_HOLD_RELEASE_REOPEN",
+    "2026-12-21T00:24:41.1376073Z DF_HOLD_NATURAL_JOB_ZERO",
+    "2026-12-21T00:24:41.1448690Z DF3_PRIMARY=PASS STEP=RECEIPT REASON=OK PINNED_INPUT_CHANGE=NONE NATIVE_HOLD_LIFETIME=PASS FIXED_SOURCE_RECHECK=PASS",
+    "2026-12-21T00:24:42.1636315Z DF3_CLEANUP=PASS TREE=PASS PROCESS=PASS SOURCE_PRIVATE=PASS ACL_OWNER=PASS ACL_GROUP=PASS ACL_DACL=PASS ACL_EXACT=PASS PROFILE_ACTION=PASS ACCOUNT_ACTION=PASS ACCOUNT_SID=PASS PROFILE_RECORD=PASS PROFILE_PATH=PASS FIXTURE=PASS DISPOSE=PASS",
+    "2026-12-21T00:24:42.1714174Z DF3_ORDINARY_AND_READBACK_OK",
+    "2026-12-21T00:24:42.2281054Z DF3_BUILD_DIR=PASS",
+    "2026-12-21T00:24:42.2281493Z DF3_SOURCE_DIR=PASS",
+    "2026-12-21T00:24:42.2283654Z DF3_WORKSPACE_OWNER=PASS GROUP=PASS DACL=PASS EXACT=PASS",
+    "2026-12-21T00:24:42.2310019Z DF_NATIVE_HOLD_LIFETIME_AND_CLEANUP_OK"
+  ],
+  "scope": [
+    "Unmodified release_integrity.held_windows_source and bundle_installer._ReadOnlyTree as used by held_companion. Hosted windows-2022 temporary standard account, CPython 3.11.9, isolated Job. Two writable synthetic leaves and two directories. No private input, no candidate executable or editor.",
+    "Before and after the hold, OPEN_EXISTING with DELETE access succeeds on directories and files, GENERIC_WRITE succeeds on files. Each of those requests must fail specifically with ERROR_SHARING_VIOLATION (32) before process creation, while a child waits after reading, and after its successful exit before releasing the guard. No delete disposition or truncation.",
+    "A conflicting writer on the second leaf and a separate mismatched payload both stop before entering the shared launch site. No attempt or child marker, subsequent opens succeed. Positive child reads twice across a pipe barrier, exits 0, exact output and empty stderr. Natural Job zero, disposable resources and original workspace readback verified."
+  ],
+  "limits": "Recorded markers are emitted after supervision, not real-time samples. Tests the shared primitive at three points. Does not verify full-slot admission, continuous independent monitoring, sibling injection resistance, hostile same-account isolation, ordinary CP314 launch, VS Code receipt, consent or release.",
+  "next": {
+    "status": "HOLD_PRIVATE_WINDOWS_TRANSPORT_AND_TRUSTED_ADMISSION",
+    "resume": "Reuse this primitive result. Require an approved private Windows execution scope with private read-only supply of the exact companion pair and inventory pinned by 798e3bb9cd631eef00ba151a61dbbdffaa92ed0e or a permitted deterministic reconstruction with identical digests. Under independently managed ancestors use the full held_snapshot and direct-refusal path. Keep HOLD 73; no replay of portable inventory, slot preflight or fixture. Genuine admitted bootstrap and actual editor evidence remain separate.",
+    "missing": [
+      "authorized private Windows execution and exact private input path",
+      "full managed tree and ordinary CP314 process lifetime",
+      "admitted bootstrap and actual editor receipt for identical bytes"
+    ]
+  },
+  "independent_review": "UNVERIFIED",
+  "formal_acceptance_delta": 0
+}
