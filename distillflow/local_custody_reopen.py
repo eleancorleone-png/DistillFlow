@@ -9,6 +9,7 @@ from .state import canonical, digest
 _MAX = 32768
 _HEX = re.compile(r"[0-9a-f]{64}")
 _OCCURRENCE = re.compile(r"[0-9a-f]{32}")
+_PROGRESS_TOKEN = re.compile(r"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}")
 _VERSION = re.compile(r"[A-Za-z0-9._~+/=-]{1,1024}")
 _CAUGHT = (ValueError, TypeError, KeyError, OverflowError, RecursionError, OSError)
 _PIN_FIELDS = {"key", "version", "version_sha256", "size", "sha256",
@@ -56,9 +57,17 @@ def _pair(request, response, reserve):
     ident = call["id"]
     _need(type(ident) in (str, int))
     params = call["params"]
-    _need(type(params) is dict and params.keys() in ({"name"}, {"name", "arguments"})
+    _need(type(params) is dict and params.keys() <= {"name", "arguments", "_meta"}
           and params["name"] == "local_confirmed_intent_preview"
           and params.get("arguments") in (None, {}))
+    # The fixed VS Code host sends _meta even when it has no fields. The
+    # progress token is transport correlation only; do not give it authority
+    # or remove it from the sealed raw request.
+    if "_meta" in params:
+        meta = params["_meta"]
+        _need(type(meta) is dict and meta.keys() <= {"progressToken"})
+        if "progressToken" in meta:
+            _need(_hex(meta["progressToken"], _PROGRESS_TOKEN))
     _need(type(reply) is dict and reply.keys() == {"jsonrpc", "id", "result"}
           and reply["jsonrpc"] == "2.0" and type(reply["id"]) is type(ident) and reply["id"] == ident)
     result = reply["result"]

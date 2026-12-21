@@ -2,13 +2,17 @@ name: W09 W11 native owned child terminal
 on:
   push:
     branches: [work/w09-w11-observed-terminal-seal]
-    paths: [.github/workflows/w09-w11-owned-terminal.yml, distillflow/local_custody_owned_wait.py, tests/test_local_custody_owned_wait.py]
+    paths: [.github/workflows/w09-w11-owned-terminal.yml, distillflow/local_custody_owned_wait.py, distillflow/local_custody_reopen.py, tests/test_local_custody_owned_wait.py, tests/test_local_custody_seal.py]
 permissions:
   contents: read
 jobs:
-  windows-terminal:
+  custody-terminal:
     if: github.run_attempt == 1 && github.repository == 'eleancorleone-png/DistillFlow'
-    runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -18,7 +22,7 @@ jobs:
         with:
           python-version: '3.11.9'
           architecture: x64
-      - name: Distinguish two actual Windows child exit codes with identical stdout
+      - name: Verify exact custody framing and distinguish native child exit codes
         shell: pwsh
         run: |
           if ($env:RUNNER_ENVIRONMENT -cne 'github-hosted') { throw 'HOSTED_ONLY' }

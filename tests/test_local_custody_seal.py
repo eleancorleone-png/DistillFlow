@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -27,6 +28,33 @@ class CaptureTests(unittest.TestCase):
         self.f.raw = raw
         self.f.pin.update(size=len(raw),sha256=digest(raw))
         self.assertEqual(self.f.verify(),"LOCAL_EXACT_VERSION_MATCH")
+
+    def test_fixed_editor_metadata_remains_exactly_bound(self):
+        for metadata in ({}, {"progressToken": "e06d5f28-335c-4e39-9b87-be5bd47d4181"}):
+            with self.subTest(metadata=metadata):
+                request = json.loads(self.f.request)
+                request["params"]["_meta"] = metadata
+                self.f.request = json.dumps(request, separators=(",", ":")).encode() + b"\n"
+                status, raw = self.seal(count=len(self.f.response))
+                self.assertEqual(status, "LOCAL_SEALED_CLEAN")
+                self.assertEqual(json.loads(raw)[1].encode(), self.f.request)
+                self.f.raw = raw
+                self.f.pin.update(size=len(raw), sha256=digest(raw))
+                self.assertEqual(self.f.verify(), "LOCAL_EXACT_VERSION_MATCH")
+
+    def test_unexpected_metadata_or_arguments_do_not_extend_scope(self):
+        for patch in ({"_meta": None}, {"_meta": {"project_id": "elsewhere"}},
+                      {"_meta": {"progressToken": "not-a-host-uuid"}},
+                      {"_meta": {"progressToken": 42}},
+                      {"_meta": {}, "arguments": {"project": "elsewhere"}},
+                      {"_meta": {}, "task": {}}):
+            with self.subTest(patch=patch):
+                old = self.f.request
+                request = json.loads(old)
+                request["params"].update(patch)
+                self.f.request = json.dumps(request).encode() + b"\n"
+                self.assertEqual(self.seal(), ("UNKNOWN", None))
+                self.f.request = old
 
     def test_unobserved_or_partial_terminal_never_synthesizes_clean(self):
         for change in (dict(drained_to_eof=False),dict(natural_exit=False),dict(job_active_after_exit=1),
