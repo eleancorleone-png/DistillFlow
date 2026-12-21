@@ -1,0 +1,23 @@
+{
+  "task_id": "DF6-W09-W11-WINDOWS-READER-RECEIPT-148",
+  "status": "PASS_ORDINARY_WINDOWS_INSTALLED_ISOLATED_READER_SYNTHETIC",
+  "candidate": "9ca2f11668f8c69e327025aeec02e3ed3b680806",
+  "work_branch": "work/w09-w11-windows-ordinary-installed-reader-receipt-148",
+  "run_id": 50887108979,
+  "job_id": 157073501373,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "run_id": 50887108979,
+    "job_id": 157073501373,
+    "workflow_commit": "9ca2f11668f8c69e327025aeec02e3ed3b680806",
+    "product": "84546b409bb62dfeacf6783c691311d07be33762",
+    "raw_terminal_markers": [
+      "2026-12-21T20:03:08.4017334Z DF148_STATIC_PHASE_CONTRACT_OK",
+      "2026-12-21T20:03:37.0919000Z DF120_NATIVE_WINDOWS {\"status\":\"PASS_WINDOWS_ORDINARY_INSTALLED_FRESH_READER_SYNTHETIC\",\"ordinary\":true,\"installed_guard\":true,\"fresh_installed_reader\":true,\"actual_editor_capture\":false,\"live_s3\":false,\"formal_acceptance\":false}"
+    ],
+    "positive": "ordinary actual installed isolated reader; verified installer before/after and exact version",
+    "negatives": "stale live binding, wrong version, changed bytes and abnormal terminal refused by fixed guards",
+    "cleanup": "exact final marker only after compound cleanup guard",
+    "formal_acceptance_delta": 0
+  }
+}

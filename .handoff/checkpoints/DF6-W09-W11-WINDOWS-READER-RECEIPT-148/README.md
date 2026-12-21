@@ -1,0 +1,5 @@
+# DF6-W09-W11-WINDOWS-READER-RECEIPT-148
+
+Fixed the diagnostic allowlist omission with deterministic pre-launch validation. [First-attempt actual Windows run](https://github.com/eleancorleone-png/DistillFlow/actions/runs/50887108979/job/157073501373) emitted the static phase-contract marker and exact installed, ordinary-account fresh-reader pass only after the cleanup guard. All read and installed tree checks were from fixed synthetic product 84546b409bb62dfeacf6783c691311d07be33762. Positive exact read and negative wrong/missing-binding/version/content terminal conditions follow the fixed witness; the three new isolated child invocations directly check exact/wrong-version/changed-bytes. Prior 147 remains irrecoverably HOLD as observed. No real editor in this trial, no real user workspace, network/provider/storage custody, publication or formal acceptance.
+
+Cleanup scope: profile absence was read back; other cleanup actions are gated on successful completion, not an independent post-read of every object.

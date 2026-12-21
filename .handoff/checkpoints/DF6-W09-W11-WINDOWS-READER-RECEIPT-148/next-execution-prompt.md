@@ -1,0 +1,5 @@
+# DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149
+
+After the standard archive and current authority are read back, run exact witness d593e218ec8836d32682c7004eefa92789f760b3 once on work/w09-editor-packaged-custody-once using new GitHub-hosted Windows synthetic state. Use fixed 146 product 84546b409bb62dfeacf6783c691311d07be33762, its exact ZIP pin 8d918277e92713ed77c72b86476e5cdd1b3bc2d4909c6dd14ee0472988bfbb45, and the independently reproduced 146 companion assets pin 7c45e1aff4301a35754d0d86ba5b929b32e8f61df082f6468af0e9f6beffce45. Required for PASS: actual fixed VS Code native counted exchange, stale/wrong binding refusal; natural owned child and Job zero; origin/hash of seal and reopen under verified installed product only with no staged fallback; one private seal and exact-version guarded reopen; strict cleanup. Original 144, 147 and 148 are separate evidence, not records to replay or paste into a new passing receipt.
+
+If a gate fails, record its first evidenced phase and hold affected claims; never re-run automatically. No original PC, actual user data, model, S3 or broader protected access, public release, or formal acceptance.

@@ -1,0 +1,61 @@
+{
+  "archive_base": "1678f794e42bc649974b0e0f7b88e6e5255f6297",
+  "task_id": "DF6-W09-W11-WINDOWS-READER-RECEIPT-148",
+  "receipt": ".handoff/checkpoints/DF6-W09-W11-WINDOWS-READER-RECEIPT-148/integration-receipt.json",
+  "work_branch": "work/w09-w11-windows-ordinary-installed-reader-receipt-148",
+  "work_head": "9ca2f11668f8c69e327025aeec02e3ed3b680806",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "round148_independent_work",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "round148_independent_work",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "standard_round_recovery",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "standard_round_recovery",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Direct cold evidence and prompt reviewer agree on mounted Windows scope. Review distinguishes 148's ordinary installed fixture from 149's real editor witness; separate custody authority remains unproved."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Use truly installed W11 seal and reopen in a real synthetic editor occurrence",
+      "value": "Removes sidecar gap with exact production-candidate assets and same-occurrence terminal/readback",
+      "cost": "Existing fixed private hosted Windows fixture, owner resources untouched",
+      "validation": "Exact commit and package/module pins, actual editor native process proof, wrong binding refusal, exact local reopen and cleanup",
+      "resume": "One first attempt of d593e218ec8836d32682c7004eefa92789f760b3, no replay",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "standard_round_recovery",
+        "prompt_sha256": "3e725378b7aa08454ed0b4f38b2ff17bfb1697333de64ff59e61bc5466985471",
+        "review_sha256": "f9e75b0c838eedac68fa289b32d954828a869a86d625f1b2de4ca29a46400400"
+      }
+    }
+  ]
+}

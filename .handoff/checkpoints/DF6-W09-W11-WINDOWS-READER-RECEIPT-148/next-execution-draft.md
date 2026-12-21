@@ -1,0 +1,3 @@
+# DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149
+
+148 proves ordinary-account installed component use, but not actual editor capture. Use one synthetic hosted Windows first attempt on the exact reviewed direct child of product commit 84546b4. Reuse actual fixed VS Code from 144 and now use packaged, manifest-pinned W11 modules rather than test sidecars. Require actual counted pair, wrong binding refusal, genuine exit/EOF/Job boundary, one local seal and exact-version guarded reopen under installed origin, all cleanup gates and no replay. Exact fixed package and reproducible assets only, refuse any pin drift. No real model, owner PC, S3, public release or formal acceptance.
