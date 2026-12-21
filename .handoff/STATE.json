@@ -6,10 +6,10 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W14-PINNED-OFFLINE-KIT-INSTALLER-155/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "latest_w07_personal_index_status": "dated_history_only",
-    "latest_checkpoint": "checkpoints/DF6-W14-PINNED-OFFLINE-KIT-INSTALLER-155/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/README.md",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
@@ -97,16 +97,16 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W14-PINNED-OFFLINE-KIT-INSTALLER-155",
-    "status": "PASS_IDENTICAL_OFFLINE_KIT_AND_LINUX_ORDINARY_INSTALL",
-    "receipt": "checkpoints/DF6-W14-PINNED-OFFLINE-KIT-INSTALLER-155/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W14-PINNED-OFFLINE-KIT-INSTALLER-155/README.md",
-    "receipt_sha256": "669ce836d2cb871880068cd866b5d75368c616917619eef761a2546860d05e64",
-    "checkpoint_sha256": "722cdfddc5ae16f4d34b67bb5bc103f8749ab7e15a0e0f61485e51810209e55a",
-    "candidate_commit": "2362e66fe5c25f3588e8526fc28c45a7cdd37c5e",
-    "candidate_branch": "work/w14-pinned-offline-kit-installer-155",
+    "task_id": "DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156",
+    "status": "HOLD_CHECKOUT_ACL_WITH_WINDOWS_ORDINARY_KIT_CASES_VERIFIED",
+    "receipt": "checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/README.md",
+    "receipt_sha256": "c6ff1ed5009a02ffa33264793afb420bcc5be6ba0ab243de8a59c927df49ce79",
+    "checkpoint_sha256": "bdd878acb17c9b1db98c439f61e4881d140fe3818eed4ba54a6d11cbec29da88",
+    "candidate_commit": "b87727d9a832859e130a7c1701dcc7ded5d5b67f",
+    "candidate_branch": "work/w14-ordinary-windows-fixed-offline-kit-156",
     "formal_acceptance_delta": 0,
-    "run_id": 50892213905
+    "run_id": 50892886374
   },
   "authority_record": {
     "bootstrap_task": "HANDOFF-BOOTSTRAP-002",
@@ -921,7 +921,7 @@
         "formal_acceptance_delta": 0
       }
     },
-    "as_of": "2026-12-22T04:31:45+08:00",
+    "as_of": "2026-12-22T04:35:26+08:00",
     "capability_progression": {
       "status": "DEVELOPMENT_AND_BOUNDED_SYNTHETIC_INTEGRATION_ONLY",
       "policy": ".handoff/governance/stage-six-capability-progression-and-deadlock-policy.md",
@@ -935,12 +935,12 @@
       "stage_seven_authorized": false
     },
     "current_engineering": {
-      "receipt": "checkpoints/DF6-W14-PINNED-OFFLINE-KIT-INSTALLER-155/integration-receipt.json",
-      "result": "PASS_IDENTICAL_OFFLINE_KIT_AND_LINUX_ORDINARY_INSTALL",
-      "next_task": "DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156",
+      "receipt": "checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/integration-receipt.json",
+      "result": "HOLD_CHECKOUT_ACL_WITH_WINDOWS_ORDINARY_KIT_CASES_VERIFIED",
+      "next_task": "DF6-W09-LOCAL-RESULT-RESUME-STATUS-157",
       "next_status": "PREPARATION_PENDING_READBACK",
       "formal_acceptance": "UNCHANGED",
-      "source": "b45282970081fc5ba7098da0e6dfe881ac807be0"
+      "source": "be1df852e262ce7b73923ac148cf8331d5da97f9"
     }
   },
   "previous_current_task_r38": {
@@ -3566,19 +3566,19 @@
     "formal_W07_acceptance_delta": 0
   },
   "latest_next_engineering_preparation": {
-    "task_id": "DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156",
-    "goal": "Use the actual 155 four-file kit from a Windows ordinary account",
+    "task_id": "DF6-W09-LOCAL-RESULT-RESUME-STATUS-157",
+    "goal": "Let a consenting local user determine if the selected offline result is the exact current retained result without exposing content",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Close the gap between Windows build success and using the shipped installer on the Windows target",
-    "cost": "One bounded hosted Windows consumer with existing account and cleanup harness",
-    "validation": "Exact three pins, fresh installed MATCH, wrong pin HOLD/no write, native ordinary and cleanup evidence",
+    "value": "Useful before reopening or resuming from a known binding, without making an existence or stale-history oracle",
+    "cost": "Narrow opt-in reuse of existing verified retained result and fixture",
+    "validation": "Current same project binding yields one fixed status, wrong/missing/stale-shaped cases share HOLD and disk remains unchanged",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W14-PINNED-OFFLINE-KIT-INSTALLER-155/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
@@ -3624,20 +3624,20 @@
     "phase": "fixture_provision"
   },
   "round_source": {
-    "ref": "b45282970081fc5ba7098da0e6dfe881ac807be0",
-    "decision": ".handoff/checkpoints/DF6-W14-PINNED-OFFLINE-KIT-INSTALLER-155/decision.json",
-    "updated_at": "2026-12-22T04:31:45+08:00",
+    "ref": "be1df852e262ce7b73923ac148cf8331d5da97f9",
+    "decision": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/decision.json",
+    "updated_at": "2026-12-22T04:35:26+08:00",
     "sha256": {
-      ".handoff/checkpoints/DF6-W14-PINNED-OFFLINE-KIT-INSTALLER-155/decision.json": "184a5f7079e1bd12f6afebcd61110bb2491d1d1846a4664268d4b2c6c3587f2e",
-      ".handoff/checkpoints/DF6-W14-PINNED-OFFLINE-KIT-INSTALLER-155/actions-excerpts.json": "1bf7643db7b779c8e4bb3ae93ae5745f4dbbe117794688ac523313b411a39b02",
-      ".handoff/checkpoints/DF6-W14-PINNED-OFFLINE-KIT-INSTALLER-155/self-evaluation.md": "6ea63ebde1caa9b1d2a6ea810f17e1179fee9b0baa538a8fc449ada4b8d98e9c",
-      ".handoff/checkpoints/DF6-W14-PINNED-OFFLINE-KIT-INSTALLER-155/independent-work-evaluation.md": "8518056bba6becfbeca2158d431381d97b2f673c6e97a515088af05cc6122573",
-      ".handoff/checkpoints/DF6-W14-PINNED-OFFLINE-KIT-INSTALLER-155/next-execution-draft.md": "9c2b19909a24e0c02fbf27ec49d4e5764534807ac162af92145b63be8c664c0c",
-      ".handoff/checkpoints/DF6-W14-PINNED-OFFLINE-KIT-INSTALLER-155/next-prompt-review.md": "b77fd0d9a30b43b7189bcca866bff16e8d1d93719c0ad3fac94c4fd528ec8cf1",
-      ".handoff/checkpoints/DF6-W14-PINNED-OFFLINE-KIT-INSTALLER-155/next-execution-prompt.md": "5550316a67330dd566c4e26bb598e3711191bf974f4221d30cbb72bd7027a40f"
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/decision.json": "bc7aa22acf42b59957ab69ded825e03a981a55e080d473f636904448d433a2fe",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/actions-excerpts.json": "ab7e8651f3e9fd178a6c86fd4137db794ddbe633e8b551ba78fab7b73b8e7edd",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/self-evaluation.md": "7ce35674628b4b9cc0f048bd6a0db68a2250a6e998c92c87cf53de88a4476fd0",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/independent-work-evaluation.md": "6a6a5ea358bca9264c2d1d71175dae95a7dea876849ff437362849fb4162b375",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/next-execution-draft.md": "9cd5b6f68d9009512fb0729bf58f85bdab467ed9757f347666ab5191428c2c34",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/next-prompt-review.md": "24a97b9db5cd984cc8f50b989d80974125ac27fb65f68e20bdf9cbb7a216b735",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/next-execution-prompt.md": "edf2660ace1a544edc966fec3da60e85214ad4189a7b8630eef8abba017185ee"
     },
-    "work_branch": "work/w14-pinned-offline-kit-installer-155",
-    "work_head": "2362e66fe5c25f3588e8526fc28c45a7cdd37c5e",
+    "work_branch": "work/w14-ordinary-windows-fixed-offline-kit-156",
+    "work_head": "b87727d9a832859e130a7c1701dcc7ded5d5b67f",
     "follow_up": null,
     "reviews": {
       "executor": "dot",
@@ -3646,39 +3646,39 @@
         "file": "self-evaluation.md"
       },
       "cold": {
-        "seat": "round150_independent_work",
+        "seat": "appcontainer_revision",
         "file": "independent-work-evaluation.md"
       },
       "draft": {
-        "seat": "round150_independent_work",
+        "seat": "appcontainer_revision",
         "file": "next-execution-draft.md"
       },
       "review": {
-        "seat": "acceptance_design",
+        "seat": "architecture",
         "file": "next-prompt-review.md"
       },
       "final": {
-        "seat": "acceptance_design",
+        "seat": "architecture",
         "file": "next-execution-prompt.md"
       },
       "platform_evidence": null,
-      "disagreement": "Identical kit construction on both systems and actual Ubuntu install are verified; Windows did not consume the artifact. 156 targets this missing platform use, not replay of 152."
+      "disagreement": "156 proves actual ordinary installed CLI and natural scoped Job zero, not full cleanup. 157 draft proposed stale lineage, but independent source review proved no supported transition that establishes it. Final scope only confirms same current result or generic HOLD."
     }
   },
   "next_engineering": {
-    "task_id": "DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156",
-    "goal": "Use the actual 155 four-file kit from a Windows ordinary account",
+    "task_id": "DF6-W09-LOCAL-RESULT-RESUME-STATUS-157",
+    "goal": "Let a consenting local user determine if the selected offline result is the exact current retained result without exposing content",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Close the gap between Windows build success and using the shipped installer on the Windows target",
-    "cost": "One bounded hosted Windows consumer with existing account and cleanup harness",
-    "validation": "Exact three pins, fresh installed MATCH, wrong pin HOLD/no write, native ordinary and cleanup evidence",
+    "value": "Useful before reopening or resuming from a known binding, without making an existence or stale-history oracle",
+    "cost": "Narrow opt-in reuse of existing verified retained result and fixture",
+    "validation": "Current same project binding yields one fixed status, wrong/missing/stale-shaped cases share HOLD and disk remains unchanged",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W14-PINNED-OFFLINE-KIT-INSTALLER-155/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-FIXED-OFFLINE-KIT-156/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
