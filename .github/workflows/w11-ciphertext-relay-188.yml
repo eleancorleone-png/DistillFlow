@@ -9,7 +9,7 @@ jobs:
     if: >-
       github.repository == 'eleancorleone-png/DistillFlow' &&
       github.ref == 'refs/heads/work/w11-ciphertext-relay-188' &&
-      github.event.before == '96cd3d62b08fbadce6ffdc2392f9a165f40148c1' &&
+      github.event.before == '1c673a9b0ad881a0b812b7b2f93614f3d6b154f8' &&
       github.run_attempt == '1'
     permissions:
       contents: read
@@ -40,4 +40,5 @@ jobs:
           esac
           "$py" -B tools/custody188/setup_age.py "$RUNNER_TEMP/df188-age"
           "$py" -B tools/custody188/test_relay.py "$RUNNER_TEMP/df188-age/${{ matrix.executable }}" "$RUNNER_TEMP/df188-age/${{ matrix.keygen }}"
-          echo 'DF188_READER_READY_INTEROP_PASS SYNTHETIC_KEYS NO_AWS NO_OIDC NO_PRODUCT'
+          "$py" -B tools/custody188/test_s3_guarded_once.py
+          echo 'DF188_CUSTODY_GUARDS_PASS SYNTHETIC_KEYS NO_AWS NO_OIDC NO_PRODUCT'
