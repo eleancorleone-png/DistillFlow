@@ -1,0 +1,44 @@
+name: W09 fixed binary host asset admission offline
+on:
+  push:
+    branches: [work/w09-fixed-host-asset-admission-diagnostics-176]
+    paths:
+      - .github/workflows/w09-fixed-host-asset-admission-diagnostics-176.yml
+      - tools/host_asset_admission.py
+      - tools/stage_host174.py
+      - tests/test_fixed_host_asset_admission_176.py
+permissions:
+  contents: read
+jobs:
+  offline:
+    if: >-
+      github.run_attempt == 1 && github.repository == 'eleancorleone-png/DistillFlow' &&
+      github.event.before == 'da0f677412f55e3dc6aa1fda8581055e440b4664' && !github.event.created && !github.event.deleted
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+      - name: Verify typed offline assets and exact historical Git lock bytes
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          if ($env:RUNNER_ENVIRONMENT -cne "github-hosted") { throw "DF176_HOST" }
+          if ($IsLinux -and (id -u) -eq "0") { throw "DF176_ROOT" }
+          $parent = git show -s --format=%P HEAD
+          if ($LASTEXITCODE -ne 0 -or $parent -cne 'da0f677412f55e3dc6aa1fda8581055e440b4664') { throw "DF176_PARENT" }
+          python -B -m unittest discover -s tests -p 'test_fixed_host_asset_admission_176.py' -v
+          if ($LASTEXITCODE -ne 0) { throw "DF176_CONTRACT" }
+          python -I -B -S -c "import hashlib, pathlib, sys; sys.path.insert(0,str(pathlib.Path('tools').resolve())); from host_asset_admission import sdk_lock, LOCK_SHA; b=sdk_lock(pathlib.Path.cwd(),'d593e218ec8836d32682c7004eefa92789f760b3'); assert len(b)==7672 and hashlib.sha256(b).hexdigest()==LOCK_SHA; print('DF176_HISTORICAL_BINARY_LOCK_VERIFIED',len(b),LOCK_SHA)"
+          if ($LASTEXITCODE -ne 0) { throw "DF176_FIXED_RAW_LOCK" }
+          Write-Output "DF176_NO_DOWNLOAD_PIP_EDITOR_OR_MODEL"
