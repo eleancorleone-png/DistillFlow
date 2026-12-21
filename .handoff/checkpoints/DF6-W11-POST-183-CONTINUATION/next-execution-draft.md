@@ -1,3 +1,3 @@
-# Cold draft · appcontainer_revision
+# DF6-W11-DUAL-WIRE-CUSTODY-185
 
-Read exact 177 bridge and original job, and fixed 180 source. 177 verifies the four-field projected body with explicit draft_status UNSENT. Current sealed pair accepts only three. Repair by an explicit externally chosen matching profile, not a fallback. Do not recover private old frames, reinterpret 174, 179 or claim external custody.
+Preserve historical three-field seals and recognizer without modification in scope. Add an explicit new profile to both pins. Reject unexpected extra fields and any non-UNSENT revision, uncertain terminal or wrong exact version. Prove with new synthetic frames, no old replay, AWS, model or qualification. Use no legacy guarded selector for dual.
