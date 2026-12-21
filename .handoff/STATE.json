@@ -6,10 +6,10 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "latest_w07_personal_index_status": "dated_history_only",
-    "latest_checkpoint": "checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/README.md",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
@@ -97,16 +97,16 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168",
-    "status": "HOLD_WINDOWS_PORTABLE_FIXTURE_SETUP_LINUX_PORTABLE_PASS",
-    "receipt": "checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/README.md",
-    "receipt_sha256": "76266507465f4d9c46b83e8febcb9e64dcb95f582143bac0f5b4c35e4f6e0af5",
-    "checkpoint_sha256": "526a215c60262954b18fd67f7a823e0234c725f23b1707fc1445b6c51be5e5f8",
-    "candidate_commit": "04008fceceb33de64f394b2a133148b0378d8b20",
-    "candidate_branch": "work/w14-same-session-review-revise-offline-168",
+    "task_id": "DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169",
+    "status": "PASS_ORDINARY_INSTALLED_SAME_SESSION_REVIEW_REVISION",
+    "receipt": "checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/README.md",
+    "receipt_sha256": "5ce52a5db6d2c0e6f3ece0673ac4aa80e28e8754b6f849276520c581b3ecc640",
+    "checkpoint_sha256": "96ee354cca8238840749f8aa02f50684248d3a7e5a12b7ec1d67bebcc70f4f6a",
+    "candidate_commit": "2c574288c889a5a985f546547ee4f0a045272100",
+    "candidate_branch": "work/w14-ordinary-windows-same-session-review-revision-169",
     "formal_acceptance_delta": 0,
-    "run_id": 50901562493
+    "run_id": 50902293153
   },
   "authority_record": {
     "bootstrap_task": "HANDOFF-BOOTSTRAP-002",
@@ -921,7 +921,7 @@
         "formal_acceptance_delta": 0
       }
     },
-    "as_of": "2026-12-22T05:20:24+08:00",
+    "as_of": "2026-12-22T05:25:04+08:00",
     "capability_progression": {
       "status": "DEVELOPMENT_AND_BOUNDED_SYNTHETIC_INTEGRATION_ONLY",
       "policy": ".handoff/governance/stage-six-capability-progression-and-deadlock-policy.md",
@@ -935,12 +935,12 @@
       "stage_seven_authorized": false
     },
     "current_engineering": {
-      "receipt": "checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/integration-receipt.json",
-      "result": "HOLD_WINDOWS_PORTABLE_FIXTURE_SETUP_LINUX_PORTABLE_PASS",
-      "next_task": "DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169",
+      "receipt": "checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/integration-receipt.json",
+      "result": "PASS_ORDINARY_INSTALLED_SAME_SESSION_REVIEW_REVISION",
+      "next_task": "DF6-W14-SAME-SESSION-REVIEW-REVISE-KEEP-170",
       "next_status": "PREPARATION_PENDING_READBACK",
       "formal_acceptance": "UNCHANGED",
-      "source": "973f3a9c1ad5ccac651dd4476cc0935b73f35362"
+      "source": "b1c7aada5ab39e11bd4d0161d8c28ec741e47f7e"
     }
   },
   "previous_current_task_r38": {
@@ -3566,19 +3566,19 @@
     "formal_W07_acceptance_delta": 0
   },
   "latest_next_engineering_preparation": {
-    "task_id": "DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169",
-    "goal": "Prove the same-session review and single explicit confirmation from the actual installed ordinary Windows user process.",
+    "task_id": "DF6-W14-SAME-SESSION-REVIEW-REVISE-KEEP-170",
+    "goal": "Reuse the exact freshly revised draft in the existing verification retention step without a second manual digest transfer.",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "One less copy/paste with native Windows file boundaries and a read-only recovery path.",
-    "cost": "One bounded existing Windows hosted job; no fee or original machine.",
-    "validation": "Exact pinned product+installer, review oracle and digest, one positive revision, retained original and metadata reopen, natural zero and typed cleanup.",
+    "value": "One continuous ordinary-local flow with two clear independent decisions and no controller transfer of original result content.",
+    "cost": "Bounded synthetic tests, no spend or new service.",
+    "validation": "Prove exact continuity and independent consent, mismatch return, partial outcome, expiry and UNKNOWN; no replay.",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
@@ -3624,20 +3624,20 @@
     "phase": "fixture_provision"
   },
   "round_source": {
-    "ref": "973f3a9c1ad5ccac651dd4476cc0935b73f35362",
-    "decision": ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/decision.json",
-    "updated_at": "2026-12-22T05:20:24+08:00",
+    "ref": "b1c7aada5ab39e11bd4d0161d8c28ec741e47f7e",
+    "decision": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/decision.json",
+    "updated_at": "2026-12-22T05:25:04+08:00",
     "sha256": {
-      ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/decision.json": "845950669489b7a63026b0b463d9dd0a779bb665af34219a58a6dd9a2fb68d38",
-      ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/actions-excerpts.json": "b60aa6fc5fc44b52651c41488918570f432b1160f10a202fd8156a51083458b9",
-      ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/self-evaluation.md": "e883034e9c9821b80573a0e269b964efce3d6eb897efc56e58f6d2c9e19161b4",
-      ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/independent-work-evaluation.md": "389f57f78c70bee1bb2b57bf89abf260109575ca843a89f673914bd79749e68a",
-      ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/next-execution-draft.md": "3c67fc25abd3b15f7969399a266e7192959983610e679a48d214dd3cf0683725",
-      ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/next-prompt-review.md": "231cf65c40ce203cb6d51846f9038736658578d40e0471c19020cdf659da23ae",
-      ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/next-execution-prompt.md": "7b83bba17af5a9e45f4d645629b9aef2c0c0c661edf927b6b09309f5eb1862d4"
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/decision.json": "5a511b0bb39ac432c2d587cf5218f55b14c0bb20c220ad30938443c872ea31db",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/actions-excerpts.json": "1cb34105ccbfc30083771d146e04ecf2edd00d528aa58ba511da7e9f7ef4b1b2",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/self-evaluation.md": "db8f920f197caa28ccb2bd02ea768a104a532ebc98dc84b057f3bad8883267ef",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/independent-work-evaluation.md": "dd5c65d9ba0ce7ac8829d778777df6e88d904dcd1e1f798a90bd84213185f306",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/next-execution-draft.md": "21dd920d8f21f8d957587119f0853bc1a01d02639f9ca88b15a539dd62ba2654",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/next-prompt-review.md": "01dbe49ccd8fdb8de70d4e39534fa5e6ef8372dcca148a24c8313687406858b4",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/next-execution-prompt.md": "634bed43ebe842e214856dc7b918908dcb611e1f31bd2a8fd0cc090b886bbc25"
     },
-    "work_branch": "work/w14-same-session-review-revise-offline-168",
-    "work_head": "04008fceceb33de64f394b2a133148b0378d8b20",
+    "work_branch": "work/w14-ordinary-windows-same-session-review-revision-169",
+    "work_head": "2c574288c889a5a985f546547ee4f0a045272100",
     "follow_up": null,
     "reviews": {
       "executor": "dot",
@@ -3646,39 +3646,39 @@
         "file": "self-evaluation.md"
       },
       "cold": {
-        "seat": "round151_independent_work",
+        "seat": "round150_independent_work",
         "file": "independent-work-evaluation.md"
       },
       "draft": {
-        "seat": "round151_independent_work",
+        "seat": "round150_independent_work",
         "file": "next-execution-draft.md"
       },
       "review": {
-        "seat": "appcontainer_revision",
+        "seat": "architecture",
         "file": "next-prompt-review.md"
       },
       "final": {
-        "seat": "appcontainer_revision",
+        "seat": "architecture",
         "file": "next-execution-prompt.md"
       },
       "platform_evidence": null,
-      "disagreement": "Both agree Windows setup HOLD not product failure. Final reviewer requires original display wire and exact consent binding, no product reviewer oracle."
+      "disagreement": "Final reviewer agreed with reuse but requires same freshly published file identity and raw digest, not just review SHA. Final receipt cannot claim both operations atomic."
     }
   },
   "next_engineering": {
-    "task_id": "DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169",
-    "goal": "Prove the same-session review and single explicit confirmation from the actual installed ordinary Windows user process.",
+    "task_id": "DF6-W14-SAME-SESSION-REVIEW-REVISE-KEEP-170",
+    "goal": "Reuse the exact freshly revised draft in the existing verification retention step without a second manual digest transfer.",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "One less copy/paste with native Windows file boundaries and a read-only recovery path.",
-    "cost": "One bounded existing Windows hosted job; no fee or original machine.",
-    "validation": "Exact pinned product+installer, review oracle and digest, one positive revision, retained original and metadata reopen, natural zero and typed cleanup.",
+    "value": "One continuous ordinary-local flow with two clear independent decisions and no controller transfer of original result content.",
+    "cost": "Bounded synthetic tests, no spend or new service.",
+    "validation": "Prove exact continuity and independent consent, mismatch return, partial outcome, expiry and UNKNOWN; no replay.",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-OFFLINE-168/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-SAME-SESSION-REVIEW-REVISION-169/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
