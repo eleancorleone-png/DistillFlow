@@ -1,0 +1,61 @@
+{
+  "archive_base": "919d28fb772e9d2c0e8983d220ee2353ff9ff551",
+  "task_id": "DF6-W09-FIXED-HOST-ASSET-ADMISSION-DIAGNOSTICS-176",
+  "receipt": ".handoff/checkpoints/DF6-W09-FIXED-HOST-ASSET-ADMISSION-DIAGNOSTICS-176/integration-receipt.json",
+  "work_branch": "work/w09-fixed-host-asset-admission-diagnostics-176",
+  "work_head": "e2e9d719e92bf0e36b1e785f715392b80bd5b07c",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "round151_independent_work",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "round151_independent_work",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "round150_independent_work",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "round150_independent_work",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Both narrow to fresh case only under explicit Owner decision. Approval for one diagnostic trial received after offline terminal; the original 174 stays HOLD and no cause inferred."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W09-ONE-SHOT-TYPED-VSCODE-DUAL-READ-177",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Try one actual official VS Code synthetic current-revision read and distinguish any exact preparation failure.",
+      "value": "First real host result with the repaired and typed asset path; no more offline proxy.",
+      "cost": "One hosted Windows first attempt, existing assets, no fees or PC.",
+      "validation": "Pinned stage raw asset admission, wrong-binding no body, one correct official invokeTool and native confirmed response or typed terminal without replay.",
+      "resume": "Verify explicit fresh one-shot Owner decision already given for diagnostic cloud trial, work refs and exact claims; no broad authority.",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W09-ONE-SHOT-TYPED-VSCODE-DUAL-READ-177",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "round150_independent_work",
+        "prompt_sha256": "e1147f591ed5f959f4d0a83079dc934a46609a627068f459cbce0459a1727d6b",
+        "review_sha256": "85abc8c90626ea166fac734e2bbeb981094472f3fe6e0c861f4165f24976fc99"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "windows": {
+    "job": 157147183985,
+    "test_pass": 5
+  },
+  "linux": {
+    "job": 157147183513,
+    "test_pass": 5
+  },
+  "actual_historical_binary_read": true,
+  "crlf_synthetic_test": true,
+  "typed_failures": true,
+  "host_asset_download": false,
+  "pip": false,
+  "editor": false,
+  "model": false,
+  "replay": false
+}
