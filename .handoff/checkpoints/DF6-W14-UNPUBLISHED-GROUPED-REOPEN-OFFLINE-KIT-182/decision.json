@@ -1,0 +1,61 @@
+{
+  "archive_base": "c6b78dc107b0ea3422f2e633d7dcdbd41664f5bf",
+  "task_id": "DF6-W14-UNPUBLISHED-GROUPED-REOPEN-OFFLINE-KIT-182",
+  "receipt": ".handoff/checkpoints/DF6-W14-UNPUBLISHED-GROUPED-REOPEN-OFFLINE-KIT-182/integration-receipt.json",
+  "work_branch": "work/w14-unpublished-grouped-reopen-offline-kit-182",
+  "work_head": "69ca43fe87f10f2d996e6646040c741177116f1d",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "appcontainer_revision",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "appcontainer_revision",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "acceptance_design",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "acceptance_design",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Existing native inner evidence in 181 remains distinct from exact new four-file sound unpack and normal source-free install."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W14-FINAL-OUTER-KIT-ORDINARY-INSTALL-183",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Close the remaining local delivery seam using the exact outer kit under an ordinary cloud Windows account and no checkout.",
+      "value": "Validates the actual consumer boundary of the new kit. Does not repeat retained-result or model milestones.",
+      "cost": "Existing Windows runner only. No upload, release, model, user PC, external custody or spending.",
+      "validation": "Exact separately held kit pins and four files, outer-only input, immutable extracted installer verify/install/verify-installed, one unelevated installed doctor with snapshot unchanged, no source, natural zero and cleanup.",
+      "resume": "Reuse established source-free ordinary 156/120 fixtures with fixed parameters only. One positive; distinct exact wrong outer may be checked only if already available without launching or repeating native test.",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W14-FINAL-OUTER-KIT-ORDINARY-INSTALL-183",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "acceptance_design",
+        "prompt_sha256": "5e467b22a73ab698f0702db03cdb8c729ae05733885863db147e194773f6acd9",
+        "review_sha256": "bf663f532e05a888dd352938a216088946271ab29a4c03f22889601953a869a4"
+      }
+    }
+  ]
+}

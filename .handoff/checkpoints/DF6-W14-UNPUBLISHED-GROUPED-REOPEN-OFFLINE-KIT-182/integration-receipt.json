@@ -1,0 +1,24 @@
+{
+  "task_id": "DF6-W14-UNPUBLISHED-GROUPED-REOPEN-OFFLINE-KIT-182",
+  "status": "PASS_UNPUBLISHED_FOUR_FILE_KIT_CROSS_OS",
+  "candidate": "69ca43fe87f10f2d996e6646040c741177116f1d",
+  "work_branch": "work/w14-unpublished-grouped-reopen-offline-kit-182",
+  "run_id": 50914805413,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "candidate": "69ca43fe87f10f2d996e6646040c741177116f1d",
+    "run_id": 50914805413,
+    "windows_job_id": 157168430550,
+    "linux_job_id": 157168429965,
+    "comparison_job_id": 157168686413,
+    "validated_local_source": "f6351277ddf4ecf84cae634e133d237a1de50cf2",
+    "outer_sha256": "a45673687e37a33e1294813ce5c9a2a34a26df2e0c62180c17624936d007db2d",
+    "outer_bytes": 1353852,
+    "members": 4,
+    "native_install": "NOT_RUN",
+    "upload": "NOT_RUN",
+    "release": false,
+    "model": "NOT_RUN",
+    "formal_acceptance": false
+  }
+}

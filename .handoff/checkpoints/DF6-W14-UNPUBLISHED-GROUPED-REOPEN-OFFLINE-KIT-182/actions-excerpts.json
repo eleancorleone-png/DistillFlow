@@ -1,0 +1,6 @@
+{
+  "scope": "Both originals NO_INSTALL_NO_UPLOAD_NO_RELEASE_WRONG_PINS_NO_OUTPUT_CLEANUP_VERIFIED",
+  "comparison": [
+    "2026-12-21T22:30:01.0446867Z DF182_CROSS_OS_MATCH {\"bytes\":1353852,\"members\":{\"INSTALL.md\":{\"bytes\":11197,\"sha256\":\"e238d54125177c689debe0e09f7d1f3a6fac8d8329e014430baf72c946574699\"},\"bundle_installer.py\":{\"bytes\":28827,\"sha256\":\"792a3b7ab82e3d42f7c81b57c2a135f55a38cd9f21c55b578aee0a7122cace32\"},\"distillflow-product.zip\":{\"bytes\":1312649,\"sha256\":\"b8b37aa385d9e72eb6c2cd93da574eee39d87ed1ef86d1e436784f3484aa1ec7\"},\"kit-manifest.json\":{\"bytes\":715,\"sha256\":\"bd70d99e5260683203a72bfd40976b5c213bf36927bccdb5f814adfc39ab7fc6\"}},\"outer\":\"a45673687e37a33e1294813ce5c9a2a34a26df2e0c62180c17624936d007db2d\"}"
+  ]
+}
