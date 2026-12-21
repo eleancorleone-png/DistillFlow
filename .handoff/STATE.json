@@ -6,10 +6,10 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-KEEP-170/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W14-ORDINARY-WINDOWS-TWO-DECISION-REVISION-RESULT-171/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "latest_w07_personal_index_status": "dated_history_only",
-    "latest_checkpoint": "checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-KEEP-170/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W14-ORDINARY-WINDOWS-TWO-DECISION-REVISION-RESULT-171/README.md",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
@@ -97,16 +97,16 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W14-SAME-SESSION-REVIEW-REVISE-KEEP-170",
-    "status": "PASS_TWO_PHASE_OFFLINE_PORTABLE_REAL_PROTOCOL",
-    "receipt": "checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-KEEP-170/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-KEEP-170/README.md",
-    "receipt_sha256": "258015d6128a7e902903dbc78ed848303ca0c977dfeb3bfa987fe1c44cec6089",
-    "checkpoint_sha256": "a3343e66788e372f88f29cee2596f8c0f925cfc6d2b962a4da084cdb0119df13",
-    "candidate_commit": "1c590c8f3575bff0c8ededb3bd8f9b937b46fd4f",
-    "candidate_branch": "work/w14-same-session-review-revise-keep-170",
+    "task_id": "DF6-W14-ORDINARY-WINDOWS-TWO-DECISION-REVISION-RESULT-171",
+    "status": "PASS_ORDINARY_INSTALLED_TWO_DECISION_REVISION_RESULT",
+    "receipt": "checkpoints/DF6-W14-ORDINARY-WINDOWS-TWO-DECISION-REVISION-RESULT-171/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W14-ORDINARY-WINDOWS-TWO-DECISION-REVISION-RESULT-171/README.md",
+    "receipt_sha256": "b4ea5018facb23346ba65495841303834d1beb4877a9c2fd6086f49ac8a55b10",
+    "checkpoint_sha256": "2623f53f3fd57f1adc8fef230510e8154eb680d62276b0e350a9cf4c807bc0a0",
+    "candidate_commit": "4cee3b18d2e8063cffaf557549bb2ef9a9864b8c",
+    "candidate_branch": "work/w14-ordinary-windows-two-decision-revision-result-171",
     "formal_acceptance_delta": 0,
-    "run_id": 50903666042
+    "run_id": 50904378003
   },
   "authority_record": {
     "bootstrap_task": "HANDOFF-BOOTSTRAP-002",
@@ -921,7 +921,7 @@
         "formal_acceptance_delta": 0
       }
     },
-    "as_of": "2026-12-22T05:31:23+08:00",
+    "as_of": "2026-12-22T05:36:38+08:00",
     "capability_progression": {
       "status": "DEVELOPMENT_AND_BOUNDED_SYNTHETIC_INTEGRATION_ONLY",
       "policy": ".handoff/governance/stage-six-capability-progression-and-deadlock-policy.md",
@@ -935,12 +935,12 @@
       "stage_seven_authorized": false
     },
     "current_engineering": {
-      "receipt": "checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-KEEP-170/integration-receipt.json",
-      "result": "PASS_TWO_PHASE_OFFLINE_PORTABLE_REAL_PROTOCOL",
-      "next_task": "DF6-W14-ORDINARY-WINDOWS-TWO-DECISION-REVISION-RESULT-171",
+      "receipt": "checkpoints/DF6-W14-ORDINARY-WINDOWS-TWO-DECISION-REVISION-RESULT-171/integration-receipt.json",
+      "result": "PASS_ORDINARY_INSTALLED_TWO_DECISION_REVISION_RESULT",
+      "next_task": "DF6-W09-DUAL-PINNED-CONTINUATION-PREVIEW-172",
       "next_status": "PREPARATION_PENDING_READBACK",
       "formal_acceptance": "UNCHANGED",
-      "source": "e664e22bb343db1ca5fa9f7aee47caea5afd6a31"
+      "source": "ff9ea29b843db6ef649c4fc1789e47ba9b303ea1"
     }
   },
   "previous_current_task_r38": {
@@ -3566,19 +3566,19 @@
     "formal_W07_acceptance_delta": 0
   },
   "latest_next_engineering_preparation": {
-    "task_id": "DF6-W14-ORDINARY-WINDOWS-TWO-DECISION-REVISION-RESULT-171",
-    "goal": "Prove the real two-decision one-session interaction as an ordinary Windows installation, including a partial outcome when the second decision is declined.",
+    "task_id": "DF6-W09-DUAL-PINNED-CONTINUATION-PREVIEW-172",
+    "goal": "Join the verified current dual-result workspace to the existing minimal local continuation format without opening general registration or model access.",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Exercise new native consent and effect order rather than another packager or prompt report.",
-    "cost": "One hosted job and two bounded synthetic attempts on separate local projects.",
-    "validation": "Exact product source and installer, positive and second-decision rejection, fresh metadata and typed cleanup.",
+    "value": "Reader can use current explicitly confirmed intent from the exact revised result, not stale original, without full private storage exports.",
+    "cost": "Bounded synthetic hosted tests only; no new service or fees.",
+    "validation": "Same existing three independent pins; exact minimal current intent, legacy boundary, no output on swapped objects or closing guard faults.",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-KEEP-170/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-TWO-DECISION-REVISION-RESULT-171/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
@@ -3624,20 +3624,20 @@
     "phase": "fixture_provision"
   },
   "round_source": {
-    "ref": "e664e22bb343db1ca5fa9f7aee47caea5afd6a31",
-    "decision": ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-KEEP-170/decision.json",
-    "updated_at": "2026-12-22T05:31:23+08:00",
+    "ref": "ff9ea29b843db6ef649c4fc1789e47ba9b303ea1",
+    "decision": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-TWO-DECISION-REVISION-RESULT-171/decision.json",
+    "updated_at": "2026-12-22T05:36:38+08:00",
     "sha256": {
-      ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-KEEP-170/decision.json": "8eb5dd38d249768630d076f827537fc83648cd5b212f8cfc41b757b982e9dff3",
-      ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-KEEP-170/actions-excerpts.json": "29094bc8af07b68831927eaace5d1ea1f74140ceb6fc410eb9b5fed75f4f3552",
-      ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-KEEP-170/self-evaluation.md": "eec554ede3cff0a7a988f43376c861368dfc41a3607c52497b77d30ecf640a51",
-      ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-KEEP-170/independent-work-evaluation.md": "eee114026ea87aa76687a22b2da2b70de1167e1cf0065da4594cb0e7f60102fa",
-      ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-KEEP-170/next-execution-draft.md": "4f9471a83eedc47326bbdb9b5a558c75dcf31b7349fd1d931ac62c2737b1c49e",
-      ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-KEEP-170/next-prompt-review.md": "a9527a9500f8c42569309595697ccca41a8fed700645b551b37425a0d76bf73e",
-      ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-KEEP-170/next-execution-prompt.md": "a61e9488ebbf19ab044bfb22f3fe4f67e4eb2a3dcd2780c58ddbdaad13afebdb"
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-TWO-DECISION-REVISION-RESULT-171/decision.json": "7b195843a4da1d9c49add7ca44baa85a5cf4bf73d06fe1c6f5dc343d870d5f8b",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-TWO-DECISION-REVISION-RESULT-171/actions-excerpts.json": "7852d2b889e31624a4d430fd8a3e76e2ff499a854c60d31988f9e7ae2cfcbf6b",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-TWO-DECISION-REVISION-RESULT-171/self-evaluation.md": "d6293353802c9db522ecb8d351b02b14a7f12f84ecd7ae80112708126d6e1851",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-TWO-DECISION-REVISION-RESULT-171/independent-work-evaluation.md": "d51cc1c86f8d6a38357070420d84a75b2ddd88f161e498b23b7122721adfb7b8",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-TWO-DECISION-REVISION-RESULT-171/next-execution-draft.md": "bf7500ae8c4ba1e8d3abae2acf860bd007ee9a32c6362a784ebb0ee3cca29706",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-TWO-DECISION-REVISION-RESULT-171/next-prompt-review.md": "325e70f11416743fc29e1953ad03c2f12ca64a90dc4966ee04e21cc8261c9ff1",
+      ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-TWO-DECISION-REVISION-RESULT-171/next-execution-prompt.md": "bca1b28805be4e684f2be7eb04bc032f10b170d1ad214283319432620ded9919"
     },
-    "work_branch": "work/w14-same-session-review-revise-keep-170",
-    "work_head": "1c590c8f3575bff0c8ededb3bd8f9b937b46fd4f",
+    "work_branch": "work/w14-ordinary-windows-two-decision-revision-result-171",
+    "work_head": "4cee3b18d2e8063cffaf557549bb2ef9a9864b8c",
     "follow_up": null,
     "reviews": {
       "executor": "dot",
@@ -3646,39 +3646,39 @@
         "file": "self-evaluation.md"
       },
       "cold": {
-        "seat": "acceptance_design",
+        "seat": "round151_independent_work",
         "file": "independent-work-evaluation.md"
       },
       "draft": {
-        "seat": "acceptance_design",
+        "seat": "round151_independent_work",
         "file": "next-execution-draft.md"
       },
       "review": {
-        "seat": "round150_independent_work",
+        "seat": "appcontainer_revision",
         "file": "next-prompt-review.md"
       },
       "final": {
-        "seat": "round150_independent_work",
+        "seat": "appcontainer_revision",
         "file": "next-execution-prompt.md"
       },
       "platform_evidence": null,
-      "disagreement": "Both recommend actual 171 with two intentionally fresh occurrences only; final reviewer rejects scope creep to broader tests."
+      "disagreement": "Cold proposed genuine model experiment once specifically approved. Latest exact code confirms a distinct local handoff seam. Final limits 172 to authorized product preview and preserves no external authority."
     }
   },
   "next_engineering": {
-    "task_id": "DF6-W14-ORDINARY-WINDOWS-TWO-DECISION-REVISION-RESULT-171",
-    "goal": "Prove the real two-decision one-session interaction as an ordinary Windows installation, including a partial outcome when the second decision is declined.",
+    "task_id": "DF6-W09-DUAL-PINNED-CONTINUATION-PREVIEW-172",
+    "goal": "Join the verified current dual-result workspace to the existing minimal local continuation format without opening general registration or model access.",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Exercise new native consent and effect order rather than another packager or prompt report.",
-    "cost": "One hosted job and two bounded synthetic attempts on separate local projects.",
-    "validation": "Exact product source and installer, positive and second-decision rejection, fresh metadata and typed cleanup.",
+    "value": "Reader can use current explicitly confirmed intent from the exact revised result, not stale original, without full private storage exports.",
+    "cost": "Bounded synthetic hosted tests only; no new service or fees.",
+    "validation": "Same existing three independent pins; exact minimal current intent, legacy boundary, no output on swapped objects or closing guard faults.",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W14-SAME-SESSION-REVIEW-REVISE-KEEP-170/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W14-ORDINARY-WINDOWS-TWO-DECISION-REVISION-RESULT-171/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
