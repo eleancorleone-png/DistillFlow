@@ -860,3 +860,23 @@ py -3 -I -B -S "$Bundle\preview\launch.py" local-verify-result register --direct
 ```
 
 收到 `CONFIRM_LOCAL_RESULT_REGISTRATION` 时核对所选当前版本。在本次命令的 60 秒内输入 `CONFIRM REGISTER <confirmation_id>`，使用这次提示中的临时确认编号，或者取消。这个编号不授予项目或读取权限，不能沿用上一次的编号。正常成功只显示 `LOCAL_RESULT_REGISTERED` 和版本类别。登记文件保留在你选的目录内，不要把它或它的定位值粘贴进对话、日志或公开回执。60 秒只限制本次登记确认；在版本仍为当前且原有读取守卫核验通过时，可重复读取登记。重复写入仍拒绝。结果不明时停止并保留现场，不要重试或覆盖。
+
+### Review and confirm one offline draft revision in the same session
+
+On the Windows ordinary-user offline CLI, if the selected project already has
+its original verification result retained but no revision, use the existing
+`local-verify-result` entry with:
+
+```text
+review-and-revise-retained-original --directory <selected-private-directory> --project-id <project-id> --expected-original-binding-sha256 <independent-original-binding> --revised-source <selected-input-file> --revised-source-sha256 <independent-input-sha256>
+```
+
+The original-result binding and the revised input digest must still be obtained
+independently. Read the displayed difference before deciding. The session keeps
+the computed review digest internally; you do not need to copy it. To accept,
+submit the exact string in the confirmation row's `challenge` value, including
+`CONFIRM REVISION `. Decline, EOF, timeout or a changed input does not approve
+a replacement. A successful operation adds only the first local, unsent
+revision. It cannot override an existing revision, retain a new verification
+result, or send anything. If the status is `WRITE_UNKNOWN`, do not repeat the
+operation; inspect the project using its read-only status entry.

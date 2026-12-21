@@ -18,6 +18,7 @@ from .current_offline_draft_verify import (
 from .handoff_review_cli import _read_line
 from .one_local_reviewed_revision import (
     _BASE, _EXTENDED, _REVISION, _LIMIT as _REVISION_LIMIT, operate as _revision_operate,
+    _emit_exact as _emit_exact_revision_receipt,
 )
 from .personal_draft_workspace import (
     _MAX_PROJECT, _PROJECT, _PROJECT_SCHEMA, _SCOPE, _WriteUnknown, _document,
@@ -139,13 +140,16 @@ def _after_original_result(action, argv, installed_root, guard):
                    task_completion="UNKNOWN"))
         return 0
 
-    operation = action if action == "review-retained-original" else "retain"
+    operation = "retain" if action == "revise-retained-original" else action
     result = _revision_operate([operation, *argv[:4], *argv[6:]], installed_root, guard=guard,
                                retained_original=(_LEAF, binding, _bound_retained_original))
-    if action == "revise-retained-original":
+    if action in ("revise-retained-original", "review-and-revise-retained-original"):
         result = dict(result, retained_original_preserved=True)
         try:
-            _emit(result)
+            if action == "review-and-revise-retained-original":
+                _emit_exact_revision_receipt(canonical(result) + b"\n")
+            else:
+                _emit(result)
         except (Exception, KeyboardInterrupt) as error:
             raise _WriteUnknown from error
     else:
@@ -612,7 +616,8 @@ def main(argv, *, installed_root, guard):
             return _retain_reviewed_revision(argv[1:], installed_root, guard)
         if argv[:1] == ["open-reviewed-revision-result"]:
             return _open_retained_revision_status(argv[1:], installed_root, guard)
-        if argv[:1] in (["review-retained-original"], ["revise-retained-original"], ["open-revised-after-retained"]):
+        if argv[:1] in (["review-retained-original"], ["revise-retained-original"],
+                        ["review-and-revise-retained-original"], ["open-revised-after-retained"]):
             return _after_original_result(argv[0], argv[1:], installed_root, guard)
         if argv[:1] == ["open"]:
             return _open(argv[1:], installed_root, guard)

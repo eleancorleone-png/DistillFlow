@@ -1,13 +1,16 @@
 """One explicitly confirmed reviewed revision in a personal offline workspace."""
 
 from base64 import b64decode, b64encode
+from contextlib import contextmanager, ExitStack
 from hmac import compare_digest
+import json
 import os
 from pathlib import Path
 import re
 from secrets import token_hex
 import sys
 from time import monotonic
+from unicodedata import category
 
 from .handoff_review_cli import _read_line
 from .local_draft_revision_review import _revision_path, compare_captured
@@ -100,17 +103,52 @@ def _emit(row):
     sys.stdout.buffer.flush()
 
 
-def _confirm(project, original_pin, revised_pin, review_pin, *, original_result_context=None):
+def _held_review_source(source):
+    from ._file_personal_r30 import held
+    return held(source)
+
+
+def _emit_exact(wire):
+    _need(sys.stdout.buffer.write(wire) == len(wire))
+    sys.stdout.buffer.flush()
+
+
+def _show_review(report, review_pin):
+    row = dict(status="LOCAL_REVIEWED_REVISION_BEFORE_CONFIRM", draft_status="UNSENT",
+               effect="SAVE_FIRST_REVISION_ONLY", original_result_preserved=True,
+               role_labels=dict(requirements="confirmed", goal_change="goal", literals="see_each_role"),
+               review_sha256=review_pin, review=report)
+    # Keep natural text readable while serializing invisible structural controls.
+    visible = "".join(json.dumps(ch, ensure_ascii=True)[1:-1] if category(ch) in
+                      {"Cf", "Zl", "Zp"} else ch for ch in canonical(row).decode("utf-8"))
+    wire = visible.encode("utf-8") + b"\n"
+    _need(len(wire) <= _MAX_PACKET + 1024)
+    _emit_exact(wire)
+    return digest(wire)
+
+
+def _confirm(project, original_pin, revised_pin, review_pin, *, original_result_context=None,
+             reviewed_display_sha256=None):
     if original_result_context is None:
         domain = ["DF-PERSONAL-OFFLINE-REVISION-CONFIRM/1",project,original_pin,revised_pin,review_pin]
     else:
         domain = ["DF-PERSONAL-RETAINED-ORIGINAL-REVISION-CONFIRM/1",project,original_pin,
                   revised_pin,review_pin,original_result_context]
+    if reviewed_display_sha256 is not None:
+        _need(original_result_context is not None and _HEX.fullmatch(reviewed_display_sha256))
+        domain[0] = "DF-PERSONAL-SAME-SESSION-REVIEW-REVISION-CONFIRM/1"
+        domain.append(reviewed_display_sha256)
     challenge = "CONFIRM REVISION " + digest(canonical(domain + [token_hex(32)]))
     stop = monotonic() + 60
-    _emit({"status":"CONFIRM_LOCAL_DRAFT_REVISION","project_id":project["project_id"],
-           "scope":_SCOPE,"revised_source_sha256":revised_pin,"review_sha256":review_pin,
-           "challenge":challenge,"timeout_seconds":60})
+    prompt = {"status":"CONFIRM_LOCAL_DRAFT_REVISION","project_id":project["project_id"],
+              "scope":_SCOPE,"revised_source_sha256":revised_pin,"review_sha256":review_pin,
+              "challenge":challenge,"timeout_seconds":60}
+    if reviewed_display_sha256 is None:
+        _emit(prompt)
+    else:
+        prompt.update(status="CONFIRM_SAME_SESSION_LOCAL_DRAFT_REVISION",
+                      reviewed_display_sha256=reviewed_display_sha256)
+        _emit_exact(canonical(prompt)+b"\n")
     reply = _read_line(stop-monotonic())
     _need(type(reply) is bytes and compare_digest(reply,challenge.encode("ascii"))
           and monotonic() < stop)
@@ -144,24 +182,43 @@ def operate(argv, installed_root, *, guard, retained_original=None):
                     **scope,**(revised if selected == "REVISION" else original)}
 
     reviewing = action == "review-retained-original"
-    _need((reviewing and retained_original is not None and len(argv) == 9
+    combined = action == "review-and-revise-retained-original"
+    _need(((reviewing or combined) and retained_original is not None and len(argv) == 9
            and argv[5::2] == ["--revised-source","--revised-source-sha256"]) or
           (action == "retain" and len(argv) == 11 and argv[5::2] ==
            ["--revised-source","--revised-source-sha256","--review-sha256"]))
     source, revised_pin = argv[6:9:2]
-    review_pin = None if reviewing else argv[10]
+    review_pin = None if reviewing or combined else argv[10]
     _need(all(type(x) is str and _HEX.fullmatch(x) for x in
-              ((revised_pin,) if reviewing else (revised_pin, review_pin))))
+              ((revised_pin,) if reviewing or combined else (revised_pin, review_pin))))
     layout = _BASE
     if retained_original is not None:
         preserved_leaf, old_binding, verify_retained = retained_original
         _need(preserved_leaf == ".df-personal-offline-verify-result.json"
               and _HEX.fullmatch(old_binding) and callable(verify_retained))
         layout |= {preserved_leaf}
-    with guard(raw,installed_root,expected_entries=layout,personal_draft=True) as seal:
+    published = False
+
+    @contextmanager
+    def working_snapshot():
+        try:
+            with guard(raw,installed_root,expected_entries=layout,personal_draft=True) as seal:
+                with ExitStack() as source_hold:
+                    yield seal, source_hold
+        except _WriteUnknown:
+            raise
+        except (Exception, KeyboardInterrupt) as error:
+            if combined and published:
+                raise _WriteUnknown from error
+            raise
+
+    with working_snapshot() as (seal, source_hold):
         project,original_pin,_,baseline = _opened(path,seal,project_id)
         kept = None if retained_original is None else verify_retained(path,seal,project_id,old_binding)
         selected = _eligible_revision(source,installed_root,raw)
+        if combined:
+            source_hold.enter_context(_held_review_source(selected))
+            workspace_facts = tuple(_identity(path / name) for name in (_PROJECT, _DRAFT))
         before = _identity(selected)
         revised = _read_pinned(str(selected),revised_pin,installed_root,_MAX_INPUT)
         _need(_identity(selected) == before)
@@ -174,8 +231,22 @@ def operate(argv, installed_root, *, guard, retained_original=None):
                       and verify_retained(path,observed,project_id,old_binding) == kept)
             return dict(status="LOCAL_REVISION_AFTER_RETAINED_ORIGINAL_REVIEW", review_sha256=actual_review,
                         review=report)
-        actual_review,packet = _review(baseline,revised,revised_pin)
-        _need(compare_digest(actual_review,review_pin))
+        if combined:
+            review_pin,packet,report = _review_details(baseline,revised,revised_pin)
+        else:
+            actual_review,packet = _review(baseline,revised,revised_pin)
+            _need(compare_digest(actual_review,review_pin))
+
+        def check_combined(observed):
+            _need(observed == seal
+                  and tuple(_identity(path / name) for name in (_PROJECT, _DRAFT)) == workspace_facts
+                  and _opened(path,observed,project_id)[1] == original_pin
+                  and verify_retained(path,observed,project_id,old_binding) == kept
+                  and _eligible_revision(source,installed_root,raw) == selected
+                  and _identity(selected) == before
+                  and _read_pinned(str(selected),revised_pin,installed_root,_MAX_INPUT) == revised
+                  and _identity(selected) == before
+                  and tuple(_identity(path / name) for name in (_PROJECT, _DRAFT)) == workspace_facts)
 
         # Keep the exact native structured 058 Windows wire from the same
         # verified revision bytes used above. Never export a generic grant.
@@ -188,7 +259,15 @@ def operate(argv, installed_root, *, guard, retained_original=None):
                    wire_size=len(capsule))
         result = canonical(row)
         _need(len(result) <= _LIMIT)
-        if retained_original is None:
+        if combined:
+            with guard(raw,installed_root,expected_entries=layout,personal_draft=True) as observed:
+                check_combined(observed)
+            display_pin = _show_review(report, review_pin)
+            stop = _confirm(project,original_pin,revised_pin,review_pin,
+                            original_result_context=dict(binding_sha256=old_binding,
+                                                         observed_record_sha256=digest(kept[0])),
+                            reviewed_display_sha256=display_pin)
+        elif retained_original is None:
             stop = _confirm(project,original_pin,revised_pin,review_pin)
         else:
             with guard(raw,installed_root,expected_entries=layout,personal_draft=True) as observed:
@@ -204,7 +283,10 @@ def operate(argv, installed_root, *, guard, retained_original=None):
                       and _identity(selected) == before)
                 _need(_document(path/_PROJECT,_MAX_PROJECT) == project
                       and digest(canonical(_document(path/_DRAFT,_MAX_ENVELOPE))) == original_pin)
-                if retained_original is not None:
+                if combined:
+                    check_combined(observed)
+                    _need(monotonic() < stop)
+                elif retained_original is not None:
                     _need(verify_retained(path,observed,project_id,old_binding) == kept
                           and _read_pinned(str(selected),revised_pin,installed_root,_MAX_INPUT) == revised
                           and _identity(selected) == before
@@ -218,6 +300,7 @@ def operate(argv, installed_root, *, guard, retained_original=None):
             def still_live():
                 _need(monotonic() < stop)
             _publish(path,_REVISION,result,_LIMIT,layout,recheck,before_effect=still_live)
+        published = True
         return {"status":"LOCAL_DRAFT_REVISION_RETAINED",**scope,"draft_sha256":capsule_pin,
                 "revised_source_sha256":revised_pin,"review_sha256":review_pin}
 
