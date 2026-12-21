@@ -1,0 +1,61 @@
+{
+  "archive_base": "836d4bbf5fc2b79cc231f58173f798879a10a8a7",
+  "task_id": "DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149",
+  "receipt": ".handoff/checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/integration-receipt.json",
+  "work_branch": "work/w09-editor-packaged-custody-once",
+  "work_head": "d593e218ec8836d32682c7004eefa92789f760b3",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "round149_independent_work",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "round149_independent_work",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "w09_147_candidate_design",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "w09_147_candidate_design",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Cold and prompt reviewer both target owner-runtime staging rather than rerunning 149; the approved prompt explicitly preserves native consent and excludes test helpers."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Move verified reusable editor runtime dependencies into an exact installed-companion closure",
+      "value": "Eliminates an identified staged-harness dependency rather than repeating the hosted editor result",
+      "cost": "Existing package tools and scoped hosted synthetic checks; no new service",
+      "validation": "Complete manifest and installed-only origin; reject missing, extra or changed bytes; obey live consent",
+      "resume": "Reuse 149 exact source and verify only the reusable runtime dependency closure",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "w09_147_candidate_design",
+        "prompt_sha256": "462405c644c62ea2ab7afc46c41b7cc1599ac9b83f8b4914becf168888925a8a",
+        "review_sha256": "250f791bf96eb1119d42d2ae8505b29aafc8ef1ad4bce953850f0a0ff9a53936"
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150
+
+Reuse the bounded 149 result instead of replaying it. Package only reusable editor owner, writer, session and registration dependencies into a versioned installed or companion closure. Gate before importing or reading any project payload on an externally fixed expected manifest digest, exact dependency inventory and verified origin under the selected installed root. No ambient, checkout, temporary witness or working-directory fallback. A plain byte-set validator is only an initial step; verify actual isolated package resolution and refusals at the admitted boundary before claiming the closure.
+
+Do not ship scripted consent, fixture registration or observation hooks. Preserve native person confirmation, one-time use, natural exit and no replay. If no real owner consent exists, stop at the consent boundary and label it as such. Only GitHub-hosted synthetic tests; no owner PC or real project/model, S3, charges, release, main update or formal acceptance. Exact result and independent review required; leave narrow HOLD if dependencies cannot be trusted without weakening a gate.

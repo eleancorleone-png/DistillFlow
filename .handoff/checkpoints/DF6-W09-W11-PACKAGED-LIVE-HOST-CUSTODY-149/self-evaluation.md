@@ -1,0 +1,3 @@
+# Dot self evaluation for DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149
+
+We reproduced the previous binary companion bundle as a control, then rebound the exact new product and independently matched installed module source and byte pins. Cold review found and we corrected a two-byte inherited source-file pin before dispatch. The intended seam now actually exercises installed W11 operational semantics after real hosted native exit, but test harness drives the owner/writer registration. Next work should package only reusable runtime dependencies with strict closure; never ship fixture consent or claim native completion prematurely.

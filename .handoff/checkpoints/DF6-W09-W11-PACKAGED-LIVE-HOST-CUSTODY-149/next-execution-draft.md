@@ -1,0 +1,3 @@
+# DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150
+
+Package the smallest reusable owner/writer/registration runtime closure into a fixed companion layout, separate from all scripted approval, host-test helpers and observations. Pin exact source bytes, allowlisted installed paths and package manifest; verify positive dependency resolution and fail closed on absent, changed, same-named ambient or witness source before any read. Use authorized hosted synthetic tests, no rerun of 149, preserve explicit native approval and do not pretend the native entry already exists. No external service, S3, model, original PC, real data, release or formal acceptance.
