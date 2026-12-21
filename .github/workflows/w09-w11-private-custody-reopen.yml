@@ -1,0 +1,45 @@
+name: W09 W11 Windows installed custody reopen
+on:
+  push:
+    branches: [work/w09-w11-private-custody-reopen]
+    paths: [.github/workflows/w09-w11-private-custody-reopen.yml]
+permissions:
+  contents: read
+jobs:
+  native-reopen:
+    if: github.run_attempt == 1 && github.repository == 'eleancorleone-png/DistillFlow'
+    runs-on: windows-2022
+    timeout-minutes: 10
+    env:
+      DF_SOURCE: dff03d93c99af290a796febef1e4310da0b3e882
+      DF_ARCHIVE: 02d5a324f4011f672daeccfde5706d5e68d2a326a441b99e9d070282276a35b4
+      DF_INSTALLER: 6233f43079b21cabab3c4b70ca3216252776df4848cfea5ac1b263fa2daec3ba
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Install candidate and exercise native guarded reopen
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RUNNER_ENVIRONMENT -cne 'github-hosted') { throw 'HOSTED_ONLY' }
+          git -c core.autocrlf=false checkout-index --force --all
+          if ($LASTEXITCODE -ne 0) { throw 'CHECKOUT_PIN' }
+          git merge-base --is-ancestor $env:DF_SOURCE HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'SOURCE_PIN' }
+          git diff --quiet $env:DF_SOURCE HEAD -- distillflow preview tools/build_personal_cloud_bundle.py tools/bundle_installer.py
+          if ($LASTEXITCODE -ne 0) { throw 'UNEXPECTED_PRODUCT_CHANGE' }
+          $archive = Join-Path $env:RUNNER_TEMP ('custody-reopen-' + [Guid]::NewGuid().ToString('N') + '.zip')
+          $py = (Get-Item -LiteralPath (Join-Path $env:pythonLocation 'python.exe')).FullName
+          try {
+            & $py -B -S tools/build_personal_cloud_bundle.py --registration-candidate --candidate-commit $env:DF_SOURCE --output $archive
+            if ($LASTEXITCODE -ne 0 -or (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant() -cne $env:DF_ARCHIVE) { throw 'CANDIDATE_PIN' }
+            ./tools/check_installed_local_confirmed_intent_preview_120.ps1 -CustodyReopen -CustodyCandidate $env:DF_SOURCE -PythonExe $py -BundlePath $archive -ExpectedBundleSha256 $env:DF_ARCHIVE -ExpectedInstallerSha256 $env:DF_INSTALLER -PackageLabel 'distillflow-personal-cloud@0.92.0'
+          } finally {
+            if (Test-Path -LiteralPath $archive) { Remove-Item -LiteralPath $archive }
+          }

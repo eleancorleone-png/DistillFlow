@@ -1,5 +1,8 @@
-param([Parameter(Mandatory)][string]$PythonExe,[string]$BundlePath,[string]$KitPath,[string]$OuterSha256,[string]$SdkHome,[string]$HostSchema,[switch]$HostConfigWitness,[Parameter(Mandatory)][string]$ExpectedBundleSha256,[Parameter(Mandatory)][string]$ExpectedInstallerSha256,[Parameter(Mandatory)][string]$PackageLabel,[switch]$Registration140,[string]$RegistrationProduct,[string]$RegistrationLauncher,[string]$RegistrationAdapter,[switch]$Companion141,[string]$CompanionAssets,[string]$ExpectedCompanionAssetsSha256,[string]$ExpectedCompanionEntrySha256)
+param([Parameter(Mandatory)][string]$PythonExe,[string]$BundlePath,[string]$KitPath,[string]$OuterSha256,[string]$SdkHome,[string]$HostSchema,[switch]$HostConfigWitness,[Parameter(Mandatory)][string]$ExpectedBundleSha256,[Parameter(Mandatory)][string]$ExpectedInstallerSha256,[Parameter(Mandatory)][string]$PackageLabel,[switch]$Registration140,[string]$RegistrationProduct,[string]$RegistrationLauncher,[string]$RegistrationAdapter,[switch]$Companion141,[string]$CompanionAssets,[string]$ExpectedCompanionAssetsSha256,[string]$ExpectedCompanionEntrySha256,[switch]$CustodyReopen,[string]$CustodyCandidate)
 $ErrorActionPreference = 'Stop'
+if ($CustodyReopen -and ($Registration140 -or $Companion141 -or $KitPath -or $SdkHome -or $HostSchema -or
+    $HostConfigWitness -or $CustodyCandidate -cnotmatch '^[0-9a-f]{40}$' -or
+    $PackageLabel -cne 'distillflow-personal-cloud@0.92.0')) { throw 'DF120_CUSTODY_INPUT' }
 $kitMode = [bool]$KitPath
 $mcpMode = [bool]$SdkHome
 $hostMode = [bool]$HostSchema
@@ -15,7 +18,7 @@ if ($Registration140 -and (!$hostMode -or !$mcpMode -or $kitMode -or $HostConfig
 if ($HostConfigWitness -and !$hostMode) { throw 'DF129_SCHEMA_REQUIRED' }
 if ($hostMode -and !$mcpMode) { throw 'DF128_SDK_REQUIRED' }
 if ($mcpMode -and !$kitMode -and !$Registration140) { throw 'DF126_KIT_REQUIRED' }
-$targetRef = if ($Companion141) { 'refs/heads/work/w09-packaged-private-read-companion-141' } elseif ($Registration140) { 'refs/heads/work/w09-local-retained-result-registration-140' } elseif ($HostConfigWitness) { 'refs/heads/work/w09-host-selection-config-witness-129' } elseif ($hostMode) { 'refs/heads/work/w09-local-host-launch-contract-128' } elseif ($mcpMode) { 'refs/heads/work/w09-local-mcp-preview-witness-126' } elseif ($kitMode) { 'refs/heads/work/w14-fixed-offline-delivery-kit-121' } else { 'refs/heads/work/w09-installed-local-confirmed-intent-preview-120' }
+$targetRef = if ($CustodyReopen) { 'refs/heads/work/w09-w11-private-custody-reopen' } elseif ($Companion141) { 'refs/heads/work/w09-packaged-private-read-companion-141' } elseif ($Registration140) { 'refs/heads/work/w09-local-retained-result-registration-140' } elseif ($HostConfigWitness) { 'refs/heads/work/w09-host-selection-config-witness-129' } elseif ($hostMode) { 'refs/heads/work/w09-local-host-launch-contract-128' } elseif ($mcpMode) { 'refs/heads/work/w09-local-mcp-preview-witness-126' } elseif ($kitMode) { 'refs/heads/work/w14-fixed-offline-delivery-kit-121' } else { 'refs/heads/work/w09-installed-local-confirmed-intent-preview-120' }
 if (($kitMode -and ($BundlePath -or $OuterSha256 -cnotmatch '^[0-9a-f]{64}$')) -or
     (!$kitMode -and (!$BundlePath -or $OuterSha256))) { throw 'DF121_INPUT_MODE' }
 if (!$IsWindows -or $env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or
@@ -25,7 +28,9 @@ if (!$IsWindows -or $env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT 
 $repository = (Get-Item -LiteralPath (Join-Path $PSScriptRoot '..')).FullName
 if ((& git -C $repository rev-parse HEAD) -cne $env:GITHUB_SHA -or $LASTEXITCODE -ne 0) { throw 'DF120_SOURCE' }
 $driver120 = Get-Item -LiteralPath (Join-Path $PSScriptRoot 'check_installed_local_confirmed_intent_preview_120.py')
-$driver = if ($Companion141) {
+$driver = if ($CustodyReopen) {
+    Get-Item -LiteralPath (Join-Path $PSScriptRoot 'check_installed_custody_reopen.py')
+} elseif ($Companion141) {
     Get-Item -LiteralPath (Join-Path $PSScriptRoot 'check_installed_private_read_companion_141.py')
 } elseif ($Registration140) {
     Get-Item -LiteralPath (Join-Path $PSScriptRoot 'check_installed_local_result_registration_140.py')
@@ -38,7 +43,7 @@ foreach ($item in @($driver,$driver120,$python)) {
 $bundle = if ($kitMode) { Get-Item -LiteralPath $KitPath } else { Get-Item -LiteralPath $BundlePath }
 $filePin = if ($kitMode) { $OuterSha256 } else { $ExpectedBundleSha256 }
 $maxBytes = if ($kitMode) { 35651584 } else { 33554432 }
-$product = if ($kitMode) { 'f093d91864749e90d5b3dc18db8f66a81e12070f' } else { $env:GITHUB_SHA }
+$product = if ($CustodyReopen) { $CustodyCandidate } elseif ($kitMode) { 'f093d91864749e90d5b3dc18db8f66a81e12070f' } else { $env:GITHUB_SHA }
 if ($ExpectedBundleSha256 -cnotmatch '^[0-9a-f]{64}$' -or $ExpectedInstallerSha256 -cnotmatch '^[0-9a-f]{64}$') {
     throw 'DF121_PIN_FORMAT'
 }
@@ -162,6 +167,13 @@ try {
             [IO.File]::Copy((Join-Path $PSScriptRoot 'local_mcp_preview_126.py'),(Join-Path $inputs 'local_mcp_preview_126.py'),$false)
         }
     }
+    if ($CustodyReopen) {
+        foreach ($name in @('check_installed_local_confirmed_intent_preview_120.py','check_installed_local_result_registration_140.py','freeze_local_registration_host_140.py')) {
+            $item = Get-Item -LiteralPath (Join-Path $PSScriptRoot $name)
+            if ($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'DF120_INPUT' }
+            [IO.File]::Copy($item.FullName,(Join-Path $inputs $name),$false)
+        }
+    }
     if ($Registration140) {
         foreach ($name in @('check_installed_local_confirmed_intent_preview_120.py','freeze_local_registration_host_140.py')) {
             $record = Get-Item -LiteralPath (Join-Path $PSScriptRoot $name)
@@ -246,6 +258,7 @@ try {
     $out=$pendingOut.GetAwaiter().GetResult()
     $err=$pendingErr.GetAwaiter().GetResult().TrimEnd()
     # 140's sterile allowlist is intentionally separate from all raw stdout/stderr.
+    if ($CustodyReopen -and $err -cmatch '\ADF140_HOLD:(NONE|ORIGINAL|REVISION):[A-Z_]{1,40}:[A-Z_0-9]{1,50}\z') { $script:reason=$err }
     if ($Registration140 -and $err -cmatch '\ADF140_HOLD:(NONE|ORIGINAL|REVISION):(BOOT|INPUTS|HOST_ADMISSION|SOURCE_FREE|INSTALL_INIT|INSTALL|INSTALLED_PIN|EXTERNAL_VERIFY|FIXTURE|SEED_GUIDED|SEED_BINDING|SEED_REVIEW|SEED_REVISION|SEED_RETAIN|WRITER_DENIAL|WRITER_PROMPT|WRITER_CONFIRM|WRITER_DUPLICATE|ADAPTER_STAGE|ADAPTER_CONFIG|SDK_CALL|ADAPTER_DENIAL|FINAL_CHECK):(ACCESS|MISSING|TIMEOUT|FORMAT|INTERRUPTED|REJECTED|DF128_SERVER_(ENV|DESCRIPTOR|SDK|STDIO)|DF128_CLIENT_(SDK|SESSION|INIT|LIST)|DF128_CALL_(OTHER_BINDING|STALE_BINDING|OTHER_SELECTOR|CURRENT))\z') {
         $script:reason=$err
     }
@@ -257,7 +270,11 @@ try {
     }
     if ($proc.ExitCode -ne 0 -or $err -or !$out -or $out.Length -gt 4096) { throw 'DF120_ORDINARY_EXIT' }
     $row=ConvertFrom-Json -InputObject $out -AsHashtable
-    if ($Companion141) {
+    if ($CustodyReopen) {
+        if ($row.Count -ne 6 -or $row.status -cne 'PASS_NATIVE_CUSTODY_REOPEN_FIXTURE_ONLY' -or
+            $row.ordinary -ne $true -or $row.installed_guard -ne $true -or $row.actual_editor_capture -ne $false -or
+            $row.live_s3 -ne $false -or $row.formal_acceptance -ne $false) { throw 'DF120_CUSTODY_RESULT' }
+    } elseif ($Companion141) {
         if ($row.Count -ne 5 -or $row.status -cne 'PASS_BOUNDED_141_INSTALLED_PRIVATE_COMPANION' -or
             $row.original -ne $true -or $row.revision -ne $true -or $row.sdk_runtime_without_checkout -ne $true -or
             $row.model_or_formal_acceptance -ne $false) { throw 'DF120_COMPANION_RESULT' }
