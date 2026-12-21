@@ -1,0 +1,131 @@
+from contextlib import contextmanager
+import json
+import unittest
+from unittest.mock import patch
+
+from distillflow import local_verify_result as installed
+from distillflow.local_custody_reopen import verify_reopened_evidence
+from distillflow.state import canonical, digest
+
+
+def encode(value):
+    return canonical(value) + b"\n"
+
+
+class CustodyReopenTests(unittest.TestCase):
+    def setUp(self):
+        self.project = "f39dcb53-4032-4422-b401-06f55027142a"
+        self.bind = "b" * 64
+        self.reopen = dict(status="LOCAL_FOLDER_SELECTION_V1", project_id=self.project,
+                           binding_sha256=self.bind, current="REVISION", nonce="1" * 32)
+        self.calls = []
+        self.open_calls = 0
+        body = dict(status="LOCAL_PREVIEW_ONLY", current="REVISION",
+                    intent=[{"role":"goal","text":"Read the blue cards."},
+                            {"role":"confirmed","text":"Keep their order."}])
+        self.reserve = dict(project_id=self.project, binding=self.bind,
+                            current="REVISION", occurrence="a" * 32,
+                            expected_body_sha256=digest(encode(body)))
+        self.request = encode(dict(jsonrpc="2.0", id=8, method="tools/call",
+                                   params={"name":"local_confirmed_intent_preview","arguments":{}}))
+        self.response = encode(dict(jsonrpc="2.0", id=8, result={
+            "isError":False, "content":[{"type":"text","text":canonical(body).decode()}]}))
+        self.pin = dict(project_id=self.project, binding=self.bind, current="REVISION",
+                        occurrence="a" * 32, key="synthetic/test", version="example-version",
+                        version_sha256=digest(b"example-version"))
+        self.pack()
+
+    def pack(self, **override):
+        before = encode(self.reserve)
+        seal = dict(occurrence=self.reserve["occurrence"], terminal="CLEAN",
+                    reserve_sha256=digest(before), request_sha256=digest(self.request),
+                    response_sha256=digest(self.response), sender_exit=0, responder_exit=0)
+        seal.update(override)
+        self.raw = encode([x.decode() for x in (before, self.request, self.response, encode(seal))])
+        self.pin.update(size=len(self.raw), sha256=digest(self.raw))
+
+    def open_current(self):
+        self.open_calls += 1
+        return self.reopen
+
+    def get(self, key, version):
+        self.calls.append((key, version))
+        return version, self.raw
+
+    def verify(self, **kw):
+        args = dict(pin=self.pin, reserve=self.reserve, open_current=self.open_current,
+                    get_exact_version=self.get)
+        args.update(kw)
+        return verify_reopened_evidence(**args)
+
+    def test_exact_once_and_rechecks_current(self):
+        self.assertEqual(self.verify(), "VERIFIED_EXACT_VERSION")
+        self.assertEqual(self.calls, [("synthetic/test", "example-version")])
+        self.assertEqual(self.open_calls, 2)
+
+    def test_wrong_version_occurrence_or_project_never_fetches(self):
+        for change in (dict(version="latest"), dict(occurrence="b"*32),
+                       dict(project_id="e39dcb53-4032-4422-b401-06f55027142a")):
+            self.assertEqual(self.verify(pin=self.pin | change), "UNKNOWN")
+        self.reopen["current"] = "ORIGINAL"
+        self.assertEqual(self.verify(), "UNKNOWN")
+        self.assertEqual(self.calls, [])
+
+    def test_wrong_returned_version_or_transport_error(self):
+        self.assertEqual(self.verify(get_exact_version=lambda *_: ("other", self.raw)), "UNKNOWN")
+        def timeout(*_):
+            self.calls.append("read")
+            raise TimeoutError
+        self.assertEqual(self.verify(get_exact_version=timeout), "UNKNOWN")
+        self.assertEqual(self.calls, ["read"])
+
+    def test_complete_pair_with_uncertain_or_nonzero_exit_never_verified(self):
+        for change in (dict(responder_exit=23), dict(terminal="UNKNOWN"), dict(sender_exit=False)):
+            self.pack(**change)
+            self.assertEqual(self.verify(), "UNKNOWN")
+
+    def test_mismatched_id_and_added_private_tool_arguments_held(self):
+        reply = json.loads(self.response)
+        reply["id"] = 49
+        self.response = encode(reply)
+        self.pack()
+        self.assertEqual(self.verify(), "UNKNOWN")
+        reply["id"] = 8
+        self.response = encode(reply)
+        call = json.loads(self.request)
+        call["params"]["arguments"] = {"binding": self.bind}
+        self.request = encode(call)
+        self.pack()
+        self.assertEqual(self.verify(), "UNKNOWN")
+
+    def test_version_changed_during_read(self):
+        def changes(key, version):
+            self.reopen["current"] = "ORIGINAL"
+            return self.get(key, version)
+        self.assertEqual(self.verify(get_exact_version=changes), "UNKNOWN")
+        self.assertEqual(len(self.calls), 1)
+
+    def test_actual_reopen_code_uses_private_side_only_and_guard(self):
+        guard_events = []
+        @contextmanager
+        def guard(*args, **kwargs):
+            guard_events.append(kwargs)
+            yield ("root", installed._BASE | {installed._LEAF}) if "expected_entry_sets" in kwargs else "root"
+        state = {"current":"REVISION"}
+        record = {"result":{"binding_sha256":self.bind}}
+        project = dict(schema=installed._PROJECT_SCHEMA, project_id=self.project, root_binding="root")
+        with (patch.object(installed, "_document", return_value=project),
+              patch.object(installed, "_read_current", return_value=(state, {}, {"status":"UNSENT"})),
+              patch.object(installed, "_current_snapshot", return_value=state),
+              patch.object(installed, "_open_record", return_value=record),
+              patch.object(installed, "_line") as public):
+            self.assertEqual(installed.verify_private_custody_on_reopen(
+                "demo", installed_root="installed", guard=guard, pin=self.pin, reserve=self.reserve,
+                get_exact_version=self.get), "VERIFIED_EXACT_VERSION")
+            public.assert_not_called()
+        self.assertEqual(len(guard_events), 4)
+        self.assertEqual(len(self.calls), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

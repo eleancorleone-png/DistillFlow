@@ -136,7 +136,8 @@ def _confirmed_intent(active):
     return selected
 
 
-def _open(argv, installed_root, guard, *, selection_nonce=None, from_folder=False):
+def _open(argv, installed_root, guard, *, selection_nonce=None, from_folder=False, private_sink=None):
+    _need(private_sink is None or (from_folder and callable(private_sink)))
     if from_folder:
         _need(selection_nonce is not None and len(argv) == 2 and argv[0] == "--directory")
         directory, project_id, tail = argv[1], None, []
@@ -191,8 +192,27 @@ def _open(argv, installed_root, guard, *, selection_nonce=None, from_folder=Fals
         with guard(directory, installed_root, personal_draft=True, expected_entries=entries) as observed:
             _need(observed == seal and _current_snapshot(root, seal, project_id, lineage) == snapshot
                   and _open_record(root, snapshot) == record)
-        _line(wire)
+        if private_sink is None:
+            _line(wire)
+        else:
+            private_sink(response)
     return 0
+
+
+def verify_private_custody_on_reopen(directory, *, installed_root, guard, pin, reserve,
+                                     get_exact_version):
+    """Private controller hook only; not a CLI, MCP method, or source of grants."""
+    from .local_custody_reopen import verify_reopened_evidence
+
+    def open_current():
+        selection = []
+        _open(["--directory", directory], installed_root, guard, from_folder=True,
+              selection_nonce=token_hex(16), private_sink=selection.append)
+        _need(len(selection) == 1)
+        return selection[0]
+
+    return verify_reopened_evidence(pin=pin, reserve=reserve, open_current=open_current,
+                                    get_exact_version=get_exact_version)
 
 
 def _registration_bytes(launcher, root, project, binding, candidate):
