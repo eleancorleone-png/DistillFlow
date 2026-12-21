@@ -6,10 +6,10 @@
     "checkpoint_directory": "https://github.com/eleancorleone-png/DistillFlow/tree/dev-handoff/.handoff/checkpoints",
     "dated_review": "checkpoints/W07-20261208-archive-review.json",
     "interpretation": "For live W07 scope read current_task; baseline facts and dated archive records are historical. No execution authorization.",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-W11-WINDOWS-READER-RECEIPT-148/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
     "latest_w07_personal_index_status": "dated_history_only",
-    "latest_checkpoint": "checkpoints/DF6-W09-W11-WINDOWS-READER-RECEIPT-148/README.md",
+    "latest_checkpoint": "checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/README.md",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
@@ -97,17 +97,17 @@
     "W07_implementation_authorized": false
   },
   "current_task": {
-    "task_id": "DF6-W09-W11-WINDOWS-READER-RECEIPT-148",
-    "status": "PASS_ORDINARY_WINDOWS_INSTALLED_ISOLATED_READER_SYNTHETIC",
-    "receipt": "checkpoints/DF6-W09-W11-WINDOWS-READER-RECEIPT-148/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W09-W11-WINDOWS-READER-RECEIPT-148/README.md",
-    "receipt_sha256": "d0d4f181dab210829610f8bdcaffa42df24cf7307eb14edb584f93be9c1bcf93",
-    "checkpoint_sha256": "00bd055dc358822d9432e72c7ebe3a955393e343f30f0083bd6e2a0c1e04ca42",
-    "candidate_commit": "9ca2f11668f8c69e327025aeec02e3ed3b680806",
-    "candidate_branch": "work/w09-w11-windows-ordinary-installed-reader-receipt-148",
+    "task_id": "DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149",
+    "status": "PASS_PACKAGED_HOSTED_SYNTHETIC_SAME_OCCURRENCE",
+    "receipt": "checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/README.md",
+    "receipt_sha256": "04cf282e7a56d7214831e52ac1309f9070561ec622d221d11a66a3acdd4e5480",
+    "checkpoint_sha256": "85bb7d9be1375155abc7ac597dd0597f5a7a4a428589e35ba7c7a736b8f33c5a",
+    "candidate_commit": "d593e218ec8836d32682c7004eefa92789f760b3",
+    "candidate_branch": "work/w09-editor-packaged-custody-once",
     "formal_acceptance_delta": 0,
-    "run_id": 50887108979,
-    "job_id": 157073501373
+    "run_id": 50887735895,
+    "job_id": 157075661510
   },
   "authority_record": {
     "bootstrap_task": "HANDOFF-BOOTSTRAP-002",
@@ -922,7 +922,7 @@
         "formal_acceptance_delta": 0
       }
     },
-    "as_of": "2026-12-22T04:04:27+08:00",
+    "as_of": "2026-12-22T04:09:15+08:00",
     "capability_progression": {
       "status": "DEVELOPMENT_AND_BOUNDED_SYNTHETIC_INTEGRATION_ONLY",
       "policy": ".handoff/governance/stage-six-capability-progression-and-deadlock-policy.md",
@@ -936,12 +936,12 @@
       "stage_seven_authorized": false
     },
     "current_engineering": {
-      "receipt": "checkpoints/DF6-W09-W11-WINDOWS-READER-RECEIPT-148/integration-receipt.json",
-      "result": "PASS_ORDINARY_WINDOWS_INSTALLED_ISOLATED_READER_SYNTHETIC",
-      "next_task": "DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149",
+      "receipt": "checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/integration-receipt.json",
+      "result": "PASS_PACKAGED_HOSTED_SYNTHETIC_SAME_OCCURRENCE",
+      "next_task": "DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150",
       "next_status": "PREPARATION_PENDING_READBACK",
       "formal_acceptance": "UNCHANGED",
-      "source": "d37663115e2a6f520cc532fbf0ffa78ea69d83e8"
+      "source": "2d662aca47f0eafe5aa34a0ebe9a5da93550e274"
     }
   },
   "previous_current_task_r38": {
@@ -3567,19 +3567,19 @@
     "formal_W07_acceptance_delta": 0
   },
   "latest_next_engineering_preparation": {
-    "task_id": "DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149",
-    "goal": "Use truly installed W11 seal and reopen in a real synthetic editor occurrence",
+    "task_id": "DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150",
+    "goal": "Move verified reusable editor runtime dependencies into an exact installed-companion closure",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Removes sidecar gap with exact production-candidate assets and same-occurrence terminal/readback",
-    "cost": "Existing fixed private hosted Windows fixture, owner resources untouched",
-    "validation": "Exact commit and package/module pins, actual editor native process proof, wrong binding refusal, exact local reopen and cleanup",
+    "value": "Eliminates an identified staged-harness dependency rather than repeating the hosted editor result",
+    "cost": "Existing package tools and scoped hosted synthetic checks; no new service",
+    "validation": "Complete manifest and installed-only origin; reject missing, extra or changed bytes; obey live consent",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W09-W11-WINDOWS-READER-RECEIPT-148/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
@@ -3625,20 +3625,20 @@
     "phase": "fixture_provision"
   },
   "round_source": {
-    "ref": "d37663115e2a6f520cc532fbf0ffa78ea69d83e8",
-    "decision": ".handoff/checkpoints/DF6-W09-W11-WINDOWS-READER-RECEIPT-148/decision.json",
-    "updated_at": "2026-12-22T04:04:27+08:00",
+    "ref": "2d662aca47f0eafe5aa34a0ebe9a5da93550e274",
+    "decision": ".handoff/checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/decision.json",
+    "updated_at": "2026-12-22T04:09:15+08:00",
     "sha256": {
-      ".handoff/checkpoints/DF6-W09-W11-WINDOWS-READER-RECEIPT-148/decision.json": "48e5dacd8cbff113d913cd691ee68363eaeee4d79e42a235550c9da15a1bd338",
-      ".handoff/checkpoints/DF6-W09-W11-WINDOWS-READER-RECEIPT-148/actions-excerpts.json": "801bad3eb040355cd48e635f3f1b5ddaf7de45c120738fba99b75f0f82761a1e",
-      ".handoff/checkpoints/DF6-W09-W11-WINDOWS-READER-RECEIPT-148/self-evaluation.md": "4714a6d4ce22a196edba94c1b4d567ba20cf0f6dcf6461ce1ff6075abec4a4d5",
-      ".handoff/checkpoints/DF6-W09-W11-WINDOWS-READER-RECEIPT-148/independent-work-evaluation.md": "1c5f044c5014f9834dc32caeec8be43c0a5c31644a466a88333d8c39299a59af",
-      ".handoff/checkpoints/DF6-W09-W11-WINDOWS-READER-RECEIPT-148/next-execution-draft.md": "8b333a33a29c93b5a3baf78c853faca74fe644be4d9c3905707ae1c212ee34e3",
-      ".handoff/checkpoints/DF6-W09-W11-WINDOWS-READER-RECEIPT-148/next-prompt-review.md": "f9e75b0c838eedac68fa289b32d954828a869a86d625f1b2de4ca29a46400400",
-      ".handoff/checkpoints/DF6-W09-W11-WINDOWS-READER-RECEIPT-148/next-execution-prompt.md": "3e725378b7aa08454ed0b4f38b2ff17bfb1697333de64ff59e61bc5466985471"
+      ".handoff/checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/decision.json": "4e8666c3867572f50189fbf63565d8ac7eec52d1e2fb205ca034cb489dd3ba1f",
+      ".handoff/checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/actions-excerpts.json": "8d26bd47685c725528a4b2e4ec30156967b5b6f8858c6e06dedbdb31f289fb4d",
+      ".handoff/checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/self-evaluation.md": "0d38e49efd05556f680fa5ea822b6417c006134ed83f96e36d5a84dc1328e102",
+      ".handoff/checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/independent-work-evaluation.md": "242fc173722a120bc75882617eefb7ed15f64d039ed3b7c717c23bba6b7a9cdc",
+      ".handoff/checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/next-execution-draft.md": "2826a043b880a13ecf9e4a8ac879d504a84824003cc76b59820aae9cc0ec53c2",
+      ".handoff/checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/next-prompt-review.md": "250f791bf96eb1119d42d2ae8505b29aafc8ef1ad4bce953850f0a0ff9a53936",
+      ".handoff/checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/next-execution-prompt.md": "462405c644c62ea2ab7afc46c41b7cc1599ac9b83f8b4914becf168888925a8a"
     },
-    "work_branch": "work/w09-w11-windows-ordinary-installed-reader-receipt-148",
-    "work_head": "9ca2f11668f8c69e327025aeec02e3ed3b680806",
+    "work_branch": "work/w09-editor-packaged-custody-once",
+    "work_head": "d593e218ec8836d32682c7004eefa92789f760b3",
     "follow_up": null,
     "reviews": {
       "executor": "dot",
@@ -3647,39 +3647,39 @@
         "file": "self-evaluation.md"
       },
       "cold": {
-        "seat": "round148_independent_work",
+        "seat": "round149_independent_work",
         "file": "independent-work-evaluation.md"
       },
       "draft": {
-        "seat": "round148_independent_work",
+        "seat": "round149_independent_work",
         "file": "next-execution-draft.md"
       },
       "review": {
-        "seat": "standard_round_recovery",
+        "seat": "w09_147_candidate_design",
         "file": "next-prompt-review.md"
       },
       "final": {
-        "seat": "standard_round_recovery",
+        "seat": "w09_147_candidate_design",
         "file": "next-execution-prompt.md"
       },
       "platform_evidence": null,
-      "disagreement": "Direct cold evidence and prompt reviewer agree on mounted Windows scope. Review distinguishes 148's ordinary installed fixture from 149's real editor witness; separate custody authority remains unproved."
+      "disagreement": "Cold and prompt reviewer both target owner-runtime staging rather than rerunning 149; the approved prompt explicitly preserves native consent and excludes test helpers."
     }
   },
   "next_engineering": {
-    "task_id": "DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149",
-    "goal": "Use truly installed W11 seal and reopen in a real synthetic editor occurrence",
+    "task_id": "DF6-W09-INSTALLED-EDITOR-OWNER-CLOSURE-150",
+    "goal": "Move verified reusable editor runtime dependencies into an exact installed-companion closure",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Removes sidecar gap with exact production-candidate assets and same-occurrence terminal/readback",
-    "cost": "Existing fixed private hosted Windows fixture, owner resources untouched",
-    "validation": "Exact commit and package/module pins, actual editor native process proof, wrong binding refusal, exact local reopen and cleanup",
+    "value": "Eliminates an identified staged-harness dependency rather than repeating the hosted editor result",
+    "cost": "Existing package tools and scoped hosted synthetic checks; no new service",
+    "validation": "Complete manifest and installed-only origin; reject missing, extra or changed bytes; obey live consent",
     "blockers": [],
     "scope": "synthetic_offline_product_development",
-    "prompt": ".handoff/checkpoints/DF6-W09-W11-WINDOWS-READER-RECEIPT-148/next-execution-prompt.md",
+    "prompt": ".handoff/checkpoints/DF6-W09-W11-PACKAGED-LIVE-HOST-CUSTODY-149/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
