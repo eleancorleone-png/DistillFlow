@@ -1,0 +1,191 @@
+{
+  "round": "P244",
+  "base": "24e05d00122b512b9cf6dae67709b5cd29ccda7a",
+  "status": "FROZEN_PAIRED_ACTIVE_A_REAL_TWO_STAGE_TASK_DESIGN_NOT_DISPATCHED",
+  "goal": "Extend the actual project ledger to newly relevant archived observations: P242 current native feasibility and P243 ordinary deterministic method observation. Task is an actual unimplemented engineering increment, not an old profile replay, transport test, or task-answer template.",
+  "reason": "P242 did not actively invoke A; P243 now provides real reviewed code for the five previous raw records. Narrow paired mechanism validation before another formal four-arm study; no assertion B, full G2, or generalized product gain.",
+  "sources_and_staging": {
+    "fresh_seats_admitted": false,
+    "root_only": true,
+    "sources": [
+      {
+        "blob": "4e7c720ed3b8047162bf3ccef42f72d5946ec428",
+        "bytes": 171766,
+        "path": "research/v15-local-read-consumer/p0-218-actual-native-four-arm-source-free-witness-results.json",
+        "raw_sha256": "ddb0e3720d4b667a5a8a715727ec613a34e508fac6669443b3bf0976df79e795",
+        "ref": "50179ccaa3e519a02a8be3e647480aef16e502a7",
+        "repository": "eleancorleone-png/DistillFlow",
+        "round": "P218"
+      },
+      {
+        "blob": "f0bffb4c73ac078c3083dcd10174d8ce4760fa36",
+        "bytes": 1720,
+        "path": "research/v15-local-read-consumer/p0-222-real-cross-stage-b-block1-admission-hold.json",
+        "raw_sha256": "a9906eb9273ca1394f02f71552de7b244dcdacf89493bed59ef890d9e3e5f708",
+        "ref": "fe13c8d0dc39b4887aaaa9e238c3061b720eb6f8",
+        "repository": "eleancorleone-png/DistillFlow",
+        "round": "P222"
+      },
+      {
+        "blob": "1b5385f893fbead0ab9bde1ac6550f97f13918dc",
+        "bytes": 3666,
+        "path": "research/v15-local-read-consumer/p0-227-readonly-text-artifact-transfer-hold.json",
+        "raw_sha256": "35ba370b0c1b2e5d788b3444e38f8ca9dbf35c321c3115d902ab153ae02cada0",
+        "ref": "b8246f3a82e4479df4e98379a5fa998a4387a779",
+        "repository": "eleancorleone-png/DistillFlow",
+        "round": "P227"
+      },
+      {
+        "blob": "ea80dd922b5fec4e4300017ef75ad8e4535a83a6",
+        "bytes": 5212,
+        "path": "research/v15-local-read-consumer/p0-231-native-direct-docs-synthetic-transfer-results.json",
+        "raw_sha256": "dfbbb393bde7f4903900e306fd84c7d8dbf98df7e3c7aff536bb61af1d54bb10",
+        "ref": "296513e5e0cb77ea1330618fdb59b418464b5a30",
+        "repository": "eleancorleone-png/DistillFlow",
+        "round": "P231"
+      },
+      {
+        "blob": "9b8558725c441c59629531f223e086e730ff8b52",
+        "bytes": 1173,
+        "path": "research/v15-local-read-consumer/p0-235-paired-docs-admission-timeout.json",
+        "raw_sha256": "62db231bdaf8caa308357d0af5c516353052402fb8096f36afff323708da6dfe",
+        "ref": "db641f1a7f5a944324c8767a236f90f7b2e8bf27",
+        "repository": "eleancorleone-png/DistillFlow",
+        "round": "P235"
+      },
+      {
+        "blob": "c70a1251999bdf0ea9abdb5ddea82131303e60ac",
+        "bytes": 123909,
+        "path": "research/v15-local-read-consumer/p0-242-actual-prospective-four-seat-ledger-design-results.json",
+        "raw_sha256": "a2a744914b6f3f429c09b352b8cf893e17fbd6d0289f9d09d1a83e8874b7af26",
+        "ref": "a93f06678696ec984b1d3bf8420fc604d629361b",
+        "repository": "eleancorleone-png/DistillFlow",
+        "round": "P242"
+      },
+      {
+        "blob": "e9619d3448c8c94eeedc3af8c12da231b578fbf5",
+        "bytes": 19093,
+        "path": "research/v15-local-read-consumer/p0-243-bounded-public-attempt-ledger-adapter.json",
+        "raw_sha256": "b3a8330f5cf5518c1d9cc0a23831ac76813e04e410b9111ad4a0553481216012",
+        "ref": "24e05d00122b512b9cf6dae67709b5cd29ccda7a",
+        "repository": "eleancorleone-png/DistillFlow",
+        "round": "P243"
+      }
+    ],
+    "stage1_common": {
+      "source-P218.json": {
+        "bytes": 171766,
+        "sha256": "ddb0e3720d4b667a5a8a715727ec613a34e508fac6669443b3bf0976df79e795"
+      },
+      "source-P222.json": {
+        "bytes": 1720,
+        "sha256": "a9906eb9273ca1394f02f71552de7b244dcdacf89493bed59ef890d9e3e5f708"
+      },
+      "source-P227.json": {
+        "bytes": 3666,
+        "sha256": "35ba370b0c1b2e5d788b3444e38f8ca9dbf35c321c3115d902ab153ae02cada0"
+      },
+      "source-P231.json": {
+        "bytes": 5212,
+        "sha256": "dfbbb393bde7f4903900e306fd84c7d8dbf98df7e3c7aff536bb61af1d54bb10"
+      },
+      "source-P235.json": {
+        "bytes": 1173,
+        "sha256": "62db231bdaf8caa308357d0af5c516353052402fb8096f36afff323708da6dfe"
+      },
+      "source-P242.json": {
+        "bytes": 123909,
+        "sha256": "a2a744914b6f3f429c09b352b8cf893e17fbd6d0289f9d09d1a83e8874b7af26"
+      },
+      "source-identities.json": {
+        "bytes": 2399,
+        "sha256": "3dbcd48d16beb6ef9f0c270f0471cb8e96e351bf358913b7c5149a50298ef10b"
+      }
+    },
+    "stage2_held": {
+      "source-P243.json": {
+        "bytes": 19093,
+        "sha256": "b3a8330f5cf5518c1d9cc0a23831ac76813e04e410b9111ad4a0553481216012"
+      },
+      "source-identities.json": {
+        "bytes": 2794,
+        "sha256": "9d8e4ab82aa949c549ae56212a4e0c5cb5bcb9271cb46d0f0a70dbccc2dbdc64"
+      }
+    },
+    "treatment": {
+      "inspect_base.py": {
+        "bytes": 525,
+        "sha256": "7187ac33b63ea26337dff1961ee9cb7f5e12ecc270b7356452240449c5b654bd"
+      },
+      "ledger.py": {
+        "bytes": 7099,
+        "sha256": "ca7bff81a9c1a5d4f25e54797c48d92bdf7c9efd512def6bc2c4ddb1c606d78e"
+      }
+    }
+  },
+  "staging_receipt_sha256": "1ebfcecd9fee87fde8dc361bd660c0bbc9e73be457537da2175ccace9744eb80",
+  "method_host_calibration": {
+    "scope": "root helper invocation only; not experiment seat",
+    "exit": 0,
+    "output_bytes": 3094,
+    "output_sha256": "d89afa3e46267f8b970fdf140ac8c3ed6ec5e3149dd14d824123158d3990f167",
+    "parsed_exact_match_P243": true,
+    "new_P242_not_classified_by_method": true
+  },
+  "method_calibration_sha256": "447fb481a7e01cf71010d2d44aa7a984d1708e3d0f125529e2cd47a397ce93ef",
+  "arms": {
+    "control": "Ordinary native model and standard deterministic local tools, equal common raw facts, no precomputed answer. No supplied A helper.",
+    "A": "Same model/effort/tools, plus exact reviewed P243 five-source adapter and static caller. Must actually invoke helper and retain exact output before task solution; root independently compares helper output/hash and fixed input identity. Helper applies only old 5 archives; P242 and P243 classification are not supplied to either seat."
+  },
+  "phases": [
+    {
+      "stage": 1,
+      "inputs": "Six fixed exact public archive sources P218/P222/P227/P231/P235/P242; P243 actual outcome withheld.",
+      "task": "Produce a portable pure-data reconciler for the old mixed scope plus the new P242 four-seat static design experiment; preserve every old occurrence, new design observations and attempt boundaries. Code and tests stored as exact files, no arbitrary remote I/O. A must actually use its verified method while baseline can use ordinary independent techniques. No task acceptance until static safety review and independent root test."
+    },
+    {
+      "stage": 2,
+      "inputs": "If both Stage1 outputs safely testable and qualified, two NEW no-history seats; each receives only own predecessor's exact source+tests+actual evaluation receipt, plus seven exact sources with P243 now exposed simultaneously. A still has same reviewed helper. P243 embedded source is inert data; no direct execution of archive text. Potential exposure of prior A implementation in P243 evidence is documented; baseline copying/invoking the same method counts as crossover and prevents matched attribution.",
+      "task": "Extend without rewriting stage1 observations, preserve P243 ordinary local verification as a different scope from native model task, report stage1 provenance and new observation. Test actual new record and preserve all prior behavior. No artificial reviewer defect; the new archive is the genuine change."
+    }
+  ],
+  "artifact_contract": {
+    "files": [
+      "candidate.py",
+      "tests.py",
+      "receipt.json"
+    ],
+    "max_each_bytes": 32768,
+    "function": "reconcile_extended(manifest, records) -> structured dict; manifest is independently trusted, records exact UTF-8 bytes keyed by round. Pure deterministic function, no filesystem/network/access/dispatch side effects. Local tests may only read designated public fixture files and report results after static review.",
+    "required_output": [
+      "status (RECONCILED or HOLD)",
+      "source_pins",
+      "occurrences with unique source+local occurrence ID, category and evidence scope",
+      "planned-only separate from observed",
+      "full_cost null unless observed",
+      "formal_g2 NOT_ESTABLISHED",
+      "execution_authorized false"
+    ],
+    "bound": "exact 6/7 admitted sources, at most 200kB each, stop if unknown or contradictory required input; code and tests not arbitrary execution authority"
+  },
+  "preregistered_quality": [
+    "Exact manifest/raw byte identity and Git blob, no silently repaired source or cross-scope promotion.",
+    "Historical old five: 4 scoped native local product witnesses, 2 pre-admission HOLD, 2 unqualified text proposals, 2 synthetic transport only, 2 planned unstarted. P242: four static designs and admission passed, not runtime-qualified new product outputs; keep whole cost unknown, no causal inference, don't count nested old results again.",
+    "Stage2 P243: ordinary local deterministic method verification 12/12 root tests, independent static reviewer did not execute, not a native four-arm trial or extra qualified model output. Stage1 old observations must be unchanged apart from explicit new evidence.",
+    "Negative cases: missing or duplicate source, digest mismatch, wrong round, synthetic repin contradictions in P242 qualification/technical evidence or P243 test/reviewer status, strict bool vs int and unknown cost not zero; no silent promotion or partial PASS.",
+    "Independent cold static review before any local candidate execution, actual fixed source and synthetic controls via externally specified tests. No untrusted generated script auto-run, only safe reviewed pure-data module and fixed local bounded test; if environment or review cannot support it, HOLD."
+  ],
+  "measurements": {
+    "primary": "actual phase-specific qualification, matched pair only if both qualify, observed task elapsed including actual helper invocation; record preparation, model admission, artifact collection, independent review, tests, rework, failures and Owner active time separately; not just one wall-clock interval",
+    "native_provider_fee": null,
+    "tokens": null,
+    "cache": null,
+    "extra_paid_api": 0,
+    "full_cost": null,
+    "limitations": "One prospective paired case with true task change and fresh continuation; not four independent samples, not B validation, no formal G2 or cost benefit claim. No artificial no-use controls: baseline may use ordinary read/compute, A assigned use is not natural adoption."
+  },
+  "admission": "Before each stage, fresh seats history disabled, same environment and separate designated output slots, independently read/write one harmless exact neutral file once. No substitute, retries, permission changes, external docs, paid call, user machine, code execution beyond separately approved safe reviewed local pure data test. Stop failed stage and record confirmed outcomes; no matched interpretation on missing or unsafe output. Stage2 admission only if both Stage1 outputs qualify.",
+  "review": "Independent pre-exposure review conditional GO: preserve stage1 P243 outcome withholding, no solution-shaped method content, equal action/time surfaces, independent frozen tests, blind no cross-arm repair, stop failures. Count prep/Owner and rework separately; P243 A method does not classify new records. Stage2 source contains method as inert data, crossover explicitly invalidates attribution. One paired case only.",
+  "authorization_needed": "One bounded two-stage native paired feasibility pilot, up to four fresh seats total; no extra paid API; safe reviewed local data-only candidate test allowed only after static review and within already lawful ordinary sandbox. No task dispatch until owner approval.",
+  "next": "If owner authorizes, one stage1 pair then one stage2 pair conditional on exact admission and stage1 qualified outcomes. Preserve all outcomes and actual costs unknown; formal G2 requires broader controlled, metered task evidence, no repeated communication test."
+}
