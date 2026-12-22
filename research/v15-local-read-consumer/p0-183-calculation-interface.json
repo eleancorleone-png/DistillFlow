@@ -1,0 +1,43 @@
+{
+  "round": "P183",
+  "scope": "LOCAL_SYNTHETIC_FIXED_STATE_ONLY",
+  "base": "667410bda41ec188de632a850882ba422d9da032",
+  "source_sha256": {
+    "calculate_plan.py": "d216d8f1bd7f184267e0224aa88c516266cc5d25390daf2f009ca7280241451c",
+    "test_interface.py": "de8b23ed1c877cef98ea79eb367c22b77f3fd4600045e5a86dabd4d90b2eed52",
+    "solve_selected.py": "cda5fffceab3d6b3fbc77eca6add091f38ec960d5eb67436b114eee89d39f9c4",
+    "oracle.py": "94ea8e86ea7c80cb3e99522473e8586e383cf6648cf2eb194ab3fc5299c95913"
+  },
+  "actual": {
+    "four_exact_proposals": true,
+    "negative_controls": 6,
+    "finite_no_feasible_hold": true,
+    "actual_model_calls": 0,
+    "model_tool_descriptor_fixed": true,
+    "no_execution_authority": true,
+    "sizes": [
+      {
+        "request_bytes": 84,
+        "response_bytes": 336,
+        "selected_host_state_bytes": 2178
+      },
+      {
+        "request_bytes": 84,
+        "response_bytes": 327,
+        "selected_host_state_bytes": 2192
+      },
+      {
+        "request_bytes": 84,
+        "response_bytes": 332,
+        "selected_host_state_bytes": 2201
+      },
+      {
+        "request_bytes": 84,
+        "response_bytes": 337,
+        "selected_host_state_bytes": 2201
+      }
+    ]
+  },
+  "review": "Independent source GO, final hardening requires normal assertions and int phase 1..16; final controls pass. Host-selected exact bytes, typed state, pin is not authority. Fixed model tool descriptor; no actual model invocation or general code execution.",
+  "next": "P184: exercise strict tool-call response adapter in ordinary hosted synthetic workflow: model-shaped single call with exact host-selected state, known wrong/stale/malformed calls rejected before computation, no tool execution authority. Start actual hosted run before ending current work."
+}
