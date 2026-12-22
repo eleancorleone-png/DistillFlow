@@ -1,0 +1,84 @@
+{
+  "round": "P182",
+  "scope": "NEW_TYPED_SYNTHETIC_FIXTURE_ONLY",
+  "base": "4ee2bfef75913489818c9bc134c6994e8e7855b2",
+  "source_sha256": "b3d61acf411a80ec42d9aea85ea362148e862b1c8710f0c2298172b66f3fba61",
+  "actual": {
+    "actual_model_calls": 0,
+    "answers": [
+      {
+        "cost": 21,
+        "enumerated_subsets": 65536,
+        "feasible_subsets": 20,
+        "phase": 1,
+        "selected": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "05",
+          "14"
+        ],
+        "value": 53
+      },
+      {
+        "cost": 18,
+        "enumerated_subsets": 65536,
+        "feasible_subsets": 10,
+        "phase": 2,
+        "selected": [
+          "03",
+          "04",
+          "09",
+          "14"
+        ],
+        "value": 43
+      },
+      {
+        "cost": 25,
+        "enumerated_subsets": 65536,
+        "feasible_subsets": 107,
+        "phase": 3,
+        "selected": [
+          "02",
+          "05",
+          "07",
+          "08",
+          "09",
+          "12",
+          "15"
+        ],
+        "value": 72
+      },
+      {
+        "cost": 16,
+        "enumerated_subsets": 65536,
+        "feasible_subsets": 24,
+        "phase": 4,
+        "selected": [
+          "02",
+          "05",
+          "07",
+          "09"
+        ],
+        "value": 45
+      }
+    ],
+    "database_unchanged": true,
+    "exact_retained_state": true,
+    "method_source_sha256": "cda5fffceab3d6b3fbc77eca6add091f38ec960d5eb67436b114eee89d39f9c4",
+    "new_instances": 4,
+    "oracle_source_sha256": "94ea8e86ea7c80cb3e99522473e8586e383cf6648cf2eb194ab3fc5299c95913",
+    "reference_combinations_examined": [
+      27823,
+      2035,
+      2035,
+      1023
+    ],
+    "scope": "NEW_TYPED_SYNTHETIC_FIXTURE_ONLY",
+    "separate_combinations_reference_equal": true,
+    "cleanup": "DF182_CLEANUP_PASS"
+  },
+  "review": "Independent source review GO; corrected reference examined-candidate count separately from theoretical bitmask domain; final trial passed. Same supported typed semantics, different graph and costs, exact restored state, independent combinations reference matches objective and feasible counts. No general natural language conversion, provider or causal cost evidence.",
+  "decision": "P179 calculation method reused without editing on genuinely different synthetic typed instances. Store this as bounded reusable method; when unknown policy/schema appears, decline method rather than pretend it applies."
+}
