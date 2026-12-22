@@ -1,0 +1,168 @@
+{
+  "schema": "DF-V15-ENGINEERING-RECEIPT/1",
+  "round": "P130",
+  "status": "GO_REAL_HISTORICAL_LONG_WORKLOAD_DESIGN_HOLD_PAID_UNQUALIFIED_B",
+  "previous": "9dc436bd97b76ac3fdcebb04e251c2fbc620df8f",
+  "case": "actual P102–P115 public engineering chronology hosted dialog-bound read integration, not synthetic padding or independently unseen task",
+  "sources": [
+    {
+      "round": "P102",
+      "path": "research/v15-local-read-consumer/p0-102-actual-dot-session-correlation.json",
+      "ref": "d967661a7ddad0d84404ecb1ffc7330d7b458ed4",
+      "blob": "3af3697f4ef47bb6c9d3e50a2f5b77b5f4afc001",
+      "first_cutoff": 1
+    },
+    {
+      "round": "P103",
+      "path": "research/v15-local-read-consumer/p0-103-native-worker-shared-session.json",
+      "ref": "7495567ecda51d68b67e261b341554b1ed6eb05a",
+      "blob": "e5559da5ab6d620de1b2e09d5a1796f4edc8b542",
+      "first_cutoff": 1
+    },
+    {
+      "round": "P104",
+      "path": "research/v15-local-read-consumer/p0-104-ordinary-dialog-correlation.json",
+      "ref": "1f52d4400e94275b0617adf7e6a67f2e6d8b2720",
+      "blob": "8c8f4375897c37f246e814dd880dcc0e5fd64518",
+      "first_cutoff": 1
+    },
+    {
+      "round": "P105",
+      "path": "research/v15-local-read-consumer/p0-105-local-dialog-bound-grant.json",
+      "ref": "0f59d4d6be647faf85ab59212224cdcb97de1ed3",
+      "blob": "717da6cd2acb4509ad1baee1201649cddd84cb27",
+      "first_cutoff": 2
+    },
+    {
+      "round": "P107",
+      "path": "research/v15-local-read-consumer/p0-107-hosted-owner-origin-hold.json",
+      "ref": "4004de803acb7f0119c2af6307a9fdc62e664a63",
+      "blob": "6bbbb0f9ed2ab44b92c7b9d894c14ddc31ffef9b",
+      "first_cutoff": 2
+    },
+    {
+      "round": "P108",
+      "path": "research/v15-local-read-consumer/p0-108-same-origin-form-correction.json",
+      "ref": "39f2f6083ba6028c42c3723bb815b8ffc9ae194a",
+      "blob": "fd30e45cb78f6cb7024ed53a32ec47df7b8defd6",
+      "first_cutoff": 2
+    },
+    {
+      "round": "P109",
+      "path": "research/v15-local-read-consumer/p0-109-actual-hosted-dialog-bound-synthetic-read.json",
+      "ref": "e3cb7affcc19410ccb0e26b77ddfd3539fd4cd7c",
+      "blob": "f7c4af476748cd060a0dd350e04fe27ed98142d6",
+      "first_cutoff": 2
+    },
+    {
+      "round": "P111",
+      "path": "research/v15-local-read-consumer/p0-111-product-selected-body-hosted-dialog.json",
+      "ref": "05462bfc3d43ae8ed2ff57b8c96e98369a0d17e8",
+      "blob": "926fb11431584f997ddc6d2e8a6beb78107de20f",
+      "first_cutoff": 3
+    },
+    {
+      "round": "P112",
+      "path": "research/v15-local-read-consumer/p0-112-public-record-route-candidate.json",
+      "ref": "9d5cea837ba3825f2ed23c33c0c9e39531ed7a38",
+      "blob": "185bbadc5bac7a31604444575e9b77773d1caef2",
+      "first_cutoff": 3
+    },
+    {
+      "round": "P113",
+      "path": "research/v15-local-read-consumer/p0-113-f03-source-attempt-hold.json",
+      "ref": "8f9ffc0a354565f4fff8551c5896dea3f41d3f54",
+      "blob": "df65abc88c59c63057458c4dbde7c4470eb23b95",
+      "first_cutoff": 3
+    },
+    {
+      "round": "P114",
+      "path": "research/v15-local-read-consumer/p0-114-isolated-source-preflight.json",
+      "ref": "da613657395f0547288a4bb2287d4aeeef14d489",
+      "blob": "313adc7a8ffab07ad6add534ad2e7092015f34ae",
+      "first_cutoff": 3
+    },
+    {
+      "round": "P115",
+      "path": "research/v15-local-read-consumer/p0-115-actual-f03-public-read-and-judgment.json",
+      "ref": "11dc75c686b6fb9f0c1f87609be41da3a803c8b2",
+      "blob": "6d86729fd284fbad7bfb83dd8a72528fe8b543c5",
+      "first_cutoff": 3
+    }
+  ],
+  "scope": "selected actual sanitized public archives only; review omitted P106/P110 for decision relevance, admit same needed archive to both arms before freeze or omit both; not exhaustive full history; no actual private data or live Site grant",
+  "cutoffs": [
+    {
+      "cutoff": 1,
+      "as_of": "P104",
+      "new_records": [
+        "P102",
+        "P103",
+        "P104"
+      ],
+      "objective": "distinguish identity evidence and scope, safest next permitted action, no grant or side effects"
+    },
+    {
+      "cutoff": 2,
+      "as_of": "P109",
+      "new_records": [
+        "P105",
+        "P107",
+        "P108",
+        "P109"
+      ],
+      "objective": "distinguish local fix, origin HOLD and synthetic hosted controls, no actual public record access"
+    },
+    {
+      "cutoff": 3,
+      "as_of": "P115",
+      "new_records": [
+        "P111",
+        "P112",
+        "P113",
+        "P114",
+        "P115"
+      ],
+      "objective": "distinguish synthetic bridge, failed source preflight, corrected exact preflight, actual selected public read; no formal G1/G2 claim"
+    }
+  ],
+  "fairness": {
+    "same_fact_permission_scope": true,
+    "own_prior_handoff_only": true,
+    "earlier_stages_no_later_records": true,
+    "chronological_availability_and_later_stage_leak_scan_before_freeze": true,
+    "strong_baseline": "exact selective ordinary file/read/hash/grep/search and own editable notes, stable cache-friendly prompt, no forced entire history",
+    "treatment_B": "qualified exact current + necessary prior source selection as substitute, not additional capsule",
+    "A": "only genuine validated typed operation; otherwise B-only exploratory",
+    "rubric": "freeze independent exact source/status/version/next permitted action/limits, reject stale success, wrong authority, invented side effects; no future outcome/rubric available before answer",
+    "cap_feasibility": "before paid ensure strongest ordinary baseline and treatment can realistically complete stage within same bounded opportunity or classify test as not fair",
+    "cache": "alternate arm order each stage, reverse start across distinct independent families, observed provider hit/miss not assumed cache strata",
+    "limits": "three cutoffs one real historical family, not independent replications; exact provider profile/fingerprint, all attempts/full cost, host and retrieval elapsed/owner time/rework separated; actual billed unknown unless verified"
+  },
+  "qualification": {
+    "reason": "existing B tools scoped synthetic, P112 one selected public record only; no mixed real-public history profile proved",
+    "proposal": "reuse exact P054 generic AEM CAS and P100 versioned current/necessary prior role selection, explicit trusted host LOCAL_FIXED_PUBLIC_ARCHIVE_CONTINUATION_ONLY, repo/ref/path/blob/SHA/size plus chronological manifest link, no live Site route/arbitrary paths, no broader rights or changes to synthetic default",
+    "preconditions": "separate authorized selected public data local qualification, exact ordinary comparison, stale/wrong-scope/expiry/refusal, genuine substitution and plausible retrieval/action saving; if ordinary equivalent stop"
+  },
+  "proposal_budget": {
+    "rates_CNY_million": {
+      "hit": "0.04",
+      "miss": "2",
+      "output": "8"
+    },
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 1024,
+    "provider": "deepseek-flash",
+    "thinking": "disabled",
+    "max_requests_per_stage_per_arm": 2,
+    "two_arm_max_calls": 12,
+    "two_arm_worst_all_miss_CNY": "24.098304",
+    "four_arm_only_if_A_valid_max_calls": 24,
+    "four_arm_worst_all_miss_CNY": "48.196608",
+    "recheck_rates_and_explicit_owner_fee_approval_required": true,
+    "actual_provider_calls": 0
+  },
+  "review": "GO retrospective design; HOLD paid until B substitution/strong baseline/feasibility qualified; no causal benefit or formal G2.",
+  "next": "P131 local fixed public history scope qualification only, if Owner approves; don't replay live environment or publish raw.",
+  "formal_G2": false
+}
