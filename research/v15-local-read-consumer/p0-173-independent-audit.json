@@ -1,0 +1,24 @@
+{
+  "round": "P173",
+  "scope": "OFFLINE_MOCK_ONLY",
+  "base": "4030cff847ddc6ddfbbc1c58e86ede790a8020d9",
+  "source_sha256": {
+    "grade.py": "2a6c41520993c5154dc404212572a45d60d3b1bfca0b1f48cec5fe6b231d06f8",
+    "test_grade.py": "c629f61cb7d2ce13795687fc04989d0434d5f8f10cb790326a1c501ae097f8de"
+  },
+  "actual": {
+    "actual_model_calls": 0,
+    "eight_mock_quality_pass": true,
+    "expected_cap_pin_denied": true,
+    "extra_transcript_denied": true,
+    "invalid_answer_grade_fail": true,
+    "raw_model_answers_disclosed": false,
+    "scope": "OFFLINE_MOCK_ONLY",
+    "tampered_receipt_denied": true,
+    "unknown_quality_not_pass": true,
+    "cleanup": "DF173_CLEANUP_PASS"
+  },
+  "review": "Initial review HOLD budget consistency corrected. Final source review GO: exact external cap/occurrence, prefix and lane reserve, orphan/extra artifacts, unknown null fields, consistent read transaction and bounded descriptor reads. Exact schema object names, trusted supplied ledger, not DDL tamper proof or independent provider authentication.",
+  "boundary": "Only supplied audit internal consistency; no actual model claims or billing; raw outputs not disclosed.",
+  "next": "Only separately authorized real provider occurrence can yield actual quality and usage measurements; exact trigger and encrypted audit path still require admission."
+}
