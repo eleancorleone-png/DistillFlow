@@ -1,0 +1,76 @@
+{
+  "schema": "DF-V15-P152-PAIRED-ENGINEERING-REPAIR-PREP/1",
+  "parent": "78ded8cbcf3174ad88f9b10e37a6806734fca1c1",
+  "status": "PASS_LOCAL_PAIRED_PACKAGE_AND_REVIEW_PREPARATION_ONLY",
+  "experiment_design": {
+    "purpose": "Prospective fresh paired execution of the same versioned-storage engineering contract after fixing common interface; not historical replay, new unseen dataset or reevaluation of prior P147",
+    "baseline_treatment": "Both same fresh initial bytes, public contract, stage goals, model config, fixed common tools; only treatment has optional P076 source navigation, same source-location task for both",
+    "caps": {
+      "total_estimated_cny": 100,
+      "each_lane_estimated_cny": 50,
+      "each_lane_max_calls": 60,
+      "each_stage_lane_max_calls": 15,
+      "total_max_calls": 120,
+      "shared_active_minutes": 90,
+      "max_output_per_request": 8192,
+      "max_input_bound": 1048576,
+      "no_retry": true
+    },
+    "sequence": "Alternating stage order, separate workspaces, no historical outputs. Unknown or global cap/time stop may leave incomplete arm; no fake matched comparison.",
+    "outcome_priority": "Independent frozen candidate behavior + durable state checks first; then cost of success, time, cache and user burden. Actual billed amount unknown until external record; navigation requested/delivered not cognitive use."
+  },
+  "fixture": {
+    "sha256": "4ca1335fe1ff5ba6d80fedda84a6fca540c01a3268ec7befac2f7d1604a5050b",
+    "size_bytes": 115456,
+    "member_count": 42,
+    "pins": 41,
+    "reproducible": true,
+    "unchanged_members_vs_p148": 39,
+    "changes": [
+      "orchestrator.py shared source-location goal and pinned new ledger",
+      "rolling_ledger.py independent lane reservation <=50% same total",
+      "pins.json"
+    ],
+    "path": "research/v15-local-read-consumer/p0-152-paired-repair/fixture.zip"
+  },
+  "tests": {
+    "existing_engine_regression_pass": 18,
+    "new_lane_budget_pass": 4,
+    "new_paired_readonly_review_pass": 1,
+    "synthetic_audit_positive_and_wrong_run_control": true,
+    "actual_provider_calls": 0,
+    "fees_cny": 0
+  },
+  "source": {
+    "paired_review.py": {
+      "path": "research/v15-local-read-consumer/p0-152-paired-repair/paired_review.py",
+      "sha256": "56b7c5805a8d17145ea962aa6a3df7ebcb6f0298260223f50a51a2afb05676fb"
+    },
+    "test_paired_review.py": {
+      "path": "research/v15-local-read-consumer/p0-152-paired-repair/test_paired_review.py",
+      "sha256": "36e1ac78258cf2cf646883e8fbd23986d426ec2ffb64f5c973f5ad05f9e34646"
+    },
+    "test_paired_budget.py": {
+      "path": "research/v15-local-read-consumer/p0-152-paired-repair/test_paired_budget.py",
+      "sha256": "7ba4090bc0af01cc330eb286b948e03be64734252c6d0639155c119b96d03860"
+    }
+  },
+  "grader": {
+    "scope": "Existing predeclared P143 independent candidate and separate oracle Docker isolation; no grader exposed to model. Independent grading after actual, bind exact final hashes. Missing required candidate declared FAIL without running behavioral cases; missing stage HOLD. Complete source only READY_FOR_SEPARATE_FROZEN_GRADING_NOT_PASS.",
+    "pins": {
+      "grade.py": "dfc8e771abc8166c0512c838536724a722f3b4a9b466e44271b141d037a86530",
+      "run_grade.py": "84e7009b5ad027503a3d398372c68d07a96d2c1c22f151823e58fd623236479b",
+      "lifetime.py": "3c50bf36b4422e74ed31773ae4ce5084cf111093f062a768a1609500bddb7d6f",
+      "supervisor.py": "cba80b3cf14c8a14542206a69bffd3c0a6f49267e411417432c88f5f7eceaf21",
+      "case_worker.py": "1edda5dfe5dd5cd5f3190daa78b75afb37baacaa30fa8554ab0e1c92a53a5626",
+      "oracle.py": "80786dcfc081f33006efac3add1f58eb6c0e98e79a54495fcac972271bb6ed09",
+      "oracle_worker.py": "bafbfbe80eff2a34b2a3ecac5ddc0770832ca3cb2c6bc7854755833972fb9204",
+      "legacy_storage.py": "51b888a785c0ef008a64931d81d519f9d6c8cc6b0ce95ee7a527a5e4610afe18"
+    }
+  },
+  "independent_reviews": {
+    "design": "Reuse same fixed engineering problem, matched common tools and explicit uptake boundaries, symmetric lane constraints.",
+    "actual_preparation": "Independent review verified ZIP, separate estimate cap admission, consumed next-request receipt != cognitive use, missing/ready/HOLD grading; GO archival+preparation only. Docker actual hosted grader not run here."
+  },
+  "next": "P153 new separately approved paid paired trial. Independently recover exact run ID/fixture and freeze candidates, then run known candidate-bound grader if required. No fees or branch dispatch authorized by this record."
+}
