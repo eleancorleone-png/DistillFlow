@@ -1,0 +1,115 @@
+{
+  "schema": "DF-V15-P0-057/1",
+  "status": "PASS_ACTUAL_INSTALLED_OPTIONAL_SOURCE_EVIDENCE",
+  "base": "21cdeb5074067ea16d9c696f4f8b5bc057ebcbf7",
+  "scope": "Existing owned public proposal and prior pinned source observation only. Optional local metadata CLI; not source quote reverification, new model, authority, user data, provider, original machine or release.",
+  "sources": [
+    {
+      "path": "__main__.py",
+      "sha256": "8207820507e29f5e8692529b2624e480c811886e7502544e5d12a2713a584407",
+      "utf8": "\"\"\"V1.5 model-local candidate: fixed task-specific entrypoints, no automatic dispatch.\"\"\"\nimport sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path(__file__).resolve().parent))\ndef main(argv):\n    if not argv:raise ValueError(\"command\")\n    if argv[0]==\"compile-continuation\":\n        from continuation_bundle_cli import main\n    elif argv[0]==\"context-preview\":\n        from context_preview_cli import main\n    elif argv[0]==\"answer-receipt\":\n        from answer_receipt_cli import main\n    elif argv[0]==\"source-evidence\":\n        from source_evidence_cli import main\n    else:raise ValueError(\"command\")\n    main(argv)\nif __name__==\"__main__\":\n    try:main(sys.argv[1:])\n    except (ValueError,TypeError,KeyError,OverflowError,RecursionError,OSError):\n        print(\"HOLD_LOCAL_MODEL_KIT\",file=sys.stderr);sys.exit(2)\n"
+    },
+    {
+      "path": "source_evidence_cli.py",
+      "sha256": "5b4d441a28181d4a6883954abefa7b1e947ce5662b0bcf825aabab33e3b5fa34",
+      "utf8": "\"\"\"Pinned, bounded, metadata-only source evidence entry; no paths or authority args.\"\"\"\nimport json\nimport os\nimport sys\nimport selective_evidence as s\n\nCAP=65536\n\ndef run(raw,request_sha,project,snapshot_sha,observation_sha):\n    s.need(type(raw) is bytes and 0<len(raw)<=CAP and s.hx(request_sha) and s.sha(raw)==request_sha and\n           s.hx(project) and s.hx(snapshot_sha) and (observation_sha==\"NONE\" or s.hx(observation_sha)))\n    try:\n        x=json.loads(raw.decode(\"utf-8\",errors=\"strict\"),object_pairs_hook=s.unique,parse_constant=s.reject)\n        s.need(s.closed(x,(\"schema\",\"snapshot\",\"observation\",\"selected\")) and\n               x[\"schema\"]==\"DF-V15-P057-SOURCE-EVIDENCE-INPUT/1\" and s.canonical(x)==raw and\n               type(x[\"snapshot\"]) is str and type(x[\"selected\"]) is list and len(x[\"selected\"])<=12 and\n               ((x[\"observation\"] is None and observation_sha==\"NONE\") or\n                (type(x[\"observation\"]) is str and s.hx(observation_sha))))\n        snapshot_raw=x[\"snapshot\"].encode(\"utf-8\",errors=\"strict\")\n        observation_raw=None if x[\"observation\"] is None else x[\"observation\"].encode(\"utf-8\",errors=\"strict\")\n        out=s.render(expected=s.Expected(project,snapshot_sha,None if observation_sha==\"NONE\" else observation_sha),\n                     snapshot_raw=snapshot_raw,observation_raw=observation_raw,selected=tuple(x[\"selected\"]))\n        s.need(len(out)<=s.CAP)\n        return out\n    except (ValueError,TypeError,KeyError,OverflowError,RecursionError,UnicodeError) as exc:\n        raise s.Hold(\"HOLD_SELECTIVE_SOURCE_EVIDENCE\") from exc\n\ndef main(args):\n    s.need(sys.platform.startswith(\"linux\") and os.getuid()==os.geteuid()!=0 and\n           sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode and\n           len(args)==9 and args[0]==\"source-evidence\" and args[1]==\"--request-sha\" and\n           args[3]==\"--project\" and args[5]==\"--snapshot-sha\" and args[7]==\"--observation-sha\")\n    out=run(sys.stdin.buffer.read(CAP+1),args[2],args[4],args[6],args[8])\n    sys.stdout.buffer.write(out)\n"
+    }
+  ],
+  "package": {
+    "sha256": "0beb5fc32fc551bbd38ed5380465c61ef4de2f3664b5621d8c8852f632c32673",
+    "bytes": 42638,
+    "members": 14,
+    "base_package": "9108aedbce2b88da9d65ff2c46b7ea0a847cdf22993c8e2764164269e1020ac9",
+    "base_bytes": 32831,
+    "deterministic_rebuild": true,
+    "source_carrier_included": false
+  },
+  "actual_runtime": {
+    "actual_context_rows": 5,
+    "actual_full_context_wire_bytes": 1257,
+    "actual_full_context_wire_sha256": "910b7b008478e8be859f8a437e6ed26e13b9853a7f360b61e8a90718f1567ce9",
+    "actual_output_bytes": 863,
+    "actual_output_sha256": "1081d0439a88055f4943ab4b57898b5440e0cf8fed91e69e016e271dfc8597c6",
+    "actual_request_bytes": 3553,
+    "actual_request_sha256": "2fd0cea6b3291fdb0089772bb1aaf8840d11b03c763b6c3ded695f37e857ec86",
+    "actual_selected_metadata": [
+      {
+        "field": "next",
+        "id": "R4",
+        "kind": "REQUIREMENT",
+        "length": 85,
+        "offset": 114,
+        "source_base": "03bfe47d26e5404db6845a5bf25bef55668364dc",
+        "source_schema": "DF-V15-P0-046/1",
+        "source_sha256": "e313fffe60044ba1f885cd395a06a567e01af2471c1d149a390f26443a0de016",
+        "status": "EXACT_QUOTE"
+      }
+    ],
+    "approval_granted": false,
+    "cache_benefit": "UNKNOWN",
+    "context_unchanged": true,
+    "controls": {
+      "duplicate_json_key": "HOLD_NO_OUTPUT",
+      "duplicate_selected": "HOLD_NO_OUTPUT",
+      "invalid_utf8": "HOLD_NO_OUTPUT",
+      "missing_with_non_none_pin": "HOLD_NO_OUTPUT",
+      "noncanonical": "HOLD_NO_OUTPUT",
+      "observation_with_none_pin": "HOLD_NO_OUTPUT",
+      "observation_wrong_project_repinned": "HOLD_NO_OUTPUT",
+      "oversize": "HOLD_NO_OUTPUT",
+      "path_argument": "HOLD_NO_OUTPUT",
+      "unknown_command": "HOLD_NO_OUTPUT",
+      "unknown_request_field": "HOLD_NO_OUTPUT",
+      "unknown_selected": "HOLD_NO_OUTPUT",
+      "wrong_observation_pin": "HOLD_NO_OUTPUT",
+      "wrong_project": "HOLD_NO_OUTPUT",
+      "wrong_request_pin": "HOLD_NO_OUTPUT",
+      "wrong_row_source_repinned": "HOLD_NO_OUTPUT",
+      "wrong_snapshot_pin": "HOLD_NO_OUTPUT"
+    },
+    "empty_default_output_bytes": 0,
+    "execution_authorized": false,
+    "formal_acceptance": false,
+    "members": 14,
+    "model_invocations": 0,
+    "package_bytes": 42638,
+    "package_sha256": "0beb5fc32fc551bbd38ed5380465c61ef4de2f3664b5621d8c8852f632c32673",
+    "prelaunch_and_final_tree_exact": true,
+    "prior_entry_library_files_unchanged": 10,
+    "prior_entry_regressions": {
+      "answer-receipt": {
+        "output_bytes": 613,
+        "output_sha256": "fe8daf31f32e25a2bc1a45d0d1d5feae7853be26e50a6f696a2523c2d0b50f12",
+        "status": "PASS_BYTE_EQUIVALENT"
+      },
+      "compile-continuation": {
+        "output_bytes": 573,
+        "output_sha256": "70c40e1330007bc838d5475984b9b2a7862d118b9ada4de0d42ae232a357061e",
+        "status": "PASS_BYTE_EQUIVALENT"
+      },
+      "context-preview": {
+        "output_bytes": 570,
+        "output_sha256": "672af2174655899a0e660a45beefd66b9218e4b2ffb8b9eb5065dd1d04c082d2",
+        "status": "PASS_BYTE_EQUIVALENT"
+      }
+    },
+    "prior_package_bytes": 32831,
+    "prior_package_sha256": "9108aedbce2b88da9d65ff2c46b7ea0a847cdf22993c8e2764164269e1020ac9",
+    "provider_calls": 0,
+    "release": false,
+    "semantic_equivalence_proven": false,
+    "source_authority_inferred": false,
+    "source_carrier_included": false,
+    "source_receipt_reads": 0,
+    "source_reverified": false,
+    "source_text_emitted": false,
+    "status": "PASS_ACTUAL_INSTALLED_OPTIONAL_SOURCE_EVIDENCE",
+    "synthetic_derived": "UNKNOWN_DERIVED",
+    "synthetic_missing": "UNKNOWN_MISSING_OBSERVATION",
+    "token_cost": "UNKNOWN",
+    "unselected_requirements_unchanged": true
+  },
+  "review": "Independent exact static GO. Bounded strict canonical input and externally coherent pins. Metadata only, empty default, missing/derived UNKNOWN. Ten implementation files same as P053, three prior CLI synthetic regressions byte equivalent. Same-UID point-in-time package checks not isolation. No quote/source reproof or semantic/authorization/cache conclusion.",
+  "feedback": "Actual selected R4 source-reference request 3553B input, 863B optional metadata output, unchanged five-row context 1257B. Root can inspect origin of distinction between proposal and user authorization without raw receipts or full sidecar. More data than default; only request if needed.",
+  "next": "Exercise current installed tool as actual continuation decision aid: use exact latest archived base, fixed proposal state and observed bounded completion. Retain decision-bearing constraints, distinguish local HOLD vs unrelated eligible work, no old goal repeat and no inferred authority. If existing tools suffice, avoid adding a decision wrapper."
+}
