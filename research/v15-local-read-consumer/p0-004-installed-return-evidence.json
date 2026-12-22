@@ -1,0 +1,83 @@
+{
+  "schema": "DF-V15-P0-004/1",
+  "date": "2026-12-22",
+  "status": "PASS_PUBLIC_SYNTHETIC_RETURN_AND_CONTINUATION",
+  "source": {
+    "sha": "8739e99927a9ebed0fe91833cf827ba9a9bb341b",
+    "tree": "bfd58622496696ef4c9da72d531d9c99cb0a9e89",
+    "parent": "c7fa00c7f12dab361fc91b3e505c011830801324",
+    "branch": "work/v15-cloud-installed-return-004"
+  },
+  "actual_read": {
+    "run": 50944777981,
+    "job": 157269432548,
+    "source": "8739e99927a9ebed0fe91833cf827ba9a9bb341b",
+    "bytes": 257,
+    "sha": "1960d3c101838859f845ba59ecce2bece29da94ac7ff3a169789e729f8f64834",
+    "terminal": "success",
+    "cleanup": [
+      647,
+      649,
+      679
+    ],
+    "status": "LOCAL_PREVIEW_ONLY",
+    "current": "REVISION",
+    "draft_status": "UNSENT",
+    "intent": [
+      {
+        "role": "goal",
+        "text": "Count synthetic lantern tags."
+      },
+      {
+        "role": "confirmed",
+        "text": "Keep the north stack first."
+      },
+      {
+        "role": "confirmed",
+        "text": "Keep the west stack last."
+      }
+    ],
+    "scope": "actual connector read of fixed, publicly pre-allowlisted synthetic projection, not native DistillFlow endpoint"
+  },
+  "continuation": {
+    "goal": "Count synthetic lantern tags.",
+    "requirements": [
+      "Keep the north stack first.",
+      "Keep the west stack last."
+    ],
+    "action": "synthesize and check an order-aware counterexample (immutable synthetic data, no writeback)",
+    "fixture": [
+      {
+        "stack": "north",
+        "tags": 2
+      },
+      {
+        "stack": "middle",
+        "tags": 3
+      },
+      {
+        "stack": "west",
+        "tags": 1
+      }
+    ],
+    "correct": {
+      "count": 6,
+      "order_ok": true
+    },
+    "counterexample": {
+      "count": 6,
+      "order_ok": false
+    },
+    "decision": "COUNT_ALONE_INSUFFICIENT",
+    "source": "actual output from pinned completed job; fixture requirements already public, no blindness claim",
+    "evaluation": "deterministic arithmetic and endpoint check"
+  },
+  "static_review": "GO exact candidate; wait terminal whole job, cleanup verified before consumption",
+  "custody": "Public allowlisted 257 byte synthetic only. No private path, project identity or full wrapper. Not production transport, G0, G1, G2 or formal V1 acceptance.",
+  "user_operations": 0,
+  "feedback": "Manual transfer is eliminated for one public synthetic case, but the currently callable path is GitHub logs rather than a project-scoped native endpoint. Do not extend public transport to real data.",
+  "next": {
+    "status": "SELECTED_NOT_DISPATCHED",
+    "goal": "Check cloud Linux direct guarded read: reuse existing portable workspace/immutable source and guarded consumer, identify minimal separable implementation and test. No Windows guard removal or real project access."
+  }
+}
