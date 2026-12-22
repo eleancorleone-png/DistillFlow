@@ -1,0 +1,81 @@
+{
+  "schema": "DF6-W11-NATIVE-EXACT-CUSTODY/1",
+  "status": "PASS_SAME_RUN_NATIVE_SYNTHETIC_EXACT_VERSION_CUSTODY",
+  "run": 51031528411,
+  "run_attempt": 1,
+  "head": "4c1ed533f88fe478f755e1803c4f9e4bf8b32c11",
+  "tree": "0c0fc17313391380eb4dacefe02032376882c5c9",
+  "workflow": ".github/workflows/df188-direct-once.yml",
+  "workflow_sha256": "4a66728bc5f1f0d565d27d1036eb58dd3b11698c65df093582ee152ea2e7053d",
+  "authorized_scope": "Owner once 2026-12-22T18:14:52+08:00; existing protected environments, synthetic native output only, no original machine, no model call; one conditional PUT and one exact version GET",
+  "prior_failed_run": {
+    "run": 51030479350,
+    "archive": "5fd65a452a1d19c109450084209d7f88a942cdfd",
+    "status": "HOLD_BEFORE_CUSTODY_WRITE",
+    "observed_difference": "Direct job secret present and same-run readiness succeeded; earlier reusable job variable empty. Exact platform cause remains unknown."
+  },
+  "fixed_native_donor": {
+    "commit": "6b934155a4a4506195e3de9da7c5feb2b9d22146",
+    "product": "84546b409bb62dfeacf6783c691311d07be33762",
+    "label": "0.92.0 synthetic installed preview"
+  },
+  "jobs": [
+    {
+      "job": "ready",
+      "id": 157556520932,
+      "markers": [
+        "2026-12-22T10:15:51.1287820Z DF188_READER_READY_NO_AWS"
+      ],
+      "conclusion": "success"
+    },
+    {
+      "job": "writer",
+      "id": 157557088023,
+      "markers": [
+        "2026-12-22T10:16:23.2687903Z DF3_PRIVATE_ACL_SEMANTIC_OK",
+        "2026-12-22T10:16:41.2663716Z DF188_CUSTODY_PREP_OK",
+        "2026-12-22T10:16:57.1133805Z DF3_BUILD_OK",
+        "2026-12-22T10:18:10.7305619Z DF3_ORDINARY_AND_READBACK_OK",
+        "2026-12-22T10:18:10.9850814Z DF3_BUILD_DIR=PASS",
+        "2026-12-22T10:18:10.9851317Z DF3_SOURCE_DIR=PASS",
+        "2026-12-22T10:18:10.9853359Z DF3_NATIVE_DIR=PASS",
+        "2026-12-22T10:18:10.9855538Z DF3_WORKSPACE_OWNER=PASS GROUP=PASS DACL=PASS EXACT=PASS",
+        "2026-12-22T10:18:14.8875829Z DF188_CONDITIONAL_PUT_RECEIPT_READY"
+      ],
+      "conclusion": "success"
+    },
+    {
+      "job": "reader",
+      "id": 157558722605,
+      "markers": [
+        "2026-12-22T10:18:52.0558667Z DF188_READER_EXACT_VERSION_MATCH"
+      ],
+      "conclusion": "success"
+    },
+    {
+      "job": "verify_joint",
+      "id": 157559144132,
+      "markers": [
+        "2026-12-22T10:19:00.7283042Z DF188_JOINT_NATIVE_CUSTODY_EXACT_VERSION_MATCH"
+      ],
+      "conclusion": "success"
+    }
+  ],
+  "independent_review": {
+    "verdict": "GO_SYNTHETIC_ENGINEERING_SCOPE",
+    "same_head_and_exact_jobs": true,
+    "additional_native_marker": "2026-12-22T10:18:07.1258048Z PRODUCT_WRITE=CONFIRMED CURRENT=PASS WRONG_BINDING_REFUSED=PASS",
+    "ordinary_cleanup": "PASS",
+    "review_scope": "examined actual connector job statuses and safe runtime marker lines, not original raw payload, ciphertext, account, or version identifier"
+  },
+  "evidence": "Same-run Reader readiness; ordinary hosted Windows fixed product native synthetic envelope; account and owned roots cleanup and workspace ACL equivalence; conditional S3 write only thereafter; independent hosted Reader protected role decrypts exact version receipt, reads exact version, checks checksum, exact synthetic occurrence and pinned product verifier. Final joint marker and all four jobs success.",
+  "limits": [
+    "Same shared administrative domain; no independent administrator or organization proof",
+    "No user's original-machine operation, real private project, or actual model handoff in this run",
+    "Pinned verification is not a real subsequent project reopen on the user's machine",
+    "No formal W07/W11/V1 acceptance is declared; W09 actual model continuation remains distinct",
+    "Object retained for evidence; no deletion or extra AWS requests, invoice not verified",
+    "No raw native envelope, secret, target locator, object key/version or ciphertext in archive"
+  ],
+  "next": "W09: reuse actual product-to-owner-selected read path and avoid repeating W11 synthetic custody. Maintain actual model, native installation, identity and evidence boundaries."
+}
