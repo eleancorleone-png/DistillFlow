@@ -3,10 +3,12 @@ import os
 from pathlib import Path
 import re
 from types import SimpleNamespace
+import json
 
 from check_windows_installed_retained_revision_164 import REVISION, OPEN_STATUS
 
 BASE = "1c590c8f3575bff0c8ededb3bd8f9b937b46fd4f"
+CUSTODY187_SOURCE = "98b5e23a2026cab0dd3030f5fcfd6554865e98d8"
 LEAF = ".df-personal-offline-revision-1-verify-result.json"
 DISPLAY = "bbbb9284333c95cdd84d653124a0c799c465faf3531e3cd259216482ec43fd00"
 REVIEW = "09a1b3cebd294b1af5de50bcb481e0db8206aaa32d251c1252fe3bba2a6969d1"
@@ -22,7 +24,8 @@ def file_id(path):
 
 
 def after_keep(*, accept_result, a, known, phase, launcher, caller, inputs, moved, project,
-               identity, original_binding, result_path, original_result):
+               identity, original_binding, result_path, original_result, reopen_receipt=False,
+               private_probe=None):
     need = known.need
     phase("REVIEW_RETAINED_ORIGINAL")
     original = project / known.DRAFT_FILE
@@ -51,6 +54,9 @@ def after_keep(*, accept_result, a, known, phase, launcher, caller, inputs, move
     args = ["local-verify-result","review-revise-and-keep-result",*common,
             "--revised-source",str(revised),"--revised-source-sha256",pin,*known.role_args(mats,pins,True)]
 
+    if reopen_receipt:
+        need(accept_result, "ONE_ACCEPTED_PATH")
+        args.append("--include-reopen-bindings")
     before = known.capture(a.scratch)
     project_rel = project.relative_to(a.scratch).as_posix()
     revision_rel = revision_path.relative_to(a.scratch).as_posix()
@@ -109,9 +115,14 @@ def after_keep(*, accept_result, a, known, phase, launcher, caller, inputs, move
         outcome = flow.finish()
     after = known.capture(a.scratch)
     if accept_result:
-        need(outcome.returncode==0 and outcome.stderr==b"" and outcome.stdout==
-             known.canonical(dict(status="LOCAL_REVIEWED_REVISION_RESULT_KEPT",project_id=identity))+b"\n",
-             "FINAL_KEEP_ACK")
+        expected_ack = dict(status="LOCAL_REVIEWED_REVISION_RESULT_KEPT",project_id=identity)
+        if reopen_receipt:
+            expected_ack["reopen_bindings"] = dict(original_binding_sha256=original_binding,
+                                                  review_sha256=ack["review_sha256"],
+                                                  revised_binding_sha256=binding)
+        need(outcome.returncode==0 and outcome.stderr==b"" and
+             outcome.stdout==known.canonical(expected_ack)+b"\n", "FINAL_KEEP_ACK")
+        grouped = known.row(outcome.stdout)["reopen_bindings"] if reopen_receipt else None
         raw = result_new.read_bytes()
         row = known.row(raw)
         roles = [[r,pins[r]] for r in known.ROLES]
@@ -122,8 +133,15 @@ def after_keep(*, accept_result, a, known, phase, launcher, caller, inputs, move
              known.sha(known.canonical(dict(domain="DF-LOCAL-OFFLINE-DRAFT-DATA-BINDING/1",
                                             workspace=row["workspace"],verification_roles=roles)))==binding
              and unchanged(middle,after,{result_rel}), "EXACT_NEW_RESULT_SAME_REVISION")
-        open_command = ("open-reviewed-revision-result", *common, "--expected-review-sha256", REVIEW,
-                        "--expected-revised-binding-sha256", binding)
+        if reopen_receipt:
+            open_command = ("open-reviewed-revision-result", "--directory", str(project),
+                            "--project-id", identity,
+                            "--expected-original-binding-sha256", grouped["original_binding_sha256"],
+                            "--expected-review-sha256", grouped["review_sha256"],
+                            "--expected-revised-binding-sha256", grouped["revised_binding_sha256"])
+        else:
+            open_command = ("open-reviewed-revision-result", *common, "--expected-review-sha256", REVIEW,
+                            "--expected-revised-binding-sha256", binding)
         status = DUAL_STATUS
     else:
         need(outcome.returncode==2 and outcome.stdout==b"" and outcome.stderr.rstrip(b"\r\n")==
@@ -141,9 +159,22 @@ def after_keep(*, accept_result, a, known, phase, launcher, caller, inputs, move
         p.rename(moved/role)
         need(not os.path.lexists(p),"EXTERNAL_TEST_MATERIAL_ABSENT")
     read_before=known.capture(a.scratch)
+    if private_probe is not None:
+        need(reopen_receipt and accept_result and grouped is not None, "PRIVATE_SCOPE")
+        private = private_probe(launcher, project, identity, grouped, known, phase)
+        need(known.capture(a.scratch) == read_before
+             and old_id == (file_id(original), file_id(result_path))
+             and file_id(revision_path) == revision_id
+             and known.checkout_unavailable(a.checkout_probe), "PRIVATE_READ_NO_WRITE")
+        return dict(first_confirmations=1, second_confirmations=1, result_exit=outcome.returncode,
+                    same_originals=True, **private)
     opened=known.launch(launcher,"local-verify-result",*open_command,cwd=caller)
     need(opened.returncode==0 and opened.stderr==b"" and opened.stdout==known.canonical(status)+b"\n" and
          known.capture(a.scratch)==read_before and known.checkout_unavailable(a.checkout_probe),"EXACT_FRESH_READ")
+    if reopen_receipt:
+        return dict(grouped_bindings_used=True, no_earlier_pin_fallback=True,
+                    fresh_metadata_exact=True, same_originals=True,
+                    first_confirmations=1, second_confirmations=1, result_exit=outcome.returncode)
     return dict(first_confirmations=1, second_confirmations=int(accept_result), exit=outcome.returncode,
                 new_revision_count=1, new_revised_result_count=int(accept_result), originals_unchanged=True,
                 distinct_prompts_no_early_write=True, metadata=status)
@@ -163,3 +194,137 @@ def worker(a, here, phase):
     return dict(product_commit=BASE,package_sha256=a.pin,ordinary_sid=True,externally_verified=True,
                 protected_checkout_denied=True,original_keep_confirmations=2,**cases)
 
+
+
+def native_private_custody(launcher, project, identity, grouped, known, phase):
+    """Use installed code and real guards; the version source and wire are synthetic."""
+    from contextlib import contextmanager, redirect_stderr, redirect_stdout
+    from importlib.util import module_from_spec, spec_from_file_location
+    from io import StringIO
+    import sys
+
+    need = known.need
+    phase("PRIVATE_INSTALLED_ORIGIN")
+    target = launcher.resolve(strict=True).parents[1]
+    spec = spec_from_file_location("df187_installed_launcher", launcher)
+    installed = module_from_spec(spec)
+    spec.loader.exec_module(installed)
+    sys.path.insert(0, str(target))
+    from distillflow import local_custody_seal, local_verify_result
+    for module in (local_custody_seal, local_verify_result):
+        need(Path(module.__file__).resolve(strict=True) == target / "distillflow" /
+             (module.__name__.rsplit(".", 1)[-1] + ".py"), "ACTUAL_INSTALLED_ORIGIN")
+    need(local_verify_result._isolated_windows_entry(), "INSTALLED_WINDOWS_ENTRY")
+
+    def encode(value):
+        return known.canonical(value) + b"\n"
+
+    body = dict(status="LOCAL_PREVIEW_ONLY", current="REVISION", draft_status="UNSENT",
+                intent=[dict(role="goal",text="Count synthetic lantern tags."),
+                        dict(role="confirmed",text="Keep the north stack first."),
+                        dict(role="confirmed",text="Keep the west stack last.")])
+    actual191=os.environ.get("GITHUB_REF")=="refs/heads/work/w14-unpublished-personal-kit-191"
+    if actual191:
+        phase("PRIVATE_ACTUAL_DUAL_CLI")
+        argv=("local-verify-result","open-reviewed-revision-result","--directory",str(project),
+              "--project-id",identity,"--expected-original-binding-sha256",grouped["original_binding_sha256"],
+              "--expected-review-sha256",grouped["review_sha256"],"--expected-revised-binding-sha256",
+              grouped["revised_binding_sha256"],"--continuation-intent-preview")
+        expected=dict(schema="DF-LOCAL-CONTINUATION-INTENT-PREVIEW/1",
+                      binding_sha256=grouped["revised_binding_sha256"],
+                      local_verdict="LOCAL_CANDIDATE_MATCHED",origin="UNVERIFIED",
+                      verification_scope="BOUNDED_LOCAL_INTEGER_CASES",task_completion="UNKNOWN",**body)
+        actual=known.launch(launcher,*argv,cwd=project.parent)
+        need(actual.returncode==0 and not actual.stderr and actual.stdout==encode(expected),"ACTUAL_DUAL_CLI_BODY")
+        # Exact actual projection, not fabricated content. The MCP frame and terminal below remain fixtures.
+        actual_body=json.loads(actual.stdout.decode("utf-8"))
+        body={k:actual_body[k] for k in ("status","current","draft_status","intent")}
+        bad=list(argv);bad[bad.index("--expected-review-sha256")+1]="0"*64
+        denied=known.launch(launcher,*bad,cwd=project.parent)
+        need(denied.returncode==2 and not denied.stdout and denied.stderr.rstrip(b"\r\n")==b"LOCAL_VERIFY_RESULT_HOLD","ACTUAL_WRONG_REVIEW")
+    reserve = dict(project_id=identity, current="REVISION", occurrence="6"*32,
+                   binding=grouped["revised_binding_sha256"],
+                   wire_profile="DF-W09-DUAL-UNSENT/1", expected_body_sha256=known.sha(encode(body)))
+    req = encode(dict(jsonrpc="2.0",id=187,method="tools/call",
+                      params=dict(name="local_confirmed_intent_preview",arguments={})))
+    resp = encode(dict(jsonrpc="2.0",id=187,result={"isError":False,
+                    "content":[dict(type="text",text=known.canonical(body).decode("utf-8"))]}))
+    terminal = dict(occurrence=reserve["occurrence"], count=len(resp), drained_to_eof=True,
+                    natural_exit=True, job_active_after_exit=0, sender_exit=0, responder_exit=0)
+    status, raw = local_custody_seal.seal_observed_exchange(
+        reserve=reserve, request=req, response=resp, observed_terminal=terminal)
+    need(status == "LOCAL_SEALED_CLEAN" and type(raw) is bytes, "LOCAL_SYNTHETIC_SEAL")
+    version, key = "synthetic-df187-version-only", "fixture/df187"
+    pin = {k:v for k,v in reserve.items() if k != "expected_body_sha256"}
+    pin.update(key=key, version=version, version_sha256=known.sha(version.encode("utf-8")),
+               size=len(raw), sha256=known.sha(raw))
+
+    def invoke(review, expect_calls):
+        tracked = {"depth":0, "closed":0, "reads":0}
+
+        @contextmanager
+        def guard(*args, **kwargs):
+            tracked["depth"] += 1
+            try:
+                with installed._first_directory(*args, **kwargs) as admitted:
+                    yield admitted
+                tracked["closed"] += 1
+            finally:
+                tracked["depth"] -= 1
+
+        def fake_exact(actual_key, actual_version):
+            tracked["reads"] += 1
+            need(tracked == {"depth":0, "closed":2, "reads":1}
+                 and (actual_key,actual_version) == (key,version), "EXACT_LOCAL_VERSION")
+            return version, raw
+
+        stdout, stderr = StringIO(), StringIO()
+        with redirect_stdout(stdout), redirect_stderr(stderr):
+            result = local_verify_result.verify_private_dual_custody_on_reopen(
+                str(project), installed_root=target, guard=guard, project_id=identity,
+                original_binding=grouped["original_binding_sha256"], review_sha256=review,
+                revised_binding=grouped["revised_binding_sha256"], pin=pin, reserve=reserve,
+                get_exact_version=fake_exact)
+        need(tracked["depth"] == 0 and tracked["reads"] == expect_calls
+             and not stdout.getvalue() and not stderr.getvalue(), "PRIVATE_NO_OUTPUT_OR_RETRY")
+        return result, tracked["closed"]
+
+    phase("PRIVATE_WRONG_REVIEW_ZERO_READ")
+    good_review = grouped["review_sha256"]
+    wrong_review = "0"*64 if good_review != "0"*64 else "1"*64
+    need(invoke(wrong_review, 0)[0] == "UNKNOWN", "WRONG_REVIEW_NO_READ")
+    phase("PRIVATE_EXACT_LOCAL_DUAL_READ")
+    need(invoke(good_review, 1) == ("LOCAL_EXACT_VERSION_MATCH", 4), "NATIVE_DUAL_MATCH")
+    extra={}
+    if actual191:
+        from distillflow import local_custody_reopen as verifier
+        legacy_body={k:body[k] for k in ("status","current","intent")}
+        legacy_reserve={k:v for k,v in reserve.items() if k!="wire_profile"}
+        legacy_reserve["expected_body_sha256"]=known.sha(encode(legacy_body))
+        legacy_response=encode(dict(jsonrpc="2.0",id=187,result={"isError":False,
+              "content":[dict(type="text",text=known.canonical(legacy_body).decode("utf-8"))]}))
+        old_before=encode(legacy_reserve)
+        legacy_end=encode(dict(occurrence=legacy_reserve["occurrence"],terminal="CLEAN",
+           reserve_sha256=known.sha(old_before),request_sha256=known.sha(req),response_sha256=known.sha(legacy_response),
+           sender_exit=0,responder_exit=0))
+        legacy_raw=encode([v.decode("utf-8") for v in (old_before,req,legacy_response,legacy_end)])
+        legacy_pin={k:v for k,v in pin.items() if k!="wire_profile"}
+        legacy_pin.update(size=len(legacy_raw),sha256=known.sha(legacy_raw))
+        need(verifier.verify_retained_version(pin=legacy_pin,reserve=legacy_reserve,version=version,raw=legacy_raw)
+             =="LOCAL_RETAINED_VERSION_MATCH","LEGACY_FIXTURE_COMPATIBILITY")
+        extra=dict(actual_installed_dual_cli_preview=True,actual_cli_wrong_review_no_body=True,
+                   legacy_fixture_verified=True,terminal_fixture_only=True,
+                   actual_selected_cli_sha256=known.sha(actual.stdout))
+    return dict(actual_installed_native_guard=True, fake_exact_version_calls=1,
+                four_completed_native_guard_closes=True, wrong_review_zero_read=True,
+                private_no_output=True, no_provider=True, **extra)
+
+
+def worker187(a, here, phase):
+    from check_windows_installed_guided_keep_161 import worker as prerequisites
+    outcome = prerequisites(a, here, phase, candidate=CUSTODY187_SOURCE,
+                            after_keep=lambda **kw: after_keep(accept_result=True, reopen_receipt=True,
+                                                                private_probe=native_private_custody, **kw))
+    return dict(product_commit=CUSTODY187_SOURCE, package_sha256=a.pin, ordinary_sid=True,
+                externally_verified=True, protected_checkout_denied=True, original_keep_confirmations=1,
+                **outcome)

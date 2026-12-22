@@ -20,8 +20,10 @@ REF161 = "refs/heads/work/w14-ordinary-windows-guided-keep-161"
 REF164 = "refs/heads/work/w14-ordinary-windows-revision-after-retained-original-164"
 REF169 = "refs/heads/work/w14-ordinary-windows-same-session-review-revision-169"
 REF171 = "refs/heads/work/w14-ordinary-windows-two-decision-revision-result-171"
+REF187 = "refs/heads/work/w11-ordinary-installed-private-dual-reopen-187"
+REF191 = "refs/heads/work/w14-unpublished-personal-kit-191"
 REF = os.environ.get("GITHUB_REF")
-TAG = {REF160: "DF160", REF161: "DF161", REF164: "DF164", REF169: "DF169", REF171: "DF171"}.get(REF, "DF158")
+TAG = {REF160: "DF160", REF161: "DF161", REF164: "DF164", REF169: "DF169", REF171: "DF171", REF187: "DF187", REF191:"DF191"}.get(REF, "DF158")
 
 
 def set_phase(label):
@@ -100,6 +102,49 @@ def worker(a, here):
                 two_reads_workspace_unchanged=True)
 
 
+def selected_outer191(a, here):
+    import ctypes, stat
+    from zipfile import ZipFile, ZIP_STORED
+    from io import BytesIO
+    import check_installed_local_confirmed_intent_preview_120 as known
+    set_phase("SOURCE_ISOLATION")
+    need(known.current_windows_sid(a.scratch)==a.sid and ctypes.windll.shell32.IsUserAnAdmin()==0
+         and known.checkout_unavailable(a.checkout_probe),"ORDINARY_AND_DENIED")
+    set_phase("OUTER_191_ADMISSION")
+    path=here/"kit.zip"
+    need(path.is_file() and not path.is_symlink() and path.stat().st_size==1357215,"OUTER_SIZE")
+    raw=path.read_bytes()
+    outer="49b39371598df04c89be99f8cbdee44e0782319aa1b3d64152f6ecac0a14533f"
+    need(len(raw)==1357215 and known.sha(raw)==outer,"OUTER_PIN")
+    pins={"INSTALL.md":(11197,"f0fb6421178db849dc0dc2b9b26a9d2e7a0935b66bb9b68f69e2b818afc19e32"),
+          "bundle_installer.py":(28827,INSTALLER),
+          "distillflow-product.zip":(1316012,"69cac0df070350a90902776a33d246fc941648189632a88ba282d51bac1a5d6c"),
+          "kit-manifest.json":(715,"81960ee45dbf7090949f10bc41573d0b2ddb6a8e9f56569aaafe61b363bdf0a4")}
+    with ZipFile(BytesIO(raw)) as z:
+        rows=z.infolist()
+        need(len(rows)==4 and {r.filename for r in rows}==pins.keys(),"OUTER_MEMBERS")
+        payload={}
+        for r in rows:
+            n,h=pins[r.filename]
+            need(r.orig_filename==r.filename and not r.is_dir() and stat.S_ISREG(r.external_attr>>16)
+                 and r.compress_type==ZIP_STORED and r.file_size==n,"OUTER_MEMBER_SHAPE")
+            data=z.read(r);need(len(data)==n and known.sha(data)==h,"OUTER_MEMBER_PIN")
+            payload[r.filename]=data
+    need(json.loads(payload["kit-manifest.json"])==dict(schema="DF-PERSONAL-CLOUD-INSTALL-KIT/1",
+         candidate_commit="98b5e23a2026cab0dd3030f5fcfd6554865e98d8",
+         candidate_tree="8ca0f5a3efeece17e9dad9b6a39730675a3eaccc",package_label=LABEL,
+         inner_sha256=a.pin,kit_source_commit="667340fbf2f4ed71f6b2ab7900b12edb937f4953",
+         members={n:dict(bytes=size,sha256=h) for n,(size,h) in pins.items() if n!="kit-manifest.json"}),"OUTER_MANIFEST")
+    admitted=a.scratch/"admitted-exact-kit"
+    admitted.mkdir(exist_ok=False)
+    for n, data in payload.items():
+        with (admitted/("candidate.zip" if n=="distillflow-product.zip" else n)).open("xb") as f:
+            need(f.write(data)==len(data),"OUTER_EXTRACT")
+    from check_windows_installed_two_decision_revision_result_171 import worker187
+    result=worker187(a,admitted,set_phase)
+    return dict(result,outer_four_members_verified=True,outer_sha256=outer)
+
+
 def main():
     global PHASE
     p = argparse.ArgumentParser()
@@ -112,14 +157,19 @@ def main():
     need(os.name == "nt" and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted" and
          os.environ.get("GITHUB_ACTIONS") == "true" and
          os.environ.get("GITHUB_REPOSITORY") == "eleancorleone-png/DistillFlow" and
-         os.environ.get("GITHUB_REF") in (REF158, REF160, REF161, REF164, REF169, REF171)
+         os.environ.get("GITHUB_REF") in (REF158, REF160, REF161, REF164, REF169, REF171, REF187, REF191)
          and re.fullmatch(r"[a-f0-9]{64}", a.pin), "HOST")
     here = Path(__file__).resolve().parent
     sys.path.insert(0, str(here))
     receipt = a.scratch / "witness-receipt.json"
     if a.worker:
         try:
-            if REF == REF171:
+            if REF == REF191:
+                row = selected_outer191(a,here)
+            elif REF == REF187:
+                from check_windows_installed_two_decision_revision_result_171 import worker187
+                row = worker187(a, here, set_phase)
+            elif REF == REF171:
                 from check_windows_installed_two_decision_revision_result_171 import worker as two_decision
                 row = two_decision(a, here, set_phase)
             elif REF == REF169:
@@ -151,9 +201,21 @@ def main():
         PHASE = phase if phase in ("SOURCE_ISOLATION","PINNED_INSTALLED_PACKAGE",
                                    "APPROVED_SYNTHETIC_SEED","READ_ONLY_STATUS","GUIDED_KEEP_ONE_CONSENT",
                                    "OCCUPIED_REFUSAL","FRESH_ORIGINAL_READBACK","REVIEW_RETAINED_ORIGINAL",
-                                   "WRONG_ORIGINAL_BINDING","ONE_EXPLICIT_REVISION_CONSENT","SECOND_RESULT_DECISION","FRESH_REVISED_METADATA") else "WORKER_EXIT"
+                                   "WRONG_ORIGINAL_BINDING","ONE_EXPLICIT_REVISION_CONSENT","SECOND_RESULT_DECISION","FRESH_REVISED_METADATA",
+                                   "PRIVATE_INSTALLED_ORIGIN","PRIVATE_WRONG_REVIEW_ZERO_READ","PRIVATE_EXACT_LOCAL_DUAL_READ","OUTER_191_ADMISSION","PRIVATE_ACTUAL_DUAL_CLI") else "WORKER_EXIT"
         raise RuntimeError("WORKER_HOLD")
-    if REF == REF171:
+    if REF in (REF187,REF191):
+        need(active == 0 and total >= 8 and row.get("original_keep_confirmations") == 1
+             and row.get("first_confirmations") == 1 and row.get("second_confirmations") == 1
+             and row.get("result_exit") == 0
+             and row.get("fake_exact_version_calls") == 1
+             and all(row.get(key) is True for key in ("actual_installed_native_guard",
+                                                      "four_completed_native_guard_closes", "wrong_review_zero_read",
+                                                      "private_no_output", "same_originals", "no_provider")), "JOB")
+        if REF==REF191:
+            need(all(row.get(k) is True for k in ("outer_four_members_verified","actual_installed_dual_cli_preview","actual_cli_wrong_review_no_body","legacy_fixture_verified","terminal_fixture_only")),"OUTER_NATIVE_JOB")
+        outcome = "PASS_ORDINARY_INSTALLED_PRIVATE_DUAL_CUSTODY"
+    elif REF == REF171:
         good, declined = row["accepted"], row["declined"]
         need(active == 0 and total >= 16 and row.get("original_keep_confirmations") == 2
              and all(x["new_revision_count"] == 1 and x["first_confirmations"] == 1
