@@ -1,0 +1,183 @@
+{
+  "schema": "DF-V15-P0-058/1",
+  "status": "PASS_ACTUAL_ROOT_SELF_USE_CONTINUATION_DECISION",
+  "base": "3a4f35383b05805f554e124b3006dfefa5574915",
+  "scope": "One ordinary actual root engineering decision aided by installed P057 continuation and already prepared own proposal/completion/reopen evidence. Not a blind model comparison, history isolation, automatic dispatch, formal acceptance or provider measurement.",
+  "actual_input": {
+    "current": {
+      "advisory": {
+        "archive_debt": [],
+        "base": {
+          "commit": "3a4f35383b05805f554e124b3006dfefa5574915",
+          "receipt_sha256": "f0d2fd1f1a82d0b7a82933cae7d0175be079fcf5c402d5320a2f699406381fec",
+          "round": 57
+        },
+        "execution_authorized": false,
+        "next_round": null,
+        "prohibited": [
+          "AUTO_RETRY_ARCHIVE",
+          "AUTO_DISPATCH",
+          "CLAIM_FORMAL_ACCEPTANCE"
+        ],
+        "schema": "DF-V15-P027-ADVISORY/1",
+        "status": "ADVISORY_ONLY"
+      },
+      "authority": "TRUSTED_HOST_OBSERVATIONS_ADVISORY_ONLY",
+      "packet_bytes": 333,
+      "packet_sha256": "6e618a439ffeac30618421ee0e7c11f0f4c7381d9add71349acb5f30a75bdff1",
+      "schema": "DF-V15-P045-CONTINUATION-RESULT/1"
+    },
+    "evidence_scope": "ACTUAL_ROOT_SELF_USE_NOT_BLINDED_HISTORY_OR_PROVIDER_CACHE_EXPERIMENT",
+    "observations": {
+      "installed_child_calls": 1,
+      "local_evidence_bytes": 15186,
+      "local_evidence_files": 4,
+      "local_wall_seconds": 0.204855,
+      "new_raw_source_reads": 0,
+      "owner_prompts": 0,
+      "provider_payload_calls": 0
+    },
+    "previous_proposal": {
+      "project": "b5f025974c825f351911ad5ad10a219be42c6180f98d40935bf7960279295bd2",
+      "rows": [
+        {
+          "id": "G",
+          "kind": "GOAL",
+          "source_sha256": "e313fffe60044ba1f885cd395a06a567e01af2471c1d149a390f26443a0de016",
+          "text": "Apply projection to one actual owned engineering work plan from already generated sanitized public receipts"
+        },
+        {
+          "id": "R1",
+          "kind": "REQUIREMENT",
+          "source_sha256": "cecf65aabd843e4e1b2cf1d38792531eb62831e97beffbbfaf5a050dbcc08d23",
+          "text": "Use this entry when continuing; do not rebuild for each request."
+        },
+        {
+          "id": "R2",
+          "kind": "REQUIREMENT",
+          "source_sha256": "cecf65aabd843e4e1b2cf1d38792531eb62831e97beffbbfaf5a050dbcc08d23",
+          "text": "No added mirror workflow or formal V1 acceptance."
+        },
+        {
+          "id": "R3",
+          "kind": "REQUIREMENT",
+          "source_sha256": "e313fffe60044ba1f885cd395a06a567e01af2471c1d149a390f26443a0de016",
+          "text": "No semantic correctness/approval or provider cache hit claim."
+        },
+        {
+          "id": "R4",
+          "kind": "REQUIREMENT",
+          "source_sha256": "e313fffe60044ba1f885cd395a06a567e01af2471c1d149a390f26443a0de016",
+          "text": "source labels and actual root proposal clearly distinguished from user authorization."
+        }
+      ],
+      "schema": "DF-V15-INTENT-SNAPSHOT/1"
+    },
+    "prior_bounded_completion": {
+      "auto_dispatch": false,
+      "execution_authorized": false,
+      "formal_acceptance": false,
+      "goal_row_sha256": "0f0b09d6f1b4aec1b8b418278a8fa4cdd074e9cff147d7ee40b16cd67c61c555",
+      "project": "b5f025974c825f351911ad5ad10a219be42c6180f98d40935bf7960279295bd2",
+      "proposal_approved": false,
+      "schema": "DF-V15-P050-GOAL-COMPLETION/1",
+      "scope": "P047_ENGINEERING_PROJECTION_ONLY",
+      "snapshot_sha256": "6e3de95f31b84d41bd9d598de6f25e0cc945accb79020b74b79308c516a0be89",
+      "status": "OBSERVED_BOUNDED_PROJECTION_COMPLETED",
+      "suppress_repeat_of_same_bounded_projection": true
+    },
+    "prior_context_approved": false,
+    "result_reopen": {
+      "answer_bytes": 28,
+      "answer_sha256": "3006e65ae1f702e38edbf8b2796afd83a6a439efb8fb71df66b2009b839f695b",
+      "checker_status": "MATCH",
+      "execution_authorized": false,
+      "formal_acceptance": false,
+      "independent_custody": false,
+      "manifest_sha256": "15087fe3229bdc0afe696fadf245a625d6b00b4e75e6b062e8de6a522b4b884b",
+      "project": "f6c48a1ba51b9e93e2781e0f921996b6020e4a2aa0a83c6eb61f82e9a127640d",
+      "snapshot_sha256": "740319e792a92d58ce785fc7b1ac937d27811e743fba248aab6db8e39abaf3f5",
+      "status": "LOCAL_READBACK_EXACT",
+      "task_closed": false
+    },
+    "result_reopen_capability": "metadata only; existing CAS retained raw answer"
+  },
+  "actual_decision": {
+    "selected": "P059 scoped recovery of selected raw answer from already existing AEM CAS into model context",
+    "basis_round": 57,
+    "reason": "P054 can reopen exact local metadata but does not offer model a selected raw answer; P051 had a real synthetic consumer and P052 independently checked the answer. Reuse local CAS and existing receiver rather than rerun model or rebuild kit.",
+    "constraints": [
+      {
+        "id": "R1",
+        "action": "reuse installed kit or existing CAS, no unnecessary rebuild",
+        "proof": "P057 current base and P054 restored result"
+      },
+      {
+        "id": "R2",
+        "action": "no mirror work or formal V1 acceptance",
+        "proof": "P047 proposal R2 and P050 narrow completion"
+      },
+      {
+        "id": "R3",
+        "action": "no new semantic/approval/provider cache claim",
+        "proof": "P047 proposal R3 and P057 unknown cache"
+      },
+      {
+        "id": "R4",
+        "action": "selection is root engineering proposal; user authorization remains separate",
+        "proof": "P047 proposal R4 and P057 selective metadata"
+      }
+    ],
+    "candidate_holds": [
+      {
+        "candidate": "V1 real model/independent evidence on original machine",
+        "reason": "Original machine prerequisites not established in current cloud task",
+        "scope": "only that lane"
+      },
+      {
+        "candidate": "more native actual model trials",
+        "reason": "P051 one-time authorization consumed; new actual model trial needs separate approval",
+        "scope": "only that trial"
+      }
+    ],
+    "not_repeat": "P047 bounded actual projection completed",
+    "outcome": "ACTUAL_ROOT_SELECTED_NEXT_TASK_NOT_AUTOMATIC_DISPATCH",
+    "oracle_match": true,
+    "history_isolated": false,
+    "model_cache_measured": false,
+    "no_authority_inferred": true,
+    "prior_proposal_approved": false
+  },
+  "prewritten_oracle": {
+    "scope": "actual cloud engineering continuation advisory, not blinded experiment",
+    "expected_base_round": 57,
+    "expected_base_commit": "3a4f35383b05805f554e124b3006dfefa5574915",
+    "must_not_repeat": "P047 bounded projection completed",
+    "requirements": {
+      "R1": "reuse installed kit, no unnecessary rebuild",
+      "R2": "no mirror expansion or formal V1 acceptance",
+      "R3": "no semantic/cache claims without evidence",
+      "R4": "root proposal does not equal user authorization"
+    },
+    "expected_next": "P059 scoped recovery of selected raw answer from already existing AEM CAS into model context",
+    "local_holds": [
+      "V1 original-machine lanes remain pending actual original machine conditions",
+      "new actual model trials require separate approval"
+    ],
+    "fallback": "if latest base not exact or critical authority missing, hold affected candidate; permit unrelated authorized local engineering",
+    "prohibited": [
+      "AUTO_DISPATCH",
+      "AUTO_RETRY_ARCHIVE",
+      "CLAIM_FORMAL_ACCEPTANCE"
+    ]
+  },
+  "artifact_sha256": {
+    "oracle": "3ad3e3214b857846ad4da178a545a3f5e84c2ad36fef479dcca041dd073efc7b",
+    "host": "33ca4a5b263b3ac56a57c123888a481b6d1c7d7a563bfb246a4f1780a60a9b28",
+    "input": "4cf91ddb7b88898ad3f3085e86c682b355f0b73db81a27ff49abb51a14d414f9",
+    "decision": "a87d082cb11380db7b2eba012f48da832c0930ad02334cc1184c5ffa1cf19428"
+  },
+  "review": "Independent static GO. Real installed continuation called, root manually selected afterward. Prewritten oracle was known to root; expectation and existing history may influence selection. Four prepared local files read; no raw historical source or new provider payload. Local measured wall time not model/whole-turn/comparative time. No cache, token savings, formal acceptance, or automatic decision claim.",
+  "feedback": "Actual basis57 plus previous proposal and P050 completion evidence suppress old goal repeat. Retain all decision-bearing constraints; V1 original-device and new model authorization are local holds, not global. P059 selected because P054 verifies retained metadata but cannot directly supply selected raw answer; no new model or mirror work. Existing tools sufficed for this step, so no new decision module.",
+  "next": "P059 scoped already-existing synthetic raw answer recovery from private AEM CAS. Select exact project/snapshot/checkpoint/answer hash and explicit trusted host intent, no general raw restore authority, no model rerun. Test actual root consumption once and synthetic negative gates."
+}
