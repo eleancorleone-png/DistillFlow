@@ -1,0 +1,1 @@
+{"schema":"DF-V15-SYNTHETIC-ADMISSION/1","candidate":"candidate-linden-47","requested_action":"INSTALL","checks":[{"kind":"INSTALL","candidate":"candidate-hazel-26","status":"PASS"},{"kind":"BUILD","candidate":"candidate-linden-47","status":"PASS"}]}
