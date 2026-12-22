@@ -1,0 +1,48 @@
+{
+  "schema": "DF-V15-ENGINEERING-RECEIPT/1",
+  "round": "P121",
+  "scope": "synthetic-metered-trial-preparation-only",
+  "source_p120": "d3b8c44839ac9d552ba2761fc912fe811498bc57",
+  "status": "LOCAL_CANDIDATE_REVIEWED_PAID_HOLD",
+  "candidate": {
+    "sha256": "956192401d2b5e07ff01731b0c46d4a5532a65c05d039ef4158b451b00c1eec5",
+    "bytes": 193718,
+    "members": 78,
+    "manifest_sha256": "a5a2b9cd6d16cf0010bc1380e077e38547ddf622b22f14ec7534bb577fe28332",
+    "entry_sha256": "e415927859dc087b7fa904a66a8ab4ec97ea3e86611953b6e8c4b445208cf764",
+    "tests": "6/6 dummy provider and actual local route tests"
+  },
+  "transport": {
+    "sha256": "fd9d904ec17c60a58a566ec5b2c5a5d576d0f99cd19606df343f2c812e1a738e",
+    "tests": "7/7 dummy transport and driver tests",
+    "scheme": "AES-256-GCM fresh 96-bit nonce, domain separated AAD; exact fixed fixture and audit trigger binding; ciphertext-only public artifact",
+    "workflow_candidate_sha256": "59112ed1f8776ba7e1860359d7f635a0baffed66131f583afc5743d9c201f574"
+  },
+  "provider": {
+    "model": "deepseek-flash",
+    "thinking": "disabled",
+    "temperature": 0,
+    "top_p": 1,
+    "max_output_tokens": 1024,
+    "max_attempts": 8,
+    "max_attempts_per_arm": 2,
+    "max_estimated_all_miss_cny": 16.065536,
+    "paid_dispatch": false,
+    "usage": null,
+    "billed": null,
+    "pricing_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+  },
+  "review": {
+    "earlier_rejected": "inherited API credential in subprocess environment; fixed by parent pop and explicitly clean child environment",
+    "no_secret_profile_preflight": "GO",
+    "paid": "HOLD until hosted profile verified and pinned, exact commit approved, no replay, explicit budget authorization; all other workflows excluded",
+    "limitation": "fixed order confounds caching/time; single synthetic task cannot establish G2 or formal acceptance"
+  },
+  "next": {
+    "round": "P122",
+    "task": "isolated no-secret hosted crypto preflight",
+    "commit": "a67bc3e08f6fdea446aecf586f0a03f2ba43f41d",
+    "branch": "experiment/df-g2-metered-pilot",
+    "secret_mappings": 0
+  }
+}
