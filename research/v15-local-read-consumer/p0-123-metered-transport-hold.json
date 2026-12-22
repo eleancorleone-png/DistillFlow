@@ -1,0 +1,35 @@
+{
+  "schema": "DF-V15-ENGINEERING-RECEIPT/1",
+  "round": "P123",
+  "status": "HOLD_BEFORE_PROVIDER_ENCRYPTED_TRANSPORT",
+  "authorization": {
+    "one_occurrence": true,
+    "max_cny": 16.07,
+    "max_attempts": 8,
+    "no_retry": true
+  },
+  "commit": "093ca987c43ef516532d4b23961eea42375ca63b",
+  "branch": "experiment/df-g2-metered-pilot",
+  "run": 50995894291,
+  "job": 157437171134,
+  "steps": {
+    "exact_trigger": "PASS",
+    "pinned_crypto_profile": "PASS",
+    "decrypt": "FAIL_EXIT_2",
+    "unpack": "SKIPPED",
+    "provider": "SKIPPED",
+    "audit_collect": "SKIPPED",
+    "audit_upload": "SKIPPED"
+  },
+  "provider_calls": 0,
+  "provider_cost_cny": 0,
+  "diagnostic": {
+    "hosted_transport_env_log": "EMPTY_VALUE_OBSERVED",
+    "inference": "secret missing/not visible or log redaction; no confirmation of actual configuration",
+    "local_exact_ciphertext_decrypt": "PASS_BYTE_FOR_BYTE_ORIGINAL_ZIP",
+    "ciphertext_sha256": "a6e6c1367554857b76f8c44e5ce846c9c3b9a1df392aa66c31e3e08bb57bf308",
+    "fixture_sha256": "956192401d2b5e07ff01731b0c46d4a5532a65c05d039ef4158b451b00c1eec5"
+  },
+  "next": "confirm exact environment secret names; new bounded occurrence authorization required; no ref replay",
+  "formal_g2": "NOT_ESTABLISHED"
+}
