@@ -1,0 +1,34 @@
+{
+  "schema": "DF6-W11-188-READER-IDENTITY-PREPARATION/1",
+  "scope": "Reader environment only, no AWS/OIDC/actual trial",
+  "source": "3197a63ebfef39cc3cf6f87cfd7baf493c6255b3",
+  "native_no_aws": "6b934155a4a4506195e3de9da7c5feb2b9d22146",
+  "aws_previous_proven_run": 50703194272,
+  "first": {
+    "approval": "2026-12-22T17:19:40+08:00",
+    "local_controls": 8,
+    "paste_disabled": true,
+    "operator_submission_uncertain": true,
+    "final_secret_exists": false,
+    "checked_at": "2026-12-22T17:35:37+08:00",
+    "local_submit_lock": false,
+    "public_recipient": false,
+    "pat_revoked_owner_confirmed": true,
+    "status": "ABSENT_AFTER_CHECK_HOLD"
+  },
+  "second": {
+    "approval": "2026-12-22T17:36:15+08:00",
+    "local_controls": 8,
+    "synthetic_paste_control": true,
+    "local_submit_lock": true,
+    "status": "HOLD_REPOSITORY",
+    "secret_write_lock": false,
+    "public_recipient": false,
+    "secret_exists": false,
+    "checked_at": "2026-12-22T17:43:27+08:00",
+    "pat_revoked_owner_confirmed_at": "2026-12-22T17:42:30+08:00"
+  },
+  "facts": "Both protected environments unchanged; no Reader identity created, no trusted public recipient, no age key generated, no OIDC, no AWS, no read challenge. Repository identity fixed checks match actual metadata in isolated fixture. Helper rejected PAT remaining validity >48h; Owner was directed by Dot to UI 7-day default, likely inconsistent, but actual HTTP/validation result not retained, precise cause UNKNOWN. No blame on Owner.",
+  "next": "Do not repeat trial or request a third PAT by default. Decompose readiness diagnostics into non-sensitive exact failure stages, preflight maximum expiration against user-visible choices; consider existing authorized protected Reader direct secure local input if proof of non-recorded owner-only transfer, or separately reviewed equivalent no-identity custody path. No raw locator or secret public. Any fresh attempt requires explicit distinct approval.",
+  "formal_acceptance": false
+}
