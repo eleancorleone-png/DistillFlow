@@ -1,0 +1,58 @@
+{
+  "archive_base": "961be4763b66f04247fb1589e3b74d08ac9e5b59",
+  "task_id": "DF6-V1-UNPUBLISHED-PERSONAL-CANDIDATE-191",
+  "receipt": ".handoff/checkpoints/DF6-V1-UNPUBLISHED-PERSONAL-CANDIDATE-191/corrected-integration-receipt.json",
+  "work_branch": "work/w14-unpublished-personal-kit-191",
+  "work_head": "63199994339fad7abfe33f66b7b3fe9ca7afb182",
+  "history": [],
+  "evidence": [
+    "integration-receipt.json",
+    "original-account-correction-hold.json",
+    "cloud-native-fixed-token-192.json",
+    "original-ordinary-synthetic-pass.json",
+    "owner-personal-candidate-decision.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "v1_cold_189",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "v1_cold_189",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "acceptance_design",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "acceptance_design",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Both recommend stopping repeated synthetic trials, narrow Owner confirmation of unpublished personal candidate, and separately deciding account/install disposition. Cold independently recomputed exact public native log SHA. Neither claims old full formal acceptance or separate prior W09/W11 on current same occurrence."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-V1-PERSONAL-CANDIDATE-OWNER-DISPOSITION-193",
+      "owner_required": true,
+      "blockers": [
+        "Personal candidate trial scope confirmed. No further V1 product work needed for narrow closure. Temporary account/install disposition requires separate Owner approval; legacy formal V1 acceptance and publication not authorized. V1.5 resumed under its separate project workflow."
+      ],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "owner_personal_candidate_disposition",
+      "goal": "Separate test-account/install disposition only if Owner chooses; no new V1 product round.",
+      "value": "Close the personal candidate delivery phase with clear evidence and no additional synthetic loops.",
+      "cost": "No new compute or external service; account disposition separately.",
+      "validation": "Record actual Owner decision and retain exact candidate evidence; no formal promotion or publication.",
+      "resume": "Keep the authorized private candidate and current test-account state; separate cleanup when Owner approves. Continue V1.5 independently under current Owner direction."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "task_id": "DF6-V1-UNPUBLISHED-PERSONAL-CANDIDATE-191",
+  "status": "PASS_UNPUBLISHED_EXACT_PERSONAL_CANDIDATE_CROSS_OS_AND_ORIGINAL_ORDINARY_SYNTHETIC__OWNER_CONFIRMED_PERSONAL_TRIAL",
+  "candidate": "63199994339fad7abfe33f66b7b3fe9ca7afb182",
+  "work_branch": "work/w14-unpublished-personal-kit-191",
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "product_source": "98b5e23a2026cab0dd3030f5fcfd6554865e98d8",
+    "outer_sha256": "49b39371598df04c89be99f8cbdee44e0782319aa1b3d64152f6ecac0a14533f",
+    "hosted_build_run": 51038005315,
+    "hosted_installed_run": 51038675696,
+    "cloud_fixed_token_run": 51043130772,
+    "original_log_sha256": "078f527a352e787b94a1c8f3f2c24fc87a1ac306b5d71007aac92acbf46a74ca",
+    "original_attempt_count": 1,
+    "original_pass_markers": [
+      "ORDINARY_MEDIUM_SID_MATCH",
+      "REGISTERED_PROFILE_LOADED",
+      "OWNED_PRIVATE_ROOT_AND_PROJECT",
+      "KIT_FOUR_PINS",
+      "INSTALLED_TREE_MATCH",
+      "INSTALLED_SOURCE_CONSISTENT",
+      "SAVED",
+      "LOCAL_VERIFY_RESULT_KEPT",
+      "LOCAL_REVIEWED_REVISION_RESULT_KEPT",
+      "READ_ONLY_REVISION_MATCH",
+      "WRONG_BINDING_REFUSED_NO_BODY",
+      "ORIGINAL_AND_INSTALL_UNCHANGED",
+      "SYNTHETIC_FILES_REMOVED"
+    ],
+    "original_negative_stdout_bytes": 0,
+    "cleanup_synthetic_files": 14
+  },
+  "evidence": {
+    "hosted": "6204329e833a952d239bebf6c4dfc238d9357c89",
+    "earlier_preflight_hold": "a693fc2a48d95782849fbf096b3b11be06b71443",
+    "cloud_fix": "505a7c3a39b9896aca7c169fab4eded4a66ad1eb",
+    "original_pass": "961be4763b66f04247fb1589e3b74d08ac9e5b59"
+  },
+  "formal": "Unpublished personal candidate privately delivered; original ordinary synthetic PASS only. Exact 191 selected dual fixture vs older actual separate W09 model and W11 custody runs not conflated. No acceptance delta, no real data, release, or cross-admin claim. Installed test candidate and expiring temporary account retained pending Owner disposition.",
+  "recommended_next": "Resume V1.5 existing workflow. Retain temporary test account/installation pending explicit cleanup disposition; no replay.",
+  "owner_decision": {
+    "confirmed_scope": "unpublished personal offline candidate for personal trial",
+    "message": "确认个人版候选，回到 V1.5",
+    "time_local": "2026-12-22T19:20:26+08:00",
+    "legacy_formal_acceptance_delta": 0,
+    "publication": false,
+    "return_to_v15": true
+  }
+}

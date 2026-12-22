@@ -1,0 +1,15 @@
+{
+  "schema": "DF-V1-PERSONAL-CANDIDATE-OWNER-DECISION/1",
+  "candidate_outer_sha256": "49b39371598df04c89be99f8cbdee44e0782319aa1b3d64152f6ecac0a14533f",
+  "owner_selection": "确认个人版候选，回到 V1.5",
+  "owner_decision_time": "2026-12-22T19:20:26+08:00",
+  "approved_scope": "Private unpublished V1 personal offline candidate for personal trial; original synthetic workflow PASS",
+  "not_approved": [
+    "legacy full V1 formal acceptance",
+    "public release",
+    "same occurrence W09/W11 on current candidate",
+    "real private project access",
+    "additional account modifications or cleanup"
+  ],
+  "next": "Return to V1.5 normal workflow; separate account disposition when approved."
+}
