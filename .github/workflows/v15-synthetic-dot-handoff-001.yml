@@ -1,0 +1,33 @@
+name: V1.5 synthetic-only read handoff consumer
+on:
+  push:
+    branches: [work/v15-synthetic-dot-handoff-001]
+    paths: [".github/workflows/v15-synthetic-dot-handoff-001.yml"]
+permissions: {}
+jobs:
+  consumer:
+    if: >-
+      github.repository == 'eleancorleone-png/DistillFlow' &&
+      github.ref == 'refs/heads/work/v15-synthetic-dot-handoff-001' &&
+      github.event.before == '9a98e61b612c21b7b3df1bba06fffe113dc2cac4' &&
+      github.run_attempt == '1'
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Match original synthetic fixture digest and reject stale context
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if [ "$RUNNER_OS" = Windows ]; then py=python; else py=python3; fi
+          "$py" -I -B -c 'import os,runpy,sys; p=os.path.abspath("research/v15-local-read-consumer");sys.path.insert(0,p);runpy.run_path(os.path.join(p,"test_preview_context.py"),run_name="__main__")'
+          echo 'DFV15_SYNTHETIC_HANDOFF_CONSUMER_PASS NO_PROVIDER NO_NATIVE_TOOL NO_PROJECT_WRITE'
