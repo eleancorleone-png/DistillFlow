@@ -1,0 +1,61 @@
+{
+  "archive_base": "7b00a32002c7e87ca1bacd64c4856426d201d8c6",
+  "task_id": "DF6-W09-W11-HOSTED-SYNTHETIC-EVIDENCE-CONVERGENCE-189",
+  "receipt": ".handoff/checkpoints/DF6-W09-W11-HOSTED-SYNTHETIC-EVIDENCE-CONVERGENCE-189/integration-receipt.json",
+  "work_branch": "experiment/aws-custody-probe",
+  "work_head": "37a0e2ec7313fd8ff115fac3107bfdef9e59bc7b",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "v1_cold_189",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "v1_cold_189",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "v1_review_190",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "v1_review_190",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Both independent seats and executor agree on scope and two actual hosted occurrence passes; no formal gate changes. Scores differ modestly; full platform proof not provided. Actual branch is experiment/aws-custody-probe, do not relabel it as work/*."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-V1-PERSONAL-CANDIDATE-EVIDENCE-CONVERGENCE-190",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "bounded_readonly_comparator",
+      "goal": "Fixed personal candidate identity and evidence convergence for Owner review, no new execution.",
+      "value": "Reuse exact two successful seams; find only acceptance-critical differences and avoid repeated synthetic tests.",
+      "cost": "Read-only public records, no CI or paid calls.",
+      "validation": "Exact source, product, artifact identity and per-claim evidence matrix; formal unchanged.",
+      "resume": "Read actual fixed archives and compare current product sources; preserve UNKNOWN if mismatched.",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-V1-PERSONAL-CANDIDATE-EVIDENCE-CONVERGENCE-190",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "v1_review_190",
+        "prompt_sha256": "bc0f2b501291f3c2dc3e98f60f77606dbb215d18f74757dd52d5d40eb9d41a13",
+        "review_sha256": "d390d0ff3aee3dd9a443857ca6e40796bdd62b02da5d7909c1a6967275b32b47"
+      }
+    }
+  ]
+}

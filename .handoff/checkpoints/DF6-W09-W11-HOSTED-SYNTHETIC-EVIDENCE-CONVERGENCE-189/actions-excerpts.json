@@ -1,0 +1,78 @@
+{
+  "w11": [
+    {
+      "job": "ready",
+      "id": 157556520932,
+      "markers": [
+        "2026-12-22T10:15:51.1287820Z DF188_READER_READY_NO_AWS"
+      ]
+    },
+    {
+      "job": "writer",
+      "id": 157557088023,
+      "markers": [
+        "2026-12-22T10:16:23.2687903Z DF3_PRIVATE_ACL_SEMANTIC_OK",
+        "2026-12-22T10:16:41.2663716Z DF188_CUSTODY_PREP_OK",
+        "2026-12-22T10:16:57.1133805Z DF3_BUILD_OK",
+        "2026-12-22T10:18:10.7305619Z DF3_ORDINARY_AND_READBACK_OK",
+        "2026-12-22T10:18:10.9850814Z DF3_BUILD_DIR=PASS",
+        "2026-12-22T10:18:10.9851317Z DF3_SOURCE_DIR=PASS",
+        "2026-12-22T10:18:10.9853359Z DF3_NATIVE_DIR=PASS",
+        "2026-12-22T10:18:10.9855538Z DF3_WORKSPACE_OWNER=PASS GROUP=PASS DACL=PASS EXACT=PASS",
+        "2026-12-22T10:18:14.8875829Z DF188_CONDITIONAL_PUT_RECEIPT_READY"
+      ]
+    },
+    {
+      "job": "reader",
+      "id": 157558722605,
+      "markers": [
+        "2026-12-22T10:18:52.0558667Z DF188_READER_EXACT_VERSION_MATCH"
+      ]
+    },
+    {
+      "job": "verify_joint",
+      "id": 157559144132,
+      "markers": [
+        "2026-12-22T10:19:00.7283042Z DF188_JOINT_NATIVE_CUSTODY_EXACT_VERSION_MATCH"
+      ]
+    }
+  ],
+  "w09": [
+    "2026-12-22T10:27:34.6114884Z DF3_PRIVATE_ACL_SEMANTIC_OK",
+    "2026-12-22T10:27:41.9073344Z DF_W09_SELECTED_PREP_OK",
+    "2026-12-22T10:27:59.1160925Z DF3_BUILD_OK",
+    "2026-12-22T10:29:31.3805000Z DF3_ORDINARY_AND_READBACK_OK",
+    "2026-12-22T10:29:31.6489268Z DF3_BUILD_DIR=PASS",
+    "2026-12-22T10:29:31.6489922Z DF3_SOURCE_DIR=PASS",
+    "2026-12-22T10:29:31.6492174Z DF3_NATIVE_DIR=PASS",
+    "2026-12-22T10:29:31.6494712Z DF3_WORKSPACE_OWNER=PASS GROUP=PASS DACL=PASS EXACT=PASS",
+    "2026-12-22T10:29:32.0282919Z DF_W09_ENCRYPTED_NATIVE_SELECTED_READY",
+    "2026-12-22T10:29:32.0284335Z DF_W09_CIPHERTEXT_SHA256=d9f9147cfad9e26a719af5d66b7f6397261c316cee6b8e03cb485df887f4065e",
+    "2026-12-22T10:29:33.4236480Z DF_W09_ENCRYPTED_EXPORT_CLEAN"
+  ],
+  "model_correlated_server_rows": 1,
+  "oracle": {
+    "ordered_ids": [
+      "E1",
+      "W1",
+      "W1",
+      "N1",
+      "N2"
+    ],
+    "count": 5,
+    "source_state": "REVISION",
+    "source_status": "LOCAL_PREVIEW_ONLY"
+  },
+  "model_answer": {
+    "ordered_ids": [
+      "E1",
+      "W1",
+      "W1",
+      "N1",
+      "N2"
+    ],
+    "count": 5,
+    "source_state": "REVISION",
+    "source_status": "LOCAL_PREVIEW_ONLY"
+  }
+}

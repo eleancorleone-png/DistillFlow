@@ -1,0 +1,30 @@
+{
+  "task_id": "DF6-W09-W11-HOSTED-SYNTHETIC-EVIDENCE-CONVERGENCE-189",
+  "status": "PASS_TWO_DISTINCT_HOSTED_SYNTHETIC_ENGINEERING_SEAMS",
+  "source_commit": "37a0e2ec7313fd8ff115fac3107bfdef9e59bc7b",
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "w11": {
+      "fixed_archive": "74822eb823ab2ef369f589fe8accf4b4d1e40257",
+      "run": 51031528411,
+      "actual_source": "4c1ed533f88fe478f755e1803c4f9e4bf8b32c11",
+      "same_run_native_evidence_exact_version_custody": true,
+      "same_admin_domain": true
+    },
+    "w09": {
+      "fixed_transport_archive": "ef046fffe86599e5b5a89ece7e7d4f1479a2e0dd",
+      "fixed_actual_model_archive": "7b00a32002c7e87ca1bacd64c4856426d201d8c6",
+      "run": 51033991931,
+      "actual_source": "37a0e2ec7313fd8ff115fac3107bfdef9e59bc7b",
+      "actual_new_model_read": true,
+      "exact_body_237_sha256": "88638755dea0d74dedf6cdbd9feae80dc7d3450328b5d132b91c986b9dcfb67b",
+      "real_semantic_next_task_match": true
+    }
+  },
+  "preserved_failures": [
+    "51030479350 W11 reusable Reader secret empty, Writer and Reader skipped",
+    "184R original-machine guided first-use HOLD; exact failing guard not identified"
+  ],
+  "independent_scopes": "Both fixed engineering seams passed in distinct synthetic hosted occurrences, not same-occurrence integration across lanes or formal acceptance.",
+  "next_boundary": "Read-only exact candidate convergence; formal acceptance/release/original-machine action require separate Owner authorization. Keep U gates, E03/E04 and historical formal baseline unchanged."
+}
