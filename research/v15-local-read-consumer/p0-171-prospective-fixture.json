@@ -1,0 +1,39 @@
+{
+  "round": "P171",
+  "scope": "SYNTHETIC_DECISION_PROXY_ONLY",
+  "base": "06d0d047e8e776ec8fbcea10c6df870bd8e67466",
+  "source_sha256": {
+    "fixture.py": "087c71fb239868cffc897e75f0ac4ed62018e828438ca1d793efee5d87ebb42b",
+    "oracle.py": "94ea8e86ea7c80cb3e99522473e8586e383cf6648cf2eb194ab3fc5299c95913",
+    "model_frames.json": "36b9a2bf999170af537a8977a3ca055d68a3bb7591cd9fa1b6623adbdff8dfd0",
+    "oracle_input.json": "c4e53cf8a8627224d25a9722a1d9e3d4462d2f71efac494f77da544f775cd51f"
+  },
+  "actual": {
+    "phases": 4,
+    "choices": 16,
+    "subsets_per_phase": 65536,
+    "feasible_subsets": [
+      9,
+      32,
+      33,
+      67
+    ],
+    "full_user_frame_bytes": [
+      2949,
+      2969,
+      2982,
+      2982
+    ],
+    "delta_user_frame_bytes": [
+      2949,
+      675,
+      688,
+      1213
+    ],
+    "exact_text_reconstruction": true,
+    "actual_model_calls": 0
+  },
+  "review": "Independent cold review GO; full/delta logically identical role state, oracle checks objective and all constraints. Maintain separate chronological histories, same model/config/system, no truncated retained base, no scoring feedback to model. Exact grade all four. Frame bytes are not actual input context/cache tokens/invoice.",
+  "boundary": "Synthetic engineering decision proxy rather than full coding benchmark. No quality, causal effect or financial savings demonstrated, no fees. Oracle answers held from the model, no model dispatch.",
+  "next": "Build/reuse single bounded sequential model test runner with separate history arms, exact quality grader and truthful metering; offline preflight only until separate paid approval."
+}
