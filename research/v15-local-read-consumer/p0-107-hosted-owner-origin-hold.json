@@ -1,0 +1,41 @@
+{
+  "round": "P107",
+  "scope": "SYNTHETIC_ENGINEERING_ONLY",
+  "status": "HOLD_OWNER_UI_ORIGIN_REFUSAL",
+  "source_commit": "c9594ac1c0c809d0d2dc3aad1c69a3926393b299",
+  "deployment_artifact_sha256": "e963395c49282a6d5a95f9f10c24fc353a047470e77e59510b7bab7d7751e8b5",
+  "owner_report": "Request refused on first activation step",
+  "observed_posts": [
+    {
+      "timestamp": "2026-12-22T05:46:00.159Z",
+      "status": 403,
+      "origin": "null",
+      "fetch_site": "same-origin",
+      "method": "POST",
+      "path": "/pilot"
+    },
+    {
+      "timestamp": "2026-12-22T05:45:40.009Z",
+      "status": 403,
+      "origin": "null",
+      "fetch_site": "same-origin",
+      "method": "POST",
+      "path": "/pilot"
+    },
+    {
+      "timestamp": "2026-12-22T05:45:29.187Z",
+      "status": 403,
+      "origin": "null",
+      "fetch_site": "same-origin",
+      "method": "POST",
+      "path": "/pilot"
+    }
+  ],
+  "owner_action_markers": 0,
+  "live_grant_rows_after": 0,
+  "model_read_calls": 0,
+  "diagnosis": "Actual request Origin null fails exact-origin check. Existing UI declares no-referrer; causal relationship to browser behavior still requires reproduction. Reject null and cross-origin; change only referrer policy to same-origin and test.",
+  "g0": "NOT_ESTABLISHED",
+  "formal_acceptance": false,
+  "paid_calls": 0
+}
