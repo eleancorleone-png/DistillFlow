@@ -1,0 +1,29 @@
+name: P161 native synthetic grader diagnostic controls
+on:
+  push:
+    branches: [work/v15-grade-diagnostic-p161]
+    paths: ['.github/workflows/p161-native-grade-diagnostic.yml','research/v15-local-read-consumer/p0-161-native-grade/**']
+permissions:
+  contents: read
+jobs:
+  native-diagnostic:
+    if: github.run_attempt == 1 && github.event.before == 'cad46d1caf6a6220209040bc6d44248101b82131' && !github.event.created && !github.event.deleted && !github.event.forced
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Admit hosted exact child and fixed image without secrets
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$GITHUB_REPOSITORY" = eleancorleone-png/DistillFlow
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git show -s --format=%P HEAD)" = cad46d1caf6a6220209040bc6d44248101b82131
+          test -z "${DEEPSEEK_API_KEY:-}" && test -z "${DF_G2_TRANSPORT_KEY:-}"
+          docker pull docker.io/library/python@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2
+      - name: Run only fresh isolated synthetic negative controls, stop on unexpected result
+        run: python -I -S -B research/v15-local-read-consumer/p0-161-native-grade/run_controls.py
