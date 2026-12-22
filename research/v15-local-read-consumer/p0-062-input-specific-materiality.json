@@ -1,0 +1,747 @@
+{
+  "schema": "DF-V15-P0-062/1",
+  "status": "PASS_INPUT_SPECIFIC_INTERPRETATION_MATERIALITY",
+  "base": "ec72b34fa105ef5f61a187e54bfd215888aa66a4",
+  "scope": "Explicit synthetic candidate rule list and typed concrete input only. No original P051 raw task/model repeat, provider, private data, authority, or automatic question.",
+  "sources": [
+    {
+      "path": "materiality.py",
+      "sha256": "9118f681eb74b9bc7982100e58b676e9b7b6534c12b9cd5cd73f1da8b0b04bc8",
+      "utf8": "\"\"\"Input-specific ambiguity materiality for explicit P061 rule alternatives.\nNo NLP parsing, preference/authority inference, execution, or automatic ask.\n\"\"\"\nfrom dataclasses import dataclass\nimport finite_compare as f\n\n@dataclass(frozen=True)\nclass Query:\n    threshold: int\n    candidates: tuple | None\n    domain: f.Domain\n    records: tuple | None\n    budget: int\n\ndef _summary(q):\n    return dict(schema=\"DF-V15-INPUT-AMBIGUITY-MATERIALITY/1\",\n                threshold=q.threshold,candidates=None if q.candidates is None else list(q.candidates),\n                domain=dict(active=list(q.domain.active),priority=list(q.domain.priority),\n                            weight=list(q.domain.weight),group=list(q.domain.group),max_length=q.domain.max_length),\n                budget=q.budget,budget_unit=\"CANDIDATE_EVALUATION_OR_BASELINE_ORACLE_CHECK\",\n                scope=\"THIS_INPUT_ONLY\",global_equivalence_proven=False,natural_language_inferred=False,\n                owner_intent_inferred=False,approval_granted=False,execution_authorized=False,automatic_ask=False)\n\ndef _unknown(base,status,required=None):\n    return dict(base,status=status,groups=[],distinct_group_count=None,\n                complete_partition=False,evaluations=0,required_evaluations=required,\n                clarification_examples=[])\n\ndef partition(q):\n    f.need(type(q) is Query and f.bounded_int(q.budget,0,f.MAX_CASES))\n    # Validate domain and threshold via original closed P061 spec.\n    atoms=f.validate(f.Spec(q.threshold,f.INCLUSIVE,f.SINGLE,q.domain,max(1,q.budget)))\n    if q.candidates is not None:\n        f.need(type(q.candidates) is tuple and len(q.candidates)<=len(f.RULES) and\n               all(type(r) is str and r in f.RULES for r in q.candidates) and\n               len(set(q.candidates))==len(q.candidates))\n    if q.records is not None:\n        f.need(type(q.records) is tuple)\n        if len(q.records)<=f.MAX_LENGTH:\n            f.need(all(f.row_valid(r) for r in q.records))\n    base=_summary(q)\n    if q.candidates is None or q.records is None or len(q.candidates)<2:\n        return _unknown(base,\"UNKNOWN_MISSING_COMPETING_INPUT\")\n    required=len(q.candidates)+int(f.INCLUSIVE in q.candidates)\n    if len(q.records)>q.domain.max_length or any(r not in atoms for r in q.records):\n        return _unknown(base,\"UNKNOWN_OUTSIDE_DECLARED_DOMAIN\",required)\n    if q.budget<required:\n        return _unknown(base,\"UNKNOWN_BUDGET_EXHAUSTED\",required)\n    # No results emitted until ALL supplied interpretations and the optional\n    # independent baseline oracle check complete. Equality is position IDs AND total.\n    groups={}\n    for rule in q.candidates:\n        r=f.evaluate(rule,q.records,q.threshold)\n        if rule==f.INCLUSIVE:\n            f.need(r==f.oracle(q.records,q.threshold))\n        key=(tuple(r[\"indices\"]),r[\"total\"])\n        if key not in groups:\n            groups[key]=dict(result=r,candidates=[])\n        groups[key][\"candidates\"].append(rule)\n    grouping=list(groups.values())\n    f.need(sum(len(g[\"candidates\"]) for g in grouping)==len(q.candidates))\n    examples=[]\n    if len(grouping)>1:\n        # One representative per distinct answer class is minimal coverage;\n        # this is the same fixed concrete input, not a globally minimal witness.\n        examples=[dict(candidate=g[\"candidates\"][0],result=g[\"result\"]) for g in grouping]\n    status=\"ANSWER_INVARIANT_FOR_THIS_INPUT\" if len(grouping)==1 else \"CLARIFICATION_MATERIAL\"\n    return dict(base,status=status,groups=grouping,distinct_group_count=len(grouping),\n                complete_partition=True,evaluations=required,required_evaluations=required,\n                record_count=len(q.records),records=[list(r) for r in q.records],\n                clarification_examples=examples)\n"
+    },
+    {
+      "path": "test_materiality.py",
+      "sha256": "e4d0593ee36509404475f897737f7ba62407f18a65b39c30f41c710fc33d8ca0",
+      "utf8": "import dataclasses\nimport unittest\nfrom unittest.mock import patch\nfrom materiality import Query,partition,f\n\nD=f.Domain((False,True),(3,4,5),(-1,2),(\"A\",\"B\"),3)\ndef q(rows=((True,5,2,\"A\"),),candidates=f.RULES,budget=10,domain=D):\n    return Query(4,candidates,domain,rows,budget)\n\nclass Tests(unittest.TestCase):\n    def test_nonmaterial(self):\n        r=partition(q())\n        self.assertEqual(r[\"status\"],\"ANSWER_INVARIANT_FOR_THIS_INPUT\")\n        self.assertEqual(r[\"groups\"],[dict(result=dict(indices=[0],total=2),candidates=list(f.RULES))])\n        self.assertEqual(r[\"evaluations\"],5)\n        self.assertEqual(r[\"clarification_examples\"],[])\n        self.assertFalse(r[\"global_equivalence_proven\"])\n        self.assertFalse(r[\"owner_intent_inferred\"])\n    def test_order_material(self):\n        r=partition(q(((False,3,-1,\"A\"),(True,5,2,\"A\"))))\n        self.assertEqual(r[\"status\"],\"CLARIFICATION_MATERIAL\")\n        self.assertEqual(r[\"groups\"],[dict(result=dict(indices=[1],total=2),candidates=[f.INCLUSIVE,f.STRICT,f.SINGLE]),\n                                      dict(result=dict(indices=[],total=0),candidates=[f.FIRST])])\n        self.assertEqual(len(r[\"clarification_examples\"]),2)\n    def test_threshold_material(self):\n        r=partition(q(((True,4,-1,\"A\"),)))\n        self.assertEqual(r[\"groups\"],[dict(result=dict(indices=[0],total=-1),candidates=[f.INCLUSIVE,f.FIRST,f.SINGLE]),\n                                      dict(result=dict(indices=[],total=0),candidates=[f.STRICT])])\n    def test_three_distinct_groups(self):\n        rows=((False,3,2,\"A\"),(True,4,2,\"A\"),(True,4,2,\"B\"))\n        r=partition(q(rows))\n        self.assertEqual(r[\"distinct_group_count\"],3)\n        self.assertEqual([g[\"result\"][\"indices\"] for g in r[\"groups\"]],[[1,2],[2],[]])\n        self.assertEqual(len(r[\"clarification_examples\"]),3)\n        self.assertEqual(sum(len(g[\"candidates\"]) for g in r[\"groups\"]),4)\n    def test_equal_total_different_identity(self):\n        d=dataclasses.replace(D,weight=(0,2))\n        r=partition(q(((True,4,0,\"A\"),(True,5,2,\"B\")),domain=d))\n        self.assertEqual(r[\"status\"],\"CLARIFICATION_MATERIAL\")\n        self.assertEqual([g[\"result\"][\"total\"] for g in r[\"groups\"]],[2,2])\n        self.assertEqual([g[\"result\"][\"indices\"] for g in r[\"groups\"]],[[0,1],[1]])\n    def test_empty_input_valid(self):\n        r=partition(q(()))\n        self.assertEqual(r[\"status\"],\"ANSWER_INVARIANT_FOR_THIS_INPUT\")\n        self.assertEqual(r[\"groups\"][0][\"result\"],dict(indices=[],total=0))\n    def test_budget_no_partial(self):\n        for b in (0,1,4):\n            with patch.object(f,\"evaluate\",side_effect=AssertionError(\"should not execute\")):\n                r=partition(q(budget=b))\n            self.assertEqual(r[\"status\"],\"UNKNOWN_BUDGET_EXHAUSTED\")\n            self.assertEqual(r[\"evaluations\"],0)\n            self.assertEqual(r[\"groups\"],[])\n            self.assertIsNone(r[\"distinct_group_count\"])\n            self.assertFalse(r[\"complete_partition\"])\n        self.assertTrue(partition(q(budget=5))[\"complete_partition\"])\n    def test_pair_excluding_baseline(self):\n        r=partition(q(candidates=(f.FIRST,f.STRICT),budget=2))\n        self.assertEqual(r[\"status\"],\"ANSWER_INVARIANT_FOR_THIS_INPUT\")\n        self.assertEqual(r[\"evaluations\"],2)\n        self.assertEqual(r[\"groups\"][0][\"candidates\"],[f.FIRST,f.STRICT])\n    def test_missing(self):\n        for query in [q(rows=None),q(candidates=None),q(candidates=()),q(candidates=(f.INCLUSIVE,))]:\n            r=partition(query)\n            self.assertEqual(r[\"status\"],\"UNKNOWN_MISSING_COMPETING_INPUT\")\n            self.assertEqual(r[\"groups\"],[])\n    def test_outside_domain(self):\n        for rows in [((True,6,2,\"A\"),),((True,5,0,\"A\"),),((True,5,2,\"C\"),),((True,5,2,\"A\"),)*4,\n                     ((True,5,2,\"A\"),)*7]:\n            r=partition(q(rows))\n            self.assertEqual(r[\"status\"],\"UNKNOWN_OUTSIDE_DECLARED_DOMAIN\")\n            self.assertEqual(r[\"groups\"],[])\n    def test_malformed_hold(self):\n        for query in [q(candidates=(f.INCLUSIVE,f.INCLUSIVE)),q(candidates=(\"infer\",)),q(candidates=[f.INCLUSIVE,f.STRICT]),\n                      q(rows=((1,4,2,\"A\"),)),q(rows=[]),q(budget=-1),q(budget=True),q(budget=50001),\n                      q(domain=dataclasses.replace(D,max_length=7)),dataclasses.replace(q(),threshold=True)]:\n            with self.subTest(query=query),self.assertRaises(f.Hold):partition(query)\n    def test_evaluation_failure_no_partition(self):\n        original=f.evaluate\n        def fail_after_first(rule,rows,t):\n            if rule==f.FIRST:raise f.Hold(\"synthetic failure\")\n            return original(rule,rows,t)\n        with patch.object(f,\"evaluate\",side_effect=fail_after_first),self.assertRaises(f.Hold):\n            partition(q())\n    def test_candidate_order_preserved(self):\n        r=partition(q(((True,4,-1,\"A\"),),candidates=(f.STRICT,f.SINGLE,f.FIRST,f.INCLUSIVE)))\n        self.assertEqual(r[\"groups\"][0][\"candidates\"],[f.STRICT])\n        self.assertEqual(r[\"groups\"][1][\"candidates\"],[f.SINGLE,f.FIRST,f.INCLUSIVE])\n        self.assertFalse(r[\"automatic_ask\"])\n        self.assertFalse(r[\"execution_authorized\"])\nif __name__==\"__main__\":unittest.main(verbosity=2)\n"
+    },
+    {
+      "path": "witness.py",
+      "sha256": "dc6cdf7d37206518aa9d8041a387ef1cba2a0930d1dc086e30077411343a51fc",
+      "utf8": "from dataclasses import replace\nfrom pathlib import Path\nimport json,hashlib\nfrom materiality import Query,partition,f\nD=f.Domain((False,True),(3,4,5),(-1,2),(\"A\",\"B\"),3)\ndef run(rows,domain=D,budget=10,candidates=f.RULES):\n    return partition(Query(4,candidates,domain,rows,budget))\ndef main():\n    results=dict(nonmaterial=run(((True,5,2,\"A\"),)),\n        order_material=run(((False,3,-1,\"A\"),(True,5,2,\"A\"))),\n        threshold_material=run(((True,4,-1,\"A\"),)),\n        three_groups=run(((False,3,2,\"A\"),(True,4,2,\"A\"),(True,4,2,\"B\"))),\n        equal_total_different_identity=run(((True,4,0,\"A\"),(True,5,2,\"B\")),replace(D,weight=(0,2))),\n        empty=run(()),budget_unknown=run(((True,5,2,\"A\"),),budget=4),\n        outside_unknown=run(((True,6,2,\"A\"),)),missing_unknown=run(None))\n    assert results[\"nonmaterial\"][\"status\"]==\"ANSWER_INVARIANT_FOR_THIS_INPUT\"\n    assert results[\"three_groups\"][\"distinct_group_count\"]==3\n    assert [g[\"result\"][\"total\"] for g in results[\"equal_total_different_identity\"][\"groups\"]]==[2,2]\n    prior=hashlib.sha256((Path(__file__).parent/\"finite_compare.py\").read_bytes()).hexdigest()\n    assert prior==\"09d0e7dd26f81230f1edab9eb3a3fef9fc8ff50fea602ce0aed3e06a296b8daf\"\n    out=dict(status=\"PASS_SYNTHETIC_INPUT_SPECIFIC_AMBIGUITY_MATERIALITY\",prior_engine_sha256=prior,\n        synthetic_tests_passed=13,results=results,prior_raw_reads=0,model_invocations=0,provider_calls=0,\n        prior_actual_model_failure_demonstrated=False,global_equivalence_proven=False,owner_intent_inferred=False,\n        natural_language_inferred=False,execution_authorized=False,automatic_ask=False)\n    raw=json.dumps(out,sort_keys=True,separators=(\",\",\":\")).encode()+b\"\\n\"\n    with (Path(__file__).parent/\"observation.json\").open(\"xb\") as g:g.write(raw)\n    print(\"PASS 9 synthetic scenarios; 13 controls; no prior raw/model use\")\nif __name__==\"__main__\":main()\n"
+    }
+  ],
+  "dependency_sha256": "09d0e7dd26f81230f1edab9eb3a3fef9fc8ff50fea602ce0aed3e06a296b8daf",
+  "actual_runtime": {
+    "automatic_ask": false,
+    "execution_authorized": false,
+    "global_equivalence_proven": false,
+    "model_invocations": 0,
+    "natural_language_inferred": false,
+    "owner_intent_inferred": false,
+    "prior_actual_model_failure_demonstrated": false,
+    "prior_engine_sha256": "09d0e7dd26f81230f1edab9eb3a3fef9fc8ff50fea602ce0aed3e06a296b8daf",
+    "prior_raw_reads": 0,
+    "provider_calls": 0,
+    "results": {
+      "budget_unknown": {
+        "approval_granted": false,
+        "automatic_ask": false,
+        "budget": 4,
+        "budget_unit": "CANDIDATE_EVALUATION_OR_BASELINE_ORACLE_CHECK",
+        "candidates": [
+          "FILTER_THEN_FIRST_INCLUSIVE",
+          "FIRST_THEN_FILTER_INCLUSIVE",
+          "FILTER_THEN_FIRST_STRICT",
+          "ELIGIBLE_SEEN_INCLUSIVE"
+        ],
+        "clarification_examples": [],
+        "complete_partition": false,
+        "distinct_group_count": null,
+        "domain": {
+          "active": [
+            false,
+            true
+          ],
+          "group": [
+            "A",
+            "B"
+          ],
+          "max_length": 3,
+          "priority": [
+            3,
+            4,
+            5
+          ],
+          "weight": [
+            -1,
+            2
+          ]
+        },
+        "evaluations": 0,
+        "execution_authorized": false,
+        "global_equivalence_proven": false,
+        "groups": [],
+        "natural_language_inferred": false,
+        "owner_intent_inferred": false,
+        "required_evaluations": 5,
+        "schema": "DF-V15-INPUT-AMBIGUITY-MATERIALITY/1",
+        "scope": "THIS_INPUT_ONLY",
+        "status": "UNKNOWN_BUDGET_EXHAUSTED",
+        "threshold": 4
+      },
+      "empty": {
+        "approval_granted": false,
+        "automatic_ask": false,
+        "budget": 10,
+        "budget_unit": "CANDIDATE_EVALUATION_OR_BASELINE_ORACLE_CHECK",
+        "candidates": [
+          "FILTER_THEN_FIRST_INCLUSIVE",
+          "FIRST_THEN_FILTER_INCLUSIVE",
+          "FILTER_THEN_FIRST_STRICT",
+          "ELIGIBLE_SEEN_INCLUSIVE"
+        ],
+        "clarification_examples": [],
+        "complete_partition": true,
+        "distinct_group_count": 1,
+        "domain": {
+          "active": [
+            false,
+            true
+          ],
+          "group": [
+            "A",
+            "B"
+          ],
+          "max_length": 3,
+          "priority": [
+            3,
+            4,
+            5
+          ],
+          "weight": [
+            -1,
+            2
+          ]
+        },
+        "evaluations": 5,
+        "execution_authorized": false,
+        "global_equivalence_proven": false,
+        "groups": [
+          {
+            "candidates": [
+              "FILTER_THEN_FIRST_INCLUSIVE",
+              "FIRST_THEN_FILTER_INCLUSIVE",
+              "FILTER_THEN_FIRST_STRICT",
+              "ELIGIBLE_SEEN_INCLUSIVE"
+            ],
+            "result": {
+              "indices": [],
+              "total": 0
+            }
+          }
+        ],
+        "natural_language_inferred": false,
+        "owner_intent_inferred": false,
+        "record_count": 0,
+        "records": [],
+        "required_evaluations": 5,
+        "schema": "DF-V15-INPUT-AMBIGUITY-MATERIALITY/1",
+        "scope": "THIS_INPUT_ONLY",
+        "status": "ANSWER_INVARIANT_FOR_THIS_INPUT",
+        "threshold": 4
+      },
+      "equal_total_different_identity": {
+        "approval_granted": false,
+        "automatic_ask": false,
+        "budget": 10,
+        "budget_unit": "CANDIDATE_EVALUATION_OR_BASELINE_ORACLE_CHECK",
+        "candidates": [
+          "FILTER_THEN_FIRST_INCLUSIVE",
+          "FIRST_THEN_FILTER_INCLUSIVE",
+          "FILTER_THEN_FIRST_STRICT",
+          "ELIGIBLE_SEEN_INCLUSIVE"
+        ],
+        "clarification_examples": [
+          {
+            "candidate": "FILTER_THEN_FIRST_INCLUSIVE",
+            "result": {
+              "indices": [
+                0,
+                1
+              ],
+              "total": 2
+            }
+          },
+          {
+            "candidate": "FILTER_THEN_FIRST_STRICT",
+            "result": {
+              "indices": [
+                1
+              ],
+              "total": 2
+            }
+          }
+        ],
+        "complete_partition": true,
+        "distinct_group_count": 2,
+        "domain": {
+          "active": [
+            false,
+            true
+          ],
+          "group": [
+            "A",
+            "B"
+          ],
+          "max_length": 3,
+          "priority": [
+            3,
+            4,
+            5
+          ],
+          "weight": [
+            0,
+            2
+          ]
+        },
+        "evaluations": 5,
+        "execution_authorized": false,
+        "global_equivalence_proven": false,
+        "groups": [
+          {
+            "candidates": [
+              "FILTER_THEN_FIRST_INCLUSIVE",
+              "FIRST_THEN_FILTER_INCLUSIVE",
+              "ELIGIBLE_SEEN_INCLUSIVE"
+            ],
+            "result": {
+              "indices": [
+                0,
+                1
+              ],
+              "total": 2
+            }
+          },
+          {
+            "candidates": [
+              "FILTER_THEN_FIRST_STRICT"
+            ],
+            "result": {
+              "indices": [
+                1
+              ],
+              "total": 2
+            }
+          }
+        ],
+        "natural_language_inferred": false,
+        "owner_intent_inferred": false,
+        "record_count": 2,
+        "records": [
+          [
+            true,
+            4,
+            0,
+            "A"
+          ],
+          [
+            true,
+            5,
+            2,
+            "B"
+          ]
+        ],
+        "required_evaluations": 5,
+        "schema": "DF-V15-INPUT-AMBIGUITY-MATERIALITY/1",
+        "scope": "THIS_INPUT_ONLY",
+        "status": "CLARIFICATION_MATERIAL",
+        "threshold": 4
+      },
+      "missing_unknown": {
+        "approval_granted": false,
+        "automatic_ask": false,
+        "budget": 10,
+        "budget_unit": "CANDIDATE_EVALUATION_OR_BASELINE_ORACLE_CHECK",
+        "candidates": [
+          "FILTER_THEN_FIRST_INCLUSIVE",
+          "FIRST_THEN_FILTER_INCLUSIVE",
+          "FILTER_THEN_FIRST_STRICT",
+          "ELIGIBLE_SEEN_INCLUSIVE"
+        ],
+        "clarification_examples": [],
+        "complete_partition": false,
+        "distinct_group_count": null,
+        "domain": {
+          "active": [
+            false,
+            true
+          ],
+          "group": [
+            "A",
+            "B"
+          ],
+          "max_length": 3,
+          "priority": [
+            3,
+            4,
+            5
+          ],
+          "weight": [
+            -1,
+            2
+          ]
+        },
+        "evaluations": 0,
+        "execution_authorized": false,
+        "global_equivalence_proven": false,
+        "groups": [],
+        "natural_language_inferred": false,
+        "owner_intent_inferred": false,
+        "required_evaluations": null,
+        "schema": "DF-V15-INPUT-AMBIGUITY-MATERIALITY/1",
+        "scope": "THIS_INPUT_ONLY",
+        "status": "UNKNOWN_MISSING_COMPETING_INPUT",
+        "threshold": 4
+      },
+      "nonmaterial": {
+        "approval_granted": false,
+        "automatic_ask": false,
+        "budget": 10,
+        "budget_unit": "CANDIDATE_EVALUATION_OR_BASELINE_ORACLE_CHECK",
+        "candidates": [
+          "FILTER_THEN_FIRST_INCLUSIVE",
+          "FIRST_THEN_FILTER_INCLUSIVE",
+          "FILTER_THEN_FIRST_STRICT",
+          "ELIGIBLE_SEEN_INCLUSIVE"
+        ],
+        "clarification_examples": [],
+        "complete_partition": true,
+        "distinct_group_count": 1,
+        "domain": {
+          "active": [
+            false,
+            true
+          ],
+          "group": [
+            "A",
+            "B"
+          ],
+          "max_length": 3,
+          "priority": [
+            3,
+            4,
+            5
+          ],
+          "weight": [
+            -1,
+            2
+          ]
+        },
+        "evaluations": 5,
+        "execution_authorized": false,
+        "global_equivalence_proven": false,
+        "groups": [
+          {
+            "candidates": [
+              "FILTER_THEN_FIRST_INCLUSIVE",
+              "FIRST_THEN_FILTER_INCLUSIVE",
+              "FILTER_THEN_FIRST_STRICT",
+              "ELIGIBLE_SEEN_INCLUSIVE"
+            ],
+            "result": {
+              "indices": [
+                0
+              ],
+              "total": 2
+            }
+          }
+        ],
+        "natural_language_inferred": false,
+        "owner_intent_inferred": false,
+        "record_count": 1,
+        "records": [
+          [
+            true,
+            5,
+            2,
+            "A"
+          ]
+        ],
+        "required_evaluations": 5,
+        "schema": "DF-V15-INPUT-AMBIGUITY-MATERIALITY/1",
+        "scope": "THIS_INPUT_ONLY",
+        "status": "ANSWER_INVARIANT_FOR_THIS_INPUT",
+        "threshold": 4
+      },
+      "order_material": {
+        "approval_granted": false,
+        "automatic_ask": false,
+        "budget": 10,
+        "budget_unit": "CANDIDATE_EVALUATION_OR_BASELINE_ORACLE_CHECK",
+        "candidates": [
+          "FILTER_THEN_FIRST_INCLUSIVE",
+          "FIRST_THEN_FILTER_INCLUSIVE",
+          "FILTER_THEN_FIRST_STRICT",
+          "ELIGIBLE_SEEN_INCLUSIVE"
+        ],
+        "clarification_examples": [
+          {
+            "candidate": "FILTER_THEN_FIRST_INCLUSIVE",
+            "result": {
+              "indices": [
+                1
+              ],
+              "total": 2
+            }
+          },
+          {
+            "candidate": "FIRST_THEN_FILTER_INCLUSIVE",
+            "result": {
+              "indices": [],
+              "total": 0
+            }
+          }
+        ],
+        "complete_partition": true,
+        "distinct_group_count": 2,
+        "domain": {
+          "active": [
+            false,
+            true
+          ],
+          "group": [
+            "A",
+            "B"
+          ],
+          "max_length": 3,
+          "priority": [
+            3,
+            4,
+            5
+          ],
+          "weight": [
+            -1,
+            2
+          ]
+        },
+        "evaluations": 5,
+        "execution_authorized": false,
+        "global_equivalence_proven": false,
+        "groups": [
+          {
+            "candidates": [
+              "FILTER_THEN_FIRST_INCLUSIVE",
+              "FILTER_THEN_FIRST_STRICT",
+              "ELIGIBLE_SEEN_INCLUSIVE"
+            ],
+            "result": {
+              "indices": [
+                1
+              ],
+              "total": 2
+            }
+          },
+          {
+            "candidates": [
+              "FIRST_THEN_FILTER_INCLUSIVE"
+            ],
+            "result": {
+              "indices": [],
+              "total": 0
+            }
+          }
+        ],
+        "natural_language_inferred": false,
+        "owner_intent_inferred": false,
+        "record_count": 2,
+        "records": [
+          [
+            false,
+            3,
+            -1,
+            "A"
+          ],
+          [
+            true,
+            5,
+            2,
+            "A"
+          ]
+        ],
+        "required_evaluations": 5,
+        "schema": "DF-V15-INPUT-AMBIGUITY-MATERIALITY/1",
+        "scope": "THIS_INPUT_ONLY",
+        "status": "CLARIFICATION_MATERIAL",
+        "threshold": 4
+      },
+      "outside_unknown": {
+        "approval_granted": false,
+        "automatic_ask": false,
+        "budget": 10,
+        "budget_unit": "CANDIDATE_EVALUATION_OR_BASELINE_ORACLE_CHECK",
+        "candidates": [
+          "FILTER_THEN_FIRST_INCLUSIVE",
+          "FIRST_THEN_FILTER_INCLUSIVE",
+          "FILTER_THEN_FIRST_STRICT",
+          "ELIGIBLE_SEEN_INCLUSIVE"
+        ],
+        "clarification_examples": [],
+        "complete_partition": false,
+        "distinct_group_count": null,
+        "domain": {
+          "active": [
+            false,
+            true
+          ],
+          "group": [
+            "A",
+            "B"
+          ],
+          "max_length": 3,
+          "priority": [
+            3,
+            4,
+            5
+          ],
+          "weight": [
+            -1,
+            2
+          ]
+        },
+        "evaluations": 0,
+        "execution_authorized": false,
+        "global_equivalence_proven": false,
+        "groups": [],
+        "natural_language_inferred": false,
+        "owner_intent_inferred": false,
+        "required_evaluations": 5,
+        "schema": "DF-V15-INPUT-AMBIGUITY-MATERIALITY/1",
+        "scope": "THIS_INPUT_ONLY",
+        "status": "UNKNOWN_OUTSIDE_DECLARED_DOMAIN",
+        "threshold": 4
+      },
+      "three_groups": {
+        "approval_granted": false,
+        "automatic_ask": false,
+        "budget": 10,
+        "budget_unit": "CANDIDATE_EVALUATION_OR_BASELINE_ORACLE_CHECK",
+        "candidates": [
+          "FILTER_THEN_FIRST_INCLUSIVE",
+          "FIRST_THEN_FILTER_INCLUSIVE",
+          "FILTER_THEN_FIRST_STRICT",
+          "ELIGIBLE_SEEN_INCLUSIVE"
+        ],
+        "clarification_examples": [
+          {
+            "candidate": "FILTER_THEN_FIRST_INCLUSIVE",
+            "result": {
+              "indices": [
+                1,
+                2
+              ],
+              "total": 4
+            }
+          },
+          {
+            "candidate": "FIRST_THEN_FILTER_INCLUSIVE",
+            "result": {
+              "indices": [
+                2
+              ],
+              "total": 2
+            }
+          },
+          {
+            "candidate": "FILTER_THEN_FIRST_STRICT",
+            "result": {
+              "indices": [],
+              "total": 0
+            }
+          }
+        ],
+        "complete_partition": true,
+        "distinct_group_count": 3,
+        "domain": {
+          "active": [
+            false,
+            true
+          ],
+          "group": [
+            "A",
+            "B"
+          ],
+          "max_length": 3,
+          "priority": [
+            3,
+            4,
+            5
+          ],
+          "weight": [
+            -1,
+            2
+          ]
+        },
+        "evaluations": 5,
+        "execution_authorized": false,
+        "global_equivalence_proven": false,
+        "groups": [
+          {
+            "candidates": [
+              "FILTER_THEN_FIRST_INCLUSIVE",
+              "ELIGIBLE_SEEN_INCLUSIVE"
+            ],
+            "result": {
+              "indices": [
+                1,
+                2
+              ],
+              "total": 4
+            }
+          },
+          {
+            "candidates": [
+              "FIRST_THEN_FILTER_INCLUSIVE"
+            ],
+            "result": {
+              "indices": [
+                2
+              ],
+              "total": 2
+            }
+          },
+          {
+            "candidates": [
+              "FILTER_THEN_FIRST_STRICT"
+            ],
+            "result": {
+              "indices": [],
+              "total": 0
+            }
+          }
+        ],
+        "natural_language_inferred": false,
+        "owner_intent_inferred": false,
+        "record_count": 3,
+        "records": [
+          [
+            false,
+            3,
+            2,
+            "A"
+          ],
+          [
+            true,
+            4,
+            2,
+            "A"
+          ],
+          [
+            true,
+            4,
+            2,
+            "B"
+          ]
+        ],
+        "required_evaluations": 5,
+        "schema": "DF-V15-INPUT-AMBIGUITY-MATERIALITY/1",
+        "scope": "THIS_INPUT_ONLY",
+        "status": "CLARIFICATION_MATERIAL",
+        "threshold": 4
+      },
+      "threshold_material": {
+        "approval_granted": false,
+        "automatic_ask": false,
+        "budget": 10,
+        "budget_unit": "CANDIDATE_EVALUATION_OR_BASELINE_ORACLE_CHECK",
+        "candidates": [
+          "FILTER_THEN_FIRST_INCLUSIVE",
+          "FIRST_THEN_FILTER_INCLUSIVE",
+          "FILTER_THEN_FIRST_STRICT",
+          "ELIGIBLE_SEEN_INCLUSIVE"
+        ],
+        "clarification_examples": [
+          {
+            "candidate": "FILTER_THEN_FIRST_INCLUSIVE",
+            "result": {
+              "indices": [
+                0
+              ],
+              "total": -1
+            }
+          },
+          {
+            "candidate": "FILTER_THEN_FIRST_STRICT",
+            "result": {
+              "indices": [],
+              "total": 0
+            }
+          }
+        ],
+        "complete_partition": true,
+        "distinct_group_count": 2,
+        "domain": {
+          "active": [
+            false,
+            true
+          ],
+          "group": [
+            "A",
+            "B"
+          ],
+          "max_length": 3,
+          "priority": [
+            3,
+            4,
+            5
+          ],
+          "weight": [
+            -1,
+            2
+          ]
+        },
+        "evaluations": 5,
+        "execution_authorized": false,
+        "global_equivalence_proven": false,
+        "groups": [
+          {
+            "candidates": [
+              "FILTER_THEN_FIRST_INCLUSIVE",
+              "FIRST_THEN_FILTER_INCLUSIVE",
+              "ELIGIBLE_SEEN_INCLUSIVE"
+            ],
+            "result": {
+              "indices": [
+                0
+              ],
+              "total": -1
+            }
+          },
+          {
+            "candidates": [
+              "FILTER_THEN_FIRST_STRICT"
+            ],
+            "result": {
+              "indices": [],
+              "total": 0
+            }
+          }
+        ],
+        "natural_language_inferred": false,
+        "owner_intent_inferred": false,
+        "record_count": 1,
+        "records": [
+          [
+            true,
+            4,
+            -1,
+            "A"
+          ]
+        ],
+        "required_evaluations": 5,
+        "schema": "DF-V15-INPUT-AMBIGUITY-MATERIALITY/1",
+        "scope": "THIS_INPUT_ONLY",
+        "status": "CLARIFICATION_MATERIAL",
+        "threshold": 4
+      }
+    },
+    "status": "PASS_SYNTHETIC_INPUT_SPECIFIC_AMBIGUITY_MATERIALITY",
+    "synthetic_tests_passed": 13
+  },
+  "test_runtime": {
+    "delegate_pass": 13,
+    "root_pass": 13
+  },
+  "review": "Independent exact static GO. Complete partition by ordered selected indices and total; budget checked for all candidates plus baseline oracle only when inclusive rule included, no partial group output. One representative per distinct class is minimal coverage of the fixed input, not global witness. Positive output contains input records, keep private if real. Unknown on missing/outside/budget. No unenumerated interpretations, natural-language semantic proof, user authorization or auto ask.",
+  "feedback": "Ambiguity materiality on current input can be computed, rather than ask about distinctions that cannot change that answer. Equal totals may still select different records; both must match. Nine synthetic cases demonstrate actual distinction. No measured human-question reduction yet.",
+  "next": "P063 finite resource-gap ranking across explicit candidate paths. Derive minimal conditional enabling requirements from prior P060 tri-state gates with distinct non-negotiable constraints, verification of unknowns, and separate Owner approvals. No authority expansion or global infeasibility, avoid repeating V1 trial."
+}
