@@ -1,0 +1,38 @@
+name: P176 read exact existing P175 artifact only
+on:
+  push:
+    branches: [experiment/df-g2-metered-pilot]
+    paths: ['sequence-reader/reader-marker.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: df-g2-sequence-reader-only
+  cancel-in-progress: false
+jobs:
+  reader:
+    if: github.run_attempt == 1 && github.ref == 'refs/heads/experiment/df-g2-metered-pilot' && github.event_name == 'push' && github.event.before == 'c999f54bb0c21e9651669e6b059ff1a64c2495a8' && !github.event.forced && !github.event.created && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment: df-g2-metered-pilot
+    env:
+      DF_G2_CRYPTO_PYTHON: '3.14.4'
+      DF_G2_CRYPTO_VERSION: '46.0.5'
+      DF_G2_CRYPTO_BACKEND_SHA: '4a4bebae869f4dbacfe6740ab0deda6c68bedb15c6bc359fea788424cf673f85'
+      DF_G2_APPROVED_TRIGGER_SHA: ${{ vars.DF_G2_APPROVED_TRIGGER_SHA }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Admit exact Reader-only trigger and source pins
+        run: python -I -S -B sequence-reader/reader.py gate
+      - name: Download exact original artifact via read-only API
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -I -S -B sequence-reader/reader.py download
+      - name: Authenticate original audit and grade exact recorded answers
+        env:
+          DF_G2_TRANSPORT_KEY: ${{ secrets.DF_G2_TRANSFER_KEY }}
+        run: python -I -B sequence-reader/reader.py grade
