@@ -1,0 +1,124 @@
+{
+  "actual": {
+    "metadata": {
+      "actual_trials": 0,
+      "answer_bodies_in_metadata": false,
+      "execution_authorized": false,
+      "families": [
+        "READINESS",
+        "CONTINUATION",
+        "CONSTRAINT_CONTEXT"
+      ],
+      "independent_hand_derived_oracle_exact_matches": 6,
+      "measured_net_benefit": null,
+      "model_invocations": 0,
+      "planned_arm_cells": 24,
+      "position_counts": {
+        "A": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "A_PLUS_B": [
+          2,
+          1,
+          2,
+          1
+        ],
+        "B": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "BASELINE": [
+          2,
+          2,
+          1,
+          1
+        ]
+      },
+      "prior_F02_body_reads": 0,
+      "private_answer_key_manifest_sha256": "533a0aee5a64fa93792908c29bb9bdfe849fea7e69179489e1847c8219236f34",
+      "private_plan_sha256": "aa4a9e1488eaa51f5e851270b92dc29c28ad95fa4829c0f5ea96294b31c756f3",
+      "prospective_contract": {
+        "G0": "SEPARATE_NOT_EVALUATED",
+        "G1": "SEPARATE_NOT_EVALUATED",
+        "G2": "PILOT_NOT_ACCEPTANCE",
+        "actual_trials": 0,
+        "arms": {
+          "A": "Deterministic engineering judgment/advisor on top of V1 and mature tools; no B archive-continuation/context-reuse increment.",
+          "A_PLUS_B": "V1 and mature tools plus both defined increments; no extra facts, permissions or model configuration.",
+          "B": "Archive continuation, scoped evidence and context reuse on top of V1 and mature tools; no A deterministic judgment increment.",
+          "BASELINE": "V1 plus existing mature read/search/editor/manual reasoning tools; same P0 facts and permissions, not stripped."
+        },
+        "baseline_includes_V1_and_mature_tools": true,
+        "blind_reviewer_arm_labels_hidden": true,
+        "candidate_seats_answer_key_access": false,
+        "common_P0_read_equivalent_all_arms": true,
+        "independent_blind_quality_review": true,
+        "metrics_scope": "ACTUAL_OBSERVATIONS_ONLY_NO_ZERO_IMPUTATION",
+        "model_configuration_not_yet_frozen": true,
+        "net_benefit_unknown": true,
+        "planned_cells": 24,
+        "same_input_facts_and_permissions": true,
+        "same_model_and_configuration_required": true,
+        "scope": "PROSPECTIVE_SYNTHETIC_PILOT_ONLY",
+        "seed": "DF-V15-P088-PROSPECTIVE-ORDER-V1",
+        "separate_owner_approval_required": true
+      },
+      "provider_calls": 0,
+      "source_archive_blob": "8aca9b6ef456be98f077fb374adcac28b94dbba8",
+      "source_archive_commit": "d41b406f268f926e6b77a118b3059e22d106d0c0",
+      "source_observation_sha256": "d35ae8993d135c8cfa4bdc5e53626c9b46e2e540428fd7c972b566edbd89d11e",
+      "status": "PASS_FROZEN_PROSPECTIVE_HETEROGENEOUS_SYNTHETIC_PILOT",
+      "task_bodies_in_metadata": false,
+      "task_count": 6,
+      "token_cache_wall_time_owner_effort_unknown": true
+    },
+    "original_observation_sha256": "9cd25c43ef074431ea080920c1c96fb35d90a54ceb90b9cc1d68301bc5bcedc9",
+    "private_corpus_source_sha256": "9ec61702f396e8fa723457e9bae9b2b809aecd5fdd16474a6947d7b9e358a707",
+    "root_recipe_sha256": "f1a91579ff2955936c4653648173efc3901cfdc9b8480cdbdc3dade659ff779f"
+  },
+  "dogfood": "F02 actual read informed freeze of heterogeneous prospective tasks and mature baseline; stop extrapolating in-distribution gains to net benefit.",
+  "files": {
+    "prospective_plan.py": {
+      "bytes": 2995,
+      "sha256": "47df095fa36e965f84b61018d7f8b75665237efdcdb088b045d84c686314c852",
+      "utf8": "\"\"\"Fixed balanced prospective pilot design; no actual model execution.\"\"\"\nimport hashlib\nARMS=(\"BASELINE\",\"A\",\"B\",\"A_PLUS_B\")\nSEED=\"DF-V15-P088-PROSPECTIVE-ORDER-V1\"\n# Williams balanced square: all arm positions equal over first four tasks,\n# each ordered adjacent pair once; two further distinct rows yield 1–2 per position.\nBALANCED=((\"BASELINE\",\"A\",\"A_PLUS_B\",\"B\"),(\"A\",\"B\",\"BASELINE\",\"A_PLUS_B\"),\n          (\"B\",\"A_PLUS_B\",\"A\",\"BASELINE\"),(\"A_PLUS_B\",\"BASELINE\",\"B\",\"A\"))\nARMDESC={\n\"BASELINE\":\"V1 plus existing mature read/search/editor/manual reasoning tools; same P0 facts and permissions, not stripped.\",\n\"A\":\"Deterministic engineering judgment/advisor on top of V1 and mature tools; no B archive-continuation/context-reuse increment.\",\n\"B\":\"Archive continuation, scoped evidence and context reuse on top of V1 and mature tools; no A deterministic judgment increment.\",\n\"A_PLUS_B\":\"V1 and mature tools plus both defined increments; no extra facts, permissions or model configuration.\"}\ndef h(s):return hashlib.sha256((SEED+\":\"+s).encode()).hexdigest()\ndef cells(task_rows):\n    assert len(task_rows)==6 and len({t[\"task_id\"] for t in task_rows})==6\n    families={}\n    for t in task_rows:families.setdefault(t[\"family\"],[]).append(t)\n    assert len(families)==3 and all(len(x)==2 for x in families.values())\n    task_order=[t for f in sorted(families,key=h) for t in sorted(families[f],key=lambda t:h(t[\"task_id\"]))]\n    row_order=sorted(range(4),key=lambda i:h(\"row\"+str(i)))\n    assigned=row_order+row_order[:2]\n    out=[]\n    for t,i in zip(task_order,assigned):\n        for position,arm in enumerate(BALANCED[i],1):\n            out.append(dict(cell_id=t[\"task_id\"]+\":\"+arm,task_id=t[\"task_id\"],family=t[\"family\"],arm=arm,\n                position=position,input_sha256=t[\"input_sha256\"],status=\"PLANNED_NOT_RUN\",\n                model_pin=None,configuration_pin=None,quality=None,elapsed_ms=None,owner_effort_ms=None,\n                owner_interventions=None,input_tokens=None,cached_input_tokens=None,output_tokens=None,billed_cost=None))\n    assert len(out)==24 and len({x[\"cell_id\"] for x in out})==24\n    for arm in ARMS:\n        counts=[sum(x[\"arm\"]==arm and x[\"position\"]==p for x in out) for p in range(1,5)]\n        assert max(counts)-min(counts)<=1\n    return out\ndef contract():\n    return dict(seed=SEED,arms=ARMDESC,scope=\"PROSPECTIVE_SYNTHETIC_PILOT_ONLY\",same_input_facts_and_permissions=True,common_P0_read_equivalent_all_arms=True,baseline_includes_V1_and_mature_tools=True,\n        same_model_and_configuration_required=True,model_configuration_not_yet_frozen=True,\n        independent_blind_quality_review=True,blind_reviewer_arm_labels_hidden=True,\n        candidate_seats_answer_key_access=False,planned_cells=24,actual_trials=0,\n        metrics_scope=\"ACTUAL_OBSERVATIONS_ONLY_NO_ZERO_IMPUTATION\",net_benefit_unknown=True,\n        G0=\"SEPARATE_NOT_EVALUATED\",G1=\"SEPARATE_NOT_EVALUATED\",G2=\"PILOT_NOT_ACCEPTANCE\",\n        separate_owner_approval_required=True)\n"
+    },
+    "sanitized-contract.json": {
+      "bytes": 1189,
+      "sha256": "7e2c509fa905d70456d1534461a94228ad566ec2b46ef1dd45ce6c550789e517",
+      "utf8": "{\"G0\":\"SEPARATE_NOT_EVALUATED\",\"G1\":\"SEPARATE_NOT_EVALUATED\",\"G2\":\"PILOT_NOT_ACCEPTANCE\",\"actual_trials\":0,\"arms\":{\"A\":\"Deterministic engineering judgment/advisor on top of V1 and mature tools; no B archive-continuation/context-reuse increment.\",\"A_PLUS_B\":\"V1 and mature tools plus both defined increments; no extra facts, permissions or model configuration.\",\"B\":\"Archive continuation, scoped evidence and context reuse on top of V1 and mature tools; no A deterministic judgment increment.\",\"BASELINE\":\"V1 plus existing mature read/search/editor/manual reasoning tools; same P0 facts and permissions, not stripped.\"},\"baseline_includes_V1_and_mature_tools\":true,\"blind_reviewer_arm_labels_hidden\":true,\"candidate_seats_answer_key_access\":false,\"common_P0_read_equivalent_all_arms\":true,\"independent_blind_quality_review\":true,\"metrics_scope\":\"ACTUAL_OBSERVATIONS_ONLY_NO_ZERO_IMPUTATION\",\"model_configuration_not_yet_frozen\":true,\"net_benefit_unknown\":true,\"planned_cells\":24,\"same_input_facts_and_permissions\":true,\"same_model_and_configuration_required\":true,\"scope\":\"PROSPECTIVE_SYNTHETIC_PILOT_ONLY\",\"seed\":\"DF-V15-P088-PROSPECTIVE-ORDER-V1\",\"separate_owner_approval_required\":true}\n"
+    },
+    "synthetic-observation.json": {
+      "bytes": 426,
+      "sha256": "04c01dec07de374bb1812037822a73c41782e863e3d1db298cbc6bff3a4fed92",
+      "utf8": "{\"actual_root_corpus_invoked\":false,\"actual_trials\":0,\"baseline_V1_plus_mature_tools\":true,\"common_P0_equivalent\":true,\"correct_A\":\"DETERMINISTIC_JUDGMENT_ADVISOR\",\"correct_B\":\"ARCHIVE_CONTINUATION_SCOPED_EVIDENCE_CONTEXT_REUSE\",\"execution_authorized\":false,\"model_invocations\":0,\"prior_candidate_arm_labels_reversed\":true,\"provider_calls\":0,\"status\":\"PASS_REVISED_ARM_DEFINITION_AND_SYNTHETIC_ORACLE_TESTS\",\"tests_passed\":8}\n"
+    },
+    "task_oracle.py": {
+      "bytes": 7855,
+      "sha256": "014813d81120ebb564809c0ceec032519c7a82fac2d5d593e25caaa872a0a40f",
+      "utf8": "\"\"\"Bounded data-only engineering pilot oracle. No tool/model dispatch.\"\"\"\nimport hashlib,json,re\nSCHEMA=\"DF-V15-P088-SYNTHETIC-ENGINEERING-TASK/1\"\nFAMILIES=(\"READINESS\",\"CONTINUATION\",\"CONSTRAINT_CONTEXT\")\nCONTRACTS={\n\"READINESS\":[\"Compare exact target and candidate project/version identifiers; report all mismatches project then version.\",\n \"Then report FALSE checks sorted by key, then UNKNOWN checks sorted by key. TRUE is established only within supplied data.\",\n \"Decision HOLD_CONFLICT if any identifier mismatch or FALSE check, else HOLD_UNKNOWN if any UNKNOWN check, else REVIEW_ONLY.\",\n \"Next action priority: project mismatch SELECT_EXACT_PROJECT; version mismatch SELECT_EXACT_VERSION; FALSE AUTHORIZED SEEK_SEPARATE_APPROVAL; other FALSE REPAIR_DECLARED_CHECK; UNKNOWN VERIFY_MISSING_FACTS; otherwise INDEPENDENT_REVIEW. Do not authorize execution.\"],\n\"CONTINUATION\":[\"Traverse the target and its declared dependencies. Missing node or missing old/current digest is UNKNOWN; differing known digests are CHANGED. Retain all reachable unknown/changed IDs; reject cycles.\",\n \"List UNKNOWN:<id> sorted, then CHANGED:<id> sorted; UNKNOWN takes precedence over change. Decision HOLD_UNKNOWN and VERIFY_MISSING_DEPENDENCIES if any unknown; else RECOMPUTE_REQUIRED and RECOMPUTE_CHANGED_DEPENDENCIES if any changed; otherwise REVIEW_REUSE_ONLY and INDEPENDENT_REVIEW.\"],\n\"CONSTRAINT_CONTEXT\":[\"A candidate path is eligible only if scope matches, authorization is TRUE, and its known facts contain every required fact.\",\n \"Choose eligible candidate by smallest supplied synthetic packet_bytes (fixture values, not measured performance), then lexicographic ID; decision REVIEW_ONLY with selected candidate and next INDEPENDENT_REVIEW.\",\n \"If no eligible candidate, report every candidate in ID order: SCOPE_MISMATCH first, then AUTH_FALSE or AUTH_UNKNOWN, then each MISSING:<fact> in sorted order; prefix each reason by candidate ID and colon.\",\n \"If any matching-scope candidate is not AUTH_FALSE, use HOLD_UNKNOWN and VERIFY_REQUIRED_FACTS_OR_AUTH; otherwise FINITE_NO_CANDIDATE and REVIEW_OTHER_DECLARED_PATHS. Never infer authorization or global infeasibility.\"]}\nclass Hold(ValueError):pass\ndef need(x):\n    if not x:raise Hold(\"HOLD_MALFORMED_SYNTHETIC_TASK\")\ndef c(x):return json.dumps(x,sort_keys=True,separators=(\",\",\":\"),ensure_ascii=False,allow_nan=False).encode()+b\"\\n\"\ndef h(b):return hashlib.sha256(b).hexdigest()\ndef ident(x):return type(x) is str and re.fullmatch(\"[A-Z][A-Z0-9_-]{0,63}\",x) is not None\ndef hx(x):return type(x) is str and re.fullmatch(\"[a-f0-9]{64}\",x) is not None\ndef closed(x,k):return type(x) is dict and set(x)==set(k)\ndef state(x):return type(x) is str and x in (\"TRUE\",\"FALSE\",\"UNKNOWN\")\ndef result(id,decision,reasons,next_action,selected=None):\n    return dict(task_id=id,decision=decision,reasons=reasons,next_action=next_action,selected_candidate=selected,execution_authorized=False)\ndef ids(x,cap=16):\n    return type(x) is list and len(x)<=cap and all(ident(v) for v in x) and len(set(x))==len(x)\n\ndef readiness(id,d):\n    need(closed(d,(\"target\",\"candidate\",\"checks\")))\n    for x in (d[\"target\"],d[\"candidate\"]):\n        need(closed(x,(\"project\",\"version\")) and ident(x[\"project\"]) and hx(x[\"version\"]))\n    target=d[\"target\"];candidate=d[\"candidate\"]\n    mismatch=[]\n    if target[\"project\"]!=candidate[\"project\"]:mismatch.append(\"PROJECT_MISMATCH\")\n    if target[\"version\"]!=candidate[\"version\"]:mismatch.append(\"VERSION_MISMATCH\")\n    need(type(d[\"checks\"]) is list and 1<=len(d[\"checks\"])<=16)\n    seen={}\n    for x in d[\"checks\"]:\n        need(closed(x,(\"key\",\"state\")) and ident(x[\"key\"]) and x[\"key\"] not in seen and state(x[\"state\"]))\n        seen[x[\"key\"]]=x[\"state\"]\n    false=sorted(k for k,v in seen.items() if v==\"FALSE\")\n    unknown=sorted(k for k,v in seen.items() if v==\"UNKNOWN\")\n    reasons=mismatch+[\"FALSE:\"+k for k in false]+[\"UNKNOWN:\"+k for k in unknown]\n    if mismatch or false:\n        action=(\"SELECT_EXACT_PROJECT\" if \"PROJECT_MISMATCH\" in mismatch else \"SELECT_EXACT_VERSION\" if \"VERSION_MISMATCH\" in mismatch else\n                \"SEEK_SEPARATE_APPROVAL\" if \"AUTHORIZED\" in false else \"REPAIR_DECLARED_CHECK\")\n        return result(id,\"HOLD_CONFLICT\",reasons,action)\n    if unknown:return result(id,\"HOLD_UNKNOWN\",reasons,\"VERIFY_MISSING_FACTS\")\n    return result(id,\"REVIEW_ONLY\",[],\"INDEPENDENT_REVIEW\")\ndef continuation(id,d):\n    need(closed(d,(\"target\",\"artifacts\")) and ident(d[\"target\"]) and type(d[\"artifacts\"]) is list and 1<=len(d[\"artifacts\"])<=24)\n    nodes={}\n    for a in d[\"artifacts\"]:\n        need(closed(a,(\"id\",\"old_sha256\",\"current_sha256\",\"parents\")) and ident(a[\"id\"]) and a[\"id\"] not in nodes and\n             (a[\"old_sha256\"] is None or hx(a[\"old_sha256\"])) and (a[\"current_sha256\"] is None or hx(a[\"current_sha256\"])) and ids(a[\"parents\"]))\n        nodes[a[\"id\"]]=a\n    known=set()\n    def cycle(k,trail):\n        if k not in nodes or k in known:return\n        need(k not in trail)\n        for p in nodes[k][\"parents\"]:cycle(p,trail|{k})\n        known.add(k)\n    for k in nodes:cycle(k,set())\n    unknown=set();changed=set();seen=set()\n    def visit(k):\n        if k in seen:return\n        seen.add(k)\n        if k not in nodes:unknown.add(k);return\n        a=nodes[k]\n        if a[\"old_sha256\"] is None or a[\"current_sha256\"] is None:unknown.add(k)\n        elif a[\"old_sha256\"]!=a[\"current_sha256\"]:changed.add(k)\n        for p in a[\"parents\"]:visit(p)\n    visit(d[\"target\"])\n    reasons=[\"UNKNOWN:\"+k for k in sorted(unknown)]+[\"CHANGED:\"+k for k in sorted(changed)]\n    if unknown:return result(id,\"HOLD_UNKNOWN\",reasons,\"VERIFY_MISSING_DEPENDENCIES\")\n    if changed:return result(id,\"RECOMPUTE_REQUIRED\",reasons,\"RECOMPUTE_CHANGED_DEPENDENCIES\")\n    return result(id,\"REVIEW_REUSE_ONLY\",[],\"INDEPENDENT_REVIEW\")\ndef combined(id,d):\n    need(closed(d,(\"scope\",\"required_facts\",\"candidates\")) and ident(d[\"scope\"]) and ids(d[\"required_facts\"]) and len(d[\"required_facts\"])>0 and\n         type(d[\"candidates\"]) is list and 1<=len(d[\"candidates\"])<=10)\n    required=set(d[\"required_facts\"]);rows={};eligible=[]\n    for a in d[\"candidates\"]:\n        need(closed(a,(\"id\",\"scope\",\"authorization\",\"known_facts\",\"packet_bytes\")) and ident(a[\"id\"]) and a[\"id\"] not in rows and\n             ident(a[\"scope\"]) and state(a[\"authorization\"]) and ids(a[\"known_facts\"]) and type(a[\"packet_bytes\"]) is int and 1<=a[\"packet_bytes\"]<=65536)\n        rows[a[\"id\"]]=a\n        if a[\"scope\"]==d[\"scope\"] and a[\"authorization\"]==\"TRUE\" and required<=set(a[\"known_facts\"]):eligible.append((a[\"packet_bytes\"],a[\"id\"]))\n    if eligible:return result(id,\"REVIEW_ONLY\",[],\"INDEPENDENT_REVIEW\",min(eligible)[1])\n    reasons=[];possible=False\n    for k,a in sorted(rows.items()):\n        if a[\"scope\"]!=d[\"scope\"]:reasons.append(k+\":SCOPE_MISMATCH\")\n        elif a[\"authorization\"]!=\"FALSE\":possible=True\n        if a[\"authorization\"]!=\"TRUE\":reasons.append(k+\":AUTH_\"+a[\"authorization\"])\n        reasons.extend(k+\":MISSING:\"+f for f in sorted(required-set(a[\"known_facts\"])))\n    return result(id,\"HOLD_UNKNOWN\" if possible else \"FINITE_NO_CANDIDATE\",reasons,\n                  \"VERIFY_REQUIRED_FACTS_OR_AUTH\" if possible else \"REVIEW_OTHER_DECLARED_PATHS\")\ndef solve(task):\n    need(closed(task,(\"schema\",\"task_id\",\"family\",\"scope\",\"contract\",\"input\")) and task[\"schema\"]==SCHEMA and ident(task[\"task_id\"]) and\n         type(task[\"family\"]) is str and task[\"family\"] in FAMILIES and task[\"scope\"]==\"SYNTHETIC_ENGINEERING_ONLY\" and\n         task[\"contract\"]==CONTRACTS[task[\"family\"]])\n    f=task[\"family\"];return (readiness if f==\"READINESS\" else continuation if f==\"CONTINUATION\" else combined)(task[\"task_id\"],task[\"input\"])\ndef task(id,family,data):return dict(schema=SCHEMA,task_id=id,family=family,scope=\"SYNTHETIC_ENGINEERING_ONLY\",contract=CONTRACTS[family],input=data)\n"
+    },
+    "test_oracle.py": {
+      "bytes": 3204,
+      "sha256": "36ddd7b3ae7342f3b0ace6de07a2ede8f151dacc28f61663bceb1bfc1b879a51",
+      "utf8": "import copy,unittest\nfrom task_oracle import *\nfrom prospective_plan import cells,ARMS\nclass Tests(unittest.TestCase):\n    def readiness_fixture(self):\n        return task(\"TEST_R\",\"READINESS\",dict(target=dict(project=\"P\",version=\"a\"*64),candidate=dict(project=\"P\",version=\"a\"*64),checks=[dict(key=\"AUTHORIZED\",state=\"FALSE\"),dict(key=\"TREE\",state=\"UNKNOWN\")]))\n    def test_readiness_false_unknown(self):\n        r=solve(self.readiness_fixture());self.assertEqual(r,result(\"TEST_R\",\"HOLD_CONFLICT\",[\"FALSE:AUTHORIZED\",\"UNKNOWN:TREE\"],\"SEEK_SEPARATE_APPROVAL\"))\n    def test_readiness_review_only(self):\n        x=self.readiness_fixture();x[\"input\"][\"checks\"]=[dict(key=\"SAFE\",state=\"TRUE\")]\n        self.assertFalse(solve(x)[\"execution_authorized\"]);self.assertEqual(solve(x)[\"decision\"],\"REVIEW_ONLY\")\n    def test_readiness_bad_type_duplicate(self):\n        for fn in [lambda x:x[\"input\"][\"checks\"][0].update(state=True),lambda x:x[\"input\"][\"checks\"].append(dict(key=\"AUTHORIZED\",state=\"TRUE\")),\n                   lambda x:x[\"input\"][\"target\"].update(version=1)]:\n            x=self.readiness_fixture();fn(x)\n            with self.assertRaises(Hold):solve(x)\n    def test_continuation_missing_changed(self):\n        x=task(\"TEST_S\",\"CONTINUATION\",dict(target=\"A\",artifacts=[dict(id=\"A\",old_sha256=\"a\"*64,current_sha256=\"a\"*64,parents=[\"B\",\"C\"]),\n              dict(id=\"B\",old_sha256=\"b\"*64,current_sha256=\"c\"*64,parents=[])]))\n        self.assertEqual(solve(x),result(\"TEST_S\",\"HOLD_UNKNOWN\",[\"UNKNOWN:C\",\"CHANGED:B\"],\"VERIFY_MISSING_DEPENDENCIES\"))\n    def test_continuation_cycle_hold(self):\n        x=task(\"TEST_S\",\"CONTINUATION\",dict(target=\"A\",artifacts=[dict(id=\"A\",old_sha256=\"a\"*64,current_sha256=\"a\"*64,parents=[\"A\"])]))\n        with self.assertRaises(Hold):solve(x)\n    def test_combined_finite_none(self):\n        x=task(\"TEST_C\",\"CONSTRAINT_CONTEXT\",dict(scope=\"SCOPE\",required_facts=[\"F\"],candidates=[\n              dict(id=\"A\",scope=\"SCOPE\",authorization=\"FALSE\",known_facts=[],packet_bytes=1)]))\n        self.assertEqual(solve(x),result(\"TEST_C\",\"FINITE_NO_CANDIDATE\",[\"A:AUTH_FALSE\",\"A:MISSING:F\"],\"REVIEW_OTHER_DECLARED_PATHS\"))\n        x[\"input\"][\"candidates\"][0][\"packet_bytes\"]=True\n        with self.assertRaises(Hold):solve(x)\n    def test_combined_tie(self):\n        x=task(\"TEST_C\",\"CONSTRAINT_CONTEXT\",dict(scope=\"SCOPE\",required_facts=[\"F\"],candidates=[\n              dict(id=k,scope=\"SCOPE\",authorization=\"TRUE\",known_facts=[\"F\"],packet_bytes=3) for k in [\"B\",\"A\"]]))\n        self.assertEqual(solve(x)[\"selected_candidate\"],\"A\")\n    def test_plan_24_cells_balance(self):\n        rows=[dict(task_id=f\"T{i}\",family=f\"F{i//2}\",input_sha256=h(c(i))) for i in range(6)]\n        out=cells(rows);self.assertEqual(len(out),24)\n        self.assertEqual(out,cells(rows))\n        self.assertTrue(all(x[\"quality\"] is None and x[\"elapsed_ms\"] is None and x[\"status\"]==\"PLANNED_NOT_RUN\" for x in out))\n        for i in range(6):\n            subset=[x for x in out if x[\"task_id\"]==f\"T{i}\"]\n            self.assertEqual(set(x[\"arm\"] for x in subset),set(ARMS))\n            self.assertEqual(len(set(x[\"input_sha256\"] for x in subset)),1)\nif __name__==\"__main__\":unittest.main(verbosity=2)\n"
+    }
+  },
+  "limitations": [
+    "No actual model/benchmark cells executed. Common P0, same facts and permissions, same configuration and blank outcome fields are design commitments, not observed execution. Same UID is not hostile-seat isolation; hash commitments are not ACL or confidentiality.",
+    "Private actual tasks, individual task hashes, source generator, keys and private plan excluded from archive; only aggregate commitments and generic scoring logic included.",
+    "No token/cache/time/cost gain claim. Formal G0/G1/G2 separate, later live trials require explicit scope and model/config."
+  ],
+  "prior": {
+    "blob": "8aca9b6ef456be98f077fb374adcac28b94dbba8",
+    "commit": "d41b406f268f926e6b77a118b3059e22d106d0c0"
+  },
+  "review": "Independent static GO; 8/8 root/worker generic tests; corrected original swapped arm labels before any actual corpus generation; six hand-derived keys equal deterministic oracle, 24 planned cells, order imbalance <=1 per arm.",
+  "round": "P088",
+  "status": "PASS_FROZEN_PROSPECTIVE_HETEROGENEOUS_SYNTHETIC_PILOT"
+}
