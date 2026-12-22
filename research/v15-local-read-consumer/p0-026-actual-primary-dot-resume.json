@@ -1,0 +1,45 @@
+{
+  "schema": "DF-V15-P026-CONTINUATION-CARD/1",
+  "basis": {
+    "packet_sha256": "dbf66b36777fc3e6cc47cbbdb30a91978a5cebffa9b4490d3132293325b2bd1c",
+    "packet_round": 24,
+    "newer_reviewed_archive": {
+      "round": 25,
+      "commit": "d1dd84665a9c92cf62683147230875a0ae3db669",
+      "readback_exact": true,
+      "receipt_sha256": "931b1a7771e0e8b8d8a1453fbf62514effb9073112775cde1b70a6f8abb6c30f"
+    }
+  },
+  "navigation": {
+    "current_round": 25,
+    "archive_debt": []
+  },
+  "task": {
+    "round": 27,
+    "user_goal": "Model uses DistillFlow directly from a conversational window, without rewriting scripts or re-explaining history; cloud-first",
+    "earliest_use_break": "P021/P024/P025 provide exact selected read, typed decisions and packet, but root still constructs per-task Python harness to invoke product functions; no verified stable cloud user-facing command for continuation.",
+    "prior_evidence": [
+      "P024 reusable typed join 0a15c568e34c2ee7c6cb184dceae2773fb7d97cd",
+      "P025 actual round-state packet d1dd84665a9c92cf62683147230875a0ae3db669",
+      "P011 installed self-test only: 77512a150792861249e85d3898bb787a77bbd9fb"
+    ],
+    "next_step": "Provide a minimal installed read-only stdin entry to parse only an explicitly selected, independently pinned continuation packet and emit a bounded advisory next-card; no arbitrary path or remote fetch. Use once for root's own current generated state.",
+    "falsifier": "Cannot parse the existing correct pinned packet, accepts stale/mismatched pin or execution authority, or still requires custom harness/model-transcription. If no benefit over direct shell, stop.",
+    "readiness": "READY_LOCAL_SYNTHETIC_AND_OWN_GENERATED_STATE_ONLY",
+    "unmet": "No native conversation tool handle verified; real user project/remote protected access/model calls remain separate."
+  },
+  "authority": {
+    "execution_authorized": false,
+    "availability": "own cloud development only; explicit authorized operations separate"
+  },
+  "observation": {
+    "primary_dot_received_packet_bytes": 576,
+    "prior_raw_record_reads": 0,
+    "new_provider_calls": 0,
+    "summary_consumed_after_new_turn": true,
+    "owner_reminder_for_p026": 0,
+    "old_packet_immutable": true,
+    "token_cache_benefit": "UNKNOWN",
+    "task_choice": "actual root independent decision; not automated scheduling"
+  }
+}
