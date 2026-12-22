@@ -1,0 +1,351 @@
+name: DistillFlow public Git mirror to private Drive
+
+on:
+  schedule:
+    - cron: "37 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: distillflow-private-drive-mirror-v1
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    if: >-
+      github.repository == 'eleancorleone-png/DistillFlow' &&
+      github.ref == 'refs/heads/main' &&
+      github.run_attempt == 1 &&
+      vars.DRIVE_MIRROR_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: distillflow-drive-mirror
+    steps:
+      - name: Mirror authorized public Git refs
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DRIVE_MIRROR_ENABLED: ${{ vars.DRIVE_MIRROR_ENABLED }}
+          DRIVE_MIRROR_FOLDER_ID: ${{ vars.DRIVE_MIRROR_FOLDER_ID }}
+          DRIVE_CLIENT_ID: ${{ secrets.DRIVE_CLIENT_ID }}
+          DRIVE_CLIENT_SECRET: ${{ secrets.DRIVE_CLIENT_SECRET }}
+          DRIVE_REFRESH_TOKEN: ${{ secrets.DRIVE_REFRESH_TOKEN }}
+        run: |
+          python3 -I -B - sync <<'PY'
+          """Public DistillFlow -> append-only private My Drive Git snapshots."""
+          from hashlib import sha256
+          from io import BytesIO
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import subprocess
+          import sys
+          import tempfile
+          from urllib.error import HTTPError
+          from urllib.parse import urlencode, urlsplit
+          from urllib.request import build_opener, HTTPRedirectHandler, Request
+          from zipfile import ZipFile, ZipInfo, ZIP_STORED
+          
+          REPO = "eleancorleone-png/DistillFlow"
+          ORIGIN = "https://github.com/" + REPO + ".git"
+          API = "https://api.github.com/repos/" + REPO
+          DRIVE = "https://www.googleapis.com/drive/v3"
+          UPLOAD = "https://www.googleapis.com/upload/drive/v3/files"
+          SCOPE = "https://www.googleapis.com/auth/drive.file"
+          TAG = "distillflow-public-mirror-v1"
+          MAX_SNAPSHOT = 64 * 1024 * 1024
+          MAX_MIRROR = 256 * 1024 * 1024
+          MAX_META = 1024 * 1024
+          WORKFLOW = "distillflow-drive-mirror.yml"
+          
+          
+          class Hold(Exception):
+              pass
+          
+          
+          def need(ok, reason):
+              if not ok:
+                  raise Hold(reason)
+          
+          
+          def canonical(data):
+              return json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode("ascii") + b"\n"
+          
+          
+          def sha(raw):
+              return sha256(raw).hexdigest()
+          
+          
+          def hex64(value):
+              return type(value) is str and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+          
+          
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  raise Hold("UNEXPECTED_REDIRECT")
+          
+          
+          OPENER = build_opener(NoRedirect)
+          
+          
+          def request(url, *, method="GET", data=None, headers=None, cap=MAX_META):
+              try:
+                  with OPENER.open(Request(url, data=data, headers=headers or {}, method=method), timeout=90) as r:
+                      raw = r.read(cap + 1)
+                      need(len(raw) <= cap, "RESPONSE_BOUND")
+                      return raw, r.headers
+              except HTTPError as e:
+                  raise Hold("HTTP_%d" % e.code) from None
+              except (OSError, TimeoutError):
+                  raise Hold("NETWORK_UNKNOWN") from None
+          
+          
+          def git(*args):
+              env = {k:v for k,v in os.environ.items() if not k.upper().startswith("GIT_")
+                     and k not in ("GITHUB_TOKEN", "GH_TOKEN", "DRIVE_CLIENT_ID", "DRIVE_CLIENT_SECRET",
+                                   "DRIVE_REFRESH_TOKEN", "DRIVE_MIRROR_FOLDER_ID")}
+              env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull,
+                         GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0")
+              result = subprocess.run(
+                  ["git", "--no-replace-objects", "-c", "http.followRedirects=false", *map(str,args)],
+                  env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                  stderr=subprocess.DEVNULL, timeout=240, check=False)
+              need(result.returncode == 0, "GIT_FAILED")
+              return result.stdout
+          
+          
+          def read_refs(raw):
+              refs = {}
+              for line in raw.decode("utf-8").splitlines():
+                  oid, name = line.split(None, 1)
+                  need(re.fullmatch(r"[a-f0-9]{40}", oid) is not None
+                       and name.startswith(("refs/heads/", "refs/tags/"))
+                       and not name.endswith("^{}") and not any(ord(c)<33 or ord(c)==127 for c in name)
+                       and name not in refs, "REF_SHAPE")
+                  refs[name] = oid
+              need(refs and len(refs)<=4000 and any(name.startswith("refs/heads/") for name in refs),
+                   "REF_COUNT")
+              return refs
+          
+          
+          def snapshot(origin, expected):
+              with tempfile.TemporaryDirectory(prefix="df-drive-") as tmp:
+                  path = Path(tmp)
+                  bare, restored, bundle = path/"repo.git", path/"restore.git", path/"repo.bundle"
+                  specs = ("+refs/heads/*:refs/heads/*", "+refs/tags/*:refs/tags/*")
+                  git("init", "--bare", bare)
+                  git("-C", bare, "fetch", "--atomic", "--no-tags", origin, *specs)
+                  refs = read_refs(git("-C", bare, "for-each-ref", "--format=%(objectname)%09%(refname)",
+                                       "refs/heads", "refs/tags"))
+                  need(refs == expected, "REFS_CHANGED_DURING_CAPTURE")
+                  git("-C", bare, "bundle", "create", bundle, "--branches", "--tags")
+                  need(0 < bundle.stat().st_size <= MAX_SNAPSHOT, "SNAPSHOT_SIZE_LIMIT")
+                  need(read_refs(git("bundle", "list-heads", bundle)) == refs, "BUNDLE_MISSING_REF")
+                  git("init", "--bare", restored)
+                  git("-C", restored, "bundle", "verify", bundle)
+                  git("-C", restored, "fetch", "--atomic", "--no-tags", bundle, *specs)
+                  git("-C", restored, "fsck", "--full")
+                  restored_refs = read_refs(git("-C", restored, "for-each-ref",
+                                                "--format=%(objectname)%09%(refname)",
+                                                "refs/heads", "refs/tags"))
+                  need(restored_refs == refs, "RESTORE_REF_MISMATCH")
+                  bundle_bytes = bundle.read_bytes()
+              manifest = canonical(dict(schema=TAG, repo=REPO, refs=refs,
+                                        ref_sha256=sha(canonical(refs)), bundle_sha256=sha(bundle_bytes)))
+              out = BytesIO()
+              with ZipFile(out, "w", allowZip64=False) as archive:
+                  for name, raw in (("REFS.json", manifest), ("repository.bundle", bundle_bytes)):
+                      meta = ZipInfo(name, (2020, 1, 1, 0, 0, 0))
+                      meta.create_system = 3
+                      meta.external_attr = 0o100600 << 16
+                      archive.writestr(meta, raw, compress_type=ZIP_STORED)
+              result = out.getvalue()
+              need(0 < len(result) <= MAX_SNAPSHOT, "SNAPSHOT_SIZE_LIMIT")
+              return result
+          
+          
+          def verify_zip(raw, expected):
+              with ZipFile(BytesIO(raw)) as z:
+                  need(z.namelist() == ["REFS.json", "repository.bundle"]
+                       and all(x.compress_type == ZIP_STORED and not x.flag_bits&1
+                               and 0 < x.file_size <= MAX_SNAPSHOT for x in z.infolist()), "ARCHIVE_SHAPE")
+                  need(z.getinfo("REFS.json").file_size <= MAX_META, "MANIFEST_BOUND")
+                  manifest = dict(schema=TAG, repo=REPO, refs=expected, ref_sha256=sha(canonical(expected)),
+                                  bundle_sha256=sha(z.read("repository.bundle")))
+                  need(z.read("REFS.json") == canonical(manifest), "ARCHIVE_MANIFEST_MISMATCH")
+          
+          
+          def preflight():
+              need(os.getenv("GITHUB_REPOSITORY") == REPO and os.getenv("GITHUB_RUN_ATTEMPT") == "1"
+                   and os.getenv("GITHUB_EVENT_NAME") in ("schedule", "workflow_dispatch"), "WORKFLOW_SCOPE")
+              headers = {"Authorization": "Bearer "+os.environ["GITHUB_TOKEN"],
+                         "Accept": "application/vnd.github+json"}
+              repo = json.loads(request(API, headers=headers)[0])
+              need(repo.get("full_name") == REPO and repo.get("id") == 1483442645
+                   and repo.get("private") is False and repo.get("default_branch") == "main"
+                   and os.getenv("GITHUB_REF") == "refs/heads/main", "PUBLIC_DEFAULT_BRANCH_ONLY")
+              return headers
+          
+          
+          def last_run_clean(headers):
+              n = int(os.environ["GITHUB_RUN_NUMBER"])
+              if n == 1:
+                  return
+              result = json.loads(request(API+"/actions/workflows/"+WORKFLOW+"/runs?per_page=100",
+                                          headers=headers)[0])
+              rows = {r["run_number"]:r for r in result["workflow_runs"] if r["run_number"] < n}
+              for number in range(n-1, max(0,n-101), -1):
+                  r = rows.get(number)
+                  need(r is not None and r["run_attempt"] == 1 and r["conclusion"] in ("success","skipped"),
+                       "PRIOR_RUN_NOT_CLEAN_RECONCILE")
+                  url = API+"/actions/runs/"+str(int(r["id"]))+"/jobs?per_page=10"
+                  jobset = json.loads(request(url, headers=headers)[0])
+                  jobs = jobset["jobs"]
+                  need(len(jobs) == jobset["total_count"] <= 1, "PRIOR_JOB_UNVERIFIED")
+                  if jobs and jobs[0]["conclusion"] != "skipped":
+                      steps = [s for s in jobs[0]["steps"] if s["name"] == "Mirror authorized public Git refs"]
+                      need(len(steps) == 1 and steps[0]["conclusion"] == "success"
+                           and jobs[0]["conclusion"] == "success", "PRIOR_SYNC_UNVERIFIED")
+                      return
+                  if number == 1:
+                      return
+              raise Hold("PRIOR_HISTORY_BOUND_RECONCILE")
+          
+          
+          def oauth():
+              data = urlencode(dict(client_id=os.environ["DRIVE_CLIENT_ID"],
+                                    client_secret=os.environ["DRIVE_CLIENT_SECRET"],
+                                    refresh_token=os.environ["DRIVE_REFRESH_TOKEN"],
+                                    grant_type="refresh_token")).encode("ascii")
+              token = json.loads(request(
+                  "https://oauth2.googleapis.com/token", method="POST", data=data,
+                  headers={"Content-Type": "application/x-www-form-urlencoded"})[0])
+              need(token.get("token_type", "").lower() == "bearer"
+                   and token.get("scope") == SCOPE and bool(token.get("access_token")),
+                   "DRIVE_FILE_SCOPE_UNVERIFIED")
+              return {"Authorization": "Bearer "+token["access_token"]}
+          
+          
+          def exact_id(value):
+              need(type(value) is str and re.fullmatch(r"[A-Za-z0-9_-]{8,200}", value), "DRIVE_ID")
+              return value
+          
+          
+          def drive_json(url, h, **args):
+              return json.loads(request(url, headers=h, **args)[0])
+          
+          
+          def listing(folder, h):
+              fields = "id,mimeType,ownedByMe,shared,trashed,driveId,capabilities(canAddChildren)"
+              f = drive_json(DRIVE+"/files/"+exact_id(folder)+"?"+urlencode({"fields":fields}), h)
+              need(f.get("id") == folder and f.get("mimeType") == "application/vnd.google-apps.folder"
+                   and f.get("ownedByMe") is True and f.get("shared") is False
+                   and f.get("trashed") is False and not f.get("driveId")
+                   and f.get("capabilities",{}).get("canAddChildren") is True, "PRIVATE_FOLDER_NOT_ADMITTED")
+              items, cursor, cursors = [], None, set()
+              while True:
+                  params = {"q":f"'{folder}' in parents and trashed = false", "spaces":"drive",
+                            "pageSize":100, "fields":"nextPageToken,incompleteSearch,files(id,size,parents,appProperties)"}
+                  if cursor:
+                      params["pageToken"] = cursor
+                  group = drive_json(DRIVE+"/files?"+urlencode(params), h)
+                  need(group.get("incompleteSearch") is False, "INCOMPLETE_DRIVE_LISTING")
+                  items.extend(group["files"])
+                  cursor = group.get("nextPageToken")
+                  need(len(items) <= 512 and (cursor is None or cursor not in cursors), "DRIVE_LIST_BOUND")
+                  if cursor is None:
+                      return items
+                  cursors.add(cursor)
+          
+          
+          def existing(rows, folder, refhash):
+              used, matches = 0, []
+              for row in rows:
+                  p = row.get("appProperties", {})
+                  need(row.get("parents") == [folder] and p.get("mirror") == TAG and p.get("repo") == REPO
+                       and hex64(p.get("refs")) and hex64(p.get("sha256")), "UNRECOGNIZED_DESTINATION_ITEM")
+                  size = int(row["size"])
+                  need(0 < size <= MAX_SNAPSHOT, "STORED_SIZE_LIMIT")
+                  used += size
+                  if p["refs"] == refhash:
+                      matches.append(row)
+              need(len(matches) <= 1, "DUPLICATE_SNAPSHOT_HOLD")
+              return used, matches[0] if matches else None
+          
+          
+          def readback(item, expected_sha, size, h):
+              raw = request(DRIVE+"/files/"+exact_id(item)+"?alt=media", headers=h, cap=MAX_SNAPSHOT)[0]
+              need(len(raw) == size and sha(raw) == expected_sha, "DRIVE_READBACK_MISMATCH")
+              return raw
+          
+          
+          def upload_once(folder, raw, refs, h):
+              issue = drive_json(DRIVE+"/files/generateIds?count=1&space=drive&type=files", h)
+              need(type(issue.get("ids")) is list and len(issue["ids"]) == 1, "CREATE_ID_RESPONSE")
+              item = exact_id(issue["ids"][0])
+              refhash, digest = sha(canonical(refs)), sha(raw)
+              properties = dict(mirror=TAG, repo=REPO, refs=refhash, sha256=digest)
+              meta = dict(id=item, name="DistillFlow-"+refhash+".zip", parents=[folder],
+                          mimeType="application/zip", appProperties=properties)
+              try:
+                  _, hdr = request(
+                      UPLOAD+"?uploadType=resumable", method="POST", data=canonical(meta),
+                      headers=dict(h, **{"Content-Type":"application/json",
+                                         "X-Upload-Content-Type":"application/zip",
+                                         "X-Upload-Content-Length":str(len(raw))}))
+                  location = hdr.get("Location", "")
+                  uri = urlsplit(location)
+                  need(uri.scheme == "https" and uri.netloc == "www.googleapis.com"
+                       and uri.path == "/upload/drive/v3/files" and uri.query and not uri.fragment,
+                       "UNSAFE_UPLOAD_LOCATION")
+                  request(location, method="PUT", data=raw,
+                          headers=dict(h, **{"Content-Type":"application/zip"}))
+              except Hold:
+                  # Reconcile this generated ID only. Never send again.
+                  pass
+              found = drive_json(DRIVE+"/files/"+item+"?fields=id,size,parents,appProperties,trashed", h)
+              need(found.get("id") == item and found.get("parents") == [folder]
+                   and found.get("appProperties") == properties and found.get("trashed") is False
+                   and int(found["size"]) == len(raw), "UNCONFIRMED_UPLOAD")
+              verify_zip(readback(item, digest, len(raw), h), refs)
+          
+          
+          def main():
+              need(sys.argv[1:] in (["validate"], ["sync"]), "COMMAND_SCOPE")
+              headers = preflight()
+              refs = read_refs(git("ls-remote", "--refs", "--heads", "--tags", ORIGIN))
+              if sys.argv[1] == "validate":
+                  raw = snapshot(ORIGIN, refs)
+                  verify_zip(raw, refs)
+                  print("PUBLIC_MIRROR_VALIDATED_ONLY refs=%d bytes=%d" % (len(refs),len(raw)))
+                  return
+              need(os.getenv("DRIVE_MIRROR_ENABLED") == "true", "MIRROR_DISABLED")
+              last_run_clean(headers)
+              folder = exact_id(os.environ["DRIVE_MIRROR_FOLDER_ID"])
+              h = oauth()
+              used, previous = existing(listing(folder,h), folder, sha(canonical(refs)))
+              if previous:
+                  verify_zip(readback(previous["id"], previous["appProperties"]["sha256"],
+                                      int(previous["size"]), h), refs)
+                  print("PUBLIC_MIRROR_UNCHANGED_READBACK_OK refs=%d" % len(refs))
+                  return
+              raw = snapshot(ORIGIN, refs)
+              need(used + len(raw) <= MAX_MIRROR, "MIRROR_STORAGE_CAP_HOLD")
+              upload_once(folder, raw, refs, h)
+              print("PUBLIC_MIRROR_APPEND_READBACK_OK refs=%d bytes=%d" % (len(refs),len(raw)))
+          
+          
+          if __name__ == "__main__":
+              try:
+                  main()
+              except Hold as exc:
+                  print("PUBLIC_MIRROR_HOLD:"+str(exc), file=sys.stderr)
+                  sys.exit(2)
+              except Exception:
+                  print("PUBLIC_MIRROR_HOLD", file=sys.stderr)
+                  sys.exit(2)
+          PY
