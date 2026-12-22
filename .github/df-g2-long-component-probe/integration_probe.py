@@ -1,6 +1,7 @@
 """Fixed no-provider long-task integration witness; ordinary dummy source only."""
 import hashlib,json,os,pathlib,subprocess,sys,tempfile
 R=pathlib.Path(__file__).resolve().parent
+TRACE={"phase":"SETUP","tests":[]}
 sys.path.insert(0,str(R))
 from adapter import Adapter,Hold
 from runner import Runner
@@ -20,21 +21,24 @@ def main():
         def call(x,op):return json.loads(x.batch(c([op])))[0]
         def test(x,expect):
             z=call(x,{"op":"run_tests","suite":"unit"})
+            diag=z.get("diagnostic",{});safe={k:v for k,v in diag.items() if k in ("stage","exception_type","cleanup_stage","cleanup_exception_type") and (v is None or (type(v)is str and len(v)<=64 and all(ch.isalnum() or ch=="_" for ch in v)))} if type(diag)is dict else {}
+            TRACE["tests"].append(dict(phase=TRACE["phase"],expected=expect,status=z.get("status"),exit_code=z.get("exit_code"),cleanup_verified=z.get("cleanup_verified"),truncated=z.get("truncated"),diagnostic=safe))
             need(z["cleanup_verified"] is True and z["status"]==expect and not z["truncated"])
             return dict(status=z["status"],cleanup=z["cleanup_verified"],elapsed_ms=z["elapsed_ms"])
         try:
-            old=call(a,{"op":"hash","name":"main.py"})["sha256"];before=test(a,"FAIL")
-            text="def value():\n    return 7\n";new=call(a,{"op":"replace","name":"main.py","old_sha256":old,"text":text})
+            TRACE["phase"]="BASELINE_BEFORE";old=call(a,{"op":"hash","name":"main.py"})["sha256"];before=test(a,"FAIL")
+            TRACE["phase"]="EDIT";text="def value():\n    return 7\n";new=call(a,{"op":"replace","name":"main.py","old_sha256":old,"text":text})
             need(new["status"]=="REPLACED" and new["sha256"]==h(text.encode()))
-            after=test(a,"PASS");other=test(b,"FAIL")
+            TRACE["phase"]="BASELINE_AFTER";after=test(a,"PASS");TRACE["phase"]="OTHER_LANE";other=test(b,"FAIL")
             need(call(b,{"op":"hash","name":"main.py"})["sha256"]==old)
+            TRACE["phase"]="STALE_EDIT"
             try:call(a,{"op":"replace","name":"main.py","old_sha256":old,"text":"def value():\n    return 9\n"})
             except Hold:stale=True
             else:raise RuntimeError("STALE_EDIT_ACCEPTED")
             need(call(a,{"op":"hash","name":"main.py"})["sha256"]==new["sha256"])
         finally:
             a.close();b.close()
-        l=Ledger.create(p/"ledger",2*RESERVE+1000,h(b"no-provider-dummy-occurrence"))
+        TRACE["phase"]="DUMMY_LEDGER";l=Ledger.create(p/"ledger",2*RESERVE+1000,h(b"no-provider-dummy-occurrence"))
         try:
             i=l.admit("BASELINE",1,h(b"dummy1"));l.complete(i,{"model":"deepseek-flash","fingerprint":"DUMMY","response_sha":h(b"dummyresponse"),"usage":{"prompt_tokens":1,"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":1,"completion_tokens":1,"total_tokens":2}})
             j=l.admit("TREATMENT",1,h(b"dummy2"));l.unknown(j)
@@ -47,6 +51,6 @@ def main():
     print(json.dumps(result,sort_keys=True,separators=(",",":")))
 if __name__=="__main__":
     try:main()
-    except Exception:
-        print('{"status":"HOLD_INTEGRATION"}')
+    except Exception as exc:
+        print(json.dumps(dict(status='HOLD_INTEGRATION',phase=TRACE['phase'],tests=TRACE['tests'],exception_type=type(exc).__name__),sort_keys=True,separators=(',',':')))
         sys.exit(2)
