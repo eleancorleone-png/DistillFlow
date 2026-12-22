@@ -1,0 +1,116 @@
+{
+  "schema": "DF-V15-INSTALLED-P0-001/1",
+  "date": "2026-12-22",
+  "prd_approval_commit": "2f1663b9a94f8e746012623d5649ae77e1e7fe15",
+  "status": "PASS_V15_CONSUMED_INSTALLED_V1_PREVIEW",
+  "scope": "one GitHub-hosted Windows ordinary-account synthetic run; no product changes",
+  "candidate": "c7fa00c7f12dab361fc91b3e505c011830801324",
+  "candidate_tree": "3eff9e17518455dfd75982e5df6a31521984044e",
+  "branch": "work/v15-installed-read-consumer-001",
+  "reuse": {
+    "sole_product_parent": "98b5e23a2026cab0dd3030f5fcfd6554865e98d8",
+    "test_donor": "2e77db852e036ea3a58b5348e796b59d49296b4f",
+    "installer_sha256": "792a3b7ab82e3d42f7c81b57c2a135f55a38cd9f21c55b578aee0a7122cace32",
+    "consumer": "V1.5 prior pure consumer, distinct installed preview profile",
+    "archive_bytes": 1316012,
+    "archive_files": 102
+  },
+  "independent_review": "GO on the exact candidate before dispatch; synthetic only; do not reuse historical 187 workflow on this branch",
+  "github": {
+    "run_id": 50941098380,
+    "job_id": 157257111793,
+    "conclusion": "success",
+    "url": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/50941098380/job/157257111793"
+  },
+  "actual_receipt": {
+    "active_after_cleanup": 0,
+    "consumed_actual_preview_once": true,
+    "externally_verified": true,
+    "first_confirmations": 1,
+    "installed_v1_preview": true,
+    "native_job_total": 17,
+    "natural_active_zero": true,
+    "no_native_dot": true,
+    "no_provider": true,
+    "ordinary_sid": true,
+    "original_keep_confirmations": 1,
+    "package_sha256": "69cac0df070350a90902776a33d246fc941648189632a88ba282d51bac1a5d6c",
+    "private_no_output": true,
+    "product_commit": "98b5e23a2026cab0dd3030f5fcfd6554865e98d8",
+    "protected_checkout_denied": true,
+    "result_exit": 0,
+    "same_originals": true,
+    "second_confirmations": 1,
+    "status": "PASS_V15_CONSUMED_INSTALLED_V1_PREVIEW",
+    "worker_exit": 0,
+    "wrong_binding_zero_output": true
+  },
+  "admissions": {
+    "CHECKOUT_PARENT": "PASS",
+    "CHECKOUT_NAME": "PASS",
+    "CHECKOUT_OBJECT": "PASS",
+    "CHECKOUT_PROTECTED": "PASS",
+    "ARCHIVE_OBJECT": "PASS",
+    "ARCHIVE_LENGTH": "PASS",
+    "PACKAGE_PIN": "PASS",
+    "INSTALLER_PIN": "PASS",
+    "ARCHIVE_BYTES": "PASS",
+    "INSTALLER_OBJECT": "PASS",
+    "INSTALLER_BLOB_BYTES": "PASS"
+  },
+  "cleanup": {
+    "schema": "DF153-CLEANUP-1",
+    "overall": "VERIFIED",
+    "resources": {
+      "direct_process": {
+        "status": "VERIFIED",
+        "reason": "READBACK_CONFIRMED"
+      },
+      "process_handle": {
+        "status": "VERIFIED",
+        "reason": "DISPOSE_COMPLETED"
+      },
+      "checkout_acl": {
+        "status": "VERIFIED",
+        "reason": "READBACK_CONFIRMED"
+      },
+      "profile": {
+        "status": "VERIFIED",
+        "reason": "READBACK_CONFIRMED"
+      },
+      "local_account": {
+        "status": "VERIFIED",
+        "reason": "READBACK_CONFIRMED"
+      },
+      "fixture_root": {
+        "status": "VERIFIED",
+        "reason": "READBACK_CONFIRMED"
+      },
+      "password_buffer": {
+        "status": "VERIFIED",
+        "reason": "READBACK_CONFIRMED"
+      },
+      "credential_handle": {
+        "status": "VERIFIED",
+        "reason": "DISPOSE_COMPLETED"
+      },
+      "runner_identity_handle": {
+        "status": "VERIFIED",
+        "reason": "DISPOSE_COMPLETED"
+      }
+    }
+  },
+  "transport_absent": true,
+  "source_absent_shared_acl_unchanged": true,
+  "remaining": {
+    "G0": "HOLD: Dot did not invoke a project-bound installed read from a supported conversation host",
+    "G1": "NOT_RUN",
+    "G2": "NOT_RUN",
+    "v1_acceptance": "unchanged"
+  },
+  "usage_feedback": {
+    "observation": "No DistillFlow-named callable tool appeared in the current Dot tool inventory; the installed preview and consumer work together in CI, not in this conversation.",
+    "matching_tool_names": [],
+    "decision": "Reuse the installed read and consumer. Next investigate an existing supported read-only host binding; do not add another preview format or treat a visible GitHub result as live project access."
+  }
+}
