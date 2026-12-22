@@ -1,0 +1,62 @@
+name: P181 mock one-trigger Writer Reader combined diagnosis
+on:
+  push:
+    branches: [work/v15-one-approved-mock-p181]
+    paths: ['.github/workflows/p181-one-trigger-mock.yml','research/v15-local-read-consumer/p0-181-one-trigger-mock/**']
+permissions:
+  contents: read
+env:
+  DF_G2_CRYPTO_PYTHON: '3.14.4'
+  DF_G2_CRYPTO_VERSION: '46.0.5'
+  DF_G2_CRYPTO_BACKEND_SHA: '4a4bebae869f4dbacfe6740ab0deda6c68bedb15c6bc359fea788424cf673f85'
+jobs:
+  writer:
+    if: github.run_attempt == 1 && github.event.before == '5c767b161f22e039ab6d318d2e0ced2b3b569e12' && !github.event.created && !github.event.deleted && !github.event.forced
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Admit exact synthetic branch and run mock Writer
+        run: |
+          set -euo pipefail
+          test "$(git show -s --format=%P HEAD)" = 5c767b161f22e039ab6d318d2e0ced2b3b569e12
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python -I -B research/v15-local-read-consumer/p0-181-one-trigger-mock/chain.py write-mock
+      - id: upload
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: df181-mock-audit
+          path: ${{ runner.temp }}/df181-encrypted/audit.enc
+          if-no-files-found: error
+          retention-days: 1
+  reader:
+    needs: writer
+    if: always() && needs.writer.outputs.artifact_id != '' && needs.writer.outputs.artifact_digest != '' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify exact same-run artifact metadata, recover synthetic audit, grade and diagnose
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DF181_ARTIFACT_ID: ${{ needs.writer.outputs.artifact_id }}
+          DF181_ARTIFACT_DIGEST: ${{ needs.writer.outputs.artifact_digest }}
+        run: |
+          set -euo pipefail
+          test "$(git show -s --format=%P HEAD)" = 5c767b161f22e039ab6d318d2e0ced2b3b569e12
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python -I -B research/v15-local-read-consumer/p0-181-one-trigger-mock/chain.py read-mock
