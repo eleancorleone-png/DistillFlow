@@ -1,0 +1,108 @@
+{
+  "schema": "DF-V15-P0-022/1",
+  "status": "PASS_CURRENT_EXACT_REBUILD_NOT_HISTORICAL_ATTESTATION",
+  "base": "36729526dbe8da4195bf6a08dbfa9411d5317a5f",
+  "candidate": {
+    "sha256": "2cb839643708befb89014f473b010142b2de21eb666bfdbf9df3cef5c1f8a37c",
+    "size": 44797,
+    "manifest_sha256": "a2264d0c812af0b341abbb7cdd08967dd0c8c041bc50b6ebcdaf6a47432eb3b1",
+    "manifest_size": 1491
+  },
+  "fixed_source": {
+    "archive_commit": "77512a150792861249e85d3898bb787a77bbd9fb",
+    "path": "research/v15-local-read-consumer/p0-011-installed-candidate-evidence.json",
+    "blob": "1c1185c5130773083d4cf869e1576bdf92271c82",
+    "sha256": "73fd17a8ecdad2c0c058fac2fac151a1f9b9e32a9c50ab5a113289d4930b2de2"
+  },
+  "independent_execution": {
+    "seat": "native architecture reviewer",
+    "reported_status": "PASS",
+    "reported_python": "3.12.16 -I -B -S",
+    "reported_exit": 0,
+    "reported_package_bytes": 44797,
+    "reported_package_sha256": "2cb839643708befb89014f473b010142b2de21eb666bfdbf9df3cef5c1f8a37c",
+    "reported_manifest_sha256": "a2264d0c812af0b341abbb7cdd08967dd0c8c041bc50b6ebcdaf6a47432eb3b1",
+    "scope": "Read restored public Git mirror, verify exact source; run only pinned packer twice in memory with reversed insertion order; no file write or installation. Agent report corroborated by root rerun; platform raw tool-call ownership not independently exported.",
+    "exact_agent_harness": "Unavailable; follow-up failed; do not misrepresent root harness as agent exact original."
+  },
+  "root_actual": {
+    "actual_runtime": {
+      "status": "PASS_CURRENT_EXACT_REBUILD",
+      "package_sha256": "2cb839643708befb89014f473b010142b2de21eb666bfdbf9df3cef5c1f8a37c",
+      "size": 44797,
+      "manifest_sha256": "a2264d0c812af0b341abbb7cdd08967dd0c8c041bc50b6ebcdaf6a47432eb3b1",
+      "manifest_size": 1491,
+      "entry_count": 8,
+      "sources": [
+        {
+          "name": "distillflow/q04_future_authority.py",
+          "ref": "98b5e23a2026cab0dd3030f5fcfd6554865e98d8",
+          "path": "distillflow/q04_future_authority.py",
+          "blob": "e4ef1089500188c6cc7bce735c4d40a257bca63c",
+          "sha256": "ceb85f7680eccf7e2309dd4fd8b29e7e7b53c416dfea9dec7fc70082e9af67ca",
+          "size": 10739
+        },
+        {
+          "name": "distillflow/personal_rt_custody.py",
+          "ref": "98b5e23a2026cab0dd3030f5fcfd6554865e98d8",
+          "path": "distillflow/personal_rt_custody.py",
+          "blob": "6595584b77274159aa4c1f4c37780ab97a6ddfe6",
+          "sha256": "348dfec50ff9defa74f6ddfe1e258b426c971f18ac335c968053f17f0bf4d213",
+          "size": 7939
+        },
+        {
+          "name": "distillflow/verify.py",
+          "ref": "98b5e23a2026cab0dd3030f5fcfd6554865e98d8",
+          "path": "distillflow/verify.py",
+          "blob": "6273afd4809020910c00abcb0d37d43bb10d056b",
+          "sha256": "4c9d6bc56e04898f96dcf734a2f9f3560358368c21c0029c0e677e5e25d4327e",
+          "size": 6854
+        },
+        {
+          "name": "v15_linux_selected_receipt.py",
+          "ref": "8b879ec5daf8fc106a20cf36a490a017a159e01d",
+          "path": "tools/v15_linux_selected_receipt.py",
+          "blob": "634275be4771299c3d9104f5e3249f75663c9dc0",
+          "sha256": "17a801b32079ef5071952457dd90807020af1104031ed8dbb7962fbd7ab2a6c3",
+          "size": 4554
+        },
+        {
+          "name": "v15_installed_preview_context.py",
+          "ref": "8b879ec5daf8fc106a20cf36a490a017a159e01d",
+          "path": "tools/v15_installed_preview_context.py",
+          "blob": "70975641a9a6c1c65f98698e55d326e31fa5878b",
+          "sha256": "6ba7136fae94f0d8617d31ff98d3e3da0a3cd6e8c2e3b94e2bc95c562fc171dd",
+          "size": 4075
+        },
+        {
+          "name": "v15_synthetic_selection_keeper.py",
+          "ref": "d4e4b23dcf83d651f4fff6b13bec058d85e44542",
+          "path": "research/v15-local-read-consumer/p0-007-selection-keeper-evidence.json",
+          "blob": "43200920606f41c7c5bace417715a4327422572e",
+          "sha256": "7af15e7c320cdf4ef700e771fd3dd485b418c26c9f7d8e78560e7901b5b16407",
+          "size": 3609
+        },
+        {
+          "name": "__main__.py",
+          "ref": "77512a150792861249e85d3898bb787a77bbd9fb",
+          "sha256": "693fdaf29fafe95de76f9fb74954bc31f73ba2e808e96452f99955c26ca6f42a",
+          "size": 4472
+        }
+      ],
+      "actual_install_count": 0,
+      "network_disabled": true,
+      "python": "3.12.16"
+    },
+    "exit": 0,
+    "harness_utf8": "import hashlib,json,os,subprocess,sys\nfrom io import BytesIO\nfrom zipfile import ZipFile\nG=\"/workspace/shared/df-drive-mirror-g3Vfh9/repo.git\"\nenv={**os.environ,\"GIT_NO_REPLACE_OBJECTS\":\"1\",\"GIT_NO_LAZY_FETCH\":\"1\",\"GIT_ALLOW_PROTOCOL\":\"\",\"GIT_CONFIG_NOSYSTEM\":\"1\",\"GIT_CONFIG_GLOBAL\":os.devnull}\ndef git(*args):return subprocess.check_output([\"git\",\"-C\",G,*args],env=env)\ndef sha(x):return hashlib.sha256(x).hexdigest()\ndef blob(x):return hashlib.sha1(b\"blob \"+str(len(x)).encode()+b\"\\0\"+x,usedforsecurity=False).hexdigest()\ndef exact(ref,path,expected):\n    oid=git(\"rev-parse\",ref+\":\"+path).decode().strip()\n    assert oid==expected\n    raw=git(\"cat-file\",\"blob\",oid)\n    assert blob(raw)==oid\n    return raw\np=\"research/v15-local-read-consumer/p0-011-installed-candidate-evidence.json\"\nrecord=exact(\"77512a150792861249e85d3898bb787a77bbd9fb\",p,\"1c1185c5130773083d4cf869e1576bdf92271c82\")\nassert sha(record)==\"73fd17a8ecdad2c0c058fac2fac151a1f9b9e32a9c50ab5a113289d4930b2de2\"\na=json.loads(record);sources={x[\"path\"]:x for x in a[\"new_sources\"]}\npack=sources[\"p011_pack.py\"][\"utf8\"].encode()\nassert sha(pack)==\"98d0f39e3d9a825aba65bbd7e3c82de75cb6254214eb26abf4d843f38fdb5d2e\"\nrows={};evidence=[]\nfor x in a[\"source_reuse\"]:\n    name,ref,path=x[\"name\"],x[\"ref\"],x[\"path\"]\n    if name==\"v15_synthetic_selection_keeper.py\":\n        oid=git(\"rev-parse\",ref+\":\"+path).decode().strip()\n        aa=json.loads(exact(ref,path,oid))\n        s=next(i for i in aa[\"new_reusable_sources\"] if i[\"path\"]==name)\n        raw=s[\"utf8\"].encode(); assert sha(raw)==x[\"sha256\"]==s[\"sha256\"]\n    else:\n        oid=x[\"blob\"];raw=exact(ref,path,oid)\n    rows[name]=raw;evidence.append(dict(name=name,ref=ref,path=path,blob=oid,sha256=sha(raw),size=len(raw)))\nentry=sources[\"__main__.py\"][\"utf8\"].encode()\nassert sha(entry)==\"693fdaf29fafe95de76f9fb74954bc31f73ba2e808e96452f99955c26ca6f42a\"\nrows[\"__main__.py\"]=entry;evidence.append(dict(name=\"__main__.py\",ref=\"77512a150792861249e85d3898bb787a77bbd9fb\",sha256=sha(entry),size=len(entry)))\n# Packer exact pinned inspected source only; no candidate module invoked.\nns={};exec(compile(pack,\"p011_pack.py\",\"exec\"),ns)\nx=ns[\"build\"](rows);y=ns[\"build\"](dict(reversed(list(rows.items()))))\nassert x==y and len(x)==44797 and sha(x)==\"2cb839643708befb89014f473b010142b2de21eb666bfdbf9df3cef5c1f8a37c\"\nwith ZipFile(BytesIO(x)) as z:\n    manifest=z.read(\"SOURCE-PROVENANCE.json\");assert len(manifest)==1491 and sha(manifest)==\"a2264d0c812af0b341abbb7cdd08967dd0c8c041bc50b6ebcdaf6a47432eb3b1\"\n    assert len(z.namelist())==8\nprint(json.dumps(dict(status=\"PASS_CURRENT_EXACT_REBUILD\",package_sha256=sha(x),size=len(x),manifest_sha256=sha(manifest),manifest_size=len(manifest),entry_count=8,sources=evidence,actual_install_count=0,network_disabled=True,python=sys.version.split()[0])))\n"
+  },
+  "qualification": {
+    "current_exact_candidate_reproducibility": "PASS",
+    "historical_original_build_event": "UNKNOWN",
+    "install": "UNKNOWN",
+    "quality": "UNKNOWN",
+    "authorized_action": false
+  },
+  "feedback": "Build evidence is useful only for this exact candidate and current repeated deterministic reconstruction; it does not settle original event or installation. DistillFlow should distinguish an equivalent present capability check from a historical event claim.",
+  "next": "Bind this newly generated proof to exact candidate and explicit current reproducibility question, refuse cross-version or historical claim, without repeating prior actual P011 receipt admission."
+}
