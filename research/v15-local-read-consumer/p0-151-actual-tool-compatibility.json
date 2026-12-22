@@ -1,0 +1,93 @@
+{
+  "schema": "DF-V15-P151-ACTUAL-TOOL-COMPATIBILITY/1",
+  "parent_preparation": "7d135c068197085f2c11ad46ef8d6e7302b01ea2",
+  "status": "PASS_ACTUAL_BOUNDED_TOOL_COMPATIBILITY_ONLY",
+  "trial": {
+    "approved_once": true,
+    "commit": "37c5f784d812a8854402dd1768d9aaadc763934b",
+    "run_id": 51048142863,
+    "job_id": 157613128287,
+    "artifact_id": 17543005554,
+    "artifact_zip_bytes": 72037,
+    "artifact_zip_sha256": "cdb5bda801638c43cefaf7c3a5a1d459f958e33861e97c7f101f8b37164e15b1",
+    "cipher_sha256": "ff84324bbba87533f0a929aa83abfdbb17b04b5d72ddfb646221cfab3a7642da",
+    "cipher_bytes": 71880,
+    "fixture_sha256": "e4f53b9c95c29a32e756c3cb9e453e3e0283a726eb5d6b03f50fc939421412d5",
+    "occurrence": "146dc14b9b91689e17650de70fb795f9033bfbf69717b02fd0b363611c777f36",
+    "execution_mode": "paid",
+    "max_attempts": 6,
+    "approved_peak_reserve_cny": 12.98,
+    "actual_conservative_reservation_cny": 12.976128,
+    "provider_billing_invoice_verified": false,
+    "no_retry": true
+  },
+  "verification": {
+    "markers": [
+      "2026-12-22T11:40:15.9788324Z DF_P151_PINNED_SMOKE_ADMITTED",
+      "2026-12-22T11:40:16.1143813Z DF_LONG_CRYPTO_PROFILE_PASS",
+      "2026-12-22T11:40:16.1422655Z DF_P151_TRANSFER_PRESENT",
+      "2026-12-22T11:40:22.2141853Z DF_LONG_SMOKE_PASS",
+      "2026-12-22T11:40:22.2737040Z DF_LONG_PRIVATE_AUDIT_ENCRYPTED"
+    ],
+    "phases": [
+      {
+        "attempt": 1,
+        "notes_sha256": "32501bd0d57c1d99db815783db76e563807e89ee070a5aa10a26c4a03b8460d4",
+        "phase": "CREATE_ABSENT",
+        "status": "PASS"
+      },
+      {
+        "attempt": 2,
+        "notes_sha256": "32501bd0d57c1d99db815783db76e563807e89ee070a5aa10a26c4a03b8460d4",
+        "phase": "READ_OR_HASH",
+        "status": "PASS"
+      },
+      {
+        "attempt": 3,
+        "notes_sha256": "ca84c93ec7c66b00316a832afd4e2aae2cc6f68520558635e096a63adac5b0ae",
+        "phase": "EDIT_LINE",
+        "status": "PASS"
+      },
+      {
+        "attempt": 4,
+        "notes_sha256": "084a493e0382381dfbc56a2271338e527777dac8d63e67cba652c6c26b43e9ef",
+        "phase": "APPEND_LINE",
+        "status": "PASS"
+      },
+      {
+        "attempt": 5,
+        "notes_sha256": "084a493e0382381dfbc56a2271338e527777dac8d63e67cba652c6c26b43e9ef",
+        "phase": "READ_FINAL",
+        "status": "PASS"
+      },
+      {
+        "attempt": 6,
+        "phase": "FINAL_STOP",
+        "status": "PASS"
+      }
+    ],
+    "final_notes_sha256": "084a493e0382381dfbc56a2271338e527777dac8d63e67cba652c6c26b43e9ef",
+    "exact_final_notes": true,
+    "validator": "P150 authenticated extraction plus independent per-phase semantic evidence; internal consistency only",
+    "independently_observed_hosted_job": true,
+    "provider_dispatch_independently_authenticated": false
+  },
+  "metering": {
+    "attempts": 6,
+    "complete": 6,
+    "unknown": 0,
+    "truncated": 0,
+    "prompt_tokens": 10997,
+    "prompt_cache_hit_tokens": 8576,
+    "prompt_cache_miss_tokens": 2421,
+    "completion_tokens": 686,
+    "total_tokens": 11683,
+    "cache_hit_rate": 0.7798490497408385,
+    "conservative_peak_estimate_cny": 0.01067304,
+    "actual_billed_cny": null,
+    "provider_elapsed_seconds": 5.835277599
+  },
+  "independent_review": "GO: fixed job success, sole exact artifact and P150 verified six phase exact bytes; independent SQLite aggregation matches. Hosted execution in paid mode with coherent captured measured responses, not separately authenticated provider billing or model quality.",
+  "boundary": "Synthetic note only, no original PC, real private data, no coding benchmark/model quality/causal gain/formal V1.5 acceptance; previous P147 remains failed and is not rewritten.",
+  "next": "Do not repeat trivial smoke. Prepare harder prospective engineering case with independent grading, explicit common typed interface, treatment uptake evidence, new bounded paid approval; use actual costs not token count alone."
+}
