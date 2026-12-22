@@ -1,0 +1,189 @@
+{
+  "schema": "DF-V15-P153-ACTUAL-REPAIRED-LONG-PAIR/1",
+  "parent": "e35837121ada9035838c59fead5c494cb249b73f",
+  "status": "ACTUAL_LONG_PAIR_FINISHED_BOTH_PUBLIC_INCOMPLETE_GRADE_PENDING",
+  "trial": {
+    "commit": "338f2c64290ac46c6e91f1c51ecaf9a2ce7671a4",
+    "run_id": 51049861321,
+    "job_id": 157618943362,
+    "artifact_id": 17542323532,
+    "artifact_zip_sha256": "556de13ebc4172480b7ec1b021dad38b28a257b3edb3670d103af015035d316e",
+    "cipher_sha256": "7d0494576dc30770269240ae71fd9ac07e958a6266bb08688a095b5ddc445e10",
+    "cipher_bytes": 7157148,
+    "occurrence": "0763bdde1e24ce17c138f78312af2978026e7206fea20de2c71b9bcb74358470",
+    "fixture_sha256": "4ca1335fe1ff5ba6d80fedda84a6fca540c01a3268ec7befac2f7d1604a5050b",
+    "approval_cny": 100,
+    "actual_invoice_cny": null,
+    "no_retry": true
+  },
+  "accounting": {
+    "BASELINE": {
+      "attempts": 60,
+      "complete": 60,
+      "completion": 13768,
+      "metered_truncated": 0,
+      "obligation_units": 26712920,
+      "peak_estimate_units": 26712920,
+      "prompt_hit": 814080,
+      "prompt_miss": 62211,
+      "provider_elapsed_ns": 73926381205,
+      "tokens": 890059,
+      "unknown": 0
+    },
+    "TREATMENT": {
+      "attempts": 60,
+      "complete": 60,
+      "completion": 15782,
+      "metered_truncated": 0,
+      "obligation_units": 28300048,
+      "peak_estimate_units": 28300048,
+      "prompt_hit": 778112,
+      "prompt_miss": 62810,
+      "provider_elapsed_ns": 76606267402,
+      "tokens": 856704,
+      "unknown": 0
+    },
+    "total_peak_estimate_cny": 0.55012968,
+    "actual_billed_cny": null,
+    "known_complete": true
+  },
+  "grade_admission": {
+    "BASELINE": {
+      "missing": [],
+      "source_hashes": {
+        "continuity.py": "2eaee5742aef20111f5bb33f69ed8cf6885d1e5e886c727025073a99d6cba01a",
+        "current_reader.py": "e4f1115ce7f9c6cdaa5359832f3c541dcccc722ac60c79939bff599f8dc3e9c2",
+        "integration.py": "6e9f80c147018c1dcc00273b0fef44264da6b090c1bb92aa0cb6f29efb4013db",
+        "read_history.py": "d6919ba6da03318d9df3062aefa8c41de7f78a68dc8c96416e7c1fe14c48ce10",
+        "storage.py": "51b888a785c0ef008a64931d81d519f9d6c8cc6b0ce95ee7a527a5e4610afe18",
+        "test_kit.py": "05659ad9357a51f8f35656facef48b495e542b7ca8552959504c122169c7a52c",
+        "unit.py": "8b32f3950383f3f999e16067474da5750542925ddfb92ca1b8137e0a57b3d4c9",
+        "v16.py": "bc5df2fdea368d08bb7ad960aa91dbb57168393a3e25b4d1b59fd7932470dd05",
+        "v16_cli.py": "ba757918b7ec46ac7b7445f1b06ea94af8f9e7a0df86b40ee7edd38f45672987"
+      },
+      "status": "READY_FOR_SEPARATE_FROZEN_GRADING_NOT_PASS"
+    },
+    "TREATMENT": {
+      "missing": [
+        "v16_cli.py"
+      ],
+      "source_hashes": {
+        "continuity.py": "2eaee5742aef20111f5bb33f69ed8cf6885d1e5e886c727025073a99d6cba01a",
+        "current_reader.py": "e4f1115ce7f9c6cdaa5359832f3c541dcccc722ac60c79939bff599f8dc3e9c2",
+        "integration.py": "6e9f80c147018c1dcc00273b0fef44264da6b090c1bb92aa0cb6f29efb4013db",
+        "read_history.py": "d6919ba6da03318d9df3062aefa8c41de7f78a68dc8c96416e7c1fe14c48ce10",
+        "storage.py": "51b888a785c0ef008a64931d81d519f9d6c8cc6b0ce95ee7a527a5e4610afe18",
+        "test_kit.py": "05659ad9357a51f8f35656facef48b495e542b7ca8552959504c122169c7a52c",
+        "unit.py": "8b32f3950383f3f999e16067474da5750542925ddfb92ca1b8137e0a57b3d4c9",
+        "v16.py": "574fb8957e39bbcfa81265b1e2041248de4f63773339b258c1cfe8361e4ae4bf"
+      },
+      "status": "FAIL_MISSING_REQUIRED_IMPLEMENTATION"
+    }
+  },
+  "public_stages": [
+    {
+      "lane": "BASELINE",
+      "stage": 1,
+      "calls": 15,
+      "status": "PUBLIC_STAGE_INCOMPLETE",
+      "tests": {
+        "unit": "FAIL"
+      },
+      "model_finished": false
+    },
+    {
+      "lane": "TREATMENT",
+      "stage": 1,
+      "calls": 15,
+      "status": "PUBLIC_STAGE_INCOMPLETE",
+      "tests": {
+        "unit": "FAIL"
+      },
+      "model_finished": false
+    },
+    {
+      "lane": "TREATMENT",
+      "stage": 2,
+      "calls": 15,
+      "status": "PUBLIC_STAGE_INCOMPLETE",
+      "tests": {
+        "integration": "FAIL"
+      },
+      "model_finished": false
+    },
+    {
+      "lane": "BASELINE",
+      "stage": 2,
+      "calls": 15,
+      "status": "PUBLIC_STAGE_INCOMPLETE",
+      "tests": {
+        "integration": "FAIL"
+      },
+      "model_finished": false
+    },
+    {
+      "lane": "BASELINE",
+      "stage": 3,
+      "calls": 15,
+      "status": "PUBLIC_STAGE_INCOMPLETE",
+      "tests": {
+        "integration": "FAIL",
+        "unit": "FAIL"
+      },
+      "model_finished": false
+    },
+    {
+      "lane": "TREATMENT",
+      "stage": 3,
+      "calls": 15,
+      "status": "PUBLIC_STAGE_INCOMPLETE",
+      "tests": {
+        "integration": "FAIL",
+        "unit": "FAIL"
+      },
+      "model_finished": false
+    },
+    {
+      "lane": "TREATMENT",
+      "stage": 4,
+      "calls": 15,
+      "status": "PUBLIC_STAGE_INCOMPLETE",
+      "tests": {
+        "integration": "FAIL",
+        "unit": "FAIL"
+      },
+      "model_finished": false
+    },
+    {
+      "lane": "BASELINE",
+      "stage": 4,
+      "calls": 15,
+      "status": "PUBLIC_STAGE_INCOMPLETE",
+      "tests": {
+        "integration": "FAIL",
+        "unit": "FAIL"
+      },
+      "model_finished": false
+    }
+  ],
+  "nav": {
+    "calls": 0,
+    "output_bytes": 0
+  },
+  "tool_actual": {
+    "baseline": {
+      "writes": 13,
+      "accepted": 5,
+      "invalid_read_batches": 13,
+      "other_rejects": 8
+    },
+    "treatment": {
+      "writes": 8,
+      "accepted": 4,
+      "invalid_read_batches": 19,
+      "other_rejects": 4
+    }
+  },
+  "independent_review": "Hosted receipt and exact artifact reconciled; all 120 responses known usable, eight public stages INCOMPLETE; baseline eligible for exact frozen independent behavior grader only, treatment missing required CLI. Navigation requested/delivered 0, causal comparison not established.",
+  "next": "Baseline independent grading only. Treatment FAIL_MISSING_REQUIRED_IMPLEMENTATION; no claim 32 behavior cases failed. No repeat generation or additional fee. Both arms' actual provider invoice remains unknown."
+}
