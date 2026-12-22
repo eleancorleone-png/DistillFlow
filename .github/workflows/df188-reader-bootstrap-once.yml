@@ -1,0 +1,93 @@
+name: DF188 protected Reader bootstrap only
+on:
+  push:
+    branches: [experiment/aws-custody-probe]
+    paths: [".github/workflows/df188-reader-bootstrap-once.yml"]
+permissions: {}
+jobs:
+  bootstrap:
+    if: >-
+      github.repository == 'eleancorleone-png/DistillFlow' &&
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/experiment/aws-custody-probe' &&
+      github.event.before == '7dc5c8ab0aaf41badf4edc7f156cfd7bbcd83c69' &&
+      github.event.after == github.sha &&
+      github.event.created == false &&
+      github.event.deleted == false &&
+      github.event.forced == false &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    environment: aws-custody-reader
+    timeout-minutes: 4
+    permissions:
+      contents: read
+    outputs:
+      recipient: ${{ steps.challenge.outputs.recipient }}
+      recipient_sha256: ${{ steps.challenge.outputs.recipient_sha256 }}
+      reader_ready: ${{ steps.challenge.outputs.reader_ready }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          sparse-checkout: tools/custody188
+      - name: Prepare pinned age
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -B tools/custody188/setup_age.py "$RUNNER_TEMP/df188-age"
+      - name: Protected Reader challenge
+        id: challenge
+        shell: bash
+        env:
+          DF188_READER_IDENTITY: ${{ secrets.DF188_READER_IDENTITY }}
+        run: |
+          set -euo pipefail
+          python3 -B tools/custody188/reader_bootstrap.py "$RUNNER_TEMP/df188-age/age" "$RUNNER_TEMP/df188-age/age-keygen"
+  verify:
+    needs: bootstrap
+    if: needs.bootstrap.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions: {}
+    env:
+      RECIPIENT: ${{ needs.bootstrap.outputs.recipient }}
+      RECIPIENT_SHA256: ${{ needs.bootstrap.outputs.recipient_sha256 }}
+      READER_READY: ${{ needs.bootstrap.outputs.reader_ready }}
+    steps:
+      - name: Verify and export public receipt
+        shell: bash
+        run: |
+          python3 -B - <<'PY'
+          import hashlib, json, os, re
+          e = os.environ
+          recipient = e["RECIPIENT"]
+          digest = e["RECIPIENT_SHA256"]
+          ready = e["READER_READY"]
+          h = lambda b: hashlib.sha256(b).hexdigest()
+          if not (
+              re.fullmatch("age1pq1[0-9a-z]{1952}", recipient)
+              and re.fullmatch("[0-9a-f]{64}", digest)
+              and re.fullmatch("[0-9a-f]{64}", ready)
+              and e["GITHUB_REPOSITORY"] == "eleancorleone-png/DistillFlow"
+              and e["GITHUB_REF"] == "refs/heads/experiment/aws-custody-probe"
+              and e["GITHUB_EVENT_NAME"] == "push"
+              and e["GITHUB_RUN_ATTEMPT"] == "1"
+              and h(recipient.encode("ascii")) == digest
+          ):
+              raise SystemExit("HOLD_DF188_PUBLIC_RECEIPT")
+          fields = dict(scope="DF188-READER-READY-1",
+                        repo=e["GITHUB_REPOSITORY"],
+                        ref=e["GITHUB_REF"],
+                        source=e["GITHUB_SHA"],
+                        run=e["GITHUB_RUN_ID"],
+                        attempt=1,
+                        recipient_sha256=digest)
+          raw = json.dumps(fields, sort_keys=True,
+                           separators=(",", ":"), ensure_ascii=True).encode("ascii")
+          if h(raw) != ready:
+              raise SystemExit("HOLD_DF188_PUBLIC_RECEIPT")
+          print(json.dumps(dict(fields, recipient=recipient, reader_ready=ready), sort_keys=True))
+          print("DF188_PUBLIC_RECEIPT_VERIFIED_NO_AWS")
+          PY
