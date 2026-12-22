@@ -1,0 +1,14 @@
+{
+  "installed_read_launcher.py": {
+    "bytes": 19496,
+    "sha256": "0478b81315bbd064587e2457b4b4d66851e5a56ff1cc905de9976c4156563863"
+  },
+  "ordinary_editor.py": {
+    "bytes": 7366,
+    "sha256": "aff89f191fb92ec13d1692565ff1654be0a3881f3084a3fa896c3eec12b6874c"
+  },
+  "ordinary_installed_editor_harness.py": {
+    "bytes": 20904,
+    "sha256": "b1c953b2b0c80cb46b5def75e3c88c16dab5ef8c0b63f01c041c8ac9dfba8419"
+  }
+}

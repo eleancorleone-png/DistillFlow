@@ -1,0 +1,75 @@
+name: DF188 exact once synthetic independent custody
+on:
+  push:
+    branches: [experiment/aws-custody-probe]
+    paths: [".github/workflows/df188-live-once.yml"]
+permissions: {}
+jobs:
+  ready:
+    if: >-
+      github.repository == 'eleancorleone-png/DistillFlow' &&
+      github.ref == 'refs/heads/experiment/aws-custody-probe' &&
+      github.event.before == '3392c34505a66db09b273af248dda18fcbe4f13c' &&
+      github.event_name == 'push' && github.event.after == github.sha &&
+      github.event.created == false && github.event.deleted == false && github.event.forced == false &&
+      github.run_attempt == '1'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/w11-188-protected-reader-ready.yml
+    with:
+      expected_head: ${{ github.sha }}
+  writer:
+    needs: ready
+    if: needs.ready.result == 'success' && needs.ready.outputs.reader_ready != ''
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/w11-188-protected-native-writer.yml
+    with:
+      expected_head: ${{ github.sha }}
+      readiness: ${{ needs.ready.outputs.reader_ready }}
+      target_pin: '65c23adc2c1b4f223131d215135416b95f2a6379af0d28f29584722c63b2120a'
+  reader:
+    needs: [ready, writer]
+    if: >-
+      needs.writer.result == 'success' && needs.writer.outputs.ciphertext != '' &&
+      needs.writer.outputs.scope_commitment != '' && needs.writer.outputs.version_digest != ''
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/w11-188-protected-reader-exact.yml
+    with:
+      expected_head: ${{ github.sha }}
+      readiness: ${{ needs.ready.outputs.reader_ready }}
+      ciphertext: ${{ needs.writer.outputs.ciphertext }}
+      version_digest: ${{ needs.writer.outputs.version_digest }}
+      scope_commitment: ${{ needs.writer.outputs.scope_commitment }}
+      target_pin: '65c23adc2c1b4f223131d215135416b95f2a6379af0d28f29584722c63b2120a'
+  verify_joint:
+    needs: [ready, writer, reader]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions: {}
+    env:
+      READY_JOB: ${{ needs.ready.result }}
+      WRITER_JOB: ${{ needs.writer.result }}
+      READER_JOB: ${{ needs.reader.result }}
+      READY_DIGEST: ${{ needs.ready.outputs.reader_ready }}
+      VERSION_DIGEST: ${{ needs.writer.outputs.version_digest }}
+      SCOPE_COMMITMENT: ${{ needs.writer.outputs.scope_commitment }}
+      EXACT_READ: ${{ needs.reader.outputs.verified }}
+    steps:
+      - name: Require complete same-run custody outcomes
+        shell: bash
+        run: |
+          python3 -B - <<'PY'
+          import os,re
+          e=os.environ
+          if not (e["GITHUB_RUN_ATTEMPT"]=="1" and
+                  all(e[x]=="success" for x in ("READY_JOB","WRITER_JOB","READER_JOB")) and
+                  all(re.fullmatch("[a-f0-9]{64}",e[x]) for x in ("READY_DIGEST","VERSION_DIGEST","SCOPE_COMMITMENT")) and
+                  e["EXACT_READ"]=="EXACT_VERSION"):
+              raise SystemExit("DF188_JOINT_HOLD_NO_RETRY")
+          print("DF188_JOINT_NATIVE_CUSTODY_EXACT_VERSION_MATCH")
+          PY
