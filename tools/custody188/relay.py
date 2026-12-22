@@ -82,7 +82,7 @@ def wrap(tool, recipient, record, **expected):
     return base64.urlsafe_b64encode(ciphertext).decode("ascii")
 
 
-def unwrap(tool, identity, wire, **expected):
+def decode_record(tool, identity, wire):
     require(fmt("AGE-SECRET-KEY-PQ-1[0-9A-Z]{58}", identity))
     require(fmt("[A-Za-z0-9_=-]{1,10924}", wire))
     try:
@@ -102,5 +102,10 @@ def unwrap(tool, identity, wire, **expected):
         require(canonical(record) == raw)
     except (ValueError, TypeError, OverflowError, RecursionError):
         raise Hold("RELAY_REJECTED") from None
+    return record
+
+
+def unwrap(tool, identity, wire, **expected):
+    record = decode_record(tool, identity, wire)
     validate(record, **expected)
     return record
