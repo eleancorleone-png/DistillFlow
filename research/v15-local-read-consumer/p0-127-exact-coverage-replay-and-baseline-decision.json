@@ -1,0 +1,50 @@
+{
+  "schema": "DF-V15-ENGINEERING-RECEIPT/1",
+  "round": "P127",
+  "status": "PASS_EXACT_OFFLINE_REPLAY_NEGATIVE_TREATMENT_DECISION",
+  "source_p126": "58b500c0beebb5acde93a3bf4d7fa1c4aec964de",
+  "source_sanitized_run_sha256": "0a53d20bc1b89629bd59592ad2e55d292f77ac1078a1ddc02ad933487854e5fe",
+  "analysis_sha256": "fc95622e8c11ffbf650f3c65391a987121abfc67626b9f8e17cf3202123ceb51",
+  "observation_sha256": "73e933ddadfb39b07bcc3e49ae8d291a06ff3055d3c35d06fd31c86a12820a4e",
+  "replay": {
+    "actual_tool_output_exact_sha_and_size": true,
+    "source_anchor": "P120 frozen common manifest",
+    "actual_method_A_output_bytes": 1501,
+    "actual_method_B_output_bytes": 1920,
+    "all_arms_reread_prompt_task": true,
+    "A_and_AB_graph_reconstructible": true,
+    "B_eight_manifest_role_files_exactly_reconstructible": true,
+    "AB_already_avoids_eight_files": true,
+    "selection_checkpoint_not_covered": true,
+    "independent_hash_outputs_retained": true
+  },
+  "actual_tool_output_bytes": {
+    "BASELINE": 4130,
+    "A": 5631,
+    "B": 7060,
+    "A_PLUS_B": 5997
+  },
+  "same_prompt_dedupe_exact_reversible_ref_projection_bytes": {
+    "BASELINE": 3214,
+    "A": 4132,
+    "B": 5224,
+    "A_PLUS_B": 4498
+  },
+  "optimistic_zero_byte_references_chosen_strategy_bytes": {
+    "BASELINE": 3079,
+    "A": 3854,
+    "B": 4193,
+    "A_PLUS_B": 4220
+  },
+  "review": {
+    "static_hash_match": true,
+    "whole_observed_tool_results_reconstructed": true,
+    "strongest_matched_baseline_comparison": true,
+    "scope": "fixed recorded tool choices and outputs; no claim of global minimum, alternative planning or codec may improve; output may occur later in same batch and no model resolver tested"
+  },
+  "decision": "KEEP_BASELINE_DEFAULT_FOR_THIS_CASE; don't build another wrapper or pay to repeat this case. Optional future alternative must replace overlapping information; preserve source anchors and hash checks; compare against matched strong baseline before real quality/cost trial.",
+  "quality": "not rerun; exact source byte reconstruction not new semantic equivalence proof",
+  "model_calls": 0,
+  "new_cost_cny": 0,
+  "formal_G2": false
+}
