@@ -1,0 +1,411 @@
+{
+  "schema": "DF-V15-P0-066/1",
+  "status": "PASS_ACTUAL_ROOT_INSTALLED_FIXED_METHOD_LANE",
+  "base": "0de2971e5889e6f3d672f98df95cdfe9822904cc",
+  "scope": "One fresh synthetic concrete input, actual root uses installed local method selection and one explicit fixed P062 invocation. No real model, user data, source carrier, provider, original machine or release; selection advisory does not authorize execution.",
+  "sources": [
+    {
+      "path": "__main__.py",
+      "sha256": "49a917170ed7d1a86e339accb3bee554e905f19a4ece3d50ab8a8af06be8126b",
+      "utf8": "\"\"\"V1.5 model-local candidate: fixed task-specific entrypoints, no automatic dispatch.\"\"\"\nimport sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path(__file__).resolve().parent))\ndef main(argv):\n    if not argv:raise ValueError(\"command\")\n    if argv[0]==\"compile-continuation\":\n        from continuation_bundle_cli import main\n    elif argv[0]==\"context-preview\":\n        from context_preview_cli import main\n    elif argv[0]==\"answer-receipt\":\n        from answer_receipt_cli import main\n    elif argv[0]==\"source-evidence\":\n        from source_evidence_cli import main\n    elif argv[0] in (\"method-select\",\"materiality-check\"):\n        from materiality_cli import main\n    else:raise ValueError(\"command\")\n    main(argv)\nif __name__==\"__main__\":\n    try:main(sys.argv[1:])\n    except (ValueError,TypeError,KeyError,OverflowError,RecursionError,OSError):\n        print(\"HOLD_LOCAL_MODEL_KIT\",file=sys.stderr);sys.exit(2)\n"
+    },
+    {
+      "path": "materiality_cli.py",
+      "sha256": "a69a841503cbd6aeecc1cd521f6895b9df966c2dc4d66af92a9b9d68edd72b04",
+      "utf8": "\"\"\"Fixed two-step synthetic local method advisory and explicit invocation.\"\"\"\nimport hashlib\nimport json\nimport os\nimport sys\nimport finite_compare as f\nimport known_methods as k\nimport method_registry as reg\nimport selective_evidence as s\n\nCAP=65536\ndef need(x):s.need(x)\ndef c(x):return s.canonical(x)\ndef h(b):return hashlib.sha256(b).hexdigest()\n\ndef prepare(raw,pin):\n    need(type(raw) is bytes and 0<len(raw)<=CAP and s.hx(pin) and h(raw)==pin)\n    try:\n        x=json.loads(raw.decode(\"utf-8\",errors=\"strict\"),object_pairs_hook=s.unique,parse_constant=s.reject)\n        need(s.closed(x,(\"schema\",\"scope\",\"threshold\",\"domain\",\"records\",\"rules\",\"budget\",\"method\")) and\n             x[\"schema\"]==\"DF-V15-P066-MATERIALITY-INPUT/1\" and c(x)==raw and\n             (x[\"scope\"] is None or reg.ident(x[\"scope\"])) and\n             reg.integer(x[\"threshold\"],0,10**9) and reg.integer(x[\"budget\"],0,10**9))\n        m=x[\"method\"]\n        need(s.closed(m,(\"method_id\",\"version\",\"implementation_sha256\")))\n        requested=reg.Pin(**m);need(reg.valid_pin(requested) and requested==k.MATERIAL_PIN)\n        d=x[\"domain\"]\n        need(s.closed(d,(\"active\",\"priority\",\"weight\",\"group\",\"max_length\")) and reg.integer(d[\"max_length\"],0,10**9))\n        axes=[]\n        for name,pred in ((\"active\",lambda v:type(v) is bool),(\"priority\",lambda v:f.bounded_int(v,0,1000)),\n                          (\"weight\",lambda v:f.bounded_int(v,-100000,100000)),(\"group\",f.group)):\n            axis=d[name]\n            need(type(axis) is list and 1<=len(axis)<=128 and all(pred(v) for v in axis) and len(set(axis))==len(axis))\n            axes.append(tuple(axis))\n        domain=f.Domain(*axes,d[\"max_length\"])\n        need(type(x[\"records\"]) is list and len(x[\"records\"])<=128 and all(type(r) is list for r in x[\"records\"]))\n        records=tuple(tuple(r) for r in x[\"records\"])\n        need(all(f.row_valid(r) for r in records))\n        need(type(x[\"rules\"]) is list and len(x[\"rules\"])<=4 and all(type(r) is str and r in reg.RULES for r in x[\"rules\"]) and\n             len(set(x[\"rules\"]))==len(x[\"rules\"]))\n        rules=tuple(x[\"rules\"])\n        atom_count=1\n        for axis in axes:atom_count*=len(axis)\n        within=False\n        if d[\"max_length\"]<=f.MAX_LENGTH and atom_count<=f.MAX_ATOMS and x[\"threshold\"]<=1000:\n            atoms=f.validate(f.Spec(x[\"threshold\"],f.INCLUSIVE,f.SINGLE,domain,1))\n            need(len(atoms)==atom_count)\n            within=len(records)<=domain.max_length and all(r in atoms for r in records)\n        facts=tuple(reg.Fact(n,\"FALSE\" if n==\"QUERY_WITHIN_DECLARED_DOMAIN\" and not within else \"TRUE\")\n                    for n in k.METHODS[1].required_facts)\n        # Descriptor max_records also bounds the supplied declared finite domain.\n        q=reg.Query(reg.OP_MATERIAL,reg.DOMAIN,x[\"scope\"],x[\"threshold\"],max(len(records),domain.max_length),\n                    atom_count,x[\"budget\"],rules,facts,requested=requested)\n        advisory=reg.select(methods=k.METHODS,query=q)\n        return x,domain,records,rules,advisory,requested\n    except (ValueError,TypeError,KeyError,OverflowError,RecursionError,UnicodeError,f.Hold,reg.Hold) as e:\n        raise s.Hold(\"HOLD_MATERIALITY_ENTRY\") from e\n\ndef advisory(raw,pin):\n    x,d,records,rules,a,requested=prepare(raw,pin)\n    out=dict(schema=\"DF-V15-P066-METHOD-SELECT/1\",request_sha256=pin,scope=x[\"scope\"],\n             requested_method=x[\"method\"],advisory=a,actual_record_count=len(records),\n             declared_max_length=d.max_length,automatic_dispatch=False,execution_authorized=False)\n    return c(out)\n\ndef invoke(raw,pin,selection_pin):\n    need(s.hx(selection_pin))\n    # Reproduce the separate advisory exactly on the same independently pinned request.\n    prior=advisory(raw,pin);need(h(prior)==selection_pin)\n    x,d,records,rules,a,requested=prepare(raw,pin)\n    expected=dict(method_id=k.MATERIAL_PIN.method_id,version=k.MATERIAL_PIN.version,\n                  implementation_sha256=k.MATERIAL_PIN.implementation_sha256)\n    row=next(r for r in a[\"methods\"] if r[\"pin\"]==expected)\n    out=dict(schema=\"DF-V15-P066-MATERIALITY-CHECK/1\",request_sha256=pin,selection_sha256=selection_pin,\n             requested_method=x[\"method\"],advisory_status=row[\"status\"],result=None,\n             fixed_method_invoked=False,automatic_dispatch=False,execution_authorized=False)\n    if a[\"status\"]!=\"ONE_APPLICABLE_METHOD_FOR_REVIEW\" or a[\"eligible\"]!=[expected]:\n        out[\"status\"]=\"UNKNOWN_NOT_INVOKED\"\n        return c(out)\n    need(x[\"scope\"]==reg.SCOPE and requested==k.MATERIAL_PIN)\n    # Explicit fixed invocation only; no arbitrary method loader or path argument.\n    import materiality\n    result=materiality.partition(materiality.Query(x[\"threshold\"],rules,d,records,x[\"budget\"]))\n    out.update(status=result[\"status\"],result=result,fixed_method_invoked=True)\n    return c(out)\n\ndef main(args):\n    need(sys.platform.startswith(\"linux\") and os.getuid()==os.geteuid()!=0 and sys.flags.isolated and\n         sys.flags.no_site and sys.dont_write_bytecode)\n    raw=sys.stdin.buffer.read(CAP+1)\n    if len(args)==3 and args[0]==\"method-select\" and args[1]==\"--request-sha\":\n        out=advisory(raw,args[2])\n    else:\n        need(len(args)==5 and args[0]==\"materiality-check\" and args[1]==\"--request-sha\" and args[3]==\"--selection-sha\")\n        out=invoke(raw,args[2],args[4])\n    need(0<len(out)<=CAP)\n    sys.stdout.buffer.write(out)\n"
+    }
+  ],
+  "package": {
+    "sha256": "ca67e38441c17de228475158a8968ecf62a597a5695b87658538b8307107158b",
+    "bytes": 69543,
+    "members": 19,
+    "base_package": "0beb5fc32fc551bbd38ed5380465c61ef4de2f3664b5621d8c8852f632c32673",
+    "base_bytes": 42638
+  },
+  "synthetic_runtime": {
+    "actual_root_recipe_invoked": false,
+    "automatic_dispatch": false,
+    "controls": {
+      "budget_cap": "UNKNOWN_BUDGET_CAP",
+      "budget_insufficient": "UNKNOWN_BUDGET_CAP",
+      "candidate_count": "UNKNOWN_OUTSIDE_DOMAIN",
+      "changed_request_after_selection": "HOLD_NO_OUTPUT",
+      "cross_project": "UNKNOWN_SCOPE_NOT_COVERED",
+      "declared_length_cap": "UNKNOWN_OUTSIDE_DOMAIN",
+      "duplicate_domain": "HOLD_NO_OUTPUT",
+      "duplicate_rule": "HOLD_NO_OUTPUT",
+      "extra_field": "HOLD_NO_OUTPUT",
+      "invalid_utf8": "HOLD_NO_OUTPUT",
+      "malformed_bool": "HOLD_NO_OUTPUT",
+      "malformed_record": "HOLD_NO_OUTPUT",
+      "missing_scope": "UNKNOWN_MISSING_FACTS",
+      "missing_selection_pin": "HOLD_NO_OUTPUT",
+      "noncanonical": "HOLD_NO_OUTPUT",
+      "outside_domain": "UNKNOWN_OUTSIDE_DOMAIN",
+      "production_scope": "UNKNOWN_SCOPE_NOT_COVERED",
+      "unknown_command": "HOLD_NO_OUTPUT",
+      "unknown_rule": "HOLD_NO_OUTPUT",
+      "wrong_method_id": "HOLD_NO_OUTPUT",
+      "wrong_method_pin": "HOLD_NO_OUTPUT",
+      "wrong_method_version": "HOLD_NO_OUTPUT",
+      "wrong_request_pin": "HOLD_NO_OUTPUT",
+      "wrong_selection_pin": "HOLD_NO_OUTPUT"
+    },
+    "exact_tree_prelaunch_and_final": true,
+    "execution_authorized": false,
+    "model_invocations": 0,
+    "package_bytes": 69543,
+    "package_members": 19,
+    "package_sha256": "ca67e38441c17de228475158a8968ecf62a597a5695b87658538b8307107158b",
+    "prior_code_files_unchanged": 12,
+    "prior_dispatch_original_bytes_preserved": true,
+    "prior_package_sha256": "0beb5fc32fc551bbd38ed5380465c61ef4de2f3664b5621d8c8852f632c32673",
+    "prior_raw_reads": 0,
+    "prior_source_evidence_byte_regression": "7796a4a2213e8ec1d920eab6462a5a8a0b7d99b1cb863348cb02073040944a54",
+    "prior_source_evidence_regression_bytes": 678,
+    "provider_calls": 0,
+    "release": false,
+    "status": "PASS_SYNTHETIC_INSTALLED_FIXED_METHOD_LANE",
+    "synthetic_advisory_sha256": "05d729866ee9f09ed4ea968243d818401a0b194b5e7965a01392ff7ace8a9785",
+    "synthetic_request_sha256": "01512d414ac93db1dff1e117f0d605237c8ceca9fb7c3b28c42ccc62450540c1",
+    "synthetic_result": {
+      "advisory_status": "APPLICABLE_FOR_REVIEW_ONLY",
+      "automatic_dispatch": false,
+      "execution_authorized": false,
+      "fixed_method_invoked": true,
+      "request_sha256": "01512d414ac93db1dff1e117f0d605237c8ceca9fb7c3b28c42ccc62450540c1",
+      "requested_method": {
+        "implementation_sha256": "9118f681eb74b9bc7982100e58b676e9b7b6534c12b9cd5cd73f1da8b0b04bc8",
+        "method_id": "P062_MATERIALITY",
+        "version": 1
+      },
+      "result": {
+        "approval_granted": false,
+        "automatic_ask": false,
+        "budget": 5,
+        "budget_unit": "CANDIDATE_EVALUATION_OR_BASELINE_ORACLE_CHECK",
+        "candidates": [
+          "FILTER_THEN_FIRST_INCLUSIVE",
+          "FIRST_THEN_FILTER_INCLUSIVE",
+          "FILTER_THEN_FIRST_STRICT",
+          "ELIGIBLE_SEEN_INCLUSIVE"
+        ],
+        "clarification_examples": [
+          {
+            "candidate": "FILTER_THEN_FIRST_INCLUSIVE",
+            "result": {
+              "indices": [
+                1,
+                2
+              ],
+              "total": 4
+            }
+          },
+          {
+            "candidate": "FIRST_THEN_FILTER_INCLUSIVE",
+            "result": {
+              "indices": [
+                2
+              ],
+              "total": 2
+            }
+          },
+          {
+            "candidate": "FILTER_THEN_FIRST_STRICT",
+            "result": {
+              "indices": [],
+              "total": 0
+            }
+          }
+        ],
+        "complete_partition": true,
+        "distinct_group_count": 3,
+        "domain": {
+          "active": [
+            false,
+            true
+          ],
+          "group": [
+            "A",
+            "B"
+          ],
+          "max_length": 3,
+          "priority": [
+            3,
+            4,
+            5
+          ],
+          "weight": [
+            -1,
+            2
+          ]
+        },
+        "evaluations": 5,
+        "execution_authorized": false,
+        "global_equivalence_proven": false,
+        "groups": [
+          {
+            "candidates": [
+              "FILTER_THEN_FIRST_INCLUSIVE",
+              "ELIGIBLE_SEEN_INCLUSIVE"
+            ],
+            "result": {
+              "indices": [
+                1,
+                2
+              ],
+              "total": 4
+            }
+          },
+          {
+            "candidates": [
+              "FIRST_THEN_FILTER_INCLUSIVE"
+            ],
+            "result": {
+              "indices": [
+                2
+              ],
+              "total": 2
+            }
+          },
+          {
+            "candidates": [
+              "FILTER_THEN_FIRST_STRICT"
+            ],
+            "result": {
+              "indices": [],
+              "total": 0
+            }
+          }
+        ],
+        "natural_language_inferred": false,
+        "owner_intent_inferred": false,
+        "record_count": 3,
+        "records": [
+          [
+            false,
+            3,
+            2,
+            "A"
+          ],
+          [
+            true,
+            4,
+            2,
+            "A"
+          ],
+          [
+            true,
+            4,
+            2,
+            "B"
+          ]
+        ],
+        "required_evaluations": 5,
+        "schema": "DF-V15-INPUT-AMBIGUITY-MATERIALITY/1",
+        "scope": "THIS_INPUT_ONLY",
+        "status": "CLARIFICATION_MATERIAL",
+        "threshold": 4
+      },
+      "schema": "DF-V15-P066-MATERIALITY-CHECK/1",
+      "selection_sha256": "05d729866ee9f09ed4ea968243d818401a0b194b5e7965a01392ff7ace8a9785",
+      "status": "CLARIFICATION_MATERIAL"
+    },
+    "synthetic_result_sha256": "36ea63b94b3271dea308ad9a908ae0521d229aa15c35f93ef200e65b79aa8948"
+  },
+  "actual_runtime": {
+    "actual_model_invocations": 0,
+    "advisory_calls": 1,
+    "auto_dispatch": false,
+    "exact_tree": true,
+    "execution_authorized": false,
+    "independent_direct_oracle": {
+      "ELIGIBLE_SEEN_INCLUSIVE": {
+        "indices": [
+          1,
+          2
+        ],
+        "total": 1
+      },
+      "FILTER_THEN_FIRST_INCLUSIVE": {
+        "indices": [
+          1,
+          2
+        ],
+        "total": 1
+      },
+      "FILTER_THEN_FIRST_STRICT": {
+        "indices": [
+          1
+        ],
+        "total": -3
+      },
+      "FIRST_THEN_FILTER_INCLUSIVE": {
+        "indices": [
+          2
+        ],
+        "total": 4
+      }
+    },
+    "package_sha256": "ca67e38441c17de228475158a8968ecf62a597a5695b87658538b8307107158b",
+    "prior_raw_reads": 0,
+    "provider_calls": 0,
+    "request_sha256": "82554c04f2a7a59f69350118d26b52edf1b486aaff5bd8bb93936ee416433b1c",
+    "result": {
+      "advisory_status": "APPLICABLE_FOR_REVIEW_ONLY",
+      "automatic_dispatch": false,
+      "execution_authorized": false,
+      "fixed_method_invoked": true,
+      "request_sha256": "82554c04f2a7a59f69350118d26b52edf1b486aaff5bd8bb93936ee416433b1c",
+      "requested_method": {
+        "implementation_sha256": "9118f681eb74b9bc7982100e58b676e9b7b6534c12b9cd5cd73f1da8b0b04bc8",
+        "method_id": "P062_MATERIALITY",
+        "version": 1
+      },
+      "result": {
+        "approval_granted": false,
+        "automatic_ask": false,
+        "budget": 5,
+        "budget_unit": "CANDIDATE_EVALUATION_OR_BASELINE_ORACLE_CHECK",
+        "candidates": [
+          "FILTER_THEN_FIRST_INCLUSIVE",
+          "FIRST_THEN_FILTER_INCLUSIVE",
+          "FILTER_THEN_FIRST_STRICT",
+          "ELIGIBLE_SEEN_INCLUSIVE"
+        ],
+        "clarification_examples": [
+          {
+            "candidate": "FILTER_THEN_FIRST_INCLUSIVE",
+            "result": {
+              "indices": [
+                1,
+                2
+              ],
+              "total": 1
+            }
+          },
+          {
+            "candidate": "FIRST_THEN_FILTER_INCLUSIVE",
+            "result": {
+              "indices": [
+                2
+              ],
+              "total": 4
+            }
+          },
+          {
+            "candidate": "FILTER_THEN_FIRST_STRICT",
+            "result": {
+              "indices": [
+                1
+              ],
+              "total": -3
+            }
+          }
+        ],
+        "complete_partition": true,
+        "distinct_group_count": 3,
+        "domain": {
+          "active": [
+            false,
+            true
+          ],
+          "group": [
+            "E",
+            "F"
+          ],
+          "max_length": 3,
+          "priority": [
+            7,
+            8,
+            9
+          ],
+          "weight": [
+            -3,
+            4
+          ]
+        },
+        "evaluations": 5,
+        "execution_authorized": false,
+        "global_equivalence_proven": false,
+        "groups": [
+          {
+            "candidates": [
+              "FILTER_THEN_FIRST_INCLUSIVE",
+              "ELIGIBLE_SEEN_INCLUSIVE"
+            ],
+            "result": {
+              "indices": [
+                1,
+                2
+              ],
+              "total": 1
+            }
+          },
+          {
+            "candidates": [
+              "FIRST_THEN_FILTER_INCLUSIVE"
+            ],
+            "result": {
+              "indices": [
+                2
+              ],
+              "total": 4
+            }
+          },
+          {
+            "candidates": [
+              "FILTER_THEN_FIRST_STRICT"
+            ],
+            "result": {
+              "indices": [
+                1
+              ],
+              "total": -3
+            }
+          }
+        ],
+        "natural_language_inferred": false,
+        "owner_intent_inferred": false,
+        "record_count": 3,
+        "records": [
+          [
+            true,
+            7,
+            4,
+            "E"
+          ],
+          [
+            true,
+            9,
+            -3,
+            "E"
+          ],
+          [
+            true,
+            8,
+            4,
+            "F"
+          ]
+        ],
+        "required_evaluations": 5,
+        "schema": "DF-V15-INPUT-AMBIGUITY-MATERIALITY/1",
+        "scope": "THIS_INPUT_ONLY",
+        "status": "CLARIFICATION_MATERIAL",
+        "threshold": 8
+      },
+      "schema": "DF-V15-P066-MATERIALITY-CHECK/1",
+      "selection_sha256": "4a50c143bfb839451fdbbe89ab11858ad8feb8f52c381bed5c91a5f2481c6f9a",
+      "status": "CLARIFICATION_MATERIAL"
+    },
+    "result_bytes": 1858,
+    "result_sha256": "5a78cbd2eb4f71cafcce0aed5afc128e16f2873960d868b8a94ae2e0394050e6",
+    "root_method_invocations": 1,
+    "selection_bytes": 2740,
+    "selection_sha256": "4a50c143bfb839451fdbbe89ab11858ad8feb8f52c381bed5c91a5f2481c6f9a",
+    "status": "PASS_ACTUAL_ROOT_LOCAL_FIXED_METHOD_SYNTHETIC_QUERY"
+  },
+  "review": "Independent exact static GO before actual root call. Closed scope/domain/rules/caps, same exact request and advisory output digest recomputed before fixed P062 invocation. Digest binds data not approval; CLI itself repeatable, actual root recipe marker constrains this occurrence. Test/host normal nonoptimized trusted path, same-UID. Output includes synthetic records, no redaction for private use. No generic execution/runtime, authority or global equivalence.",
+  "feedback": "Actual root independently selected known installed materiality method and invoked its fixed entry, three result classes exactly match direct oracle. Eight synthetic UNKNOWN cases did not invoke method and 16 invalid requests no output. Prior four command sources retained, source-evidence byte regression tested; not all prior paths rerun. Useful local method tool, no causal model improvement or provider cache/cost proof.",
+  "next": "Use method results as explicit constraints for real work decisions, preserve unresolved alternatives, and integrate immutable reusable evidence in AEM without copying all task data; prefer actual product use over another CLI-only round. No new model trial without separate approval."
+}
