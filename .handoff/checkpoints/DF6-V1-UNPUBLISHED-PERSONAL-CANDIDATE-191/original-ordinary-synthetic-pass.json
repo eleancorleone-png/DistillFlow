@@ -1,0 +1,93 @@
+{
+  "schema": "DF191-ORIGINAL-ORDINARY-SYNTHETIC-DELIVERY/1",
+  "result": "PASS_ORIGINAL_ORDINARY_SYNTHETIC",
+  "candidate": {
+    "exits": {
+      "CREATE_SAVE": 0,
+      "DOCTOR": 0,
+      "INIT": 0,
+      "INSTALL": 0,
+      "KEEP": 0,
+      "NEGATIVE_CONTROL": 2,
+      "NEW_PROCESS_OPEN": 0,
+      "REVIEW_REVISE_KEEP": 0,
+      "VERIFY": 0
+    },
+    "inner": "69cac0df070350a90902776a33d246fc941648189632a88ba282d51bac1a5d6c",
+    "installer": "792a3b7ab82e3d42f7c81b57c2a135f55a38cd9f21c55b578aee0a7122cace32",
+    "outer": "49b39371598df04c89be99f8cbdee44e0782319aa1b3d64152f6ecac0a14533f",
+    "passed": [
+      "ORDINARY_MEDIUM_SID_MATCH",
+      "REGISTERED_PROFILE_LOADED",
+      "OWNED_PRIVATE_ROOT_AND_PROJECT",
+      "KIT_FOUR_PINS",
+      "INSTALLED_TREE_MATCH",
+      "INSTALLED_SOURCE_CONSISTENT",
+      "SAVED",
+      "LOCAL_VERIFY_RESULT_KEPT",
+      "LOCAL_REVIEWED_REVISION_RESULT_KEPT",
+      "READ_ONLY_REVISION_MATCH",
+      "WRONG_BINDING_REFUSED_NO_BODY",
+      "ORIGINAL_AND_INSTALL_UNCHANGED",
+      "SYNTHETIC_FILES_REMOVED"
+    ],
+    "product": "98b5e23a2026cab0dd3030f5fcfd6554865e98d8",
+    "removed_files": 14,
+    "result": "SYNTHETIC_LOCAL_CHECKS_COMPLETE",
+    "signal": "LOCAL_VERIFY_RESULT_HOLD",
+    "token_checks": {
+      "TokenElevation": {
+        "class": 20,
+        "elevated": 0,
+        "read_error": 0,
+        "returned": 4
+      },
+      "TokenIntegrityLevel": {
+        "class": 25,
+        "read_error": 0,
+        "required": 28,
+        "returned": 28,
+        "size_error": 122
+      },
+      "TokenUser": {
+        "class": 1,
+        "read_error": 0,
+        "required": 44,
+        "returned": 44,
+        "size_error": 122
+      }
+    },
+    "wrong_binding_stdout_bytes": 0
+  },
+  "cloud_control_archive": "505a7c3a39b9896aca7c169fab4eded4a66ad1eb",
+  "native_log_sha256": "078f527a352e787b94a1c8f3f2c24fc87a1ac306b5d71007aac92acbf46a74ca",
+  "native_receipt_sha256_reported": "cbff74a54776f087335617f51b70f5f0a107ca0274a3045530aeb938b13af281",
+  "root_readback": {
+    "sanitized_native_log_exact_sha256_match": true,
+    "bytes": 1969,
+    "ordinary_receipt_private_account_direct_read": "NOT_VERIFIED_BY_ROOT"
+  },
+  "execution": {
+    "attempt_count": 1,
+    "prior_two_prechecks_held_without_product_execution": true,
+    "child_exit": 0,
+    "stderr_chars": 0,
+    "expiry_unchanged": true,
+    "credential_released": true,
+    "cleanup_synthetic_files": 14,
+    "installation_retained": true,
+    "temporary_account_retained": true
+  },
+  "boundary": {
+    "real_private_project": false,
+    "external_model": false,
+    "aws": false,
+    "published": false,
+    "formal_acceptance": false
+  },
+  "previous_evidence": [
+    "6204329e833a952d239bebf6c4dfc238d9357c89",
+    "a693fc2a48d95782849fbf096b3b11be06b71443",
+    "505a7c3a39b9896aca7c169fab4eded4a66ad1eb"
+  ]
+}
