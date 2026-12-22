@@ -9,6 +9,12 @@ from s3_guarded_once import Hold, Trial
 
 REPOSITORY = "eleancorleone-png/DistillFlow"
 REF = "refs/heads/experiment/aws-custody-probe"
+# Published synthetic intent from fixed 140 fixture at 84546b4, not inferred from received bytes.
+EXPECTED_SYNTHETIC_BODY = relay.digest(relay.canonical(dict(
+    status="LOCAL_PREVIEW_ONLY", current="REVISION", intent=[
+        dict(role="goal", text="Count synthetic lighthouse cards."),
+        dict(role="confirmed", text="Keep the north stack last."),
+        dict(role="confirmed", text="Keep all of the west stack.")])) + b"\n")
 
 
 def expected_ready(recipient, run, source):
@@ -48,6 +54,7 @@ def native_reserve(raw):
     relay.require(type(reserve) is dict and reserve.keys() ==
                  {"occurrence","binding","project_id","current","expected_body_sha256"}
                  and reserve["current"] == "REVISION"
+                 and reserve["expected_body_sha256"] == EXPECTED_SYNTHETIC_BODY
                  and relay.fmt("[0-9a-f]{32}", reserve["occurrence"]))
     return reserve
 
