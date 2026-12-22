@@ -1,0 +1,72 @@
+{
+  "schema": "DF-V15-ENGINEERING-RECEIPT/1",
+  "round": "P139",
+  "status": "PASS_ACTUAL_HOSTED_EDIT_TEST_ISOLATION_SUBGATES_HOLD_DUMMY_LEDGER_WITNESS",
+  "previous": "4fe48b1a9ac68b0f3520db9d3ed58dbf262b9d94",
+  "branch": "experiment/df-g2-long-sandbox-probe",
+  "commit": "abf64e824fb0af1164d173977ac6ef2f9c54e8c3",
+  "run": 51006805248,
+  "job": 157472935499,
+  "github_conclusion": "failure",
+  "actual": {
+    "exception_type": "Hold",
+    "phase": "DUMMY_LEDGER",
+    "status": "HOLD_INTEGRATION",
+    "tests": [
+      {
+        "cleanup_verified": true,
+        "diagnostic": {
+          "cleanup_exception_type": null,
+          "cleanup_stage": null,
+          "exception_type": null,
+          "stage": "COMPLETE"
+        },
+        "exit_code": 1,
+        "expected": "FAIL",
+        "phase": "BASELINE_BEFORE",
+        "status": "FAIL",
+        "truncated": false
+      },
+      {
+        "cleanup_verified": true,
+        "diagnostic": {
+          "cleanup_exception_type": null,
+          "cleanup_stage": null,
+          "exception_type": null,
+          "stage": "COMPLETE"
+        },
+        "exit_code": 0,
+        "expected": "PASS",
+        "phase": "BASELINE_AFTER",
+        "status": "PASS",
+        "truncated": false
+      },
+      {
+        "cleanup_verified": true,
+        "diagnostic": {
+          "cleanup_exception_type": null,
+          "cleanup_stage": null,
+          "exception_type": null,
+          "stage": "COMPLETE"
+        },
+        "exit_code": 1,
+        "expected": "FAIL",
+        "phase": "OTHER_LANE",
+        "status": "FAIL",
+        "truncated": false
+      }
+    ]
+  },
+  "source_syntax_pins": {
+    "runner": "082d49c97d4fd54bffb57147e8c252d7d420e9a47fbc7258567fa4e0ea1dc2bb",
+    "probe": "27225cf27e8b0e2adacc3a2093b219a41ccda9cced19f34823373d5d00fe8b34",
+    "ledger": "4a5c150a67f95199c9fdd978c542085d3d85b7d441b8d64619bd3abf1ab2f399"
+  },
+  "direct_actual_findings": "Hosted exact base FAIL→PASS via atomic adapter replace; other lane unchanged FAIL; all three cleanup true, no truncation. Later DUMMY_LEDGER exception means stale edit gate and readback passed before ledger stage. No model-generated code.",
+  "root_cause_inferred_and_reproduced_locally": "probe imported adapter.Hold, but deliberately denied Ledger.admit raises rolling_ledger.Hold. Corrected witness catching LHold after coherent known usage and UNKNOWN succeeded; audit two attempts, one complete, one pending/unknown, exact obligation retained, no budget confound. Local reproducible; not a hosted corrected run and no historical promotion.",
+  "review": "GO one diagnostic only; no relaxed policy.",
+  "decision": "Do not rerun already verified hosted test controls for exception alias; use next integrated fake transport/actual new interface when needed. Current exact hosted runner lifecycle verified for fixed dummy inputs; actual candidate, hidden oracle export, orchestrator and paid occurrence still unqualified.",
+  "provider_calls": 0,
+  "cost_cny": 0,
+  "formal_G2": false
+}
