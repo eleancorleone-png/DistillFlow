@@ -1,0 +1,49 @@
+{
+  "schema": "DF-V15-P155-EXPLICIT-READ-PAGE-REPAIR/1",
+  "parent": "a6e686a439cb1147cf5791e7bda5a4434ae14503",
+  "status": "PASS_LOCAL_READ_ONLY_PAGE_AND_ACTUAL_TRACE_COUNTERFACTUAL_ONLY",
+  "changes": [
+    "Explicit singleton read_page(name,start,limit<=200) with bounded response, actual range/line_count/current SHA256/next/EOF; zero body for wholly out-of-range or an oversized first line.",
+    "Legacy exact range operations still refuse out-of-range; precise no-effect hint points to new read_page. No automatic conversion of old requests.",
+    "Existing mutations keep exact slot, hash and range checks; missing final newline before suffix receives explicit no-effect hint, never clamped/repaired. Mixed read/write remains denied."
+  ],
+  "tests": {
+    "new_page": 9,
+    "legacy_regressions": 18,
+    "independent_total": 27,
+    "actual_trace_alternative_reads": {
+      "BASELINE": {
+        "historical_end_past_file": 13,
+        "explicit_page_body": 13
+      },
+      "TREATMENT": {
+        "historical_end_past_file": 17,
+        "explicit_page_body": 17
+      }
+    },
+    "both_exact_final_hash_maps": true,
+    "provider_calls": 0,
+    "candidate_executions": 0,
+    "fees_cny": 0
+  },
+  "source": {
+    "workspace_adapter.py": {
+      "path": "research/v15-local-read-consumer/p0-155-read-page/workspace_adapter.py",
+      "sha256": "3224d4d4cf31e62338da1d9c410b1c40baa42856d7f924a3cb6ee1c06dcf6df2"
+    },
+    "orchestrator.py": {
+      "path": "research/v15-local-read-consumer/p0-155-read-page/orchestrator.py",
+      "sha256": "7e03767adca4e9df5c09ab51f9bb15183859b95f42573f1abab8d02221fb8d74"
+    },
+    "test_page.py": {
+      "path": "research/v15-local-read-consumer/p0-155-read-page/test_page.py",
+      "sha256": "984af467eafa0545b283db1f14b296708506ffe5a3deff61c1587f8cdc499546"
+    },
+    "trace_page_control.py": {
+      "path": "research/v15-local-read-consumer/p0-155-read-page/trace_page_control.py",
+      "sha256": "449f87006cb5fdb61cb51d7c7a8245c91dc18d48fb4339adaab57b54b0b3fe36"
+    }
+  },
+  "independent_review": "GO local/archival. Exact hashes, 27 tests independent, 30 explicit alternative page reads independently verified against actual P153 reconstructed states. Visible lines remove terminators, not raw lossless full byte transport. Does not imply model chooses read_page or P153 quality; no payment or replay.",
+  "next": "Evaluate whether DistillFlow should provide a bounded source projection as explicit default context for appropriate goals so model need not discover optional navigation, with matched baseline and evidence of actual delivery. Do not automatically repeat real long run."
+}
