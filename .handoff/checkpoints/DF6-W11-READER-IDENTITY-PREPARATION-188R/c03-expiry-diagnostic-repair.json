@@ -1,0 +1,29 @@
+{
+  "schema": "DF6-W11-READER-AUTH-UI-EXPIRY-REPAIR-C03/1",
+  "prior": "0e1818e6f36c014511beaedb4158b2e4d0b8b889",
+  "owner_observation": "GitHub UI minimum 7 days (Owner reported 2026-12-22 17:44:57 UTC+08); prior 48h gate inconsistent with minimum, precise P02 cause unknown.",
+  "repair": {
+    "max_remaining_seconds": 604800,
+    "clock_skew_seconds": 60,
+    "skew_does_not_extend_expiry": true,
+    "server_utc_date": true,
+    "missing_duplicate_expired_invalid_overbound_rejected": true,
+    "non_sensitive_statuses_split": true,
+    "retained_scope": "one-time exact Reader identity, single repo Environments permissions, same protected target, unchanged roles/OIDC, immediate PAT revocation; response header only remaining lifetime not complete perms or issuance selection."
+  },
+  "tests": {
+    "previous_controls": 8,
+    "new_simulated_response_controls": 42,
+    "paste_mock": "PASS",
+    "real_requests": 0,
+    "identity_generation": 0,
+    "github_writes": 0,
+    "aws_requests": 0
+  },
+  "source_pins": {
+    "reader_pyw": "6fb58e366205aaa9b428b1b52d6fbd170913705db9012cea0ba3db35739b77c8",
+    "controls_py": "0096819f241ea81bf0bd8e689cc7240fe82c439606ba5b08c4a599f31f352d32"
+  },
+  "status": "OFFLINE_CANDIDATE_READY_SUBMISSION_DISABLED",
+  "next": "No reattempt until new explicit Owner authorization. Actual target identity absent from prior two checks. No claims that revised helper passed live."
+}
