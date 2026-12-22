@@ -1,0 +1,26 @@
+{
+  "schema": "DF-V15-P0-038/1",
+  "status": "PASS_REAL_LOCAL_PHYSICAL_ACTION_SNAPSHOT",
+  "base": "85a9bc5fcd7d097d5c0f743381363e5379d828b3",
+  "scope": "Actual published GitHub Action inline script exact fixed commit, test snapshots from already restored public mirror local repository. No Google secret/credential, real OAuth, remote provider request or workflow activation.",
+  "source": {
+    "commit": "82fcf1c0187d00df0a8f5d22e2568ba392fa99db",
+    "path": ".github/workflows/distillflow-drive-mirror.yml",
+    "blob": "486475587a27e6b34b058cd724969be18f565586",
+    "inline_sha256": "46dcf0a39ea91d2401d047429d091ad6a14efb851d5f06f9e6474cf45d0f260c"
+  },
+  "actual_runtime": {
+    "status": "PASS_PHYSICAL_WORKFLOW_SNAPSHOT",
+    "ref_count": 439,
+    "archive_bytes": 12393924,
+    "archive_sha256": "807c9f14c7811535e3c669663f0f922c5751103dc18b7eac00e06e85774def82",
+    "inline_sha256": "46dcf0a39ea91d2401d047429d091ad6a14efb851d5f06f9e6474cf45d0f260c",
+    "local_only": true,
+    "google_api_calls": 0,
+    "github_api_calls": 0
+  },
+  "host_utf8": "import pathlib,sys,json,hashlib\nroot=pathlib.Path(sys.argv[1])\nsrc=(root/\"workflow-inline.py\").read_bytes()\nns={\"__name__\":\"mirror_preflight\"}\nexec(compile(src,\"workflow-inline.py\",\"exec\"),ns)\npath=pathlib.Path(\"/workspace/shared/df-mirror-readback-ekqNG8/restored.git\")\nfrozen=pathlib.Path(\"/workspace/shared/df-mirror-readback-ekqNG8/restored-refs.txt\").read_bytes()\nassert hashlib.sha256(frozen).hexdigest()==\"4aca36a34fcfe467d5113bd5b125eef495ff666b572b7ad1cd0011b4d9991319\"\nrefs=ns[\"read_refs\"](frozen);assert len(refs)==439\n# Invoke exact workflow's actual snapshot implementation on already restored local carrier; no OAuth or provider requests.\nraw=ns[\"snapshot\"](str(path),refs)\nns[\"verify_zip\"](raw,refs)\nprint(json.dumps(dict(status=\"PASS_PHYSICAL_WORKFLOW_SNAPSHOT\",ref_count=len(refs),archive_bytes=len(raw),archive_sha256=hashlib.sha256(raw).hexdigest(),inline_sha256=hashlib.sha256(src).hexdigest(),local_only=True,google_api_calls=0,github_api_calls=0)))\n",
+  "independent_reference": "Prior independent architecture review executed 12 mock tests of exact candidate; here root used actual physical git clone/restore implementation from published action, separate real test. No authority or actual upload established.",
+  "feedback": "Physical snapshot creation and recovery with 439 actual public refs verified in first actual local run of exact published inline workflow. Initial live synchronization still requires securely bound Google environment, default disabled; no claim live success.",
+  "next": "When owner finishes GitHub env secrets, validate enable switch and first actual sync; no redundant mirror construction."
+}
