@@ -33,7 +33,7 @@ def fixed_codec():
     from distillflow import local_custody_reopen as codec
     relay.require(Path(codec.__file__).resolve(strict=True) ==
                   root / "distillflow" / "local_custody_reopen.py")
-    return codec._verify
+    return codec
 
 
 def main():
@@ -54,7 +54,7 @@ def main():
             recipient=f.read(2048).decode("ascii").strip()
         relay.require(relay.fmt("age1pq1[0-9a-z]{1952}", recipient)
                       and ready==tx.expected_ready(recipient,run,source))
-        verifier=fixed_codec()
+        codec=fixed_codec()
         from custody_roles import writer,reader
         age=Path(os.environ["DF188_AGE_BIN"])
         claim=lambda scope,verb:tx.file_claim(os.environ["DF188_GUARD_ROOT"],scope,verb)
@@ -67,7 +67,7 @@ def main():
             scope=dict(source=source,run=run,occurrence=reserve["occurrence"],
                        key=f"synthetic/{run}.json",size=len(raw),sha256=relay.digest(raw))
             receipt=tx.write_trial(age=age,recipient=recipient,raw=raw,scope=scope,target=target,
-                 ready=ready,verifier=verifier,factory=writer,claim=claim)
+                 ready=ready,verifier=codec._verify,factory=writer,claim=claim)
             with open(os.environ["GITHUB_OUTPUT"],"a",encoding="ascii") as f:
                 for k in ("ciphertext","version_digest","scope_commitment"):
                     f.write(f"{k}={receipt[k]}\n")
@@ -79,7 +79,7 @@ def main():
             identity=os.environ.pop("DF188_READER_IDENTITY")
             relay.require(tx.read_trial(age=age,recipient=recipient,identity=identity,
                 transmitted=transmitted,source=source,run=run,target=target,ready=ready,
-                verifier=verifier,factory=reader,claim=claim) is True)
+                verify_retained_version=codec.verify_retained_version,factory=reader,claim=claim) is True)
             print("DF188_READER_EXACT_VERSION_MATCH")
     except Exception as err:
         from s3_guarded_once import Hold

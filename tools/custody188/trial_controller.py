@@ -98,12 +98,21 @@ def write_trial(*, age, recipient, raw, scope, target, ready, verifier, factory,
 
 
 def read_trial(*, age, recipient, identity, transmitted, source, run,
-               target, ready, verifier, factory, claim):
+               target, ready, verify_retained_version, factory, claim):
     relay.require(ready == expected_ready(recipient,run,source))
     record = relay.decode_record(age, identity, transmitted["ciphertext"])
     scope = pinned_context(record,source,run)
     relay.require(context_hash(scope) == transmitted["scope_commitment"])
-    relay.validate(record, **dict(scope,version_sha256=transmitted["version_digest"]))
+
+    exact_version = relay.validate(record, **dict(scope,version_sha256=transmitted["version_digest"]))
+    def final_verify(raw, context):
+        reserve = native_reserve(raw)
+        if reserve["occurrence"] != context["occurrence"]:
+            return False
+        pin = {k: record[k] for k in ("key","version","version_sha256","size","sha256","occurrence")}
+        pin.update(binding=reserve["binding"], project_id=reserve["project_id"], current=reserve["current"])
+        return verify_retained_version(pin=pin, reserve=reserve, version=exact_version,
+                                       raw=raw) == "LOCAL_RETAINED_VERSION_MATCH"
     return Trial(claim).read(factory, scope=scope, **target,
         version_digest=transmitted["version_digest"], ciphertext=transmitted["ciphertext"],
-        decrypt=lambda packet, **pins: record, verify_native=lambda raw, c: check_native(raw,c,verifier))
+        decrypt=lambda packet, **pins: record, verify_native=final_verify)
