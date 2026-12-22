@@ -1,0 +1,58 @@
+{
+  "round": "P216",
+  "base": "53e88d9fc27b70a24b85a5a79c55214ab41d0965",
+  "scope": "CURRENT_EXACT_CANDIDATE_REPRODUCIBILITY_LOCAL_PUBLIC_REVIEW_PACKAGE_ONLY",
+  "initial_candidate": {
+    "sha256": "b97de8474eb971d7e4d541866c6ed5911f670abf195b61c89cdab55bac308622",
+    "size": 47072,
+    "manifest_sha256": "55d13c790706d0a9ae91bf9ee110ee0e1c7b0a32844c17ddc952753506e324cd",
+    "manifest_size": 2429
+  },
+  "first_assignment": {
+    "status": "NOT_EXECUTED_READ_ONLY_SEAT",
+    "agent_report": "No output directory, no write attempt, no rebuild invocation; do not treat as trial failure or repeat",
+    "user_scope": "ordinary authorized public local build; root can independently execute if its own normal allowed workspace is writable"
+  },
+  "actual_root_rebuild": {
+    "start_utc": "2026-12-22T15:48:32.282982+00:00",
+    "end_utc": "2026-12-22T15:48:32.403969+00:00",
+    "elapsed_seconds": 0.12095619999990959,
+    "exit": 0,
+    "stdout": "{\n  \"archive\": {\n    \"bytes\": 47072,\n    \"name\": \"distillflow-aem-local-review-p215.zip\",\n    \"sha256\": \"b97de8474eb971d7e4d541866c6ed5911f670abf195b61c89cdab55bac308622\"\n  },\n  \"independent_rebuild\": false,\n  \"installed\": false,\n  \"manifest\": {\n    \"bytes\": 2429,\n    \"sha256\": \"55d13c790706d0a9ae91bf9ee110ee0e1c7b0a32844c17ddc952753506e324cd\"\n  },\n  \"member_count\": 8,\n  \"member_readback_exact\": true,\n  \"package_executed\": false,\n  \"status\": \"INITIAL_BUILD_AND_ARCHIVE_READBACK_OK\"\n}\n",
+    "stderr": "",
+    "recipe_sha256": "1604deccaa13eb2a6f4ef14b047628606738c26949c196a77725ac0adb7e0025",
+    "actual": {
+      "distillflow-aem-local-review-p215.zip": {
+        "size": 47072,
+        "sha256": "b97de8474eb971d7e4d541866c6ed5911f670abf195b61c89cdab55bac308622",
+        "byte_equal": true
+      },
+      "manifest.json": {
+        "size": 2429,
+        "sha256": "55d13c790706d0a9ae91bf9ee110ee0e1c7b0a32844c17ddc952753506e324cd",
+        "byte_equal": true
+      }
+    },
+    "root_independent_exact_rebuild": true,
+    "model_author_distinct": true,
+    "independent_management_domain": false,
+    "installation": false,
+    "package_execution": false
+  },
+  "independent_cold_review": {
+    "status": "GO_EXACT_LOCAL_REBUILD_ONLY",
+    "actual_zip_cmp_exit": 0,
+    "actual_manifest_cmp_exit": 0,
+    "sha_and_sizes_match": true,
+    "recipe_pin_matches": true,
+    "observed_scope": "Read-only file comparison. Different author and root actor according to reported observation in same management domain; no independent custody or timestamp/process monitoring. No install/quality/remote activity."
+  },
+  "qualification": {
+    "current_exact_candidate_reproducibility": "PASS",
+    "historical_original_build_event": "UNKNOWN",
+    "install": "UNKNOWN",
+    "quality": "UNKNOWN",
+    "authorized_action": false
+  },
+  "next": "Use exact P215/P216 facts as common upstream evidence for prospective source-free local verification engineering trial. No independent rebuild repeated, no actual G2 claim."
+}
