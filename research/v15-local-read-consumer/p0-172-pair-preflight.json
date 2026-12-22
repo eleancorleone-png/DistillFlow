@@ -1,0 +1,29 @@
+{
+  "round": "P172",
+  "scope": "OFFLINE_MOCK_ONLY",
+  "base": "cb093e723d942730c66ae8fef07f7c835fdb9c79",
+  "source_sha256": {
+    "pair_runner.py": "f9d30002a18d9708667f1fa30bfaeef713ffe9755780c6d772404ff6952e0e52",
+    "test_preflight.py": "ec82bc9cb731e5aa4943bf2a59cb05e68afc0394b98fb20ba9cdfe73fdc6600a",
+    "rolling_ledger.py": "e8f49aed164d210eeaa4d2000b133bc8502d37d8d10a56096e8e434557e9350a"
+  },
+  "actual": {
+    "actual_billed_cny": null,
+    "actual_model_calls": 0,
+    "bad_answer_retained_no_feedback": true,
+    "historical_conservative_max_all_eight_cny": 17.301504,
+    "independent_histories": true,
+    "known_complete": 8,
+    "mock_success_calls": 8,
+    "no_network_provider_import": true,
+    "pre_admission_cap_stop_no_dispatch": true,
+    "scope": "OFFLINE_MOCK_ONLY",
+    "unknown_calls_before_stop": 2,
+    "unknown_journal_count": 1,
+    "cleanup": "DF172_CLEANUP_PASS"
+  },
+  "review": "Independent source review GO offline only. Added source check before ledger import, explicit admission HOLD vs ambiguous pending classification, cap no-dispatch and durable pending/no replay. Final mock tests pass.",
+  "pricing": "Historical conservative ledger peak rates match provider's currently published Flash peak table checked 2026-12-22; maximum context-reserve based old 1048576 and output 8192; eight reservations 17.301504 CNY under these assumptions, not actual invoice. https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "boundary": "No model, external transport, credentials, new fees or deployment. 20 CNY is mock cap only, not authorization. Real transport/branch/secret and independent raw audit must be admitted separately.",
+  "next": "Review real transport reuse without dispatch. Only after concrete bounded one-off approval may perform eight-call prospective paid pair."
+}
