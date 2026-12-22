@@ -1,0 +1,85 @@
+{
+  "schema": "DF-V15-P0-053/1",
+  "status": "PASS_ACTUAL_SMALL_LOCAL_MODEL_KIT",
+  "base": "cc3ac6562576732c793c3a0db9f8f7c5ca70ade4",
+  "scope": "Optional local V1.5 context/continuation/result subset, not whole P049 replacement. Existing P049 and V1 untouched; no release or actual new model/source/cost.",
+  "sources": [
+    {
+      "path": "__main__.py",
+      "sha256": "290928030a048e075c686c602d31a0accb1e9fbaf5256a5bd5a423308effc627",
+      "utf8": "\"\"\"V1.5 model-local candidate: fixed task-specific entrypoints, no automatic dispatch.\"\"\"\nimport sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path(__file__).resolve().parent))\ndef main(argv):\n    if not argv:raise ValueError(\"command\")\n    if argv[0]==\"compile-continuation\":\n        from continuation_bundle_cli import main\n    elif argv[0]==\"context-preview\":\n        from context_preview_cli import main\n    elif argv[0]==\"answer-receipt\":\n        from answer_receipt_cli import main\n    else:raise ValueError(\"command\")\n    main(argv)\nif __name__==\"__main__\":\n    try:main(sys.argv[1:])\n    except (ValueError,TypeError,KeyError,OverflowError,RecursionError,OSError):\n        print(\"HOLD_LOCAL_MODEL_KIT\",file=sys.stderr);sys.exit(2)\n"
+    },
+    {
+      "path": "answer_receipt_cli.py",
+      "sha256": "f7095c4fe4a90f54526befa6e7750bc6bdfca8adaadb8252af221dd8e6dc0fa6",
+      "utf8": "\"\"\"Task-specific trusted local archived answer verification.\"\"\"\nimport json,sys,os\nimport answer_receipt as a\nimport continuation_packet as cp\ndef run(raw,pin):\n    a.need(type(raw) is bytes and 0<len(raw)<=65536 and a.hx(pin) and a.sha(raw)==pin)\n    x=a.decode(raw,65536)\n    a.need(type(x) is dict and x.keys()=={\"schema\",\"expected\",\"launch\",\"answer\",\"records\",\"threshold\",\"config_sha256\"}\n           and x[\"schema\"]==\"DF-V15-P053-TRUSTED-ANSWER-INPUT/1\" and cp.canonical(x)==raw)\n    e=x[\"expected\"]\n    a.need(type(e) is dict and e.keys()=={\"request_sha256\",\"snapshot_sha256\",\"package_sha256\",\"launch_receipt_sha256\",\"answer_sha256\",\"checker_id\"}\n           and (x[\"launch\"] is None or type(x[\"launch\"]) is str) and (x[\"answer\"] is None or type(x[\"answer\"]) is str)\n           and type(x[\"records\"]) is list and len(x[\"records\"])<=64 and all(type(r) is list for r in x[\"records\"]))\n    return cp.canonical(a.evaluate(expected=a.Expected(**e),launch_raw=None if x[\"launch\"] is None else x[\"launch\"].encode(),\n      answer_raw=None if x[\"answer\"] is None else x[\"answer\"].encode(),records=tuple(tuple(r) for r in x[\"records\"]),threshold=x[\"threshold\"],checker_config_sha256=x[\"config_sha256\"]))\ndef main(args):\n    a.need(sys.platform.startswith(\"linux\") and os.getuid()==os.geteuid()!=0 and sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)\n    a.need(len(args)==3 and args[0]==\"answer-receipt\" and args[1]==\"--request-sha\")\n    out=run(sys.stdin.buffer.read(65537),args[2]);a.need(len(out)<=8192);sys.stdout.buffer.write(out)\n"
+    }
+  ],
+  "package": {
+    "sha256": "9108aedbce2b88da9d65ff2c46b7ea0a847cdf22993c8e2764164269e1020ac9",
+    "bytes": 32831,
+    "members": 12,
+    "base_package": "610f5a9646bab095fdce4d95f023f1bcdb4f61f788abef092e5b5abd75685c0c",
+    "base_bytes": 127846,
+    "deterministic_rebuild": true,
+    "source_carrier_included": false,
+    "omitted": "Legacy source carriers and assorted historical wrappers; remain in original candidate."
+  },
+  "actual_runtime": {
+    "package_sha256": "9108aedbce2b88da9d65ff2c46b7ea0a847cdf22993c8e2764164269e1020ac9",
+    "package_bytes": 32831,
+    "members": 12,
+    "old_candidate_bytes": 127846,
+    "prelaunch_tree_exact": true,
+    "continuation_actual": {
+      "advisory": {
+        "archive_debt": [],
+        "base": {
+          "commit": "cc3ac6562576732c793c3a0db9f8f7c5ca70ade4",
+          "receipt_sha256": "5fd72aa17c431e5bf44e72ed454de6a761a8b455297031de9c304cb5ad0ceafe",
+          "round": 52
+        },
+        "execution_authorized": false,
+        "next_round": null,
+        "prohibited": [
+          "AUTO_RETRY_ARCHIVE",
+          "AUTO_DISPATCH",
+          "CLAIM_FORMAL_ACCEPTANCE"
+        ],
+        "schema": "DF-V15-P027-ADVISORY/1",
+        "status": "ADVISORY_ONLY"
+      },
+      "authority": "TRUSTED_HOST_OBSERVATIONS_ADVISORY_ONLY",
+      "packet_bytes": 333,
+      "packet_sha256": "44293bc22f0efdbbce29c4c1af1faf8b9dcdd8c3c59977cbcf945f624087af22",
+      "schema": "DF-V15-P045-CONTINUATION-RESULT/1"
+    },
+    "result_receipt_actual": {
+      "actor_attribution": "UNKNOWN",
+      "answer_bytes": 28,
+      "answer_sha256": "3006e65ae1f702e38edbf8b2796afd83a6a439efb8fb71df66b2009b839f695b",
+      "checker_config_sha256": "2bbcbede03772e1154aeec33067f6501cbfc4924c4c913325e7e06821a7e952b",
+      "checker_id": "GROUPED_FILTER/1",
+      "execution_authorized": false,
+      "formal_acceptance": false,
+      "model_transport_independence": "NOT_ESTABLISHED",
+      "no_auto_retry": true,
+      "request_sha256": "8b55e6c2d92893f2ea07ca128877f7f1bdbd660b17cea126fb3a4759bfd67f79",
+      "schema": "DF-V15-P052-LOCAL-RESULT-RECEIPT/1",
+      "snapshot_sha256": "740319e792a92d58ce785fc7b1ac937d27811e743fba248aab6db8e39abaf3f5",
+      "status": "MATCH"
+    },
+    "synthetic_preview": "PASS",
+    "controls": {
+      "invalid_command": "HOLD_NO_OUTPUT",
+      "wrong_answer_input_pin": "HOLD_NO_OUTPUT",
+      "unexpected_answer_input": "HOLD_NO_OUTPUT"
+    },
+    "model_invocations": 0,
+    "source_carrier_included": false,
+    "old_candidate_preserved": true
+  },
+  "review": "Independent exact static GO. Closed three commands; bounded data and isolated non-root child checks. Trusted-host pins and observations, not independent authority. Same-UID point-in-time tree verification; build/host assertions not secure installer. Subset, not feature equivalent.",
+  "feedback": "Actual P052 current continuation and P051 archived answer verified through same fixed main entry; new synthetic context preview exercised too. Separate smaller 32,831-byte kit, compared to 127,846-byte broader candidate, no claim of equal capabilities or token savings. Prior full candidate available for source acquisition.",
+  "next": "Use existing V1 and V1.5 artifacts to address outcome persistence and next-session usage gap; prefer reuse of existing local result retention with an honest local-only evidence scope, not another protected custody design or repeated live-model pilot."
+}
