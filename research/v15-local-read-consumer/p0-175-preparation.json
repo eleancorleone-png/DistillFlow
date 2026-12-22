@@ -1,0 +1,38 @@
+{
+  "round": "P175",
+  "status": "DETACHED_APPROVED_CANDIDATE_AWAITING_PROTECTED_TRIGGER_PIN",
+  "scope": "SYNTHETIC_DECISION_PROXY_ONLY",
+  "base": "78b275762f1ecf1bfe108ebbc0f94a124730bb29",
+  "candidate": "c999f54bb0c21e9651669e6b059ff1a64c2495a8",
+  "candidate_tree": "8011b1c8fb7f81adfe475893b766196c17577007",
+  "expected_branch_parent": "beb8c39883e7f165cb7d69fd6af101f476dfc6fc",
+  "approval": {
+    "one_occurrence": true,
+    "max_attempts": 8,
+    "max_per_lane": 4,
+    "max_estimate_cny": 20,
+    "no_retry": true,
+    "existing_protected_environment": "df-g2-metered-pilot"
+  },
+  "source_sha256": {
+    "paid_entry.py": "88729fb4c9ff4cffb54a2e3348f7cac3ffb2d5c5f73d7e0f75566a7a56044558",
+    "seal_seq.py": "da601d4eb02127f9c426a36f56bb828cd69488c8e7caf2b8790adec4f303cf7d",
+    "workflow.yml": "d34677425dcdb0b353cb0be236d297545b260c379662d0f21ed5755db070b27f",
+    "approved-marker.json": "9cad4483ef0077065781dc9db3ca22cd3353eab8e4d0402b91520127ef70e300",
+    "test_seal.py": "7ed4ed27e5b4dff7023ab9191807b7bae711e3915a3d27c8af980e0d4619e325"
+  },
+  "actual": {
+    "local_mock_sealed_audit": "PASS",
+    "eight_mock_responses": true,
+    "wrong_aad_including_run_and_tamper_denied": true,
+    "local_crypto_version": "50.0.0",
+    "workflow_yaml_parsed": true,
+    "exact_detached_marker_and_workflow_readback": true,
+    "actual_provider_calls": 0,
+    "live_profile_not_yet_checked": true,
+    "branch_not_updated": true,
+    "actual_charge": 0
+  },
+  "review": "Independent source review conditional GO addressed: successful encrypted artifact publication allows separate Reader even after Writer failure; run ID bound into AES-GCM AAD; final mock sealed audit and workflow parse pass. Separate jobs under shared environment/key are not independent admin custody. Current published peak rate verifies historical reserve under stated assumptions, not invoice.",
+  "next": "Owner sets existing exact approved trigger variable to candidate; then compare existing branch head and non-force update once. Do not rerun, no other paid experiment authorized. If gate fails before dispatch report evidence, unknown after dispatch no replay."
+}
