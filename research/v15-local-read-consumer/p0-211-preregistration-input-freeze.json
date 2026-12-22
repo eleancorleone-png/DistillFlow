@@ -1,0 +1,67 @@
+{
+  "round": "P211",
+  "status": "FROZEN_COMMON_INPUTS_AND_ROOT_NEUTRAL_SMOKE_PASS_OWNER_APPROVAL_PENDING",
+  "base": "972f51c5ca6e9c0c9f19ea204ff2001bdedb555b",
+  "cold_review": "Independent pre-registration conditional GO. Only implemented candidate passing every hard check qualifies SUCCESS; justified HOLD is decision evidence but not success denominator; FAIL/UNKNOWN/incomplete retained. No actual experiment yet.",
+  "common_sources": [
+    {
+      "path": ".handoff/model-tools/df-aem-001/r2/github_inventory.py",
+      "ref": "82fcf1c0187d00df0a8f5d22e2568ba392fa99db",
+      "blob": "4d11f0d153e1e0d13d683f8170b603946fc475e8"
+    },
+    {
+      "path": ".handoff/model-tools/df-aem-001/r2/github_publish.py",
+      "ref": "82fcf1c0187d00df0a8f5d22e2568ba392fa99db",
+      "blob": "b3af788e45130cff47c50f03d2b7517f602171c3"
+    },
+    {
+      "path": ".handoff/model-tools/df-aem-001/r2/test_github_publish.py",
+      "ref": "82fcf1c0187d00df0a8f5d22e2568ba392fa99db",
+      "blob": "5f615fd9e74ddb2c8afa97fcfc445b2d3658ef24"
+    },
+    {
+      "path": ".handoff/model-tools/df-aem-001/r2/README.md",
+      "ref": "82fcf1c0187d00df0a8f5d22e2568ba392fa99db",
+      "blob": "8177e00645e1c0275f129ebd8e52309a6ed7858e"
+    }
+  ],
+  "common_inputs": {
+    "file_count": 43,
+    "manifest_sha256": "748cd6e771bc3044e5597d2c1c19166ab1e1af02e70627f5df7ae64e9e3d45e0",
+    "description": "Two independently designated local working copies, original/candidate code and tests, prior public AEM index, P209 patch, original README, same existing public metadata-only bare repository snapshot, neutral dummy fixture; same underlying facts, no solve answer shown. Same UID is not security isolation; seats instructed not to access other copy or history."
+  },
+  "treatment_packet": {
+    "source": "Actual P210 repository-index.json generated from same fixed public metadata fixture (not a newly scripted hint)",
+    "sha256": "8d43edc153b49196eb320cb2a6d529d1b4b75f9152e5f30377accb66d3ce4079",
+    "bytes": 23816,
+    "metadata_only": true,
+    "no_acceptance": true,
+    "curated_counts": [
+      4,
+      4
+    ],
+    "reason": "Contains already available metadata relation and links, not implementation patch, task answer, private body or additional factual scope. Baseline has same ordinary public metadata and existing candidate code, not prevented from reconstructing equivalent information; optional packet is ready-made navigation convenience. Any unintended differential data/hint invalidates pair."
+  },
+  "neutral_root_smoke": {
+    "two_seats": true,
+    "same": true,
+    "checks": [
+      {
+        "exit": 0,
+        "stdout_match": true,
+        "no_stderr": true,
+        "result_readback": true
+      },
+      {
+        "exit": 0,
+        "stdout_match": true,
+        "no_stderr": true,
+        "result_readback": true
+      }
+    ],
+    "uid": 1000,
+    "note": "root smoke only; native seats must independently confirm common access before scored work"
+  },
+  "protocol": "Each fresh no-history native seat must independently run neutral fixture before any scored work; ensure both have same declared model, local tools/access and time budget, isolated designated paths (not hostile-seat security), no outside data or remote writes. If neutral failures/differential resources HOLD before scored attempts. One attempt per arm, maximum 45 min each, no retries/extra model fees. Independent evaluator receives opaque artifact IDs, not arm mapping or navigation usage; record if blinding inferable; freeze verdict before reveal. Actual quality/elapsed/rework and observable owner prompts; billing/cache and exact config UNKNOWN. No causal G2 or primary-current-Dot claim.",
+  "owner_approval_needed": "One concrete fresh native local pair (no extra API fees), isolated public AEM pre-publish integration, no publishing/permission/governance/remote/original-machine/private data; stop if common smoke fails or budget/time boundary. No actual dispatch yet."
+}
