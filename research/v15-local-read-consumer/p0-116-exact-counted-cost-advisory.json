@@ -1,0 +1,196 @@
+{
+  "round": "P116",
+  "actual_new_model_calls": 0,
+  "conclusion": "STRUCTURAL_BIT_FIRST_IS_COUNTED_FRONTIER_IN_SUPPLIED_VALIDATED_EXP2_CLASS_ONLY; NO_PRODUCTION_SELECTION; ACTIVE_VS_FIXED_CONDITIONAL_ON_EXACT_COST_RATIO",
+  "exp1": {
+    "active_queries": 1029,
+    "algebraic_compute_cost_measured": false,
+    "archive_only_admission": {
+      "break_even": null,
+      "conditional": null,
+      "counted_axes": [
+        "QUERY_COUNT",
+        "SELECTOR_PREDICTION_COUNT"
+      ],
+      "counted_pareto": null,
+      "left": "FIXED",
+      "production_selection_authorized": false,
+      "right": "ACTIVE",
+      "right_minus_left_counted_cost": null,
+      "right_minus_left_counts": null,
+      "scope": "P115_F03_EXP1",
+      "source_sha256s": [
+        "2cfee47fc6d24d45060012f6c65042f64d825cced3e3a2ebc35d3b02dc9f269d",
+        "2cfee47fc6d24d45060012f6c65042f64d825cced3e3a2ebc35d3b02dc9f269d"
+      ],
+      "status": "UNKNOWN_QUALITY_MATCH",
+      "token_cache_savings_claimed": false,
+      "uncounted_runtime_arithmetic_and_other_costs_unknown": true
+    },
+    "conditional": "IF_MATCHED_CORRECTNESS_FIXED_NO_GREATER_ON_TWO_COUNTED_AXES",
+    "extra_active_predictions": 936390,
+    "fixed_queries": 1029,
+    "interpolation_comparison": "UNKNOWN_DIFFERENT_UNIT_OR_UNCOUNTED_ARITHMETIC",
+    "interpolation_queries_per_hypothesis": 3
+  },
+  "exp2": {
+    "counted_frontier": {
+      "complete_production_search_proven": false,
+      "frontier_within_supplied_methods": [
+        "STRUCTURAL_BIT_FIRST"
+      ],
+      "missing_reference": [],
+      "pairwise": [
+        {
+          "break_even": {
+            "equal_if": "EXACT_EQUAL",
+            "left_lower_if": "EXACT_LT",
+            "query_to_prediction_cost_ratio": {
+              "denominator": 367,
+              "numerator": 69760
+            },
+            "ratio_defined_only_if_prediction_cost_positive": true,
+            "right_lower_if": "QUERY_COST_TIMES_SAVED_QUERIES_GT_PREDICTION_COST_TIMES_ADDED_PREDICTIONS"
+          },
+          "conditional": "COMPARE_EXACT_LINEAR_FORM_DQ_TIMES_QUERY_COST_PLUS_DP_TIMES_PREDICTION_COST",
+          "counted_axes": [
+            "QUERY_COUNT",
+            "SELECTOR_PREDICTION_COUNT"
+          ],
+          "counted_pareto": "COUNTED_TRADEOFF",
+          "left": "FIXED",
+          "production_selection_authorized": false,
+          "right": "ACTIVE_GREEDY",
+          "right_minus_left_counted_cost": null,
+          "right_minus_left_counts": {
+            "predictions": 69760,
+            "queries": -367
+          },
+          "scope": "P115_F03_EXP2",
+          "source_sha256s": [
+            "2cfee47fc6d24d45060012f6c65042f64d825cced3e3a2ebc35d3b02dc9f269d",
+            "2cfee47fc6d24d45060012f6c65042f64d825cced3e3a2ebc35d3b02dc9f269d"
+          ],
+          "status": "CONDITIONAL_UNKNOWN_UNIT_COST",
+          "token_cache_savings_claimed": false,
+          "uncounted_runtime_arithmetic_and_other_costs_unknown": true
+        },
+        {
+          "break_even": null,
+          "conditional": "RIGHT_NO_GREATER_FOR_NONNEGATIVE_COSTS_STRICT_IF_ANY_IMPROVED_AXIS_POSITIVE",
+          "counted_axes": [
+            "QUERY_COUNT",
+            "SELECTOR_PREDICTION_COUNT"
+          ],
+          "counted_pareto": "RIGHT_DOMINATES_COUNTED_AXES",
+          "left": "FIXED",
+          "production_selection_authorized": false,
+          "right": "STRUCTURAL_BIT_FIRST",
+          "right_minus_left_counted_cost": null,
+          "right_minus_left_counts": {
+            "predictions": 0,
+            "queries": -367
+          },
+          "scope": "P115_F03_EXP2",
+          "source_sha256s": [
+            "2cfee47fc6d24d45060012f6c65042f64d825cced3e3a2ebc35d3b02dc9f269d",
+            "2cfee47fc6d24d45060012f6c65042f64d825cced3e3a2ebc35d3b02dc9f269d"
+          ],
+          "status": "CONDITIONAL_UNKNOWN_UNIT_COST",
+          "token_cache_savings_claimed": false,
+          "uncounted_runtime_arithmetic_and_other_costs_unknown": true
+        },
+        {
+          "break_even": null,
+          "conditional": "RIGHT_NO_GREATER_FOR_NONNEGATIVE_COSTS_STRICT_IF_ANY_IMPROVED_AXIS_POSITIVE",
+          "counted_axes": [
+            "QUERY_COUNT",
+            "SELECTOR_PREDICTION_COUNT"
+          ],
+          "counted_pareto": "RIGHT_DOMINATES_COUNTED_AXES",
+          "left": "ACTIVE_GREEDY",
+          "production_selection_authorized": false,
+          "right": "STRUCTURAL_BIT_FIRST",
+          "right_minus_left_counted_cost": null,
+          "right_minus_left_counts": {
+            "predictions": -69760,
+            "queries": 0
+          },
+          "scope": "P115_F03_EXP2",
+          "source_sha256s": [
+            "2cfee47fc6d24d45060012f6c65042f64d825cced3e3a2ebc35d3b02dc9f269d",
+            "2cfee47fc6d24d45060012f6c65042f64d825cced3e3a2ebc35d3b02dc9f269d"
+          ],
+          "status": "CONDITIONAL_UNKNOWN_UNIT_COST",
+          "token_cache_savings_claimed": false,
+          "uncounted_runtime_arithmetic_and_other_costs_unknown": true
+        }
+      ],
+      "production_selection_authorized": false,
+      "status": "COUNTED_FRONTIER_ONLY",
+      "uncounted_axes_unknown": true
+    },
+    "fixed_selector_predictions_zero_provenance": "ROOT_SUPPLIED_EXACT_SOURCE_FACT_NOT_LITERAL_ARCHIVE_FIELD",
+    "greedy_vs_fixed": {
+      "break_even": {
+        "equal_if": "EXACT_EQUAL",
+        "left_lower_if": "EXACT_LT",
+        "query_to_prediction_cost_ratio": {
+          "denominator": 367,
+          "numerator": 69760
+        },
+        "ratio_defined_only_if_prediction_cost_positive": true,
+        "right_lower_if": "QUERY_COST_TIMES_SAVED_QUERIES_GT_PREDICTION_COST_TIMES_ADDED_PREDICTIONS"
+      },
+      "conditional": "COMPARE_EXACT_LINEAR_FORM_DQ_TIMES_QUERY_COST_PLUS_DP_TIMES_PREDICTION_COST",
+      "counted_axes": [
+        "QUERY_COUNT",
+        "SELECTOR_PREDICTION_COUNT"
+      ],
+      "counted_pareto": "COUNTED_TRADEOFF",
+      "left": "FIXED",
+      "production_selection_authorized": false,
+      "right": "ACTIVE_GREEDY",
+      "right_minus_left_counted_cost": null,
+      "right_minus_left_counts": {
+        "predictions": 69760,
+        "queries": -367
+      },
+      "scope": "P115_F03_EXP2",
+      "source_sha256s": [
+        "2cfee47fc6d24d45060012f6c65042f64d825cced3e3a2ebc35d3b02dc9f269d",
+        "2cfee47fc6d24d45060012f6c65042f64d825cced3e3a2ebc35d3b02dc9f269d"
+      ],
+      "status": "CONDITIONAL_UNKNOWN_UNIT_COST",
+      "token_cache_savings_claimed": false,
+      "uncounted_runtime_arithmetic_and_other_costs_unknown": true
+    },
+    "known_threshold_checks": {
+      "above": "COUNTED_COST_RIGHT_LOWER",
+      "below": "COUNTED_COST_LEFT_LOWER",
+      "equal": "COUNTED_COST_TIE"
+    },
+    "matched_quality_provenance": "SOURCE_REPORTED_MATCHED_CORRECT_32_NOT_NEW_INDEPENDENT_CHECKER"
+  },
+  "formal_G2": false,
+  "network_calls": 0,
+  "production_selection_authorized": false,
+  "raw_F03_body_reads": 0,
+  "source_archive_blob": "6d86729fd284fbad7bfb83dd8a72528fe8b543c5",
+  "source_archive_commit": "11dc75c686b6fb9f0c1f87609be41da3a803c8b2",
+  "source_archive_path": "research/v15-local-read-consumer/p0-115-actual-f03-public-read-and-judgment.json",
+  "source_archive_sha256": "2cfee47fc6d24d45060012f6c65042f64d825cced3e3a2ebc35d3b02dc9f269d",
+  "status": "PASS_ACTUAL_COUNTED_COST_ADVISORY",
+  "token_cache_runtime_savings_claimed": false,
+  "source_pins": {
+    "helper_sha256": "f9c7695b4c51af3875297b6525dc8a9ab907723ab51f82777317b5f1447ccb8c",
+    "tests_sha256": "8a8e2c8d0c54df03c7f27b30b28f8fb7f09909b9fd5adb4866c8424b41c442f6",
+    "actual_sha256": "2fa652b081ff1e26df2648676920256baabf57c094b548557f0be6ab07991442",
+    "observation_sha256": "49c658803b107c285f9d879dcd6ff9ca6bc6adc0fdb436e5d0a6511295cfc035"
+  },
+  "generic_tests_passed": 5,
+  "reuse": "P061/P062 comparison and P095 scope admission inspected; no equivalent exact counted-axis tradeoff. Narrow local advisory only.",
+  "independent_cold_review": "GO exact threshold, matched scope/case/quality, zero/unknown costs, absent declared baseline, provenance distinction; no claim strongest unenumerated benchmark, model costs or production.",
+  "reusable_helper_source": "\"\"\"Exact counted-axis advisory for matched scoped evidence. No production selection.\"\"\"\nfrom dataclasses import dataclass\nfrom fractions import Fraction\nimport re\nclass Hold(ValueError):pass\ndef need(x):\n    if not x:raise Hold(\"HOLD_COUNTED_COST\")\ndef ident(x):return type(x) is str and re.fullmatch(\"[A-Z][A-Z0-9_-]{0,95}\",x) is not None\ndef hx(x):return type(x) is str and re.fullmatch(\"[0-9a-f]{64}\",x) is not None\ndef uint(x):return type(x) is int and 0<=x<=10**15\ndef rational(x):return type(x) in (int,Fraction) and 0<=x\ndef qr(x):return None if x is None else dict(numerator=x.numerator,denominator=x.denominator)\n@dataclass(frozen=True)\nclass Evidence:\n    method:str\n    scope:str\n    source_sha256:str\n    case_set_label:str\n    cases:int|None\n    correct:int|None\n    queries:int|None\n    predictions:int|None\n    # This is an explicit source-reported matched quality/case condition,\n    # not inferred from equal counts or a claim of independent checking.\n    matched_quality:bool|None\n@dataclass(frozen=True)\nclass Costs:\n    query:Fraction|int|None\n    prediction:Fraction|int|None\ndef valid(e):\n    return type(e) is Evidence and ident(e.method) and ident(e.scope) and hx(e.source_sha256) and ident(e.case_set_label) and all(v is None or uint(v) for v in (e.cases,e.correct,e.queries,e.predictions)) and (e.correct is None or e.cases is None or e.correct<=e.cases) and (e.matched_quality is None or type(e.matched_quality) is bool)\ndef compare(base,candidate,costs):\n    need(valid(base) and valid(candidate) and base.method!=candidate.method and type(costs) is Costs and all(v is None or rational(v) for v in (costs.query,costs.prediction)))\n    out=dict(left=base.method,right=candidate.method,scope=base.scope,source_sha256s=[base.source_sha256,candidate.source_sha256],status=None,\n        counted_axes=[\"QUERY_COUNT\",\"SELECTOR_PREDICTION_COUNT\"],right_minus_left_counts=None,counted_pareto=None,break_even=None,\n        right_minus_left_counted_cost=None,conditional=None,production_selection_authorized=False,\n        uncounted_runtime_arithmetic_and_other_costs_unknown=True,token_cache_savings_claimed=False)\n    if base.scope!=candidate.scope or base.case_set_label!=candidate.case_set_label:\n        return dict(out,status=\"UNKNOWN_SCOPE_MISMATCH\")\n    if base.matched_quality is not True or candidate.matched_quality is not True or None in (base.cases,base.correct,candidate.cases,candidate.correct) or base.cases!=candidate.cases or base.correct!=candidate.correct or base.cases==0:\n        return dict(out,status=\"UNKNOWN_QUALITY_MATCH\")\n    if None in (base.queries,base.predictions,candidate.queries,candidate.predictions):\n        return dict(out,status=\"UNKNOWN_COUNTED_AXIS\")\n    dq=candidate.queries-base.queries;dp=candidate.predictions-base.predictions\n    pareto=\"EQUAL_COUNTED_AXES\" if dq==dp==0 else \"RIGHT_DOMINATES_COUNTED_AXES\" if dq<=0 and dp<=0 else \"LEFT_DOMINATES_COUNTED_AXES\" if dq>=0 and dp>=0 else \"COUNTED_TRADEOFF\"\n    out.update(right_minus_left_counts=dict(queries=dq,predictions=dp),counted_pareto=pareto)\n    if dq<0<dp:\n        out[\"break_even\"]=dict(query_to_prediction_cost_ratio=qr(Fraction(dp,-dq)),right_lower_if=\"QUERY_COST_TIMES_SAVED_QUERIES_GT_PREDICTION_COST_TIMES_ADDED_PREDICTIONS\",equal_if=\"EXACT_EQUAL\",left_lower_if=\"EXACT_LT\",ratio_defined_only_if_prediction_cost_positive=True)\n    elif dp<0<dq:\n        out[\"break_even\"]=dict(query_to_prediction_cost_ratio=qr(Fraction(-dp,dq)),right_lower_if=\"QUERY_COST_TIMES_ADDED_QUERIES_LT_PREDICTION_COST_TIMES_SAVED_PREDICTIONS\",equal_if=\"EXACT_EQUAL\",left_lower_if=\"EXACT_GT\",ratio_defined_only_if_prediction_cost_positive=True)\n    if (costs.query is not None or dq==0) and (costs.prediction is not None or dp==0):\n        d=Fraction(0 if dq==0 else costs.query)*dq+Fraction(0 if dp==0 else costs.prediction)*dp\n        return dict(out,status=\"COUNTED_COST_RIGHT_LOWER\" if d<0 else \"COUNTED_COST_LEFT_LOWER\" if d>0 else \"COUNTED_COST_TIE\",right_minus_left_counted_cost=qr(d))\n    # Exact nonnegative costs, known-zero axes may remove the tradeoff. Unknown\n    # positive coefficient is never imputed, so only a conditional conclusion.\n    if pareto==\"RIGHT_DOMINATES_COUNTED_AXES\":cond=\"RIGHT_NO_GREATER_FOR_NONNEGATIVE_COSTS_STRICT_IF_ANY_IMPROVED_AXIS_POSITIVE\"\n    elif pareto==\"LEFT_DOMINATES_COUNTED_AXES\":cond=\"LEFT_NO_GREATER_FOR_NONNEGATIVE_COSTS_STRICT_IF_ANY_IMPROVED_AXIS_POSITIVE\"\n    else:cond=\"COMPARE_EXACT_LINEAR_FORM_DQ_TIMES_QUERY_COST_PLUS_DP_TIMES_PREDICTION_COST\"\n    return dict(out,status=\"CONDITIONAL_UNKNOWN_UNIT_COST\",conditional=cond)\ndef frontier(evidence,required_reference_methods,costs):\n    need(type(evidence) is tuple and 2<=len(evidence)<=16 and all(valid(e) for e in evidence) and len({e.method for e in evidence})==len(evidence))\n    need(type(required_reference_methods) is tuple and len(required_reference_methods)>0 and len(set(required_reference_methods))==len(required_reference_methods) and all(ident(m) for m in required_reference_methods))\n    pairs=[compare(a,b,costs) for i,a in enumerate(evidence) for b in evidence[i+1:]]\n    missing=sorted(set(required_reference_methods)-{e.method for e in evidence})\n    unknown=any(p[\"counted_pareto\"] is None for p in pairs)\n    dominated=set()\n    for p in pairs:\n        if p[\"counted_pareto\"]==\"RIGHT_DOMINATES_COUNTED_AXES\":dominated.add(p[\"left\"])\n        if p[\"counted_pareto\"]==\"LEFT_DOMINATES_COUNTED_AXES\":dominated.add(p[\"right\"])\n    return dict(status=\"UNKNOWN_MISSING_REFERENCE\" if missing else \"UNKNOWN_UNMATCHED_EVIDENCE\" if unknown else \"COUNTED_FRONTIER_ONLY\",\n        missing_reference=missing,frontier_within_supplied_methods=None if unknown or missing else sorted({e.method for e in evidence}-dominated),\n        pairwise=pairs,complete_production_search_proven=False,production_selection_authorized=False,uncounted_axes_unknown=True)\n",
+  "generic_test_source": "import unittest\nfrom counted_cost import *\nclass Tests(unittest.TestCase):\n def setUp(self):\n    self.fixed=Evidence(\"FIXED\",\"EXP2\",\"a\"*64,\"CASES\",32,32,527,0,True)\n    self.greedy=Evidence(\"GREEDY\",\"EXP2\",\"a\"*64,\"CASES\",32,32,160,69760,True)\n    self.struct=Evidence(\"STRUCT\",\"EXP2\",\"a\"*64,\"CASES\",32,32,160,0,True)\n def test_threshold(self):\n    threshold=Fraction(69760,367)\n    for q,expect in [(threshold-1,\"COUNTED_COST_LEFT_LOWER\"),(threshold,\"COUNTED_COST_TIE\"),(threshold+1,\"COUNTED_COST_RIGHT_LOWER\")]:\n        self.assertEqual(compare(self.fixed,self.greedy,Costs(q,1))[\"status\"],expect)\n    x=compare(self.fixed,self.greedy,Costs(None,None));self.assertEqual(x[\"break_even\"][\"query_to_prediction_cost_ratio\"],qr(threshold));self.assertEqual(x[\"status\"],\"CONDITIONAL_UNKNOWN_UNIT_COST\")\n def test_zero(self):\n    self.assertEqual(compare(self.fixed,self.greedy,Costs(0,0))[\"status\"],\"COUNTED_COST_TIE\")\n    self.assertEqual(compare(self.fixed,self.greedy,Costs(1,0))[\"status\"],\"COUNTED_COST_RIGHT_LOWER\")\n    self.assertEqual(compare(self.fixed,self.greedy,Costs(0,1))[\"status\"],\"COUNTED_COST_LEFT_LOWER\")\n    self.assertEqual(compare(self.greedy,self.struct,Costs(None,0))[\"status\"],\"COUNTED_COST_TIE\")\n def test_frontier(self):\n    x=frontier((self.fixed,self.greedy,self.struct),(\"FIXED\",\"STRUCT\"),Costs(None,None));self.assertEqual(x[\"frontier_within_supplied_methods\"],[\"STRUCT\"])\n    x=frontier((self.fixed,self.greedy),(\"FIXED\",\"STRUCT\"),Costs(None,None));self.assertEqual(x[\"status\"],\"UNKNOWN_MISSING_REFERENCE\");self.assertIsNone(x[\"frontier_within_supplied_methods\"])\n def test_unmatched(self):\n    for kw in (dict(scope=\"OTHER\"),dict(case_set_label=\"DIFFERENT\"),dict(correct=31),dict(matched_quality=False),dict(matched_quality=None),dict(predictions=None)):\n        e=Evidence(**dict(self.greedy.__dict__,**kw));x=compare(self.fixed,e,Costs(None,None));self.assertTrue(x[\"status\"].startswith(\"UNKNOWN\"));self.assertIsNone(x[\"counted_pareto\"])\n def test_bad_types(self):\n    for c in (Costs(True,0),Costs(-1,0),Costs(1.0,0)):\n        with self.assertRaises(Hold):compare(self.fixed,self.greedy,c)\n    with self.assertRaises(Hold):compare(self.fixed,Evidence(**dict(self.greedy.__dict__,queries=True)),Costs(1,0))\nif __name__==\"__main__\":unittest.main()\n"
+}
