@@ -1,0 +1,105 @@
+{
+  "round": "P215",
+  "base": "813f405a0a7b1bec59c5fac0beae89896bdc738f",
+  "scope": "LOCAL_PUBLIC_METADATA_REVIEW_CANDIDATE_INITIAL_BUILD_AND_ACTUAL_CONTINUATION_PACKET",
+  "candidate": {
+    "candidate_sha256": "b97de8474eb971d7e4d541866c6ed5911f670abf195b61c89cdab55bac308622",
+    "size": 47072,
+    "manifest_sha256": "55d13c790706d0a9ae91bf9ee110ee0e1c7b0a32844c17ddc952753506e324cd",
+    "manifest_size": 2429,
+    "recipe_sha256": "1604deccaa13eb2a6f4ef14b047628606738c26949c196a77725ac0adb7e0025",
+    "usage_sha256": "7030d446ffd95ebfae10ede5af50d68ed44c118ee636bd3e3d86499c4c2e83b4",
+    "observation_sha256": "87a82c55020017c131dde0ea3806e6d562da60cf59c9911efb3eee410c92492a",
+    "actual_build_utc": "2026-12-22T15:45:43Z",
+    "members": 8,
+    "initial_build_count": 1,
+    "independent_rebuild": false,
+    "installation": false,
+    "package_quality": "UNKNOWN"
+  },
+  "actual_B_packet": {
+    "receipt_sha256": "69e8925d0a9c5d6478247eb6589acbd6422e4cdaef457eb41bf98fb45f240164",
+    "packet_sha256": "f2a2fccc0069b4ca9e7dfdc40f39b404278c369abc8ff8360cfee2c90d8c00e0",
+    "packet_bytes": 555,
+    "packet": {
+      "archive_debt": [],
+      "base": {
+        "commit": "813f405a0a7b1bec59c5fac0beae89896bdc738f",
+        "receipt_sha256": "69e8925d0a9c5d6478247eb6589acbd6422e4cdaef457eb41bf98fb45f240164",
+        "round": 214
+      },
+      "execution_authorized": false,
+      "next": {
+        "goal": "Build a minimal reusable local review candidate from observed P214 source.",
+        "round": 215,
+        "scope": "Local public metadata only; no publishing, remote writes, fees or implied acceptance.",
+        "status": "OPERATOR_CHOICE_ONLY"
+      },
+      "prohibited": [
+        "AUTO_RETRY_ARCHIVE",
+        "AUTO_DISPATCH",
+        "CLAIM_FORMAL_ACCEPTANCE"
+      ],
+      "schema": "DF-V15-P025-CONTINUATION/1"
+    },
+    "source_sha256": "db6da1fe1f8d71a7f8e6f256a85d40919c81deb39a9ecc365950db0589c3c1b0",
+    "scope_limit": "Generated after P215 already launched; no causal or dispatch claim. P025 packet records known bounded engineering base and the operator's actual chosen next goal; not G2 and not evidence of active uptake in a fresh model."
+  },
+  "review": {
+    "decision": "GO_INITIAL_LOCAL_BUILD_ONLY",
+    "candidate_sha256": "b97de8474eb971d7e4d541866c6ed5911f670abf195b61c89cdab55bac308622",
+    "size": 47072,
+    "manifest_sha256": "55d13c790706d0a9ae91bf9ee110ee0e1c7b0a32844c17ddc952753506e324cd",
+    "manifest_size": 2429,
+    "member_count": 8,
+    "byte_exact": true,
+    "static_recipe_determinism_plausible": true,
+    "independent_rebuild": "UNKNOWN",
+    "installation": "UNKNOWN",
+    "package_quality": "UNKNOWN",
+    "doc_note": "Inherited PREPARATION/SELECTION refer to separately retained regression tests absent in minimal package; not a test kit. Clarify on usage, not quality proof."
+  },
+  "reported_historical": [
+    {
+      "kind": "BUILD",
+      "status": "PASS"
+    },
+    {
+      "kind": "INSTALL",
+      "status": "UNKNOWN"
+    },
+    {
+      "kind": "QUALITY",
+      "status": "UNKNOWN"
+    }
+  ],
+  "current_exact_reproducible_build": "UNKNOWN",
+  "archive_artifacts": {
+    "build_review.py": {
+      "content": "\"\"\"Deterministic one-build recipe for the P215 local review candidate.\"\"\"\nimport argparse\nimport hashlib\nimport json\nfrom pathlib import Path\nimport zipfile\n\nHERE = Path(__file__).resolve().parent\nNAME = \"distillflow-aem-local-review-p215.zip\"\nINPUTS = {\n    \"github_inventory.py\": \"ba5ce307a115daf25b5491834b715525d415f5094e7b1ef226b3bb7a0581f2db\",\n    \"github_prepare.py\": \"fa54e22ab80e37b04a1bd6401ddaed40bae0fe86bd6fe5133d845fa225de2fb2\",\n    \"github_publish.py\": \"eba5aa89ebe5a2945bf591351769d86061ed9f9559068812e7a331b77969d048\",\n    \"github_select.py\": \"065efbcce44522175f16eb687f382c988ee2e5c0a09fbbee6424403d7e25de3c\",\n    \"PREPARATION.md\": \"9b8ee0d427a7288db614f83c32be514dead768a0d3f2aa7ff7e83c695ebbacb9\",\n    \"SELECTION.md\": \"7e3bc604a853d2646e5bd885c7a9abb6dd3b5c135cffa1feb4421d8af1b09ed8\",\n}\nUSAGE_HASH = \"7030d446ffd95ebfae10ede5af50d68ed44c118ee636bd3e3d86499c4c2e83b4\"\nPINS = {\n    \"repository\": \"eleancorleone-png/DistillFlow\",\n    \"p212\": {\n        \"commit\": \"b421283ea805554177ef1ff60a09025fde514f44\",\n        \"path\": \"research/v15-local-read-consumer/p0-212-native-paired-aem-mechanism-screen.json\",\n        \"git_blob\": \"906e0de2e1b31cd7f97d45d527a3b8098a8a9b6e\",\n        \"selected_patch_sha256\": \"2aa5fb56578271bc9a49be73693bdeed07875aa440aeff998bfb7a2e0fa2d83d\",\n    },\n    \"p214\": {\n        \"commit\": \"813f405a0a7b1bec59c5fac0beae89896bdc738f\",\n        \"path\": \"research/v15-local-read-consumer/p0-214-local-preview-consumer-and-task-fit.json\",\n        \"git_blob\": \"bfafb6c3335f694267c0279adcacfc2238dbafbe\",\n        \"increment_patch_sha256\": \"cfec88c0d3f363969dce0715c5c0b5763dfde911ddc3361e818545cadac12277\",\n    },\n}\n\ndef digest(data):\n    return {\"bytes\": len(data), \"sha256\": hashlib.sha256(data).hexdigest()}\n\ndef exact(path, expected):\n    data = path.read_bytes()\n    if digest(data)[\"sha256\"] != expected:\n        raise ValueError(f\"Source identity mismatch: {path.name}\")\n    return data\n\ndef canonical(obj):\n    return (json.dumps(obj, ensure_ascii=False, sort_keys=True, indent=2) + \"\\n\").encode(\"utf-8\")\n\ndef build(source_dir, usage, output_dir):\n    files = {name: exact(source_dir / name, sha) for name, sha in INPUTS.items()}\n    files[\"USAGE.md\"] = exact(usage, USAGE_HASH)\n    manifest = {\n        \"schema\": \"distillflow.aem.local-review-package.v1\",\n        \"scope\": \"initial_local_review_candidate_build_only\",\n        \"source_pins\": PINS,\n        \"entry_paths\": [\"github_prepare.py\", \"github_select.py\"],\n        \"publisher_source\": \"byte-identical static definition dependency only; not an entry path\",\n        \"external_inputs\": [\"existing public Git snapshot (not included)\", \"local Python 3 and Git\"],\n        \"manifest_self_excluded\": True,\n        \"archive_recipe\": \"sorted names, ZIP_STORED, fixed UTC-like ZIP date 1980-01-01, Unix regular file 0644; no directory entries\",\n        \"observed_installation\": False,\n        \"package_quality_evaluated\": False,\n        \"publication_ready\": False,\n        \"execution_authority\": False,\n        \"g2_accepted\": False,\n        \"files\": {name: digest(data) for name, data in sorted(files.items())},\n    }\n    manifest_bytes = canonical(manifest)\n    files[\"manifest.json\"] = manifest_bytes\n    target, standalone = output_dir / NAME, output_dir / \"manifest.json\"\n    if target.exists() or standalone.exists():\n        raise FileExistsError(\"Use a new empty build output directory.\")\n    with zipfile.ZipFile(target, mode=\"x\", compression=zipfile.ZIP_STORED) as archive:\n        for name, data in sorted(files.items()):\n            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))\n            info.compress_type = zipfile.ZIP_STORED\n            info.create_system = 3\n            info.external_attr = 0o100644 << 16\n            archive.writestr(info, data)\n    with zipfile.ZipFile(target, mode=\"r\") as archive:\n        if archive.namelist() != sorted(files) or archive.testzip() is not None:\n            raise ValueError(\"Archive member listing or CRC mismatch.\")\n        for name, data in files.items():\n            if archive.read(name) != data:\n                raise ValueError(f\"Archive member differs: {name}\")\n        for info in archive.infolist():\n            if (info.date_time != (1980, 1, 1, 0, 0, 0) or\n                info.compress_type != zipfile.ZIP_STORED or info.create_system != 3 or\n                info.external_attr != 0o100644 << 16):\n                raise ValueError(\"Archive member metadata differs from recipe.\")\n    with standalone.open(\"xb\") as handle:\n        handle.write(manifest_bytes)\n    return {\n        \"status\": \"INITIAL_BUILD_AND_ARCHIVE_READBACK_OK\",\n        \"archive\": {\"name\": NAME, **digest(target.read_bytes())},\n        \"manifest\": digest(standalone.read_bytes()),\n        \"member_count\": len(files),\n        \"member_readback_exact\": True,\n        \"independent_rebuild\": False,\n        \"installed\": False,\n        \"package_executed\": False,\n    }\n\ndef main():\n    parser=argparse.ArgumentParser(description=__doc__)\n    parser.add_argument(\"--source-dir\", type=Path, default=HERE.parent/\"candidate\")\n    parser.add_argument(\"--usage\", type=Path, default=HERE/\"USAGE.md\")\n    parser.add_argument(\"--output-dir\", type=Path, required=True)\n    args=parser.parse_args()\n    print(canonical(build(args.source_dir, args.usage, args.output_dir)).decode(), end=\"\")\n\nif __name__ == \"__main__\":\n    main()\n",
+      "sha256": "1604deccaa13eb2a6f4ef14b047628606738c26949c196a77725ac0adb7e0025"
+    },
+    "USAGE.md": {
+      "content": "# DistillFlow local AEM preview review candidate (P215)\n\nThis local working bundle brings the independently reviewed P212 preparation\nand P214 selection tools into one small artifact. It contains no public Git\nsnapshot, preview data, project payload, credentials or execution setup. It is\nnot an installer, release, publisher entry point, or acceptance artifact.\n\nRequirements: a local Python 3 and Git installation and the separately supplied,\nalready fetched public DistillFlow repository snapshot. No remote refresh is\nperformed. Extract the ZIP into a fresh local review directory.\n\nFrom that directory, explicitly prepare into an existing empty scratch directory:\n\n```\npython -I -B github_prepare.py --repo-root /path/to/local/public.git --output-dir /path/to/empty/preview --include-v15-archive\n```\n\nThen select one curated record from its exact snapshot:\n\n```\npython -I -B github_select.py --repo-root /path/to/local/public.git --preview-dir /path/to/preview --snapshot historical_fixed --path research/v15-local-read-consumer/p0-088-frozen-prospective-pilot.json\n```\n\nFor the recorded fetched snapshot, explicitly choose `fetched_ref_snapshot`.\nThe two local review routes do not read selected record bodies. `github_publish.py`\nis included byte-identically solely because the preparer loads its static\nregistry/file definitions; it is not a review entry point. Do not invoke its\nCLI. No default package executable or automatic startup is provided.\n\nSee PREPARATION.md and SELECTION.md for exact behavior and limitations. Manifest\nidentities are content checks, not independent custody or attestations. A\nlocally recorded fetched commit is not remote-current state. A valid preview\nand selected Git tree entry do not confer access, prove payload availability or\nestablish semantic quality. This build does not establish installation,\npackage-level quality, publication readiness, G2 benefit or formal acceptance.\n",
+      "sha256": "7030d446ffd95ebfae10ede5af50d68ed44c118ee636bd3e3d86499c4c2e83b4"
+    },
+    "build-observation.json": {
+      "content": "{\n  \"archive\": {\n    \"bytes\": 47072,\n    \"name\": \"distillflow-aem-local-review-p215.zip\",\n    \"sha256\": \"b97de8474eb971d7e4d541866c6ed5911f670abf195b61c89cdab55bac308622\"\n  },\n  \"independent_rebuild\": false,\n  \"installed\": false,\n  \"manifest\": {\n    \"bytes\": 2429,\n    \"sha256\": \"55d13c790706d0a9ae91bf9ee110ee0e1c7b0a32844c17ddc952753506e324cd\"\n  },\n  \"member_count\": 8,\n  \"member_readback_exact\": true,\n  \"package_executed\": false,\n  \"status\": \"INITIAL_BUILD_AND_ARCHIVE_READBACK_OK\"\n}\n",
+      "sha256": "87a82c55020017c131dde0ea3806e6d562da60cf59c9911efb3eee410c92492a"
+    },
+    "output/manifest.json": {
+      "content": "{\n  \"archive_recipe\": \"sorted names, ZIP_STORED, fixed UTC-like ZIP date 1980-01-01, Unix regular file 0644; no directory entries\",\n  \"entry_paths\": [\n    \"github_prepare.py\",\n    \"github_select.py\"\n  ],\n  \"execution_authority\": false,\n  \"external_inputs\": [\n    \"existing public Git snapshot (not included)\",\n    \"local Python 3 and Git\"\n  ],\n  \"files\": {\n    \"PREPARATION.md\": {\n      \"bytes\": 1875,\n      \"sha256\": \"9b8ee0d427a7288db614f83c32be514dead768a0d3f2aa7ff7e83c695ebbacb9\"\n    },\n    \"SELECTION.md\": {\n      \"bytes\": 1670,\n      \"sha256\": \"7e3bc604a853d2646e5bd885c7a9abb6dd3b5c135cffa1feb4421d8af1b09ed8\"\n    },\n    \"USAGE.md\": {\n      \"bytes\": 1921,\n      \"sha256\": \"7030d446ffd95ebfae10ede5af50d68ed44c118ee636bd3e3d86499c4c2e83b4\"\n    },\n    \"github_inventory.py\": {\n      \"bytes\": 18833,\n      \"sha256\": \"ba5ce307a115daf25b5491834b715525d415f5094e7b1ef226b3bb7a0581f2db\"\n    },\n    \"github_prepare.py\": {\n      \"bytes\": 4910,\n      \"sha256\": \"fa54e22ab80e37b04a1bd6401ddaed40bae0fe86bd6fe5133d845fa225de2fb2\"\n    },\n    \"github_publish.py\": {\n      \"bytes\": 8893,\n      \"sha256\": \"eba5aa89ebe5a2945bf591351769d86061ed9f9559068812e7a331b77969d048\"\n    },\n    \"github_select.py\": {\n      \"bytes\": 5679,\n      \"sha256\": \"065efbcce44522175f16eb687f382c988ee2e5c0a09fbbee6424403d7e25de3c\"\n    }\n  },\n  \"g2_accepted\": false,\n  \"manifest_self_excluded\": true,\n  \"observed_installation\": false,\n  \"package_quality_evaluated\": false,\n  \"publication_ready\": false,\n  \"publisher_source\": \"byte-identical static definition dependency only; not an entry path\",\n  \"schema\": \"distillflow.aem.local-review-package.v1\",\n  \"scope\": \"initial_local_review_candidate_build_only\",\n  \"source_pins\": {\n    \"p212\": {\n      \"commit\": \"b421283ea805554177ef1ff60a09025fde514f44\",\n      \"git_blob\": \"906e0de2e1b31cd7f97d45d527a3b8098a8a9b6e\",\n      \"path\": \"research/v15-local-read-consumer/p0-212-native-paired-aem-mechanism-screen.json\",\n      \"selected_patch_sha256\": \"2aa5fb56578271bc9a49be73693bdeed07875aa440aeff998bfb7a2e0fa2d83d\"\n    },\n    \"p214\": {\n      \"commit\": \"813f405a0a7b1bec59c5fac0beae89896bdc738f\",\n      \"git_blob\": \"bfafb6c3335f694267c0279adcacfc2238dbafbe\",\n      \"increment_patch_sha256\": \"cfec88c0d3f363969dce0715c5c0b5763dfde911ddc3361e818545cadac12277\",\n      \"path\": \"research/v15-local-read-consumer/p0-214-local-preview-consumer-and-task-fit.json\"\n    },\n    \"repository\": \"eleancorleone-png/DistillFlow\"\n  }\n}\n",
+      "sha256": "55d13c790706d0a9ae91bf9ee110ee0e1c7b0a32844c17ddc952753506e324cd"
+    },
+    "zip": {
+      "sha256": "b97de8474eb971d7e4d541866c6ed5911f670abf195b61c89cdab55bac308622",
+      "bytes": 47072
+    }
+  },
+  "source_archives": {
+    "p212": "b421283ea805554177ef1ff60a09025fde514f44",
+    "p214": "813f405a0a7b1bec59c5fac0beae89896bdc738f"
+  },
+  "notes": "Single actual initial ZIP creation observed and independently inspected without executing or rebuilding. P214 tests not package quality; member docs point to separately retained tests. No distribution, publisher execution, remote operation, extra paid API or permission change. Exact archive data may seed a genuinely new independent rebuild/continuation task.",
+  "next": "Freeze comparison around actual candidate rebuild and subsequent local source-free review, with verified evidence and scoped operator continuation. A can only state current exact rebuild; B packet only carries selected state/choice. Need observed use and stage transitions. Don't count a quick pilot as formal G2."
+}
