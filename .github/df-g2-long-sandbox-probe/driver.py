@@ -4,6 +4,7 @@ from pathlib import Path
 
 R=Path(__file__).resolve().parent
 TAG="docker.io/library/python:3.12-slim-bookworm"
+PINNED_IMAGE="docker.io/library/python@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2"
 def require(x):
     if not x: raise RuntimeError("HOLD")
 def c(x):return (json.dumps(x,sort_keys=True,separators=(",",":"))+"\n").encode()
@@ -13,7 +14,7 @@ def main():
     uid,gid=os.getuid(),os.getgid()
     nonce=uuid.uuid4().hex
     phase="SETUP";result={"scope":"NO_SECRET_DUMMY_CONTAINER_CAPABILITY_ONLY","model_calls":0,"provider_calls":0,"sensitive_material_used":False}
-    created=[];clean=True;dummy=None
+    created=[];known_ids={};clean=True;dummy=None
     exe=shutil.which("docker");require(exe is not None)
     with tempfile.TemporaryDirectory(prefix="df-long-probe-") as temp:
         root=Path(temp);lane=root/"own";other=root/"other";probe=root/"probe";config=root/"docker-config"
@@ -32,7 +33,7 @@ def main():
             name="df-long-probe-"+nonce+"-"+suffix;created.append(name)
             flags=["create","--pull","never","--name",name,"--label","df-probe="+nonce,"--network","none","--read-only","--user",f"{uid}:{gid}","--cap-drop","ALL","--security-opt","no-new-privileges","--pids-limit","64","--memory","256m","--cpus","1","--tmpfs","/tmp:rw,nosuid,nodev,noexec,size=64m","--mount",f"type=bind,src={lane},dst=/work","--mount",f"type=bind,src={probe},dst=/probe,readonly","--workdir","/work"]
             ident=out([*flags,image,"/usr/local/bin/python","-I","-S","-B","/probe/probe.py",*args])
-            require(re.fullmatch("[a-f0-9]{64}",ident) is not None)
+            require(re.fullmatch("[a-f0-9]{64}",ident) is not None);known_ids[name]=ident
             x=inspect(ident);a=x["HostConfig"];m=x["Mounts"];tmp=a["Tmpfs"]
             require(x["Config"]["Labels"]["df-probe"]==nonce and x["Config"]["User"]==f"{uid}:{gid}" and x["Image"]==image_id)
             require(a["NetworkMode"]=="none" and a["ReadonlyRootfs"] is True and a["Privileged"] is False and a["PidMode"]!="host" and a["IpcMode"]!="host" and "ALL" in a["CapDrop"] and any(q in ("no-new-privileges","no-new-privileges:true") for q in a["SecurityOpt"]))
@@ -47,11 +48,11 @@ def main():
             phase="DOCKER_VERSION"
             result["docker_version"]=json.loads(out(["version","--format","{{json .}}"]))["Server"]["Version"]
             phase="OFFICIAL_PULL"
-            cmd(["pull",TAG],timeout=180)
-            x=json.loads(out(["image","inspect",TAG]))[0]
+            cmd(["pull",PINNED_IMAGE],timeout=180)
+            x=json.loads(out(["image","inspect",PINNED_IMAGE]))[0]
             digests=[q for q in x["RepoDigests"] if re.fullmatch(r"(?:docker\.io/library/|library/)?python@sha256:[0-9a-f]{64}",q)]
             require(len(set(digests))==1 and x["Os"]=="linux" and re.fullmatch("sha256:[0-9a-f]{64}",x["Id"]))
-            digest=digests[0].split("@",1)[1];image="docker.io/library/python@"+digest;image_id=x["Id"]
+            digest=digests[0].split("@",1)[1];image="docker.io/library/python@"+digest;image_id=x["Id"];require(image==PINNED_IMAGE)
             require(json.loads(out(["image","inspect",image]))[0]["Id"]==image_id)
             result.update(image_tag=TAG,image_digest=image,image_id=image_id,image_os=x["Os"],image_architecture=x["Architecture"])
             phase="DUMMY_PARENT"
@@ -76,20 +77,33 @@ def main():
         except Exception:
             result.update(status="HOLD",failed_phase=phase)
         finally:
-            if dummy is not None:
-                try:
-                    dummy.terminate();dummy.wait(timeout=3)
-                except Exception:
-                    try:dummy.kill();dummy.wait(timeout=3)
-                    except Exception:clean=False
-            for name in created:
-                try:
-                    p=cmd(["inspect",name],ok=False)
-                    if p.returncode==0:
-                        x=json.loads(p.stdout)[0];require(x["Config"]["Labels"]["df-probe"]==nonce)
-                        cmd(["rm","-f",x["Id"]])
-                    p=cmd(["inspect",name],ok=False);require(p.returncode!=0 and b"No such" in p.stderr)
-                except Exception:clean=False
+            cleanup={"dummy_reaped":False,"owned_list_before":None,"owned_removed":0,"owned_list_after":None,"failure_stage":None}
+            try:
+                if dummy is not None:
+                    if dummy.poll() is None:
+                        dummy.terminate()
+                        try:dummy.wait(timeout=3)
+                        except subprocess.TimeoutExpired:dummy.kill();dummy.wait(timeout=3)
+                    require(dummy.poll() is not None)
+                cleanup["dummy_reaped"]=True
+            except Exception:
+                cleanup["failure_stage"]="DUMMY_REAP";clean=False
+            def owned():
+                raw=out(["container","ls","--all","--no-trunc","--quiet","--filter","label=df-probe="+nonce])
+                ids=raw.splitlines() if raw else []
+                require(all(re.fullmatch("[a-f0-9]{64}",i) for i in ids) and len(ids)==len(set(ids)))
+                return ids
+            try:
+                ids=owned();cleanup["owned_list_before"]=len(ids);cleanup["known_container_ids"]=len(known_ids)
+                if result.get("status")=="PASS_DUMMY_CAPABILITY_ONLY":require(len(known_ids)==2 and set(ids)==set(known_ids.values()))
+                for ident in ids:
+                    x=inspect(ident);name=x["Name"].removeprefix("/")
+                    require(x["Id"]==ident and x["Config"]["Labels"]["df-probe"]==nonce and name in created and (name not in known_ids or known_ids[name]==ident))
+                    cmd(["container","rm","-f",ident]);cleanup["owned_removed"]+=1
+                remaining=owned();cleanup["owned_list_after"]=len(remaining);require(not remaining)
+            except Exception:
+                cleanup["failure_stage"]="LABEL_QUERY_VERIFY_REMOVE" if cleanup["failure_stage"] is None else "DUMMY_AND_CONTAINER";clean=False
+            result["cleanup_diagnostics"]=cleanup
             result["owned_containers_cleanup_observed"]=clean
             if not clean:result["status"]="HOLD"
     result["temporary_dir_removed"]=not root.exists()

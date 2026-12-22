@@ -26,7 +26,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$GITHUB_REF" = 'refs/heads/experiment/df-g2-long-sandbox-probe'
           test "$GITHUB_RUN_ATTEMPT" = '1'
-          printf '%s\n' 'b7888bb6c98b2820e5b2c88a22c0c502301522e74bfa762e7533bb82ccd54e35  .github/df-g2-long-sandbox-probe/trigger.json' '93ee77deb21824dba196d44892f375f833fa3d8698139aa23624b2c777aeb9a9  .github/df-g2-long-sandbox-probe/driver.py' 'd07fd9056c3b7154b01f7f42d6ffa45197de39a0ba91f7b2a019add012fa24f7  .github/df-g2-long-sandbox-probe/probe.py' | sha256sum -c -
+          printf '%s\n' 'ce4591f32ed422159ca78fdcc1e492861a8c20736380ac3003761c01fff0613c  .github/df-g2-long-sandbox-probe/trigger.json' 'f49c42a6fba103cecdff3dfa731b23ef944e2d9a486b52d2a2832660ef147902  .github/df-g2-long-sandbox-probe/driver.py' 'd07fd9056c3b7154b01f7f42d6ffa45197de39a0ba91f7b2a019add012fa24f7  .github/df-g2-long-sandbox-probe/probe.py' | sha256sum -c -
       - name: No-secret fixed dummy probe
         shell: bash
         run: python3 -I -S -B .github/df-g2-long-sandbox-probe/driver.py
