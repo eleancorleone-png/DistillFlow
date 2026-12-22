@@ -1,0 +1,33 @@
+{
+  "schema": "DF6-W09-NATIVE-HANDOFF-ALTERNATIVE-PREPARATION/1",
+  "previous": "e00e91006664795bfbbc1531a83fbcaf5d4bac5e",
+  "source_product": "f6351277ddf4ecf84cae634e133d237a1de50cf2",
+  "verified_original_state": "INSTALLED_TREE_MATCH; fresh project HOLD before any confirmation, no model read",
+  "current_environment": "Existing historical ordinary account has registered profile but disabled and not logged in; no eligible already enabled ordinary interactive account or proven model execution under its identity. No changes made.",
+  "routes": [
+    {
+      "type": "original native",
+      "preconditions": [
+        "Explicit new ordinary registered non-elevated session and same actual model host identity",
+        "Fresh dedicated private folder satisfying exact ACL and profile checks without weakening platform protections",
+        "Separate one-occurrence model grant"
+      ],
+      "status": "HOLD_NEEDS_ACCOUNT_OR_SESSION_CHANGE"
+    },
+    {
+      "type": "hosted Windows product and existing owner-private synthetic read",
+      "reuse": [
+        "182 fixed installed kit",
+        "183 authentic ordinary Windows installed launcher",
+        "181/171 two-decision guarded read fixture, only exact native output not constructed wire",
+        "P111 05462bfc3d43ae8ed2ff57b8c96e98369a0d17e8 actual installed selected synthetic body/private native session",
+        "P109 wrong session/version/range and revocation controls"
+      ],
+      "capture": "New reviewed occurrence: obtain grouped three pins from actual confirmations; exact guarded native stdout canonical JSON LF, schema DF-LOCAL-CONTINUATION-INTENT-PREVIEW/1, UNSENT/UNVERIFIED/UNKNOWN boundaries retained, <=8192 raw bytes without truncation, EOF/exit 0, no stderr, unchanged workspace. Independent intent oracle. Capture to approved private escrow before cleanup, not public Actions logs/artifacts.",
+      "transfer": "On separate explicit approval bind same exact selected bytes, source, revision, scope and user session through existing P111 authorized private ingress; compare actual model-visible bytes and bound server receipt; no model transcription or replay. No public-table substitute for synthetic private output.",
+      "status": "PREPARATION_ONLY_WAIT_PRIVATE_ESCROW_AND_AUTHORITY"
+    }
+  ],
+  "proof_boundary": "Alternative may show actual hosted Windows product-to-real native model handoff via selected controlled transfer; cannot retroactively satisfy original host transport, W11 separate custody, or formal gate. No new external action occurred.",
+  "next": "Prioritize W11 private evidence path; avoid another original-machine retry without a qualified actual model session."
+}
