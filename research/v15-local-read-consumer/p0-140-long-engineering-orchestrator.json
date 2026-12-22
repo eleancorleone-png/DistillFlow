@@ -1,0 +1,27 @@
+{
+  "schema": "DF-V15-P0-ROUND/1",
+  "round": "P140",
+  "scope": "LOCAL_TRUSTED_ORCHESTRATOR_PREPARATION",
+  "decision": "GO_COMPONENT_ONLY_HOLD_PAID",
+  "source": {
+    "orchestrator_sha256": "e308ede43d61ee51361a1ec8f6245c77efcf79de35128e1e593da993df9f7455",
+    "tests_sha256": "ca345f75c9c30ce05195065d897768b6644924272bbfa4511abada2f65112663",
+    "splice_sha256": "936e79d220a003e2b1e0ac3b8d8867a3466b3a2aa60fccefc823a5db2318d086",
+    "navigation_sha256": "2de29799c6122859f4ae112e1f19ca8d8277fb667fa082f2acd4886f034398c7",
+    "package_sha256": "0c91c49b0613cec393aff5bbf6e39db76446c6186fe573c7c6de8552da3417cc",
+    "package_commit": "5e045ef0d7908a595d344214f4b5e82a99f92532",
+    "package_path": "p142/fixture.zip"
+  },
+  "actual_tests": {
+    "orchestrator": "12/12 using actual ledger and adapter, fake transport and runner",
+    "splice": "19/19 local",
+    "navigation": "9 negative controls and one actual pinned source output",
+    "provider": "4/4 injected dummy tests"
+  },
+  "review": "Cold review identified gap between durable audit fsync and send; fixed in new copy, deadline and duplicate response keys tested. No actual provider transport, model or Docker in this round. Host proof in P142 and grading separate.",
+  "budget": {
+    "paid_calls": 0,
+    "fee_CNY": 0
+  },
+  "next": "Actual no-secret 8-stage orchestration proof; independent candidate grading; request separately approved paid occurrence only after concrete evidence."
+}
