@@ -1,0 +1,18 @@
+{
+  "round": "P141",
+  "scope": "LOCAL_GENERIC_PRIVATE_GRADER_PREPARATION",
+  "decision": "GO_COMPONENT_HOLD_HOSTED",
+  "source_sha256": {
+    "case_worker": "1edda5dfe5dd5cd5f3190daa78b75afb37baacaa30fa8554ab0e1c92a53a5626",
+    "supervisor": "cba80b3cf14c8a14542206a69bffd3c0a6f49267e411417432c88f5f7eceaf21",
+    "lifetime": "3c50bf36b4422e74ed31773ae4ce5084cf111093f062a768a1609500bddb7d6f",
+    "grade": "dfc8e771abc8166c0512c838536724a722f3b4a9b466e44271b141d037a86530",
+    "entry": "84e7009b5ad027503a3d398372c68d07a96d2c1c22f151823e58fd623236479b",
+    "tests_grade": "63ef0e3457c498242172367aa2641dea323b523103c72cf3e7b5f6cbf0889f04",
+    "tests_worker": "7d4ad6f74edc73a00291ffa975b109eec9e15309008535cb4808efb0e9d23aa4"
+  },
+  "tests": "13/13 local mock and inert SQLite/WAL fixtures; isolated entry help actual exit0",
+  "method": "32 independent cases, exact final file hash binding, candidate and oracle separate containers; hidden source not published before trial; fail or unknown stops trace; uncertain cleanup HOLD.",
+  "limits": "No actual Docker/model/generated candidate execution, formal quality not established.",
+  "paid_calls": 0
+}
