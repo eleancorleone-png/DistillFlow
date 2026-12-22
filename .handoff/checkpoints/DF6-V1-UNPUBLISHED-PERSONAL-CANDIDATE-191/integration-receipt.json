@@ -1,0 +1,75 @@
+{
+  "task_id": "DF6-V1-UNPUBLISHED-PERSONAL-CANDIDATE-191",
+  "status": "PASS_UNPUBLISHED_EXACT_PERSONAL_CANDIDATE_CROSS_OS_AND_NATIVE",
+  "candidate": "63199994339fad7abfe33f66b7b3fe9ca7afb182",
+  "work_branch": "work/w14-unpublished-personal-kit-191",
+  "run_id": 51038675696,
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "product_source": "98b5e23a2026cab0dd3030f5fcfd6554865e98d8",
+    "product_tree": "8ca0f5a3efeece17e9dad9b6a39730675a3eaccc",
+    "kit_source": "667340fbf2f4ed71f6b2ab7900b12edb937f4953",
+    "kit_label": "distillflow-personal-cloud@0.91.0",
+    "build_run": 51038005315,
+    "build_jobs": [
+      157578668782,
+      157578669138,
+      157578905640
+    ],
+    "kit": {
+      "bytes": 1357215,
+      "members": {
+        "INSTALL.md": {
+          "bytes": 11197,
+          "sha256": "f0fb6421178db849dc0dc2b9b26a9d2e7a0935b66bb9b68f69e2b818afc19e32"
+        },
+        "bundle_installer.py": {
+          "bytes": 28827,
+          "sha256": "792a3b7ab82e3d42f7c81b57c2a135f55a38cd9f21c55b578aee0a7122cace32"
+        },
+        "distillflow-product.zip": {
+          "bytes": 1316012,
+          "sha256": "69cac0df070350a90902776a33d246fc941648189632a88ba282d51bac1a5d6c"
+        },
+        "kit-manifest.json": {
+          "bytes": 715,
+          "sha256": "81960ee45dbf7090949f10bc41573d0b2ddb6a8e9f56569aaafe61b363bdf0a4"
+        }
+      },
+      "outer": "49b39371598df04c89be99f8cbdee44e0782319aa1b3d64152f6ecac0a14533f"
+    },
+    "native_run": 51038675696,
+    "windows_job": 157580958651,
+    "linux_job": 157580958170,
+    "actual_windows_markers": [
+      "2026-12-22T10:51:39.8382856Z DF191_REBUILT_EXACT_OUTER",
+      "2026-12-22T10:51:40.0187040Z DF191_ADMISSION {\"CHECKOUT_PARENT\":\"PASS\",\"CHECKOUT_NAME\":\"PASS\",\"CHECKOUT_OBJECT\":\"PASS\",\"CHECKOUT_PROTECTED\":\"PASS\",\"ARCHIVE_OBJECT\":\"PASS\",\"ARCHIVE_LENGTH\":\"PASS\",\"PACKAGE_PIN\":\"PASS\",\"INSTALLER_PIN\":\"PASS\",\"ARCHIVE_BYTES\":\"PASS\",\"INSTALLER_OBJECT\":\"PASS\",\"INSTALLER_BLOB_BYTES\":\"PASS\"}",
+      "2026-12-22T10:52:05.4127317Z DF191_CASES {\"active_after_cleanup\": 0, \"actual_cli_wrong_review_no_body\": true, \"actual_installed_dual_cli_preview\": true, \"actual_installed_native_guard\": true, \"actual_selected_cli_sha256\": \"93a183d48caa63ef84f4b79b6fcc86206282ab6e3ec6723e9798e52ebe367948\", \"externally_verified\": true, \"fake_exact_version_calls\": 1, \"first_confirmations\": 1, \"four_completed_native_guard_closes\": true, \"legacy_fixture_verified\": true, \"native_job_total\": 18, \"natural_active_zero\": true, \"no_provider\": true, \"ordinary_sid\": true, \"original_keep_confirmations\": 1, \"outer_four_members_verified\": true, \"outer_sha256\": \"49b39371598df04c89be99f8cbdee44e0782319aa1b3d64152f6ecac0a14533f\", \"package_sha256\": \"69cac0df070350a90902776a33d246fc941648189632a88ba282d51bac1a5d6c\", \"private_no_output\": true, \"product_commit\": \"98b5e23a2026cab0dd3030f5fcfd6554865e98d8\", \"protected_checkout_denied\": true, \"result_exit\": 0, \"same_originals\": true, \"second_confirmations\": 1, \"status\": \"PASS_ORDINARY_INSTALLED_PRIVATE_DUAL_CUSTODY\", \"terminal_fixture_only\": true, \"worker_exit\": 0, \"wrong_review_zero_read\": true}",
+      "2026-12-22T10:52:05.4168452Z DF191_TRANSPORT_ABSENT",
+      "2026-12-22T10:52:06.0439786Z DF191_SOURCE_CLEANUP source=ABSENT shared_acl=UNCHANGED"
+    ],
+    "linux_marker": "DF191_LINUX_EXACT_OUTER_ORDINARY_INSTALL_DOCTOR_WINDOWS_ONLY_REFUSED_CLEAN",
+    "actual_cli_dual_preview": true,
+    "fixture_terminal": true,
+    "fixture_legacy": true,
+    "actual_installed_guard": true,
+    "local_exact_lookup_count": 1,
+    "wrong_review_lookup_count": 0,
+    "guard_closes": 4,
+    "active_after_exit": 0,
+    "cleanup": true,
+    "ordinary_linux_install_doctor_windows_only_refused": true,
+    "staged_delivery_reconstruction": {
+      "exact_outer": true,
+      "scope": "prepared only; no distribution or installation on Owner PC"
+    }
+  },
+  "review": "Independent connector review verified all five actual jobs and exact markers, no raw material or secrets; not a new AWS/model occurrence or formal acceptance.",
+  "dependencies": {
+    "w09_archive": "7b00a32002c7e87ca1bacd64c4856426d201d8c6",
+    "w11_archive": "74822eb823ab2ef369f589fe8accf4b4d1e40257",
+    "actual_hosted_seams_are_on_older_source_and_distinct_occurrences": true
+  },
+  "formal": "No publication or Owner acceptance. Original first use HOLD retained. Formal U/E03/E04 unchanged.",
+  "recommended_next": "Owner approve exact personal candidate private delivery; then separately authorize minimal ordinary target-device synthetic acceptance check if desired. Formal decision distinct."
+}
