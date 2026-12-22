@@ -1,0 +1,18 @@
+{
+  "round": "P235",
+  "preregistered": "1b77475ccbe14b7a30e210cd5524aa2fbd917e60",
+  "authorized": "P234 one native paired prospective public metadata proposal through two temporary owner-only Docs",
+  "result": "HOLD_ADMISSION_CONNECTOR_TIMEOUT",
+  "observed": {
+    "my_drive_root": "verified owner-only, shared false",
+    "first_create": "MCP request timed out; no confirmed file ID",
+    "reconciliation": "Exact-title active document metadata search in the intended private parent returned zero matching documents",
+    "second_create": "not attempted",
+    "seat_dispatch_count": 0,
+    "task_exposure_count": 0,
+    "proposal_submission_count": 0,
+    "confirmed_cleanup_targets": 0
+  },
+  "limits": "No confirmed creation; delayed backend outcome UNKNOWN, active exact-name search at check time not proof of historical noncreation. No retry, no replacement, no write or model evaluation. Not evidence about B, G2, or capability of either seat; token/cache/billing unknown. P231 synthetic transport result remains valid in its own scope.",
+  "rule": "Preserve failed admission and stop approved pair. No workaround of platform confirmation or connector access."
+}
