@@ -1,0 +1,29 @@
+name: P162 native synthetic continuation implementation
+on:
+  push:
+    branches: [work/v15-v16-personal-p162]
+    paths: ['.github/workflows/p162-native-v16.yml','research/v15-local-read-consumer/p0-162-native-v16/**']
+permissions:
+  contents: read
+jobs:
+  native-v16:
+    if: github.run_attempt == 1 && github.event.before == '5db6ec1afaff571a6f25d7821e5f2fd7bf104f0b' && !github.event.created && !github.event.deleted && !github.event.forced
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Admit hosted exact child and fixed image without secrets
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$GITHUB_REPOSITORY" = eleancorleone-png/DistillFlow
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git show -s --format=%P HEAD)" = 5db6ec1afaff571a6f25d7821e5f2fd7bf104f0b
+          test -z "${DEEPSEEK_API_KEY:-}" && test -z "${DF_G2_TRANSPORT_KEY:-}"
+          docker pull docker.io/library/python@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2
+      - name: Grade one new isolated synthetic continuation implementation
+        run: python -I -S -B research/v15-local-read-consumer/p0-162-native-v16/run_candidate.py
