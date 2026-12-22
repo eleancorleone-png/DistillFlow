@@ -1,0 +1,101 @@
+{
+  "schema": "DF-V15-P0-007/1",
+  "status": "PASS_SYNTHETIC_PERSISTED_REVOCATION_RESTART",
+  "scope": "Trusted synthetic controller and ordinary same-UID managed Linux, separate processes, no real project or G0. Project read-only; authority DB changes on snapshot and revoke.",
+  "reuse": {
+    "v1": "98b5e23a2026cab0dd3030f5fcfd6554865e98d8",
+    "v15": "8b879ec5daf8fc106a20cf36a490a017a159e01d",
+    "exact_source_blob_pins": [
+      {
+        "name": "distillflow/q04_future_authority.py",
+        "sha": "e4ef1089500188c6cc7bce735c4d40a257bca63c"
+      },
+      {
+        "name": "distillflow/personal_rt_custody.py",
+        "sha": "6595584b77274159aa4c1f4c37780ab97a6ddfe6"
+      },
+      {
+        "name": "distillflow/verify.py",
+        "sha": "6273afd4809020910c00abcb0d37d43bb10d056b"
+      },
+      {
+        "name": "v15_linux_selected_receipt.py",
+        "sha": "634275be4771299c3d9104f5e3249f75663c9dc0"
+      },
+      {
+        "name": "v15_installed_preview_context.py",
+        "sha": "70975641a9a6c1c65f98698e55d326e31fa5878b"
+      }
+    ],
+    "package_setup": "namespace imports selected exact source modules; not full installed V1"
+  },
+  "new_reusable_sources": [
+    {
+      "path": "v15_synthetic_selection_keeper.py",
+      "sha256": "7af15e7c320cdf4ef700e771fd3dd485b418c26c9f7d8e78560e7901b5b16407",
+      "utf8": "\"\"\"Private per-selection reuse of synthetic Q04 keeper (trusted lab only).\"\"\"\nfrom dataclasses import dataclass\nimport hashlib\nimport os\nfrom pathlib import Path\nimport re\nimport stat\nimport sys\n\nfrom distillflow.q04_future_authority import AuthorityHold, FutureAuthority\nfrom v15_linux_selected_receipt import Selection, canonical, object_id, read_selected\n\nNAME = \"v15-selection.sqlite3\"\n\ndef check(ok):\n    if not ok:\n        raise AuthorityHold(\"HOLD_V15_SELECTION\")\n\n@dataclass(frozen=True)\nclass KeeperPin:\n    root: Path\n    root_object: tuple\n    db_object: tuple\n    registration: str\n    release: str\n    manifest: str\n\ndef scope(selection):\n    check(type(selection) is Selection and type(selection.generation) is int\n          and selection.generation > 0\n          and all(type(x) is str and re.fullmatch(r\"[a-f0-9]{64}\", x) for x in\n                  (selection.project, selection.revision, selection.receipt_sha256)))\n    return hashlib.sha256(canonical(dict(\n        schema=\"DF-V15-SYNTHETIC-SELECTION/1\", project=selection.project,\n        revision=selection.revision, receipt_sha256=selection.receipt_sha256,\n        generation=selection.generation, project_object=selection.project_object,\n        receipt_signature=selection.receipt_signature,\n    ))).hexdigest()\n\ndef root_facts(root):\n    check(sys.platform.startswith(\"linux\") and os.geteuid() == os.getuid() != 0\n          and type(root) is type(Path(\"/\")) and root.is_absolute()\n          and root.resolve(strict=True) == root)\n    info = root.lstat()\n    check(stat.S_ISDIR(info.st_mode) and stat.S_IMODE(info.st_mode) == 0o700\n          and info.st_uid == os.geteuid() and info.st_ino != 0)\n    return object_id(info)\n\ndef db_facts(root):\n    info = (root / NAME).lstat()\n    check(stat.S_ISREG(info.st_mode) and stat.S_IMODE(info.st_mode) == 0o600\n          and info.st_uid == os.geteuid() and info.st_nlink == 1 and info.st_ino != 0)\n    return object_id(info)\n\ndef enroll(root, selection, *, release, ttl=120):\n    \"\"\"Trusted controller only, in a new isolated synthetic authority directory.\"\"\"\n    root_object = root_facts(root)\n    target = scope(selection)\n    authority = FutureAuthority.create(root / NAME, release_sha256=release,\n                                       manifest_sha256=target, ttl_seconds=ttl)\n    check(root_facts(root) == root_object)\n    return KeeperPin(root, root_object, db_facts(root),\n                     authority.registration_sha256, release, target)\n\ndef _live(pin, action):\n    check(type(pin) is KeeperPin and root_facts(pin.root) == pin.root_object\n          and db_facts(pin.root) == pin.db_object)\n    authority = FutureAuthority.open(pin.root / NAME, registration_sha256=pin.registration)\n    result = action(authority)\n    check(root_facts(pin.root) == pin.root_object and db_facts(pin.root) == pin.db_object)\n    return result\n\ndef current(pin, selection):\n    try:\n        target = scope(selection)\n        if type(pin) is not KeeperPin or target != pin.manifest:\n            return False\n        facts = _live(pin, lambda authority: authority.snapshot()[\"facts\"])\n        return facts[\"release_sha256\"] == pin.release and facts[\"manifest_sha256\"] == target\n    except (OSError, ValueError, TypeError, KeyError, RuntimeError):\n        return False\n\ndef read(project_fd, selection, pin):\n    return read_selected(project_fd, selection,\n                         still_selected=lambda offered: offered == selection and current(pin, offered))\n\ndef revoke(pin):\n    \"\"\"Acknowledge only the existing keeper's committed terminal denial.\"\"\"\n    _live(pin, lambda authority: authority.revoke())\n"
+    },
+    {
+      "path": "check_v15_keeper.py",
+      "sha256": "92fff6677d7799bce933efcdc6701be5b6c64bfbcfb5897cfc10ff5730e6fb40",
+      "utf8": "\"\"\"P0-007 trusted synthetic process/restart harness.\"\"\"\nimport dataclasses, hashlib, json, os, pathlib, subprocess, sys, tempfile\n\nSRC=pathlib.Path(__file__).resolve().parent\nsys.path.insert(0,str(SRC))\nimport v15_synthetic_selection_keeper as keeper\nimport v15_linux_selected_receipt as reader\n\ndef call(case, config):\n    p=subprocess.run([sys.executable,\"-I\",\"-B\",\"-S\",str(pathlib.Path(__file__).resolve()),case],\n                     input=json.dumps(config).encode(\"ascii\"),capture_output=True,timeout=20)\n    assert not p.stderr\n    return p.returncode,p.stdout\n\ndef convert():\n    row=json.loads(sys.stdin.buffer.read())\n    r=row[\"selection\"]\n    sel=reader.Selection(r[\"project\"],r[\"revision\"],r[\"receipt_sha256\"],\n                         tuple(r[\"project_object\"]),tuple(r[\"receipt_signature\"]),r[\"generation\"])\n    k=row[\"pin\"]\n    pin=keeper.KeeperPin(pathlib.Path(k[\"root\"]),tuple(k[\"root_object\"]),tuple(k[\"db_object\"]),\n                         k[\"registration\"],k[\"release\"],k[\"manifest\"])\n    return row, sel, pin\n\ndef child(case):\n    row,sel,pin=convert()\n    if case==\"revoke\":\n        keeper.revoke(pin)\n        print(\"REVOKE_COMMITTED\")\n        return 0\n    if case==\"read_wrong_revision\":\n        sel=dataclasses.replace(sel,revision=\"c\"*64)\n    if case==\"read_wrong_generation\":\n        sel=dataclasses.replace(sel,generation=2)\n    if case==\"read_wrong_registration\":\n        pin=dataclasses.replace(pin,registration=\"d\"*64)\n    fd=os.open(row[\"project_root\"],os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)\n    try:\n        preview=keeper.read(fd,sel,pin)\n    except reader.Hold:\n        return 2\n    finally:\n        os.close(fd)\n    sys.stdout.buffer.write(preview)\n    return 0\n\ndef main():\n    assert os.getuid()==os.geteuid()!=0\n    report={}\n    with tempfile.TemporaryDirectory(prefix=\"df-v15-007-fixture-\",dir=\"/tmp\") as d:\n        root=pathlib.Path(d)\n        project=root/\"project\"; auth=root/\"authority\"\n        project.mkdir(mode=0o700);auth.mkdir(mode=0o700)\n        leaf=project/reader.LEAF\n        body=dict(status=\"LOCAL_PREVIEW_ONLY\",current=\"REVISION\",draft_status=\"UNSENT\",\n                  intent=[dict(role=\"goal\",text=\"Sum synthetic tags.\"),dict(role=\"confirmed\",text=\"Keep north first.\")])\n        project_id=\"a\"*64; rev=\"b\"*64\n        raw=reader.canonical(dict(schema=reader.SCHEMA,project=project_id,revision=rev,preview=body))\n        with leaf.open(\"xb\") as f:f.write(raw)\n        leaf.chmod(0o600)\n        sig0=reader.signature(project.stat()),reader.signature(leaf.stat())\n        sel=reader.Selection(project_id,rev,hashlib.sha256(raw).hexdigest(),\n                             reader.object_id(project.stat()),reader.signature(leaf.stat()),1)\n        pin=keeper.enroll(auth,sel,release=\"e\"*64,ttl=120)\n        pd=dataclasses.asdict(pin);pd[\"root\"]=str(pin.root)\n        config=dict(selection=dataclasses.asdict(sel),pin=pd,project_root=str(project))\n        checks=[(\"read\",0,reader.canonical(body)),(\"read_wrong_revision\",2,b\"\"),\n                (\"read_wrong_generation\",2,b\"\"),(\"read_wrong_registration\",2,b\"\"),\n                (\"read\",0,reader.canonical(body)),(\"revoke\",0,b\"REVOKE_COMMITTED\\n\"),\n                (\"read\",2,b\"\"),(\"read\",2,b\"\")]\n        for idx,(case,expected,out) in enumerate(checks):\n            rc,stdout=call(case,config)\n            assert (rc,stdout)==(expected,out),case\n            report[f\"{idx+1}_{case}\"]={\"exit\":rc,\"stdout_bytes\":len(stdout)}\n        (auth/keeper.NAME).rename(auth/\"withdrawn.sqlite3\")\n        rc,stdout=call(\"read\",config);assert (rc,stdout)==(2,b\"\")\n        report[\"9_missing_store\"]={\"exit\":rc,\"stdout_bytes\":len(stdout)}\n        assert sig0==(reader.signature(project.stat()),reader.signature(leaf.stat()))\n        assert leaf.read_bytes()==raw\n        report[\"project_unchanged\"]=True\n        report[\"fresh_process_calls\"]=9\n        report[\"authority_db_only_writes\"]=True\n    assert not root.exists()\n    report[\"fixture_cleanup\"]=\"ABSENT\"\n    report[\"status\"]=\"PASS_SYNTHETIC_PERSISTED_REVOCATION_RESTART\"\n    print(json.dumps(report,sort_keys=True))\n\nif __name__==\"__main__\":\n    if len(sys.argv)==2:sys.exit(child(sys.argv[1]))\n    main()\n"
+    }
+  ],
+  "actual_result": {
+    "1_read": {
+      "exit": 0,
+      "stdout_bytes": 181
+    },
+    "2_read_wrong_revision": {
+      "exit": 2,
+      "stdout_bytes": 0
+    },
+    "3_read_wrong_generation": {
+      "exit": 2,
+      "stdout_bytes": 0
+    },
+    "4_read_wrong_registration": {
+      "exit": 2,
+      "stdout_bytes": 0
+    },
+    "5_read": {
+      "exit": 0,
+      "stdout_bytes": 181
+    },
+    "6_revoke": {
+      "exit": 0,
+      "stdout_bytes": 17
+    },
+    "7_read": {
+      "exit": 2,
+      "stdout_bytes": 0
+    },
+    "8_read": {
+      "exit": 2,
+      "stdout_bytes": 0
+    },
+    "9_missing_store": {
+      "exit": 2,
+      "stdout_bytes": 0
+    },
+    "authority_db_only_writes": true,
+    "fixture_cleanup": "ABSENT",
+    "fresh_process_calls": 9,
+    "project_unchanged": true,
+    "status": "PASS_SYNTHETIC_PERSISTED_REVOCATION_RESTART"
+  },
+  "source_cleanup": "ABSENT",
+  "independent_review": "GO bounded: reviewer independently read actual sources & Q04 lifecycle. Runtime and cleanup root observed; reviewer did not re-execute.",
+  "not_proven": [
+    "same-UID rollback resistance",
+    "independent administrative domain",
+    "concurrent revocation versus later transport",
+    "real authorization or production project",
+    "formal G0/G1/G2"
+  ],
+  "feedback": "An actual persistent revocation mechanism now replaces P006 in-process boolean; reuse prior Q04 without modifying it. This remains scratch-cloud synthetic; need a lawful durable private project workspace and explicit selection across separate Dot tasks.",
+  "next": {
+    "status": "SELECTED_NOT_DISPATCHED",
+    "goal": "Find and test the smallest supported private cloud persistence for a synthetic project/selection across independent Dot tasks; reuse existing cloud workspace or private file facility if capable. No real project, public transport, permissions or new paid service."
+  }
+}
