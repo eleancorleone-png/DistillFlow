@@ -1,0 +1,40 @@
+{
+  "status": "PASS_SYNTHETIC_ONLY",
+  "candidate": "a5a0d3081a46717146fb27bc43b719918c448d41",
+  "run_id": 50938254387,
+  "live_dot_tool": false,
+  "model_call": false,
+  "project_write": false,
+  "v1_acceptance_delta": 0,
+  "source_witness_run": 50909352493,
+  "reconstructed_public_fixture_digest": "1960d3c101838859f845ba59ecce2bece29da94ac7ff3a169789e729f8f64834",
+  "context_provider_cache": "UNMEASURED",
+  "evidence": [
+    {
+      "job_id": 157247513013,
+      "lines": [
+        "2026-12-22T00:46:33.1218291Z Ran 10 tests in 0.019s\r",
+        "2026-12-22T00:46:33.1218635Z OK\r",
+        "2026-12-22T00:46:33.1360648Z DFV15_SYNTHETIC_HANDOFF_CONSUMER_PASS NO_PROVIDER NO_NATIVE_TOOL NO_PROJECT_WRITE\r"
+      ]
+    },
+    {
+      "job_id": 157247513490,
+      "lines": [
+        "2026-12-22T00:46:30.9156857Z Ran 10 tests in 0.003s",
+        "2026-12-22T00:46:30.9157752Z OK",
+        "2026-12-22T00:46:30.9223449Z DFV15_SYNTHETIC_HANDOFF_CONSUMER_PASS NO_PROVIDER NO_NATIVE_TOOL NO_PROJECT_WRITE"
+      ]
+    }
+  ],
+  "tested": {
+    "windows": 10,
+    "ubuntu": 10
+  },
+  "not_proven": [
+    "real selected project transport or authority",
+    "model resume correctness",
+    "actual cache behavior",
+    "V1 acceptance"
+  ]
+}
