@@ -1,0 +1,34 @@
+{
+  "schema": "DF-V15-P0-039/1",
+  "status": "PASS_ACTUAL_FIRST_MANUAL_SYNC_AND_INDEPENDENT_REMOTE_READBACK",
+  "base": "7fb71e191454e14fc952d78ea5c4aa632c7124a2",
+  "scope": "Owner authorized personal Google OAuth to dedicated private destination and GitHub workflow manual first run; no public sharing, no new provider model or fees. Private destination ID, URL, token, secrets omitted.",
+  "workflow": {
+    "source_commit": "82fcf1c0187d00df0a8f5d22e2568ba392fa99db",
+    "path": ".github/workflows/distillflow-drive-mirror.yml",
+    "run": 50961257813,
+    "job": 157324002620,
+    "run_status": "completed",
+    "run_conclusion": "success",
+    "job_conclusion": "success",
+    "marker": "PUBLIC_MIRROR_APPEND_READBACK_OK refs=439 bytes=12487888"
+  },
+  "actual_remote": {
+    "size": 12487888,
+    "shared": false,
+    "sha256": "e4ff0a683ff47123bed09743246c73884a2262e1c255d39b431d37455b822a98",
+    "manifest_ref_sha256": "3d4c535dfb2143f85cbd704c69c369018e45d1a477b5b74146fd65b320d2f9fa",
+    "bundle_sha256": "9a2319adc4eb03221c312ad9c580872cebce6fd10f4ccfed29a4349745a91a4f",
+    "ref_count": 439,
+    "heads": {
+      "refs/heads/main": "82fcf1c0187d00df0a8f5d22e2568ba392fa99db",
+      "refs/heads/dev-handoff": "dd3ceaf1a3668aa6bae6f5052b6f72b525e8b9a7",
+      "refs/heads/vision-archive": "7fb71e191454e14fc952d78ea5c4aa632c7124a2"
+    },
+    "actual_connector_binary_readback": true,
+    "bundle_refs_exact_manifest": true,
+    "workflow_performed_actual_git_restore_before_upload": true
+  },
+  "boundary": "Manual initial verified run only; daily schedule 04:37 UTC enabled with 256MiB cap; first automatic timed run pending. Source GitHub remains authoritative; does not eliminate upstream write confirmations. No causal claim about platform approval behavior.",
+  "next": "First scheduled sync read-only check set for later today. Keep scope limited, no rerun on ambiguity, no secret in archive."
+}
