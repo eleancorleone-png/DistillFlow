@@ -1,0 +1,86 @@
+name: DF long prospective engineering two-lane trial
+on:
+  push:
+    branches: [experiment/df-g2-metered-pilot]
+    paths: ['long-pilot/approved-marker.json']
+permissions:
+  contents: read
+concurrency:
+  group: df-g2-long-one-occurrence
+  cancel-in-progress: false
+jobs:
+  engineering:
+    if: github.run_attempt == 1 && github.ref == 'refs/heads/experiment/df-g2-metered-pilot' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 108
+    environment: df-g2-metered-pilot
+    env:
+      DF_G2_CRYPTO_PYTHON: ${{ vars.DF_G2_CRYPTO_PYTHON }}
+      DF_G2_CRYPTO_VERSION: ${{ vars.DF_G2_CRYPTO_VERSION }}
+      DF_G2_CRYPTO_BACKEND_SHA: ${{ vars.DF_G2_CRYPTO_BACKEND_SHA }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Exact separately approved commit, synthetic fixed package
+        id: gate
+        env:
+          APPROVED_TRIGGER_SHA: ${{ vars.DF_G2_APPROVED_TRIGGER_SHA }}
+          APPROVED_REPOSITORY: ${{ vars.DF_G2_APPROVED_REPOSITORY }}
+        run: |
+          python -I -S -B - <<'PY'
+          import hashlib,os,re,zipfile,pathlib,json,subprocess
+          e=os.environ
+          assert e['GITHUB_REF']=='refs/heads/experiment/df-g2-metered-pilot'
+          assert e['GITHUB_EVENT_NAME']=='push' and e['GITHUB_RUN_ATTEMPT']=='1'
+          assert e['GITHUB_REPOSITORY']==e['APPROVED_REPOSITORY']=='eleancorleone-png/DistillFlow'
+          sha=e['GITHUB_SHA'];assert re.fullmatch('[a-f0-9]{40}',sha) and sha==e['APPROVED_TRIGGER_SHA']
+          assert subprocess.run(['git','rev-parse','HEAD'],capture_output=True,check=True,text=True).stdout.strip()==sha
+          p=pathlib.Path('long-pilot/fixture.zip')
+          pin='0c91c49b0613cec393aff5bbf6e39db76446c6186fe573c7c6de8552da3417cc'
+          assert hashlib.sha256(p.read_bytes()).hexdigest()==pin
+          marker=json.loads(pathlib.Path('long-pilot/approved-marker.json').read_bytes())
+          assert marker==dict(schema='DF-LONG-PROSPECTIVE/1',fixture_sha256=pin,max_attempts=120,max_minutes=90,max_estimate_cny=100,model='deepseek-flash',scope='PUBLIC_SYNTHETIC_ENGINEERING_ONLY')
+          d=pathlib.Path(e['RUNNER_TEMP'])/'df-long-host';d.mkdir(mode=0o700)
+          with zipfile.ZipFile(p) as z:
+              ms=z.infolist();assert len(ms)==len({x.filename for x in ms})==42
+              for x in ms:
+                  n=x.filename
+                  assert re.fullmatch(r'[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*',n) and not any(t in ('.','..') for t in n.split('/'))
+                  assert x.create_system==3 and x.external_attr>>16==0o100600 and not x.is_dir() and 0<x.file_size<=300000
+                  q=d/n;q.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+                  with q.open('xb') as f:f.write(z.read(x))
+          PY
+      - name: Exact crypto profile and authenticated encryption self-test
+        run: python -I -B long-pilot/seal_audit.py check-profile
+      - name: Verify transfer key present without provider key
+        env:
+          DF_G2_TRANSPORT_KEY: ${{ secrets.DF_G2_TRANSFER_KEY }}
+        run: |
+          python -I -B - <<'PY'
+          import os,re
+          assert re.fullmatch('[a-f0-9]{64}',os.environ.pop('DF_G2_TRANSPORT_KEY'))
+          assert 'DEEPSEEK_API_KEY' not in os.environ
+          print('DF_LONG_TRANSFER_PRESENT')
+          PY
+      - name: Pull fixed previously qualified image before model access
+        run: docker pull docker.io/library/python@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2
+      - name: Execute one approved bounded occurrence (no retry)
+        id: trial
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DF_G2_DEEPSEEK_API_KEY }}
+        run: python -I -S -B "$RUNNER_TEMP/df-long-host/entry.py" paid
+      - name: Encrypt private raw synthetic audit; no provider key
+        id: encrypt
+        if: always() && steps.trial.outcome != 'skipped' && steps.gate.outcome == 'success'
+        env:
+          DF_G2_TRANSPORT_KEY: ${{ secrets.DF_G2_TRANSFER_KEY }}
+        run: python -I -B long-pilot/seal_audit.py encrypt 0c91c49b0613cec393aff5bbf6e39db76446c6186fe573c7c6de8552da3417cc
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.encrypt.outcome == 'success'
+        with:
+          name: df-long-private-encrypted-audit
+          path: ${{ runner.temp }}/df-long-encrypted/audit.enc
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,1 @@
+{"schema":"DF-LONG-PROSPECTIVE/1","fixture_sha256":"0c91c49b0613cec393aff5bbf6e39db76446c6186fe573c7c6de8552da3417cc","max_attempts":120,"max_minutes":90,"max_estimate_cny":100,"model":"deepseek-flash","scope":"PUBLIC_SYNTHETIC_ENGINEERING_ONLY"}
