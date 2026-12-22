@@ -34,7 +34,7 @@ def main():
          and os.environ.get("GITHUB_REF")=="refs/heads/experiment/aws-custody-probe"
          and os.environ.get("GITHUB_EVENT_NAME")=="push")
     need(run("git","rev-parse","HEAD",where=live).decode().strip()==os.environ.get("GITHUB_SHA"))
-    need(run("git","rev-list","--parents","-1","HEAD",where=live).decode().split()[1:]==["3392c34505a66db09b273af248dda18fcbe4f13c"])
+    need(run("git","rev-list","--parents","-1","HEAD",where=live).decode().split()[1:]==["043ecf537b20398ae3cc774bcf37e7c5b7a0f052"])
     need(not run("git","status","--porcelain","--untracked-files=all",where=live).strip())
     need(git("rev-parse","HEAD")=="6b934155a4a4506195e3de9da7c5feb2b9d22146")
     need(git("rev-parse","HEAD^{tree}")=="2495ba2f28f88b44c7f26c6cdfd9982ca2f78d9b")
