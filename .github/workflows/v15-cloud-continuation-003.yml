@@ -1,0 +1,23 @@
+name: V1.5 P0-003 synthetic cloud continuation
+on:
+  push:
+    branches: [work/v15-cloud-continuation-003]
+permissions:
+  contents: read
+jobs:
+  synthetic-cloud:
+    if: ${{ !github.event.created && github.event.before == '855b2b314fb7917b394abba8a1ed8273ace72889' }}
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+      - name: Verify exact source and run isolated synthetic checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git show -s --format=%P HEAD)" = "855b2b314fb7917b394abba8a1ed8273ace72889"
+          python3 -I -B tools/check_v15_cloud_continuation_003.py
