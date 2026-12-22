@@ -1,0 +1,50 @@
+{
+  "schema": "DF-V15-P0-002/1",
+  "date": "2026-12-22",
+  "phase": "read-only route selection; no new runtime test",
+  "observed": {
+    "p0_001_archive": "119d13b94aff3ada6589558daf93ac21824650f0",
+    "installed_preview_and_consumer": "PASS_SYNTHETIC_WINDOWS",
+    "current_conversation_distillflow_tool_names": [],
+    "has_connected_synthetic_car_tools": true,
+    "local_desktop_host": {
+      "listed": "online_at_lookup",
+      "discovery": "cached",
+      "distillflow_skill_not_listed_in_cache": true,
+      "attached_by_this_round": false
+    },
+    "cloud": {
+      "listed": "offline_at_lookup",
+      "attached_by_this_round": false
+    },
+    "product_calls": 0,
+    "real_project_reads": 0
+  },
+  "sources": {
+    "dot_local": "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot",
+    "dot_connected_apps": "https://help.openai.com/en/articles/20001529-dots-privacy-security-and-safety-faqs",
+    "custom_mcp": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt"
+  },
+  "decision": {
+    "current_app_route": "HOLD: no callable DistillFlow tool observed; synthetic CAR is not a project backend",
+    "existing_candidate": "Dot-supported local task invoked by Dot from the same conversation, with an explicitly approved isolated Windows synthetic project and the existing installed read guard/consumer. Verify that no owner-created second chat, copy/paste, or command is required. This is a candidate, not a pass or direct root-local tool.",
+    "mcp_tunnel": "Defer: documented web/workspace entry does not prove availability in this conversation; no new subscription, tunnel, service, or private route.",
+    "parked": "No ordinary Chat Drive replay, public transport, or forwarding through CAR."
+  },
+  "next_test": {
+    "status": "PREPARED_NOT_DISPATCHED",
+    "requirements": [
+      "Scoped approval of a new original-machine synthetic probe, separate from V1; no change to existing projects or system settings",
+      "Attested Dot-supported local task and installed entry; exact chosen project and allowed revision supplied by trusted existing selection, not model or shell history",
+      "No human transcription; capture parent-task linkage and real source evidence without logging body",
+      "Authorized correct read plus wrong revision, wrong project, revoked grant; report non-checkable parts explicitly, preserve scope and originals"
+    ],
+    "stop": "No authorized matching route or no verifiable caller/context binding means HOLD, not test success."
+  },
+  "gates": {
+    "G0": "HOLD_NATIVE_ROUTE_UNPROVEN",
+    "G1": "NOT_RUN",
+    "G2": "NOT_RUN",
+    "V1": "UNCHANGED"
+  }
+}
