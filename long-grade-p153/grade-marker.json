@@ -1,0 +1,12 @@
+{
+  "schema": "DF-P153-INDEPENDENT-GRADE-ADMISSION/1",
+  "trial_commit": "338f2c64290ac46c6e91f1c51ecaf9a2ce7671a4",
+  "trial_run": 51049861321,
+  "cipher_sha256": "1e19348499ab041ddb02ceb1101d4ede2e9cf11e3611d21f695a25e25c34a746",
+  "manifest_sha256": "564f21dd47938c0db77540d69277f3e9eb0bb73f295946f264fe609fc8924c16",
+  "encrypted_size": 99512,
+  "admitted_slots": [
+    "SLOT_B"
+  ],
+  "provider_attempts": 0
+}

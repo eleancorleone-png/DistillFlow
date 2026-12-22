@@ -1,0 +1,66 @@
+name: DF P153 independent frozen candidate grade
+on:
+  push:
+    branches: [experiment/df-g2-metered-pilot]
+    paths: ['long-grade-p153/grade-marker.json']
+permissions:
+  contents: read
+concurrency:
+  group: df-g2-long-one-occurrence
+  cancel-in-progress: false
+jobs:
+  grade:
+    if: github.run_attempt == 1 && github.event_name == 'push' && github.event.before == '338f2c64290ac46c6e91f1c51ecaf9a2ce7671a4' && !github.event.created && !github.event.deleted && !github.event.forced
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: df-g2-metered-pilot
+    env:
+      DF_G2_CRYPTO_PYTHON: '3.14.4'
+      DF_G2_CRYPTO_VERSION: '46.0.5'
+      DF_G2_CRYPTO_BACKEND_SHA: '4a4bebae869f4dbacfe6740ab0deda6c68bedb15c6bc359fea788424cf673f85'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify exact trial admission and encrypted candidate
+        env:
+          APPROVED_TRIAL_SHA: ${{ vars.DF_G2_APPROVED_TRIGGER_SHA }}
+        run: |
+          python -I -S -B - <<'PY'
+          import hashlib,os,re,json,pathlib,subprocess
+          e=os.environ
+          assert e['RUNNER_ENVIRONMENT']=='github-hosted' and e['GITHUB_REPOSITORY']=='eleancorleone-png/DistillFlow'
+          assert e['GITHUB_REF']=='refs/heads/experiment/df-g2-metered-pilot' and e['GITHUB_RUN_ATTEMPT']=='1'
+          assert e['APPROVED_TRIAL_SHA']=='338f2c64290ac46c6e91f1c51ecaf9a2ce7671a4'
+          assert subprocess.run(['git','show','-s','--format=%P','HEAD'],capture_output=True,check=True,text=True).stdout.strip()=='338f2c64290ac46c6e91f1c51ecaf9a2ce7671a4'
+          assert subprocess.run(['git','rev-parse','HEAD'],capture_output=True,check=True,text=True).stdout.strip()==e['GITHUB_SHA']
+          p=pathlib.Path('long-grade-p153/grade-candidate.enc');raw=p.read_bytes()
+          assert len(raw)==99512 and hashlib.sha256(raw).hexdigest()=='1e19348499ab041ddb02ceb1101d4ede2e9cf11e3611d21f695a25e25c34a746'
+          marker=json.loads(pathlib.Path('long-grade-p153/grade-marker.json').read_bytes())
+          assert marker==dict(schema='DF-P153-INDEPENDENT-GRADE-ADMISSION/1',trial_commit='338f2c64290ac46c6e91f1c51ecaf9a2ce7671a4',trial_run=51049861321,cipher_sha256='1e19348499ab041ddb02ceb1101d4ede2e9cf11e3611d21f695a25e25c34a746',manifest_sha256='564f21dd47938c0db77540d69277f3e9eb0bb73f295946f264fe609fc8924c16',encrypted_size=99512,admitted_slots=['SLOT_B'],provider_attempts=0)
+          assert hashlib.sha256(pathlib.Path('long-grade-p153/grade_crypto.py').read_bytes()).hexdigest()=='404d739461872afc75f02f09bd64647c1dea416fefb2b725e7b797f7bcd8f8de'
+          assert 'DEEPSEEK_API_KEY' not in e and 'DF_G2_TRANSPORT_KEY' not in e
+          print('DF_P153_GRADE_FIXED_CANDIDATE_ADMITTED')
+          PY
+      - name: Exact crypto profile and no-key self-test
+        run: python -I -B long-pilot/seal_audit.py check-profile
+      - name: Pull previously qualified fixed isolated Python image
+        run: docker pull docker.io/library/python@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2
+      - name: Authenticate encrypted grading bundle only
+        env:
+          DF_G2_TRANSPORT_KEY: ${{ secrets.DF_G2_TRANSFER_KEY }}
+        run: python -I -B long-grade-p153/grade_crypto.py long-grade-p153/grade-candidate.enc 1e19348499ab041ddb02ceb1101d4ede2e9cf11e3611d21f695a25e25c34a746 338f2c64290ac46c6e91f1c51ecaf9a2ce7671a4 564f21dd47938c0db77540d69277f3e9eb0bb73f295946f264fe609fc8924c16
+      - name: Grade fixed candidate in separate isolated candidate and Oracle containers
+        id: grading
+        run: |
+          test -z "${DEEPSEEK_API_KEY:-}" && test -z "${DF_G2_TRANSPORT_KEY:-}"
+          python -I -S -B "$RUNNER_TEMP/df-long-grade/grade_entry.py"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.grading.outcome == 'success'
+        with:
+          name: df-p153-independent-grade-result
+          path: ${{ runner.temp }}/df-long-grade-result.json
+          if-no-files-found: error
+          retention-days: 7
