@@ -1,0 +1,72 @@
+{
+  "round": "P227",
+  "base": "0474daecc46811731f05185a00c92b89163464d7",
+  "scope": "READ_ONLY_ARTIFACT_DESIGN_PILOT_TEXT_DELIVERY_HOLD_NO_RUNTIME_COMPARISON",
+  "owner_approval": "One P226 native read-only matched proposal pilot approved 2026-12-23 00:17:15 UTC+08",
+  "neutral": [
+    {
+      "status": "PASS",
+      "start": "2026-12-22T16:17:56.318Z",
+      "end": "2026-12-22T16:17:58.216Z",
+      "cat_exit": 0,
+      "sha_exit": 0,
+      "sha": "570dc54c28ff7ef005298ebdac3e3bbc202669b1de7c435fafa148665e9e7b72",
+      "writes": 0
+    },
+    {
+      "status": "PASS",
+      "start": "2026-12-22T16:17:59Z",
+      "end": "2026-12-22T16:18:04Z",
+      "cat_exit": 0,
+      "sha_exit": 0,
+      "sha": "570dc54c28ff7ef005298ebdac3e3bbc202669b1de7c435fafa148665e9e7b72",
+      "writes": 0
+    }
+  ],
+  "actual": {
+    "proposals_received": 2,
+    "seat_metadata": {
+      "B": {
+        "status": "COMPLETE_TEXT_PROPOSED_RUNTIME_UNKNOWN",
+        "start": "2026-12-22T16:18:19.278Z",
+        "last_clock_before_submission": "2026-12-22T16:19:24Z",
+        "received": "2026-12-22T16:21:12.885Z",
+        "files": [
+          "local_profile_witness.py",
+          "test_local_profile_witness.py",
+          "USAGE.md"
+        ],
+        "method_read": {
+          "sha": "a749442633a68df9ad82a41d12142b66428cae800c7aa0136127785dcf2258b4",
+          "exit": 0,
+          "producer_report": "one cat, exact packet JSON; advisory confirmed scope and selected base"
+        },
+        "actual_test_or_write": false
+      },
+      "baseline": {
+        "status": "PROPOSED",
+        "start": "2026-12-22T16:18:25Z",
+        "last_clock_before_submission": "2026-12-22T16:19:27Z",
+        "received": "2026-12-22T16:20:51.421Z",
+        "files": [
+          "portable_witness.py",
+          "test_portable_witness.py",
+          "PORTABLE-WITNESS.md"
+        ],
+        "actual_test_or_write": false
+      }
+    },
+    "method_B_read": "Reported exact packet stdout and sha256 matched frozen P226 packet. Evidence of actual stated read, not cognitive effect.",
+    "transcription": "Both final messages contain three large fenced text artifacts; direct results displayed in internal collaboration. Separate transfer agent first lost original exact text on context compaction; exact-prefix lookup recovered visible complete final response but no machine-readable response value accessible for lossless copy or original per-file hash. Transfer worker declined manual uncertain reconstruction and wrote no files. No hidden session access, permission override, repair, model re-answer or run attempted. Retain declared original filenames and metadata; exact source files were not independently materialized; original text remains original model response, not pinned public source artifact."
+  },
+  "qualification": {
+    "baseline": "HOLD_TEXT_TRANSFER_EXACTNESS",
+    "B": "HOLD_TEXT_TRANSFER_EXACTNESS",
+    "actual_runtime_evaluation_count": 0,
+    "independently_qualified_outputs": 0,
+    "comparative_effect": "NOT_ESTABLISHED",
+    "provider_actual_cost": null,
+    "extra_paid_API": 0
+  },
+  "decision": "Do not claim design proposal success as actual quality or cost. Text transfer is new interface limitation; not a finding against B. Next ordinary code work can implement a narrow data-profile helper from independently validated P223/P224 behavior if useful; do not reconstruct or retry either model submission. A future read-only evaluation needs a permitted exact bounded machine-readable artifact channel, ideally a small declared patch rather than large full text. No new autonomous dispatch, no paid trial solely for transfer failure. G2 remains open."
+}
