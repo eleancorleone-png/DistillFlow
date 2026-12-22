@@ -1,0 +1,5 @@
+# V1.5 P0-001: real installed preview into a bounded consumer
+
+Owner approved the exact PRD draft 5a421c85 and early separated V1.5 development. Use the frozen V1 product and independent archive/installer pins proven by 187; only the witness/project fixture is changed. Read the actual installed subprocess's canonical preview, verify all metadata and select only the public preview fields in memory. The receiver origin represents an installed CLI rather than host177. One intentionally wrong synthetic revision binding must produce no stdout; project fixtures and original data files must remain unchanged after the read. The job may report only fixed typed safety markers.
+
+This is a hosted ordinary-account synthetic fixture, not a native main Dot call, real provider, project access, S3, write-back, V1 acceptance or a production release. The projection/source mismatch found when reusing the V1 output is handled in a separate consumer rather than adding invasive V1 rules. Missing exact binding must fail closed.
