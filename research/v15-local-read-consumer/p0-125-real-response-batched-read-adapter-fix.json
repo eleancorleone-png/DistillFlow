@@ -1,0 +1,58 @@
+{
+  "schema": "DF-V15-ENGINEERING-RECEIPT/1",
+  "round": "P125",
+  "status": "PASS_LOCAL_REAL_RESPONSE_COMPATIBILITY_FIX",
+  "previous": "afbb29330ddb70bdcbfab70368cc4edd5c3e5200",
+  "actual_response_sha256": "bfd7a6e9371cc4d5c7b80b2a32e54ba758a394e99e7c8940139bd57a6d32710a",
+  "real_response_regression": {
+    "old": "REJECT",
+    "corrected": "ACCEPT",
+    "batches": [
+      3,
+      4,
+      4
+    ],
+    "distinct_common_files": 11,
+    "actual_provider_second_request": "NOT_RUN"
+  },
+  "fix": {
+    "ordinary_multi_batch": "disjoint file names per operation, all validated before any calls",
+    "max_per_operation": 11,
+    "max_total_ordinary": 22,
+    "eligible_special_each_once": true,
+    "max_tool_calls_total": 24,
+    "max_each_result_bytes": 65536,
+    "max_aggregate_tool_bytes": 262144,
+    "max_request_response_bytes": 1048576,
+    "provider_index": "validate exact position, normalize only response-only index in outgoing assistant calls",
+    "no_third_phase": true,
+    "runner_sha256": "6d2329f2e18bc2e8a4ba0457a835c7c3cc1dcfc958cb1a03404ba9b95f4a15b5"
+  },
+  "test": {
+    "actual_final_sha256": "08e95c5d31f9e53d2a41a97e863ef49075e81b7e73b0d62745e7651092c59865",
+    "result": "11/11 PASS, rerun exact final file verified before/after",
+    "earlier_reported_intermediate_sha256": "c1382c61eaa8284682f69c3fb384a51bc8c3cb708ebf75a66313680c366b555f",
+    "correction": "independent review found report/test pin discrepancy; worker confirmed intermediate reporting error, reran final pinned version"
+  },
+  "candidate": {
+    "sha256": "fdacca9f5ef53996ddabfc8daaddb4de8bcc1ee77c89697b4a6f69bbe968dfe7",
+    "bytes": 194608,
+    "members": 78,
+    "manifest_sha256": "ee4e4249e2c7eeaad8887d158ec29085c802183225bebf2179ca0cfcf2213cd9",
+    "zip_changed_only": [
+      "runner.py",
+      "candidate-manifest.json"
+    ],
+    "existing_fixture_exact": true
+  },
+  "ci": {
+    "pin_updated_transport_sha256": "bfe05ccdfbd9c6efcac6dd3dd5ae8459b703bed86c0fbc516d2896f690cf5b61",
+    "pin_updated_unpack_sha256": "f375ae2104c57091ce27dd09e69831a2ca96895cce0a6d0142a0baca008aa469",
+    "known_answer_and_exact_extraction": "PASS"
+  },
+  "cold_review": "GO for narrow local corrected candidate; final test digest discrepancy resolved and exact rerun PASS; new paid occurrence separate",
+  "provider_calls": 0,
+  "cost_cny": 0,
+  "formal_G2": false,
+  "trial_limit": "same one synthetic task, fixed ordering and prior observed request; descriptive measurement, not formal acceptance"
+}
