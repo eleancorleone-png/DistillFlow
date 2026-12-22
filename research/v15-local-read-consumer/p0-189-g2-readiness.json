@@ -1,0 +1,72 @@
+{
+  "round": "P189",
+  "scope": "PUBLIC_EVIDENCE_READINESS_ONLY",
+  "base": "008e47813a02714a35f1e034df3974bca345b177",
+  "sources": [
+    {
+      "ref": "008e47813a02714a35f1e034df3974bca345b177",
+      "path": "vision/prd/DF-PRD-V1.5-DRAFT-01.md",
+      "blob": "284a263d357418a63cc3fda3f2c7993a6877a46d"
+    },
+    {
+      "ref": "8fb2056ed609c3ec60c1ba2f18946217125af146",
+      "path": "research/v15-local-read-consumer/p0-176-actual-reader-recovery-quality-and-meter.json",
+      "blob": "53140402189b63a9963ec63d25157baf9d3dd003"
+    },
+    {
+      "ref": "a3334e327eeb30670e500ec0507ec1078fc39b06",
+      "path": "research/v15-local-read-consumer/p0-184-calculation-adapter.json",
+      "blob": "8658a1869bcf75ebc7d9ebd25b478c85ee0c42cc"
+    },
+    {
+      "ref": "e985df3f0d1156e1f1b48fa4fbc892ec109cb496",
+      "path": "research/v15-local-read-consumer/p0-185-native-dot-use.json",
+      "blob": "3c7876de8474a510d1ea048854b4295f5934421a"
+    },
+    {
+      "ref": "11dc75c686b6fb9f0c1f87609be41da3a803c8b2",
+      "path": "research/v15-local-read-consumer/p0-115-actual-f03-public-read-and-judgment.json",
+      "blob": "6d86729fd284fbad7bfb83dd8a72528fe8b543c5"
+    }
+  ],
+  "evidence": {
+    "g0": "P115 shows actual selected public source access; no formal G0 award inferred.",
+    "g1": "P115 shows actual research judgment; this targeted read does not independently establish subsequent natural update or formal G1.",
+    "g2": "P176 exact historical result: two lanes 0/4 each, eight attempts, no UNKNOWN or pending obligation, estimated fees only, invoice null. Cost per qualified output undefined. P184/185 exact local synthetic proposal capability, not all engineering tasks or provider cost. No promotion."
+  },
+  "proposed_pilot": {
+    "status": "DRAFT_NOT_AUTHORIZED_NOT_FROZEN",
+    "arms": [
+      "V1+current Dot including mature deterministic tools",
+      "same baseline + A",
+      "same baseline + B",
+      "same baseline + A+B"
+    ],
+    "target": "Primary Dot, not universal weak-model capability. Equal P0 channel, equivalent information, model/effort/tools/budget/permission and task conditions; vary only A/B intervention.",
+    "task_families": [
+      "A: current candidate for a specific next step, exact version and evidence eligibility",
+      "B: archive-to-continuation and changed dependency/authorization facts",
+      "Mixed: candidate and next-step selection under updated records"
+    ],
+    "heldout": "Independent task author/evaluator with sealed expected outcomes, no future test outputs made available to solver, fixed source/scope and task IDs before run. No real protected content absent separate authorization.",
+    "run": "Pair same tasks, counterbalance arm order and record actual warm/cold cache condition, model and reasoning effort; retain all attempts, failures, unknown, interventions and recoveries; no unapproved retries.",
+    "quality": "Independent blind assessment of qualified next-step artifact against predeclared rubric and exact constraints; preserve catastrophic error veto already in PRD; noninferiority threshold/sample size require Owner freeze, not set here.",
+    "measurement": "Total cost of all attempts divided by count of separately independently qualified outputs only if denominator positive and relevant costs qualified. Per-attempt provider actual or explicitly estimated, compute/CI, review/research,rework/recovery, pre-agreed maintenance allocation; no unknown→0; keep owner interventions/minutes and critical-path wall time separate. Subscription usage/provider invoice unavailable remains UNKNOWN, not estimated from characters. Per-task matched pairs as separate quality/cost records; no combined performance number.",
+    "budget": "No new paid model calls, no approval expansion, no formal acceptance."
+  },
+  "next": {
+    "status": "READY_FOR_BOUNDED_OFFLINE_LOCAL_EVALUATOR_DESIGN",
+    "draft": "P190: implement a small pure evidence-measurement/qualification aggregator on PRD A/B and P176 public failure aggregate, with strict task/attempt identities, provenance and UNKNOWN costs, qualified denominator, time and Owner minutes independent. Deterministic adverse fixtures, not a new model experiment or causes of prior failures. Preserve no-provider/no authorization/no G2 qualification."
+  },
+  "notes": "P188 CCR retained candidate only, does not change workflow or mainline; no new governance.",
+  "review": {
+    "status": "GO_READINESS_ONLY_HOLD_G2",
+    "correction": "P176 raw answers undisclosed and exact cause not established by this receipt. Use observed qualification failure only, no attributed cause.",
+    "constraints": [
+      "phase count, attempt count and qualified task count differ",
+      "same baseline's mature tools, same common P0; counterbalance and independent fresh sessions; cache strata",
+      "unknown invoice never zero; no successful-work cost with zero qualified; separate time/Owner minutes",
+      "freeze rubric/hash before heldout generation; Owner freezes sample size, thresholds, budget and scoped trial separately"
+    ]
+  }
+}
