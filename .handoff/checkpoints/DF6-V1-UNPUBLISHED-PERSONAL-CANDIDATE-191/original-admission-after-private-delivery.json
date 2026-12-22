@@ -1,0 +1,29 @@
+{
+  "schema": "DF6-V1-191-ORIGINAL-ADMISSION/1",
+  "scope": "Owner 2026-12-22T18:54:02+08:00 approved private delivery and one original synthetic verification if ordinary account already legitimately qualified; no permission/account changes.",
+  "candidate_product": "98b5e23a2026cab0dd3030f5fcfd6554865e98d8",
+  "outer_sha256": "49b39371598df04c89be99f8cbdee44e0782319aa1b3d64152f6ecac0a14533f",
+  "bytes": 1357215,
+  "private_delivery": "EXACT_BYTES_RECONSTRUCTED_AND_OWNER_PRIVATE_ATTACHMENT_ACCEPTED",
+  "direct_read_only": {
+    "medium_integrity": true,
+    "admin_group_absent": true,
+    "language_mode": "ConstrainedLanguage",
+    "interactive_session_count": 1,
+    "ordinary_matching_profile": "NOT_ESTABLISHED",
+    "direct_write": "NOT_ALLOWED"
+  },
+  "native_codex_read_only": {
+    "status": "HOLD",
+    "ordinary_nonadmin_token": true,
+    "actual_interactive_identity_matches": false,
+    "registered_matching_profile": "NOT_FOUND",
+    "authorized_private_write": "NOT_VERIFIED"
+  },
+  "status": "HOLD_ORIGINAL_LEGITIMATE_ACCOUNT_ADMISSION_ONLY",
+  "actual_install": "NOT_RUN",
+  "actual_synthetic_task": "NOT_RUN",
+  "formal_acceptance_delta": 0,
+  "safety": "No file creation on original, no new or enabled account, no permission change or escalation, no product launch, no repeat. Different route or actual session requires separate Owner decision.",
+  "historical_original_184R": "Preserved; current admission failure does not reverse earlier actual install success."
+}
