@@ -1,0 +1,32 @@
+name: DF G2 long sandbox probe (no secrets)
+on:
+  push:
+    branches: [experiment/df-g2-long-sandbox-probe]
+    paths:
+      - '.github/df-g2-long-sandbox-probe/trigger.json'
+permissions:
+  contents: read
+concurrency:
+  group: df-g2-long-sandbox-probe
+  cancel-in-progress: false
+jobs:
+  probe:
+    if: github.run_attempt == 1 && github.event_name == 'push' && github.ref == 'refs/heads/experiment/df-g2-long-sandbox-probe'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify trigger and fixed source pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$GITHUB_REF" = 'refs/heads/experiment/df-g2-long-sandbox-probe'
+          test "$GITHUB_RUN_ATTEMPT" = '1'
+          printf '%s\n' 'b7888bb6c98b2820e5b2c88a22c0c502301522e74bfa762e7533bb82ccd54e35  .github/df-g2-long-sandbox-probe/trigger.json' '93ee77deb21824dba196d44892f375f833fa3d8698139aa23624b2c777aeb9a9  .github/df-g2-long-sandbox-probe/driver.py' 'd07fd9056c3b7154b01f7f42d6ffa45197de39a0ba91f7b2a019add012fa24f7  .github/df-g2-long-sandbox-probe/probe.py' | sha256sum -c -
+      - name: No-secret fixed dummy probe
+        shell: bash
+        run: python3 -I -S -B .github/df-g2-long-sandbox-probe/driver.py
