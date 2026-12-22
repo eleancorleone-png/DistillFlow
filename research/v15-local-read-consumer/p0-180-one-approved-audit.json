@@ -1,0 +1,35 @@
+{
+  "round": "P180",
+  "scope": "OFFLINE_MOCK_ONLY_NO_AUTHORITY_CHANGE",
+  "base": "776e598aa6a7c5394da7a916e714ce629d5431ee",
+  "source_sha256": {
+    "combined_summary.py": "bc8cb447f56e8f8861c21d74d9549434bf90b9135227cfad1026e2917bb441dd",
+    "test_combined.py": "80976c881e67da69c2a2ca516d6530dd57e37c914af926b3dfde6439e3f90b8b"
+  },
+  "actual": {
+    "actual_model_calls": 0,
+    "actual_variable_changes": 0,
+    "authority_changed": false,
+    "combined_grade_and_labels": true,
+    "encrypted_artifacts": 1,
+    "grade_consistent": true,
+    "reader_recoveries": 1,
+    "scope": "OFFLINE_MOCK_ONLY",
+    "cleanup": "DF180_CLEANUP_PASS"
+  },
+  "official_sources": [
+    "https://docs.github.com/en/rest/actions/variables#update-an-environment-variable",
+    "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments",
+    "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow",
+    "https://github.com/actions/upload-artifact/blob/ea165f8d65b6e75b540449e92b4886f43607fa02/README.md",
+    "https://docs.github.com/en/rest/actions/artifacts?apiVersion=2022-11-28"
+  ],
+  "decision": {
+    "reject": "Do not delegate Owner-controlled exact trigger variable updates to the actor whose spend is gated; would grant broader environment write authority. No new PAT, admin scopes, connector workaround or self-approval.",
+    "prefer": "One Owner-confirmed fixed commit for complete Writer and read-only Reader+diagnostic job. Trusted upload action publishes artifact-id/digest; same-run Reader reads exact authorized artifact via REST, checks run/head/size/digest and run-bound AAD, only reader transfer key and read permissions, grades and emits failure labels in one recovery. No provider key in Reader, never rerun Writer. If platform fails before Reader, preserve artifact and require explicit safe recovery if necessary.",
+    "alternatives": "Environment required reviewer or workflow_dispatch may reduce manual interactions but need reviewed identity/plan and setup; workflow_dispatch requires default branch. Separate reader-only environment would need explicit permission/configuration; defer to avoid scope creep."
+  },
+  "boundary": "No active workflow or approval variable changed; combined bundle validated in a mock only, real one-pin proof pending a future authorized experiment. Does not guarantee one click under platform failure.",
+  "next": "Integrate combined audit into next legitimate paid experiment, do not launch another paid experiment just to test approval ergonomics.",
+  "review": "Independent cold review GO. One immutable recovered mock audit, grade+labels consistent; double grader pass acceptable in quiescent private scratch. For live integration independently verify artifact ID metadata/run/head/name/size/digest/unexpired; same-run Reader may grade a successfully published artifact after Writer UNKNOWN/failure, never replay Writer. No live deployment or cost claim."
+}
