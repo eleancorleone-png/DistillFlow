@@ -1,0 +1,86 @@
+{
+  "schema": "DF-V15-P0-011/1",
+  "status": "PASS_FRESH_SYNTHETIC_LINUX_INSTALL",
+  "source_reuse": [
+    {
+      "name": "distillflow/q04_future_authority.py",
+      "ref": "98b5e23a2026cab0dd3030f5fcfd6554865e98d8",
+      "path": "distillflow/q04_future_authority.py",
+      "blob": "e4ef1089500188c6cc7bce735c4d40a257bca63c"
+    },
+    {
+      "name": "distillflow/personal_rt_custody.py",
+      "ref": "98b5e23a2026cab0dd3030f5fcfd6554865e98d8",
+      "path": "distillflow/personal_rt_custody.py",
+      "blob": "6595584b77274159aa4c1f4c37780ab97a6ddfe6"
+    },
+    {
+      "name": "distillflow/verify.py",
+      "ref": "98b5e23a2026cab0dd3030f5fcfd6554865e98d8",
+      "path": "distillflow/verify.py",
+      "blob": "6273afd4809020910c00abcb0d37d43bb10d056b"
+    },
+    {
+      "name": "v15_linux_selected_receipt.py",
+      "ref": "8b879ec5daf8fc106a20cf36a490a017a159e01d",
+      "path": "tools/v15_linux_selected_receipt.py",
+      "blob": "634275be4771299c3d9104f5e3249f75663c9dc0"
+    },
+    {
+      "name": "v15_installed_preview_context.py",
+      "ref": "8b879ec5daf8fc106a20cf36a490a017a159e01d",
+      "path": "tools/v15_installed_preview_context.py",
+      "blob": "70975641a9a6c1c65f98698e55d326e31fa5878b"
+    },
+    {
+      "name": "v15_synthetic_selection_keeper.py",
+      "ref": "d4e4b23dcf83d651f4fff6b13bec058d85e44542",
+      "path": "research/v15-local-read-consumer/p0-007-selection-keeper-evidence.json",
+      "sha256": "7af15e7c320cdf4ef700e771fd3dd485b418c26c9f7d8e78560e7901b5b16407"
+    }
+  ],
+  "new_sources": [
+    {
+      "path": "p011_pack.py",
+      "sha256": "98d0f39e3d9a825aba65bbd7e3c82de75cb6254214eb26abf4d843f38fdb5d2e",
+      "utf8": "\"\"\"Deterministic build and separately pinned external synthetic installation.\"\"\"\nimport hashlib\nfrom io import BytesIO\nimport json\nimport os\nfrom pathlib import Path\nimport re\nimport stat\nimport sys\nfrom zipfile import ZipFile, ZipInfo, ZIP_STORED\n\nV1 = \"98b5e23a2026cab0dd3030f5fcfd6554865e98d8\"\nPROVENANCE = \"SOURCE-PROVENANCE.json\"\nPINS = {\n    \"distillflow/q04_future_authority.py\": (V1, \"e4ef1089500188c6cc7bce735c4d40a257bca63c\",\n        \"ceb85f7680eccf7e2309dd4fd8b29e7e7b53c416dfea9dec7fc70082e9af67ca\"),\n    \"distillflow/personal_rt_custody.py\": (V1, \"6595584b77274159aa4c1f4c37780ab97a6ddfe6\",\n        \"348dfec50ff9defa74f6ddfe1e258b426c971f18ac335c968053f17f0bf4d213\"),\n    \"distillflow/verify.py\": (V1, \"6273afd4809020910c00abcb0d37d43bb10d056b\",\n        \"4c9d6bc56e04898f96dcf734a2f9f3560358368c21c0029c0e677e5e25d4327e\"),\n    \"v15_installed_preview_context.py\": (\"c7fa00c7f12dab361fc91b3e505c011830801324\",\n        \"70975641a9a6c1c65f98698e55d326e31fa5878b\",\n        \"6ba7136fae94f0d8617d31ff98d3e3da0a3cd6e8c2e3b94e2bc95c562fc171dd\"),\n    \"v15_linux_selected_receipt.py\": (\"8b879ec5daf8fc106a20cf36a490a017a159e01d\",\n        \"634275be4771299c3d9104f5e3249f75663c9dc0\",\n        \"17a801b32079ef5071952457dd90807020af1104031ed8dbb7962fbd7ab2a6c3\"),\n    \"v15_synthetic_selection_keeper.py\": (\"d4e4b23dcf83d651f4fff6b13bec058d85e44542#new_reusable_sources\",\n        None, \"7af15e7c320cdf4ef700e771fd3dd485b418c26c9f7d8e78560e7901b5b16407\"),\n}\nSOURCES = set(PINS) | {\"__main__.py\"}\nCAP = 131072\n\ndef check(ok):\n    if not ok:\n        raise ValueError(\"P011_PACKAGE_HOLD\")\n\ndef sha(data):\n    return hashlib.sha256(data).hexdigest()\n\ndef metadata(rows):\n    check(set(rows) == SOURCES)\n    for name, (_, _, expected) in PINS.items():\n        check(sha(rows[name]) == expected)\n    for name, data in rows.items():\n        check(type(data) is bytes and 0 < len(data) <= 16384)\n        compile(data, name, \"exec\")\n    record = dict(\n        schema=\"DF-V15-P011-SYNTHETIC-CANDIDATE/1\", entry=\"self-test\",\n        members={\n            name: dict(source=PINS[name][0], git_blob=PINS[name][1], sha256=sha(data))\n            if name in PINS else dict(source=\"reviewed-P011-entry\", sha256=sha(data))\n            for name, data in rows.items()\n        })\n    return json.dumps(record, sort_keys=True, separators=(\",\", \":\")).encode(\"ascii\") + b\"\\n\"\n\ndef build(rows):\n    entries = dict(rows, **{PROVENANCE: metadata(rows)})\n    output = BytesIO()\n    with ZipFile(output, \"w\", compression=ZIP_STORED, allowZip64=False) as archive:\n        for name, data in sorted(entries.items()):\n            info = ZipInfo(name, (2020, 1, 1, 0, 0, 0))\n            info.create_system = 3\n            info.external_attr = 0o100600 << 16\n            archive.writestr(info, data)\n    return output.getvalue()\n\ndef verified(raw, expected):\n    check(type(raw) is bytes and 0 < len(raw) <= CAP\n          and type(expected) is str and re.fullmatch(r\"[a-f0-9]{64}\", expected)\n          and sha(raw) == expected)\n    with ZipFile(BytesIO(raw)) as archive:\n        infos = archive.infolist()\n        check([i.filename for i in infos] == sorted(SOURCES | {PROVENANCE}))\n        rows = {}\n        for info in infos:\n            check(info.filename == info.orig_filename and info.compress_type == ZIP_STORED\n                  and info.flag_bits == 0 and 0 < info.file_size <= 16384)\n            rows[info.filename] = archive.read(info)\n    note = rows.pop(PROVENANCE)\n    check(note == metadata(rows) and build(rows) == raw)\n    return dict(rows, **{PROVENANCE: note})\n\ndef install(raw, expected, destination):\n    entries = verified(raw, expected)\n    destination = Path(destination)\n    parent = destination.parent\n    info = parent.lstat()\n    check(sys.platform.startswith(\"linux\") and os.geteuid() == os.getuid() != 0\n          and destination.is_absolute() and destination.name not in (\"\", \".\", \"..\")\n          and parent.resolve(strict=True) == parent and stat.S_ISDIR(info.st_mode)\n          and info.st_uid == os.geteuid() and stat.S_IMODE(info.st_mode) == 0o700)\n    destination.mkdir(mode=0o700, exist_ok=False)\n    (destination / \"distillflow\").mkdir(mode=0o700)\n    for name, data in entries.items():\n        flags = os.O_CREAT | os.O_EXCL | os.O_WRONLY\n        with os.fdopen(os.open(destination / name, flags, 0o600), \"wb\") as out:\n            check(out.write(data) == len(data))\n    return destination / \"__main__.py\"\n"
+    },
+    {
+      "path": "__main__.py",
+      "sha256": "693fdaf29fafe95de76f9fb74954bc31f73ba2e808e96452f99955c26ca6f42a",
+      "utf8": "\"\"\"Linux-only synthetic self-test, no user data or path inputs.\"\"\"\nfrom dataclasses import replace\nimport hashlib\nfrom importlib.util import find_spec\nimport os\nfrom pathlib import Path\nimport stat\nimport sys\nimport tempfile\n\nHERE = Path(__file__).resolve().parent\n\ndef need(ok):\n    if not ok:\n        raise RuntimeError(\"P011_HOLD\")\n\ndef fork_once(task, hold_type):\n    read_fd, write_fd = os.pipe()\n    pid = os.fork()\n    if pid == 0:\n        os.close(read_fd)\n        try:\n            result = task()\n            need(type(result) is bytes and len(result) <= 8192)\n            need(os.write(write_fd, result) == len(result))\n        except hold_type:\n            os._exit(2)\n        except BaseException:\n            os._exit(74)\n        os._exit(0)\n    os.close(write_fd)\n    try:\n        with os.fdopen(read_fd, \"rb\") as stream:\n            result = stream.read(8193)\n    finally:\n        _, status = os.waitpid(pid, 0)\n    return os.waitstatus_to_exitcode(status), result\n\ndef main():\n    need(sys.argv[1:] == [\"self-test\"] and sys.platform.startswith(\"linux\")\n         and os.geteuid() == os.getuid() != 0 and sys.flags.isolated and sys.flags.no_site\n         and sys.dont_write_bytecode and sys.version_info >= (3, 11) and __debug__)\n    info = HERE.lstat()\n    need(stat.S_ISDIR(info.st_mode) and info.st_uid == os.geteuid()\n         and stat.S_IMODE(info.st_mode) == 0o700)\n    need(any(line.split()[4] == \"/tmp\" and \" - tmpfs \" in line\n             for line in Path(\"/proc/self/mountinfo\").read_text().splitlines()))\n    release = hashlib.sha256((HERE / \"SOURCE-PROVENANCE.json\").read_bytes()).hexdigest()\n    sys.path.insert(0, str(HERE))\n    namespace = find_spec(\"distillflow\")\n    need(namespace is not None and namespace.origin is None\n         and list(namespace.submodule_search_locations or ()) == [str(HERE / \"distillflow\")])\n    for name in (\"v15_linux_selected_receipt\", \"v15_installed_preview_context\",\n                 \"v15_synthetic_selection_keeper\"):\n        spec = find_spec(name)\n        need(spec is not None and spec.origin == str(HERE / (name + \".py\")))\n    import v15_linux_selected_receipt as reader\n    import v15_synthetic_selection_keeper as keeper\n\n    expected = dict(status=\"LOCAL_PREVIEW_ONLY\", current=\"REVISION\", draft_status=\"UNSENT\",\n                    intent=[dict(role=\"goal\", text=\"Count synthetic tags.\"),\n                            dict(role=\"confirmed\", text=\"Keep north first.\")])\n    project_id, revision = \"a\"*64, \"b\"*64\n    with tempfile.TemporaryDirectory(dir=\"/tmp\", prefix=\"df-v15-011-runtime-\") as tmp:\n        root = Path(tmp)\n        project, authority = root / \"project\", root / \"authority\"\n        project.mkdir(mode=0o700)\n        authority.mkdir(mode=0o700)\n        raw = reader.canonical(dict(schema=reader.SCHEMA, project=project_id,\n                                    revision=revision, preview=expected))\n        leaf = project / reader.LEAF\n        flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL\n        with os.fdopen(os.open(leaf, flags, 0o600), \"wb\") as out:\n            out.write(raw)\n        old = reader.signature(project.stat()), reader.signature(leaf.stat())\n        selection = reader.Selection(project_id, revision, hashlib.sha256(raw).hexdigest(),\n                                     reader.object_id(project.stat()), old[1], 1)\n        pin = keeper.enroll(authority, selection, release=release)\n        def read_current(selection=selection):\n            fd = os.open(project, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)\n            try:\n                return keeper.read(fd, selection, pin)\n            finally:\n                os.close(fd)\n        def revoke():\n            keeper.revoke(pin)\n            return b\"COMMITTED\"\n\n        need(fork_once(read_current, reader.Hold) == (0, reader.canonical(expected)))\n        need(fork_once(lambda: read_current(replace(selection, revision=\"c\"*64)),\n                       reader.Hold) == (2, b\"\"))\n        need(fork_once(revoke, reader.Hold) == (0, b\"COMMITTED\"))\n        need(fork_once(read_current, reader.Hold) == (2, b\"\"))\n        need(old == (reader.signature(project.stat()), reader.signature(leaf.stat()))\n             and leaf.read_bytes() == raw)\n    need(not os.path.lexists(root))\n    print(\"P011_SYNTHETIC_SELF_TEST_OK PROJECT_UNCHANGED REVOKED_ZERO_BYTES NO_G0\")\n    return 0\n\nif __name__ == \"__main__\":\n    try:\n        sys.exit(main())\n    except Exception:\n        print(\"P011_HOLD\", file=sys.stderr)\n        sys.exit(2)\n"
+    }
+  ],
+  "build": {
+    "size": 44797,
+    "sha256": "2cb839643708befb89014f473b010142b2de21eb666bfdbf9df3cef5c1f8a37c",
+    "deterministic": true,
+    "controls": {
+      "wrong_external_pin": "DENIED",
+      "append_rehashed": "DENIED",
+      "altered_fixed_donor": "DENIED"
+    },
+    "entry_sha256": "693fdaf29fafe95de76f9fb74954bc31f73ba2e808e96452f99955c26ca6f42a",
+    "pack_sha256": "98d0f39e3d9a825aba65bbd7e3c82de75cb6254214eb26abf4d843f38fdb5d2e"
+  },
+  "run": {
+    "status": "PASS_FRESH_SYNTHETIC_LINUX_INSTALL",
+    "package_sha256": "2cb839643708befb89014f473b010142b2de21eb666bfdbf9df3cef5c1f8a37c",
+    "source_removed": true,
+    "installed_files": 8,
+    "correct_exit": 0,
+    "stdout": "P011_SYNTHETIC_SELF_TEST_OK PROJECT_UNCHANGED REVOKED_ZERO_BYTES NO_G0",
+    "unsupported_exit": 2,
+    "unsupported_output_bytes": 0,
+    "wrong_digest_no_destination": true,
+    "occupied_no_overwrite": true
+  },
+  "cleanup": "OWNED_PACKAGE_INSTALL_AND_SOURCE_ABSENT",
+  "cold_review": "GO exact source and separately recomputed ZIP SHA and 44,797 bytes; reviewer did not install or run. Fork children reopen separate processes, not fresh interpreter or security-principal separation. External bounded supervisor.",
+  "scope": "Own managed Linux, /tmp verified tmpfs, ordinary UID, no Owner PC, real project or publication. Fresh directory install, exact package pin and donor manifest, source removed before run, no external dependencies. Synthetic self-test only, not production or sustained runtime integrity or G0/G1/G2. V1 code unchanged.",
+  "feedback": "Consolidated distinct prototypes into a deterministic installable candidate; self-test still isn't the product user's entry.",
+  "next": {
+    "status": "SELECTED_NOT_DISPATCHED",
+    "goal": "Add minimal separately scoped installed synthetic selected-read entry (trusted preselected opaque handle and exact pins, not arbitrary paths/authority; same managed Dot workflow). Supply externally generated synthetic task and independently verify output rather than only self-test. Reuse pinned package/installer and fail-closed denial behavior."
+  }
+}
