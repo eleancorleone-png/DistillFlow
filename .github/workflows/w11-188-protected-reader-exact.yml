@@ -1,0 +1,112 @@
+name: DF188 protected exact-version Reader
+on:
+  workflow_call:
+    inputs:
+      expected_head:
+        required: true
+        type: string
+      readiness:
+        required: true
+        type: string
+      ciphertext:
+        required: true
+        type: string
+      version_digest:
+        required: true
+        type: string
+      scope_commitment:
+        required: true
+        type: string
+      target_pin:
+        required: true
+        type: string
+    outputs:
+      verified:
+        value: ${{ jobs.read.outputs.verified }}
+permissions: {}
+jobs:
+  read:
+    if: >-
+      github.repository == 'eleancorleone-png/DistillFlow' &&
+      github.ref == 'refs/heads/experiment/aws-custody-probe' &&
+      github.event_name == 'push' &&
+      github.sha == inputs.expected_head &&
+      github.run_attempt == '1'
+    outputs:
+      verified: ${{ steps.exact.outputs.verified }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    environment: aws-custody-reader
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: tools/custody188
+      - name: Prepare pinned credential-free code
+        id: admit
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +x
+          unset ACTIONS_ID_TOKEN_REQUEST_TOKEN ACTIONS_ID_TOKEN_REQUEST_URL
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          nonce="$(python3 -c 'import secrets;print(secrets.token_hex(16))')"
+          umask 077
+          work="$(mktemp -d "$RUNNER_TEMP/df188-reader.XXXXXXXXXXXX")"
+          # Set the cleanup path immediately; all children paths share one random
+          # exact prefix bound to this hosted job and are not product paths.
+          printf 'work=%s\nnonce=%s\n' "$work" "$nonce" >> "$GITHUB_OUTPUT"
+          codec="$RUNNER_TEMP/df188-codec-$nonce"
+          guard="$RUNNER_TEMP/df188-guard-$nonce"
+          mkdir -m 700 "$codec" "$guard"
+          git -C "$codec" init -q
+          git -C "$codec" -c credential.helper= fetch --quiet --no-tags --depth=1 https://github.com/eleancorleone-png/DistillFlow 84546b409bb62dfeacf6783c691311d07be33762
+          git -C "$codec" -c core.autocrlf=false checkout -q --detach FETCH_HEAD
+          test "$(git -C "$codec" rev-parse HEAD)" = '84546b409bb62dfeacf6783c691311d07be33762'
+          python3 -B tools/custody188/setup_age.py "$work/age"
+          python3 -m venv "$work/venv"
+          "$work/venv/bin/python" -m pip --disable-pip-version-check --no-input install --only-binary=:all: --require-hashes --no-deps -r tools/custody188/botocore.lock
+      - name: Exact scoped read once after decryption
+        id: exact
+        shell: bash
+        env:
+          DF188_READER_IDENTITY: ${{ secrets.DF188_READER_IDENTITY }}
+          DF188_TARGET: ${{ secrets.DF188_TARGET }}
+          DF188_TARGET_PIN: ${{ inputs.target_pin }}
+          DF188_READER_READY: ${{ inputs.readiness }}
+          DF188_CIPHERTEXT: ${{ inputs.ciphertext }}
+          DF188_VERSION_DIGEST: ${{ inputs.version_digest }}
+          DF188_SCOPE_COMMITMENT: ${{ inputs.scope_commitment }}
+          DF188_WORK: ${{ steps.admit.outputs.work }}
+          DF188_NONCE: ${{ steps.admit.outputs.nonce }}
+        run: |
+          set -euo pipefail
+          set +x
+          [[ "$DF188_NONCE" =~ ^[a-f0-9]{32}$ ]]
+          [[ "$(dirname "$DF188_WORK")" == "$RUNNER_TEMP" && "$(basename "$DF188_WORK")" =~ ^df188-reader\.[A-Za-z0-9]{12}$ ]]
+          DF188_AGE_BIN="$DF188_WORK/age/age" DF188_CODEC_ROOT="$RUNNER_TEMP/df188-codec-$DF188_NONCE" DF188_GUARD_ROOT="$RUNNER_TEMP/df188-guard-$DF188_NONCE" "$DF188_WORK/venv/bin/python" -I -B tools/custody188/entry.py Reader
+          echo 'verified=EXACT_VERSION' >> "$GITHUB_OUTPUT"
+      - name: Remove only this job's reader scratch
+        if: always() && steps.admit.outputs.work != ''
+        shell: bash
+        env:
+          DF188_WORK: ${{ steps.admit.outputs.work }}
+          DF188_NONCE: ${{ steps.admit.outputs.nonce }}
+        run: |
+          set -euo pipefail
+          [[ "$DF188_NONCE" =~ ^[a-f0-9]{32}$ ]]
+          [[ "$(dirname "$DF188_WORK")" == "$RUNNER_TEMP" && "$(basename "$DF188_WORK")" =~ ^df188-reader\.[A-Za-z0-9]{12}$ ]]
+          python3 - "$RUNNER_TEMP" "$DF188_WORK" "$DF188_NONCE" <<'PY'
+          from pathlib import Path
+          import shutil,sys
+          parent=Path(sys.argv[1]).resolve(strict=True)
+          for p in [Path(sys.argv[2]), *(parent / ("df188-" + k + "-" + sys.argv[3]) for k in ("codec","guard"))]:
+              if p.parent.resolve(strict=True) != parent or p.is_symlink():
+                  raise SystemExit("HOLD_SCOPE")
+              if p.exists():
+                  shutil.rmtree(p)
+          PY
