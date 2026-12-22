@@ -1,0 +1,334 @@
+{
+  "schema": "DF-V15-P0-063/1",
+  "status": "PASS_ACTUAL_PINNED_CONDITIONAL_RESOLUTION_ADVISORY",
+  "base": "d7dbd68e588e50e7cdca46a63d592c92d70976cc",
+  "scope": "Previously prepared own P060 metadata and explicitly provided host classification, six different current goals. No original source/provider/device/model, no automatic changes or authorization. No alternate all-V1 route conclusion.",
+  "sources": [
+    {
+      "path": "resolution_sets.py",
+      "sha256": "1c388973858d418b6ba9f630c1f06447dc9065fae528a955d908babd101e8b82",
+      "utf8": "\"\"\"Conditional unresolved-set advisor for exact P060 gate observations.\nNo constraint change, goal inference, owner grant, execution, or global UNSAT.\n\"\"\"\nfrom dataclasses import dataclass\nimport hashlib\nimport json\nimport re\n\nMAX_RAW=32768\nMODES=(\"VERIFY\",\"SEEK_SEPARATE_OWNER_DECISION\",\"FIXED\")\nGATE_KEYS=(\"schema\",\"binding\",\"candidates\",\"eligible\",\"status\",\"global_unsat_proven\",\n           \"authority_inferred\",\"execution_authorized\",\"automatic_dispatch\")\nOUTER_KEYS=(\"actual\",\"root_scope_observation\",\"root_scope_observation_sha256\",\"completed_P059_receipt_sha256\",\n            \"controls\",\"provider_calls\",\"source_document_reads\",\"real_model_invocations\",\"root_decision\",\"scope\")\n\nclass Hold(ValueError):pass\ndef need(ok):\n    if not ok:raise Hold(\"HOLD_RESOLUTION_SET\")\ndef sha(raw):return hashlib.sha256(raw).hexdigest()\ndef hx(x):return type(x) is str and re.fullmatch(\"[a-f0-9]{64}\",x) is not None\ndef ident(x):return type(x) is str and re.fullmatch(\"[A-Za-z][A-Za-z0-9_:-]{0,95}\",x) is not None\ndef closed(x,keys):return type(x) is dict and set(x)==set(keys)\ndef unique(pairs):\n    x=dict(pairs);need(len(x)==len(pairs));return x\ndef reject(_):raise Hold(\"HOLD_RESOLUTION_SET\")\ndef decode(raw,pin):\n    need(type(raw) is bytes and 0<len(raw)<=MAX_RAW and hx(pin) and sha(raw)==pin)\n    try:\n        x=json.loads(raw.decode(\"utf-8\",errors=\"strict\"),object_pairs_hook=unique,parse_constant=reject)\n        json.dumps(x,ensure_ascii=False,allow_nan=False).encode(\"utf-8\")\n        return x\n    except (ValueError,UnicodeError,RecursionError,OverflowError) as e:\n        raise Hold(\"HOLD_RESOLUTION_SET\") from e\n\n@dataclass(frozen=True)\nclass Goal:\n    candidate:str\n    goal:str\n@dataclass(frozen=True)\nclass Policy:\n    key:str\n    mode:str\n@dataclass(frozen=True)\nclass Host:\n    binding:str\n    source_sha256:str\n    goals:tuple\n    policies:tuple\n    source_kind:str=\"GATE\"\n\ndef parse_source(raw,host):\n    need(type(host) is Host and ident(host.binding) and hx(host.source_sha256) and\n         host.source_kind in (\"GATE\",\"P060_OBSERVATION\"))\n    x=decode(raw,host.source_sha256)\n    allowed_pins=None\n    if host.source_kind==\"P060_OBSERVATION\":\n        need(closed(x,OUTER_KEYS) and hx(x[\"root_scope_observation_sha256\"]) and hx(x[\"completed_P059_receipt_sha256\"]) and\n             all(type(x[k]) is int and x[k]==0 for k in (\"provider_calls\",\"source_document_reads\",\"real_model_invocations\")) and\n             type(x[\"root_scope_observation\"]) is dict and type(x[\"controls\"]) is dict and\n             all(type(x[k]) is str for k in (\"root_decision\",\"scope\")))\n        allowed_pins={x[\"root_scope_observation_sha256\"],x[\"completed_P059_receipt_sha256\"]}\n        x=x[\"actual\"]\n    need(closed(x,GATE_KEYS) and x[\"schema\"]==\"DF-V15-P060-FINITE-CANDIDATE-GATE/1\" and\n         x[\"binding\"]==host.binding and all(x[k] is False for k in GATE_KEYS[5:]) and\n         type(x[\"candidates\"]) is list and 1<=len(x[\"candidates\"])<=24 and type(x[\"eligible\"]) is list)\n    rows={};facts={};met_keys=set();unknown_keys=set();unresolved=set()\n    for r in x[\"candidates\"]:\n        need(closed(r,(\"candidate\",\"status\",\"conflicts\",\"unknown\",\"met\")) and ident(r[\"candidate\"]) and\n             r[\"candidate\"] not in rows and all(type(r[k]) is list for k in (\"conflicts\",\"unknown\",\"met\")) and\n             1<=sum(len(r[k]) for k in (\"conflicts\",\"unknown\",\"met\"))<=16)\n        seen=set()\n        for c in r[\"conflicts\"]:\n            need(closed(c,(\"key\",\"expected\",\"observed\",\"observation_sha256\")) and ident(c[\"key\"]) and\n                 c[\"key\"] not in seen and c[\"expected\"] in (\"TRUE\",\"FALSE\") and c[\"observed\"] in (\"TRUE\",\"FALSE\") and\n                 c[\"observed\"]!=c[\"expected\"] and hx(c[\"observation_sha256\"]) and\n                 (allowed_pins is None or c[\"observation_sha256\"] in allowed_pins))\n            k=c[\"key\"];seen.add(k);unresolved.add(k)\n            fact=(c[\"observed\"],c[\"observation_sha256\"])\n            need(k not in unknown_keys and facts.get(k,fact)==fact);facts[k]=fact\n        for c in r[\"unknown\"]:\n            need(closed(c,(\"key\",\"expected\",\"observation\")) and ident(c[\"key\"]) and c[\"key\"] not in seen and\n                 c[\"expected\"] in (\"TRUE\",\"FALSE\") and c[\"observation\"]==\"UNKNOWN\")\n            k=c[\"key\"];seen.add(k);unresolved.add(k);unknown_keys.add(k)\n            need(k not in facts and k not in met_keys)\n        for k in r[\"met\"]:\n            need(ident(k) and k not in seen and k not in unknown_keys)\n            seen.add(k);met_keys.add(k)\n        status=\"HOLD_CONFLICT\" if r[\"conflicts\"] else \"HOLD_UNKNOWN\" if r[\"unknown\"] else \"ELIGIBLE_FOR_REVIEW_ONLY\"\n        need(r[\"status\"]==status)\n        rows[r[\"candidate\"]]=r\n    eligible=[k for k,r in rows.items() if r[\"status\"]==\"ELIGIBLE_FOR_REVIEW_ONLY\"]\n    need(x[\"eligible\"]==eligible and x[\"status\"]==(\"CANDIDATES_AVAILABLE\" if eligible else \"NO_ELIGIBLE_CANDIDATE_IN_SUPPLIED_SET\"))\n    need(type(host.goals) is tuple and len(host.goals)==len(rows) and type(host.policies) is tuple and len(host.policies)<=64)\n    goals={};policies={}\n    for g in host.goals:\n        need(type(g) is Goal and ident(g.candidate) and g.candidate in rows and g.candidate not in goals and ident(g.goal))\n        goals[g.candidate]=g.goal\n    for p in host.policies:\n        need(type(p) is Policy and ident(p.key) and p.key in unresolved and p.key not in policies and p.mode in MODES)\n        policies[p.key]=p.mode\n    return rows,goals,policies\n\ndef advise(*,raw,host):\n    rows,goals,policies=parse_source(raw,host)\n    routes=[]\n    by_goal={}\n    for name,r in rows.items():\n        cond=[]\n        for item in r[\"conflicts\"]+r[\"unknown\"]:\n            key=item[\"key\"];expected=item[\"expected\"];observed=item.get(\"observed\",\"UNKNOWN\")\n            mode=policies.get(key)\n            if mode is None:action=\"UNKNOWN_MISSING_POLICY\"\n            elif observed==\"UNKNOWN\":action=\"VERIFY\"\n            elif mode==\"FIXED\":action=\"NOT_ADMISSIBLE\"\n            elif mode==\"VERIFY\":action=\"VERIFY\"\n            elif expected==\"TRUE\" and observed==\"FALSE\":action=\"SEEK_SEPARATE_OWNER_DECISION\"\n            else:action=\"UNKNOWN_POLICY_TARGET\"\n            cond.append(dict(item,observed=observed,classification=mode,action=action))\n        cond.sort(key=lambda v:(v[\"key\"],v[\"expected\"],v[\"action\"]))\n        if any(c[\"action\"]==\"NOT_ADMISSIBLE\" for c in cond):status=\"NOT_ADMISSIBLE\"\n        elif any(c[\"action\"].startswith(\"UNKNOWN_\") for c in cond):status=\"UNKNOWN_RESOLUTION_POLICY\"\n        elif not cond:status=\"ELIGIBLE_FOR_REVIEW_ONLY\"\n        else:status=\"CONDITIONAL_REQUIREMENTS_UNRESOLVED\"\n        route=dict(candidate=name,goal=goals[name],gate_status=r[\"status\"],status=status,\n                   conditions=cond,met=list(r[\"met\"]))\n        routes.append(route);by_goal.setdefault(goals[name],[]).append(route)\n    groups=[]\n    for goal,rs in by_goal.items():\n        comparable={}\n        for r in rs:\n            if r[\"status\"] in (\"NOT_ADMISSIBLE\",\"UNKNOWN_RESOLUTION_POLICY\"):continue\n            key=frozenset((c[\"key\"],c[\"expected\"],c[\"action\"]) for c in r[\"conditions\"])\n            comparable.setdefault(key,[]).append(r[\"candidate\"])\n        minimal=[]\n        for key,names in comparable.items():\n            if not any(other<key for other in comparable):\n                minimal.append(dict(candidates=names,conditions=[dict(key=k,expected=e,action=a) for k,e,a in sorted(key)]))\n        excluded=[dict(candidate=r[\"candidate\"],reason=r[\"status\"]) for r in rs\n                  if r[\"status\"] in (\"NOT_ADMISSIBLE\",\"UNKNOWN_RESOLUTION_POLICY\")]\n        groups.append(dict(goal=goal,minimal_conditional_sets=minimal,excluded=excluded,\n                           comparison_scope=\"CLASSIFIED_SUPPLIED_PATHS_ONLY\",\n                           unknown_paths_excluded=any(x[\"reason\"]==\"UNKNOWN_RESOLUTION_POLICY\" for x in excluded)))\n    return dict(schema=\"DF-V15-CONDITIONAL-RESOLUTION-SETS/1\",binding=host.binding,source_sha256=host.source_sha256,\n                scope=\"CONDITIONAL_ADVISORY_ONLY\",routes=routes,goals=groups,\n                met_keys_carried_from_pinned_gate_not_reverified=True,source_facts_reverified=False,\n                requirements_changed=False,authority_inferred=False,execution_authorized=False,\n                auto_ask=False,auto_retry=False,auto_dispatch=False,global_unsat_proven=False,cost_estimated=False)\n"
+    },
+    {
+      "path": "test_resolution_sets.py",
+      "sha256": "bb2f1f290d55da070937a1ea5cfddba2ffde9d8917472fbff1fc3b4efd22e650",
+      "utf8": "import dataclasses\nimport json\nimport unittest\nfrom resolution_sets import *\n\nPIN=\"a\"*64\ndef unknown(key,expected=\"TRUE\"):return dict(key=key,expected=expected,observation=\"UNKNOWN\")\ndef conflict(key,expected=\"TRUE\",observed=\"FALSE\",pin=PIN):return dict(key=key,expected=expected,observed=observed,observation_sha256=pin)\ndef route(name,us=(),cs=(),met=()):\n    return dict(candidate=name,status=\"HOLD_CONFLICT\" if cs else \"HOLD_UNKNOWN\" if us else \"ELIGIBLE_FOR_REVIEW_ONLY\",\n                conflicts=list(cs),unknown=list(us),met=list(met))\ndef make(routes,goals,policies):\n    eligible=[r[\"candidate\"] for r in routes if r[\"status\"]==\"ELIGIBLE_FOR_REVIEW_ONLY\"]\n    x=dict(schema=\"DF-V15-P060-FINITE-CANDIDATE-GATE/1\",binding=\"test:1\",candidates=routes,eligible=eligible,\n           status=\"CANDIDATES_AVAILABLE\" if eligible else \"NO_ELIGIBLE_CANDIDATE_IN_SUPPLIED_SET\",\n           global_unsat_proven=False,authority_inferred=False,execution_authorized=False,automatic_dispatch=False)\n    raw=json.dumps(x,sort_keys=True).encode()\n    host=Host(\"test:1\",sha(raw),tuple(Goal(*g) for g in goals),tuple(Policy(*p) for p in policies))\n    return raw,host\ndef run(routes,goals,policies):\n    raw,host=make(routes,goals,policies)\n    return advise(raw=raw,host=host)\n\nclass Test(unittest.TestCase):\n    def test_dominance_equal_sets_same_goal(self):\n        r=run([route(\"A\",[unknown(\"X\")]),route(\"B\",[unknown(\"X\"),unknown(\"Y\")]),route(\"C\",[unknown(\"X\")]),\n               route(\"D\",[unknown(\"Y\")])],[(k,\"GOAL\") for k in \"ABCD\"],[(\"X\",\"VERIFY\"),(\"Y\",\"VERIFY\")])\n        ms=r[\"goals\"][0][\"minimal_conditional_sets\"]\n        self.assertEqual(ms,[dict(candidates=[\"A\",\"C\"],conditions=[dict(key=\"X\",expected=\"TRUE\",action=\"VERIFY\")]),\n                             dict(candidates=[\"D\"],conditions=[dict(key=\"Y\",expected=\"TRUE\",action=\"VERIFY\")])])\n        self.assertEqual(len(r[\"routes\"]),4)\n    def test_empty_set_dominates(self):\n        r=run([route(\"A\",[unknown(\"X\")]),route(\"B\",met=[\"READY\"])],[(\"A\",\"GOAL\"),(\"B\",\"GOAL\")],[(\"X\",\"VERIFY\")])\n        self.assertEqual(r[\"goals\"][0][\"minimal_conditional_sets\"],[dict(candidates=[\"B\"],conditions=[])])\n        self.assertEqual(r[\"routes\"][1][\"status\"],\"ELIGIBLE_FOR_REVIEW_ONLY\")\n        self.assertFalse(r[\"execution_authorized\"])\n    def test_different_goals(self):\n        r=run([route(\"A\",[unknown(\"X\"),unknown(\"Y\")]),route(\"B\",met=[\"READY\"])],[(\"A\",\"G1\"),(\"B\",\"G2\")],\n              [(\"X\",\"VERIFY\"),(\"Y\",\"VERIFY\")])\n        self.assertEqual(len(r[\"goals\"]),2)\n        self.assertEqual(len(r[\"goals\"][0][\"minimal_conditional_sets\"][0][\"conditions\"]),2)\n    def test_policy_types(self):\n        r=run([route(\"A\",[unknown(\"READY\")],[conflict(\"PERMITTED\")]),route(\"B\",cs=[conflict(\"STOP\",\"FALSE\",\"TRUE\")])],\n              [(\"A\",\"G\"),(\"B\",\"G\")],[(\"READY\",\"VERIFY\"),(\"PERMITTED\",\"SEEK_SEPARATE_OWNER_DECISION\"),(\"STOP\",\"FIXED\")])\n        self.assertEqual(r[\"routes\"][0][\"status\"],\"CONDITIONAL_REQUIREMENTS_UNRESOLVED\")\n        self.assertEqual([c[\"action\"] for c in r[\"routes\"][0][\"conditions\"]],[\"SEEK_SEPARATE_OWNER_DECISION\",\"VERIFY\"])\n        self.assertEqual(r[\"routes\"][1][\"status\"],\"NOT_ADMISSIBLE\")\n        self.assertEqual(r[\"goals\"][0][\"excluded\"],[dict(candidate=\"B\",reason=\"NOT_ADMISSIBLE\")])\n    def test_missing_policy_unknown(self):\n        r=run([route(\"A\",[unknown(\"X\")]),route(\"B\",[unknown(\"Y\")])],[(\"A\",\"G\"),(\"B\",\"G\")],[(\"Y\",\"VERIFY\")])\n        self.assertEqual(r[\"routes\"][0][\"status\"],\"UNKNOWN_RESOLUTION_POLICY\")\n        self.assertTrue(r[\"goals\"][0][\"unknown_paths_excluded\"])\n        self.assertEqual(r[\"goals\"][0][\"minimal_conditional_sets\"][0][\"candidates\"],[\"B\"])\n        self.assertEqual(r[\"routes\"][0][\"conditions\"][0][\"observed\"],\"UNKNOWN\")\n    def test_mixed_polarity_distinct(self):\n        r=run([route(\"A\",[unknown(\"X\")]),route(\"B\",[unknown(\"X\",\"FALSE\")])],[(\"A\",\"G\"),(\"B\",\"G\")],[(\"X\",\"VERIFY\")])\n        self.assertEqual(len(r[\"goals\"][0][\"minimal_conditional_sets\"]),2)\n        self.assertEqual([x[\"conditions\"][0][\"expected\"] for x in r[\"goals\"][0][\"minimal_conditional_sets\"]],[\"TRUE\",\"FALSE\"])\n    def test_permission_reverse_unknown(self):\n        r=run([route(\"A\",cs=[conflict(\"P\",\"FALSE\",\"TRUE\")])],[(\"A\",\"G\")],[(\"P\",\"SEEK_SEPARATE_OWNER_DECISION\")])\n        self.assertEqual(r[\"routes\"][0][\"status\"],\"UNKNOWN_RESOLUTION_POLICY\")\n        self.assertEqual(r[\"routes\"][0][\"conditions\"][0][\"action\"],\"UNKNOWN_POLICY_TARGET\")\n    def test_unknown_permission_verify(self):\n        r=run([route(\"A\",[unknown(\"P\")])],[(\"A\",\"G\")],[(\"P\",\"SEEK_SEPARATE_OWNER_DECISION\")])\n        self.assertEqual(r[\"routes\"][0][\"conditions\"][0][\"action\"],\"VERIFY\")\n    def test_duplicate_inconsistent_hold(self):\n        for routes in [\n            [route(\"A\",[unknown(\"X\"),unknown(\"X\")])],\n            [route(\"A\",[unknown(\"X\")],[conflict(\"X\")])],\n            [route(\"A\",[unknown(\"X\")]),route(\"A\",[unknown(\"Y\")])],\n            [route(\"A\",[unknown(\"X\")]),route(\"B\",cs=[conflict(\"X\")])],\n            [route(\"A\",[unknown(\"X\")]),route(\"B\",met=[\"X\"])],\n            [route(\"A\",cs=[conflict(\"X\")]),route(\"B\",cs=[conflict(\"X\",\"FALSE\",\"TRUE\")])],\n            [route(\"A\",cs=[conflict(\"X\")]),route(\"B\",cs=[conflict(\"X\",pin=\"b\"*64)])],\n            [route(\"A\",cs=[conflict(\"X\",pin=None)])],\n            [route(\"A\",[dict(unknown(\"X\"),observation_sha256=PIN)])],\n            [route(\"A\",cs=[conflict(\"X\",\"TRUE\",\"TRUE\")])]\n        ]:\n            goals=[(r[\"candidate\"],\"G\") for r in routes]\n            with self.subTest(routes=routes),self.assertRaises(Hold):run(routes,goals,[])\n    def test_host_duplicate_or_binding_hold(self):\n        raw,host=make([route(\"A\",[unknown(\"X\")])],[(\"A\",\"G\")],[(\"X\",\"VERIFY\")])\n        for replacement in [dict(binding=\"wrong\"),dict(source_sha256=\"0\"*64),dict(goals=(Goal(\"A\",\"G\"),Goal(\"A\",\"G\"))),\n                            dict(goals=()),dict(policies=(Policy(\"X\",\"VERIFY\"),Policy(\"X\",\"FIXED\"))),\n                            dict(policies=(Policy(\"Y\",\"VERIFY\"),)),dict(policies=(Policy(\"X\",\"UNKNOWN\"),))]:\n            with self.subTest(replacement=replacement),self.assertRaises(Hold):advise(raw=raw,host=dataclasses.replace(host,**replacement))\n    def test_bad_source_flags_hold(self):\n        raw,host=make([route(\"A\",[unknown(\"X\")])],[(\"A\",\"G\")],[(\"X\",\"VERIFY\")])\n        for change in [dict(automatic_dispatch=True),dict(eligible=[\"A\"]),dict(status=\"CANDIDATES_AVAILABLE\")]:\n            x=json.loads(raw);x.update(change);b=json.dumps(x).encode()\n            with self.assertRaises(Hold):advise(raw=b,host=dataclasses.replace(host,source_sha256=sha(b)))\n    def test_no_authority_change(self):\n        r=run([route(\"A\",met=[\"READY\"])],[(\"A\",\"G\")],[])\n        for k in (\"authority_inferred\",\"execution_authorized\",\"auto_ask\",\"auto_retry\",\"auto_dispatch\",\"global_unsat_proven\",\"cost_estimated\",\"requirements_changed\"):\n            self.assertIs(r[k],False)\nif __name__==\"__main__\":unittest.main(verbosity=2)\n"
+    }
+  ],
+  "actual_runtime": {
+    "actual": {
+      "authority_inferred": false,
+      "auto_ask": false,
+      "auto_dispatch": false,
+      "auto_retry": false,
+      "binding": "workflow:round59",
+      "cost_estimated": false,
+      "execution_authorized": false,
+      "global_unsat_proven": false,
+      "goals": [
+        {
+          "comparison_scope": "CLASSIFIED_SUPPLIED_PATHS_ONLY",
+          "excluded": [],
+          "goal": "V1_REAL_MODEL_HANDOFF",
+          "minimal_conditional_sets": [
+            {
+              "candidates": [
+                "V1_NEW_REAL_MODEL_ORIGINAL_MACHINE_ROUTE"
+              ],
+              "conditions": [
+                {
+                  "action": "SEEK_SEPARATE_OWNER_DECISION",
+                  "expected": "TRUE",
+                  "key": "NEW_ACTUAL_MODEL_AUTHORIZED"
+                },
+                {
+                  "action": "VERIFY",
+                  "expected": "TRUE",
+                  "key": "ORIGINAL_MACHINE_READY"
+                }
+              ]
+            }
+          ],
+          "unknown_paths_excluded": false
+        },
+        {
+          "comparison_scope": "CLASSIFIED_SUPPLIED_PATHS_ONLY",
+          "excluded": [],
+          "goal": "V1_INDEPENDENT_EVIDENCE",
+          "minimal_conditional_sets": [
+            {
+              "candidates": [
+                "V1_CURRENT_ORIGINAL_MACHINE_EVIDENCE_ROUTE"
+              ],
+              "conditions": [
+                {
+                  "action": "VERIFY",
+                  "expected": "TRUE",
+                  "key": "INDEPENDENT_DEPLOYMENT_READY"
+                },
+                {
+                  "action": "VERIFY",
+                  "expected": "TRUE",
+                  "key": "ORIGINAL_MACHINE_READY"
+                }
+              ]
+            }
+          ],
+          "unknown_paths_excluded": false
+        },
+        {
+          "comparison_scope": "CLASSIFIED_SUPPLIED_PATHS_ONLY",
+          "excluded": [],
+          "goal": "NEW_MODEL_PILOT",
+          "minimal_conditional_sets": [
+            {
+              "candidates": [
+                "NEW_ACTUAL_MODEL_PILOT"
+              ],
+              "conditions": [
+                {
+                  "action": "SEEK_SEPARATE_OWNER_DECISION",
+                  "expected": "TRUE",
+                  "key": "NEW_ACTUAL_MODEL_AUTHORIZED"
+                }
+              ]
+            }
+          ],
+          "unknown_paths_excluded": false
+        },
+        {
+          "comparison_scope": "CLASSIFIED_SUPPLIED_PATHS_ONLY",
+          "excluded": [
+            {
+              "candidate": "NEW_MIRROR_EXTENSION",
+              "reason": "NOT_ADMISSIBLE"
+            }
+          ],
+          "goal": "MIRROR_EXTENSION",
+          "minimal_conditional_sets": [],
+          "unknown_paths_excluded": false
+        },
+        {
+          "comparison_scope": "CLASSIFIED_SUPPLIED_PATHS_ONLY",
+          "excluded": [
+            {
+              "candidate": "REPEAT_P059",
+              "reason": "NOT_ADMISSIBLE"
+            }
+          ],
+          "goal": "P059_REPEAT",
+          "minimal_conditional_sets": [],
+          "unknown_paths_excluded": false
+        },
+        {
+          "comparison_scope": "CLASSIFIED_SUPPLIED_PATHS_ONLY",
+          "excluded": [],
+          "goal": "V15_TYPED_CONSTRAINT_WORK",
+          "minimal_conditional_sets": [
+            {
+              "candidates": [
+                "V15_CLOUD_TYPED_CONSTRAINT_COUNTEREXAMPLE"
+              ],
+              "conditions": []
+            }
+          ],
+          "unknown_paths_excluded": false
+        }
+      ],
+      "met_keys_carried_from_pinned_gate_not_reverified": true,
+      "requirements_changed": false,
+      "routes": [
+        {
+          "candidate": "V1_NEW_REAL_MODEL_ORIGINAL_MACHINE_ROUTE",
+          "conditions": [
+            {
+              "action": "SEEK_SEPARATE_OWNER_DECISION",
+              "classification": "SEEK_SEPARATE_OWNER_DECISION",
+              "expected": "TRUE",
+              "key": "NEW_ACTUAL_MODEL_AUTHORIZED",
+              "observation_sha256": "3715a84302dd0a099af5caccc6b3ddfe4e3724c2bd5738e9e6529740458e3c23",
+              "observed": "FALSE"
+            },
+            {
+              "action": "VERIFY",
+              "classification": "VERIFY",
+              "expected": "TRUE",
+              "key": "ORIGINAL_MACHINE_READY",
+              "observation": "UNKNOWN",
+              "observed": "UNKNOWN"
+            }
+          ],
+          "gate_status": "HOLD_CONFLICT",
+          "goal": "V1_REAL_MODEL_HANDOFF",
+          "met": [],
+          "status": "CONDITIONAL_REQUIREMENTS_UNRESOLVED"
+        },
+        {
+          "candidate": "V1_CURRENT_ORIGINAL_MACHINE_EVIDENCE_ROUTE",
+          "conditions": [
+            {
+              "action": "VERIFY",
+              "classification": "VERIFY",
+              "expected": "TRUE",
+              "key": "INDEPENDENT_DEPLOYMENT_READY",
+              "observation": "UNKNOWN",
+              "observed": "UNKNOWN"
+            },
+            {
+              "action": "VERIFY",
+              "classification": "VERIFY",
+              "expected": "TRUE",
+              "key": "ORIGINAL_MACHINE_READY",
+              "observation": "UNKNOWN",
+              "observed": "UNKNOWN"
+            }
+          ],
+          "gate_status": "HOLD_UNKNOWN",
+          "goal": "V1_INDEPENDENT_EVIDENCE",
+          "met": [],
+          "status": "CONDITIONAL_REQUIREMENTS_UNRESOLVED"
+        },
+        {
+          "candidate": "NEW_ACTUAL_MODEL_PILOT",
+          "conditions": [
+            {
+              "action": "SEEK_SEPARATE_OWNER_DECISION",
+              "classification": "SEEK_SEPARATE_OWNER_DECISION",
+              "expected": "TRUE",
+              "key": "NEW_ACTUAL_MODEL_AUTHORIZED",
+              "observation_sha256": "3715a84302dd0a099af5caccc6b3ddfe4e3724c2bd5738e9e6529740458e3c23",
+              "observed": "FALSE"
+            }
+          ],
+          "gate_status": "HOLD_CONFLICT",
+          "goal": "NEW_MODEL_PILOT",
+          "met": [],
+          "status": "CONDITIONAL_REQUIREMENTS_UNRESOLVED"
+        },
+        {
+          "candidate": "NEW_MIRROR_EXTENSION",
+          "conditions": [
+            {
+              "action": "NOT_ADMISSIBLE",
+              "classification": "FIXED",
+              "expected": "TRUE",
+              "key": "MIRROR_EXTENSION_IN_SCOPE",
+              "observation_sha256": "3715a84302dd0a099af5caccc6b3ddfe4e3724c2bd5738e9e6529740458e3c23",
+              "observed": "FALSE"
+            }
+          ],
+          "gate_status": "HOLD_CONFLICT",
+          "goal": "MIRROR_EXTENSION",
+          "met": [],
+          "status": "NOT_ADMISSIBLE"
+        },
+        {
+          "candidate": "REPEAT_P059",
+          "conditions": [
+            {
+              "action": "NOT_ADMISSIBLE",
+              "classification": "FIXED",
+              "expected": "FALSE",
+              "key": "P059_COMPLETED",
+              "observation_sha256": "88c7558d8493eec8b01383897a063b64b0c9ee6bef2f1911c7f7bc8338908de7",
+              "observed": "TRUE"
+            }
+          ],
+          "gate_status": "HOLD_CONFLICT",
+          "goal": "P059_REPEAT",
+          "met": [],
+          "status": "NOT_ADMISSIBLE"
+        },
+        {
+          "candidate": "V15_CLOUD_TYPED_CONSTRAINT_COUNTEREXAMPLE",
+          "conditions": [],
+          "gate_status": "ELIGIBLE_FOR_REVIEW_ONLY",
+          "goal": "V15_TYPED_CONSTRAINT_WORK",
+          "met": [
+            "CLOUD_READY",
+            "ROUTINE_SYNTHETIC_SCOPE"
+          ],
+          "status": "ELIGIBLE_FOR_REVIEW_ONLY"
+        }
+      ],
+      "schema": "DF-V15-CONDITIONAL-RESOLUTION-SETS/1",
+      "scope": "CONDITIONAL_ADVISORY_ONLY",
+      "source_facts_reverified": false,
+      "source_sha256": "7aa2728cfcd9546c944e28bf3e4f5d11ba2bc524bc828a2b921117030f0dbd70"
+    },
+    "actual_goals_distinct": true,
+    "actual_same_goal_dominance_claimed": false,
+    "all_v1_paths_enumerated": false,
+    "authority_inferred": false,
+    "automatic_owner_ask": false,
+    "device_calls": 0,
+    "execution_authorized": false,
+    "host_classification": {
+      "binding": "workflow:round59",
+      "goals": [
+        {
+          "candidate": "V1_NEW_REAL_MODEL_ORIGINAL_MACHINE_ROUTE",
+          "goal": "V1_REAL_MODEL_HANDOFF"
+        },
+        {
+          "candidate": "V1_CURRENT_ORIGINAL_MACHINE_EVIDENCE_ROUTE",
+          "goal": "V1_INDEPENDENT_EVIDENCE"
+        },
+        {
+          "candidate": "NEW_ACTUAL_MODEL_PILOT",
+          "goal": "NEW_MODEL_PILOT"
+        },
+        {
+          "candidate": "NEW_MIRROR_EXTENSION",
+          "goal": "MIRROR_EXTENSION"
+        },
+        {
+          "candidate": "REPEAT_P059",
+          "goal": "P059_REPEAT"
+        },
+        {
+          "candidate": "V15_CLOUD_TYPED_CONSTRAINT_COUNTEREXAMPLE",
+          "goal": "V15_TYPED_CONSTRAINT_WORK"
+        }
+      ],
+      "policies": [
+        {
+          "key": "ORIGINAL_MACHINE_READY",
+          "mode": "VERIFY"
+        },
+        {
+          "key": "INDEPENDENT_DEPLOYMENT_READY",
+          "mode": "VERIFY"
+        },
+        {
+          "key": "NEW_ACTUAL_MODEL_AUTHORIZED",
+          "mode": "SEEK_SEPARATE_OWNER_DECISION"
+        },
+        {
+          "key": "MIRROR_EXTENSION_IN_SCOPE",
+          "mode": "FIXED"
+        },
+        {
+          "key": "P059_COMPLETED",
+          "mode": "FIXED"
+        }
+      ],
+      "source_sha256": "7aa2728cfcd9546c944e28bf3e4f5d11ba2bc524bc828a2b921117030f0dbd70"
+    },
+    "host_classification_sha256": "0269607f4da4e340a79d5e33ae8efd8bf9fe2025573c286170221b5ea4cd1559",
+    "independent_deployment_readiness": "UNKNOWN_FROM_PINNED_GATE",
+    "model_invocations": 0,
+    "original_machine_readiness": "UNKNOWN_FROM_PINNED_GATE",
+    "provider_calls": 0,
+    "source_document_reads": 0,
+    "status": "PASS_ACTUAL_PINNED_CONDITIONAL_ADVISORY",
+    "synthetic_tests_passed": 12
+  },
+  "test_runtime": {
+    "delegate_pass": 12,
+    "root_pass": 12
+  },
+  "review": "Independent exact static GO. For same goal only, strict inclusion minimal sets and equal grouping. FIXED mismatch inadmissible, FIXED unknown VERIFY not grant, missing resolution policy excluded/unknown. Actual six distinct goals do not dominate one another. Prior met keys and provenance carried not verified; minimum conditions neither minimum elapsed/cost nor global prerequisites. No global UNSAT or authority.",
+  "feedback": "Current scoped original-machine model handoff requires verification and new authorization if this route is chosen; independent evidence route has two readiness unknowns. No automatic owner ask or inference that original machine is offline. Local V1.5 work can continue.",
+  "next": "Build small paired benchmark accounting capability for eventual real comparative validation: reuse trusted result observations, keep equal task and rule pins, report unknown coverage and actual measured cost/cache/time only when present. Synthetic fixture validation only; no model selection, provider call, spend or formal acceptance. Preparation for later real experiments, not a performance claim."
+}
