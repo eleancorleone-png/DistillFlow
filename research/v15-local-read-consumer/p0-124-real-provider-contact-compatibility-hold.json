@@ -1,0 +1,65 @@
+{
+  "schema": "DF-V15-ENGINEERING-RECEIPT/1",
+  "round": "P124",
+  "status": "REAL_PROVIDER_CONTACT_PASS_FOUR_ARM_HOLD",
+  "branch": "experiment/df-g2-metered-pilot",
+  "commit": "3d55abc0a759aa70e5c7a23cfc7ab826171f6c1f",
+  "run": 50997035254,
+  "job": 157440876691,
+  "github_conclusion": "success",
+  "authorization": {
+    "one_occurrence": true,
+    "cap_cny": 16.07,
+    "attempts_max": 8,
+    "no_retry": true
+  },
+  "p123_cause": "Owner confirmed transfer secret was placed in Variables instead of Secrets; rotated transfer key and changed fixed commit; potential inadvertent disclosure not verified, no private user/project data.",
+  "transport": {
+    "decrypt_and_unpack": "PASS",
+    "audit_encrypt_and_upload": "PASS",
+    "artifact": 17520208398,
+    "artifact_zip_sha256": "1d27b6b368006f1fd4f2fe10af3d5ecf9d1ae1210835fa0da3fe951b0d70222a",
+    "ciphertext_sha256": "c4eb84460360973dda3da1d7171a4f810ecb0ae67e3613abc2579bbe4e1ea367",
+    "local_exact_artifact_readback": "PASS",
+    "sealed_audit_decrypt_and_manifest": "PASS"
+  },
+  "provider": {
+    "model": "deepseek-flash",
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "attempted_calls": 1,
+    "completed_responses": 1,
+    "elapsed_ns": 1084094800,
+    "prompt_tokens": 807,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 807,
+    "completion_tokens": 183,
+    "total_tokens": 990,
+    "estimate_peak_cny": "0.003078",
+    "actual_billed_cny": null,
+    "raw_response_sha256": "bfd7a6e9371cc4d5c7b80b2a32e54ba758a394e99e7c8940139bd57a6d32710a",
+    "request_sha256": "fbb4d04db0f39928ab64a1f58d5c2122833748d264c739ae63976b27315ec4d0"
+  },
+  "diagnostic": {
+    "finish": "tool_calls",
+    "ordinary_read_batches": 3,
+    "distinct_call_ids": 3,
+    "requests_per_batch": [
+      3,
+      4,
+      4
+    ],
+    "total_distinct_files": 11,
+    "tools_executed": 0,
+    "old_validator": "requires at most count of distinct tool names and no duplicate function name; genuine legitimate split rejected",
+    "next": "bound cumulative ordinary file names and separate one-shot method tools; reproduce exact actual response offline before any new paid authorization"
+  },
+  "arms": {
+    "BASELINE": "UNKNOWN_STOPPED",
+    "A": "NOT_RUN",
+    "B": "NOT_RUN",
+    "A_PLUS_B": "NOT_RUN"
+  },
+  "quality_scored": false,
+  "formal_G2": false,
+  "causal_effect": false
+}
