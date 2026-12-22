@@ -1,0 +1,110 @@
+{
+  "schema": "DF-V15-P159-REUSED-PLAN-GRADE-HOLD-DIAGNOSIS/1",
+  "parent": "210bce7cbd85bcd2585e7f40330992949dc68064",
+  "status": "PASS_ACTUAL_METHOD_REUSE_DIAGNOSTIC_LIMIT_IDENTIFIED",
+  "method": {
+    "source_archive": "210bce7cbd85bcd2585e7f40330992949dc68064",
+    "planner_sha256": "db9615030e38e8347dd85d611c9c2945aab1195d191f3f57e8631aa8a53b69f2",
+    "reused_unchanged": true,
+    "actual_pinned_adapter_pass": true,
+    "source": "independently frozen P143 trusted grader/source-only, no candidate body"
+  },
+  "application": {
+    "actual_response_bytes": 15997,
+    "baseline_batches": 2,
+    "baseline_bytes": 16636,
+    "baseline_calls": 9,
+    "coverage": true,
+    "extra_lines": 3,
+    "facts_sha256": "031544add1115de235afa18d8c90c37a8401f0e35534622de69909faf0c24643",
+    "plan": {
+      "batches": 1,
+      "calls": 8,
+      "intervals_evaluated": 6682,
+      "metric": "canonical ordinary request object + response item array bytes; known required physical lines only; static authorization and token/cost/semantic effects not inferred",
+      "plan": [
+        [
+          {
+            "end": 75,
+            "name": "grade.py",
+            "op": "lines",
+            "start": 43
+          },
+          {
+            "end": 113,
+            "name": "grade.py",
+            "op": "lines",
+            "start": 90
+          },
+          {
+            "end": 20,
+            "name": "lifetime.py",
+            "op": "lines",
+            "start": 14
+          },
+          {
+            "end": 32,
+            "name": "lifetime.py",
+            "op": "lines",
+            "start": 30
+          },
+          {
+            "end": 102,
+            "name": "lifetime.py",
+            "op": "lines",
+            "start": 55
+          },
+          {
+            "end": 57,
+            "name": "supervisor.py",
+            "op": "lines",
+            "start": 22
+          },
+          {
+            "end": 82,
+            "name": "supervisor.py",
+            "op": "lines",
+            "start": 70
+          },
+          {
+            "end": 123,
+            "name": "supervisor.py",
+            "op": "lines",
+            "start": 90
+          }
+        ]
+      ],
+      "request_bytes": 501,
+      "required_line_count": 195,
+      "response_bytes": 15997,
+      "response_upper_bound": 43853,
+      "source_sha256": {
+        "grade.py": "dfc8e771abc8166c0512c838536724a722f3b4a9b466e44271b141d037a86530",
+        "lifetime.py": "3c50bf36b4422e74ed31773ae4ce5084cf111093f062a768a1609500bddb7d6f",
+        "supervisor.py": "cba80b3cf14c8a14542206a69bffd3c0a6f49267e411417432c88f5f7eceaf21"
+      },
+      "status": "OPTIMAL_NORMALIZED_FINITE_PLAN_ONLY",
+      "table_call_counts": 193,
+      "total_bytes": 16498
+    },
+    "provider_calls": 0,
+    "unchanged_sources": true
+  },
+  "savings_bytes": 138,
+  "judgment": "P153 TRACE/HOLD with zero case records cannot distinguish initial session.init, first inspect, pre/post snapshot, candidate transport, oracle transport, or payload; grade records only exception type, while cases append only after Oracle. Cleanup PASS is independent; no proof of candidate quality or exact root. Use trusted finite-stage provenance only, no raw stdout/error/path, no rerun.",
+  "source": {
+    "apply_grade.py": {
+      "path": "research/v15-local-read-consumer/p0-159-grade-diagnose/apply_grade.py",
+      "sha256": "f9e9e62d210a279e1bce3c7a4f318c501a45f8b2cd8e1760f4bd79043232b61e"
+    },
+    "facts.json": {
+      "path": "research/v15-local-read-consumer/p0-159-grade-diagnose/facts.json",
+      "sha256": "031544add1115de235afa18d8c90c37a8401f0e35534622de69909faf0c24643"
+    }
+  },
+  "independent_review": "Independent planner source/pins + pure second solve confirmed 195 lines 16498 bytes 8 calls one batch, exact diagnostic conclusion; root actual adapter read separate; no independent adapter rerun. Savings 138 B vs strong 16636 baseline of same scope, not token/cost.",
+  "provider_calls": 0,
+  "candidate_executions": 0,
+  "grade_replays": 0,
+  "next": "P160 implement fixed enum phase diagnostic on trusted grader, preserve actual PASS/FAIL/HOLD and cleanup; verify only synthetic fault injection. Do not retrospectively change P153 result."
+}
