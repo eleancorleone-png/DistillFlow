@@ -1,0 +1,99 @@
+{
+  "actual": {
+    "config_write_complete": true,
+    "exact_parent_stdout_bytes": 468,
+    "new_scope": true,
+    "one_actual_host_child": true,
+    "opaque_request_bytes": 115,
+    "parent_communicate_eof_and_exit_observed": true,
+    "parent_exit": 0,
+    "parent_stderr_bytes": 0,
+    "private_inherited_config_bytes": 2306,
+    "raw_handle_and_payload_archived": false,
+    "root_recipe_sha256": "84bf76e10f30c2c7c8828066d4f54190d1cde9667718f13325454cc56d2d5b11"
+  },
+  "dogfood": "P085 scope guard is now behind trusted inherited config and opaque request, single exact observed end-to-end host read.",
+  "files": {
+    "opaque_read.py": {
+      "bytes": 5466,
+      "sha256": "4c46f0743d2cf7a80e391c4ccaf241162ab74154614aa39a19a97b95f510cf79",
+      "utf8": "\"\"\"Fixed local opaque-handle reader; trusted inherited FIFO config only.\"\"\"\nimport hashlib,json,os,stat,subprocess,sys,zipfile\nfrom pathlib import Path\nsys.path.insert(0,str(Path(__file__).resolve().parent))\nimport scoped_reader as sr\n\nCONFIG_CAP=196608;REQUEST_CAP=256\nSCHEMA=\"DF-V15-P086-TRUSTED-READER-CONFIG/1\"\nREQUEST_SCHEMA=\"DF-V15-P086-OPAQUE-READ/1\"\nPACKAGE_PIN=\"e53f8154ac3aa242d97fd41efe530350fcfb0b70fa447786bf9b6b8975d81e8e\"\nPKG=Path(\"/workspace/shared/df-p084-yWeoZf/restored-reader.zip\")\nINST=Path(\"/workspace/shared/df-p084-yWeoZf/restored-installed\")\nclass Hold(ValueError):pass\nclass Unknown(ValueError):pass\ndef need(ok):\n    if not ok:raise Hold(\"HOLD_OPAQUE_READ\")\ndef c(x):return sr.c(x)\ndef h(b):return hashlib.sha256(b).hexdigest()\ndef closed(x,ks):return type(x) is dict and set(x)==set(ks)\ndef unique(pairs):\n    x=dict(pairs);need(len(x)==len(pairs));return x\ndef reject(_):raise Hold(\"HOLD_OPAQUE_READ\")\ndef strict(raw,cap):\n    need(type(raw) is bytes and 0<len(raw)<=cap)\n    try:\n        x=json.loads(raw.decode(\"utf-8\",errors=\"strict\"),object_pairs_hook=unique,parse_constant=reject)\n        need(c(x)==raw);return x\n    except (ValueError,UnicodeError,RecursionError,OverflowError) as e:raise Hold(\"HOLD_OPAQUE_READ\") from e\n\ndef parse_config(raw):\n    x=strict(raw,CONFIG_CAP)\n    need(closed(x,(\"schema\",\"handle\",\"scope\",\"ref\",\"authority_path\",\"packet\",\"manifest\")) and x[\"schema\"]==SCHEMA and\n         sr.hx(x[\"handle\"]) and closed(x[\"scope\"],sr.Scope.__dataclass_fields__) and\n         closed(x[\"ref\"],sr.Ref.__dataclass_fields__) and closed(x[\"ref\"][\"directory\"],sr.DirPin.__dataclass_fields__) and\n         type(x[\"authority_path\"]) is str and 0<len(x[\"authority_path\"])<=512 and \"\\0\" not in x[\"authority_path\"] and\n         type(x[\"packet\"]) is str and type(x[\"manifest\"]) is str)\n    scope=sr.Scope(**x[\"scope\"]);ref=sr.Ref(**dict(x[\"ref\"],directory=sr.DirPin(**x[\"ref\"][\"directory\"])))\n    need(sr.scope_ok(scope) and sr.ref_ok(ref) and scope.reader_package_sha256==PACKAGE_PIN and ref.release_sha256==PACKAGE_PIN and\n         sr.scope_pin(scope)==ref.scope_sha256)\n    path=Path(x[\"authority_path\"]);need(path.is_absolute() and path.name==\"authority.sqlite\" and \"..\" not in path.parts)\n    packet=x[\"packet\"].encode(\"utf-8\",errors=\"strict\");manifest=x[\"manifest\"].encode(\"utf-8\",errors=\"strict\")\n    need(0<len(packet)<=65536 and 0<len(manifest)<=65536 and h(packet)==scope.packet_sha256 and h(manifest)==scope.manifest_sha256)\n    return x[\"handle\"],scope,ref,path,packet,manifest\n\ndef parse_request(raw):\n    x=strict(raw,REQUEST_CAP)\n    need(closed(x,(\"schema\",\"handle\")) and x[\"schema\"]==REQUEST_SCHEMA and sr.hx(x[\"handle\"]))\n    return x[\"handle\"]\n\ndef execute(config_raw,request_raw,reader,clock=sr.utc_seconds):\n    handle,scope,ref,path,packet,manifest=parse_config(config_raw)\n    need(parse_request(request_raw)==handle)\n    return sr.read(path=path,ref=ref,requested=scope,packet=packet,manifest=manifest,reader=reader,clock=clock)\n\ndef verify_tree():\n    need(h(PKG.read_bytes())==PACKAGE_PIN and not INST.is_symlink() and stat.S_IMODE(INST.stat().st_mode)==0o700)\n    with zipfile.ZipFile(PKG) as z:\n        names=z.namelist();need(len(names)==len(set(names))==3 and set(names)=={p.name for p in INST.iterdir()})\n        rows={}\n        for n in names:\n            p=INST/n;st=p.lstat()\n            need(stat.S_ISREG(st.st_mode) and stat.S_IMODE(st.st_mode)==0o600 and st.st_nlink==1 and p.read_bytes()==z.read(n))\n            rows[n]=z.read(n)\n        m=json.loads(rows[\"SOURCE-PROVENANCE.json\"])\n        need(set(m[\"members\"])==set(names)-{\"SOURCE-PROVENANCE.json\"} and all(h(rows[n])==v[\"sha256\"] for n,v in m[\"members\"].items()))\n        return rows\n\ndef fixed_reader(packet,manifest,scope):\n    need(scope.reader_package_sha256==PACKAGE_PIN)\n    before=verify_tree()\n    req=c(dict(schema=\"DF-V15-P080-CONTEXT-PACKET-READ/1\",packet=packet.decode(),manifest=manifest.decode()))\n    result=subprocess.run([sys.executable,\"-I\",\"-S\",\"-B\",str(INST/\"__main__.py\"),\"context-packet-read\",\n           \"--request-sha\",h(req),\"--packet-sha\",h(packet),\"--manifest-sha\",h(manifest)],input=req,capture_output=True,timeout=5)\n    need(verify_tree()==before)\n    return result\n\ndef inherited_fd():\n    v=os.environ.get(\"DF_P086_TRUSTED_CONFIG_FD\")\n    need(type(v) is str and v.isascii() and v.isdecimal() and 1<=len(v)<=5 and str(int(v))==v and int(v)>=3)\n    fd=int(v);need(stat.S_ISFIFO(os.fstat(fd).st_mode));return fd\n\ndef main(args):\n    need(sys.platform.startswith(\"linux\") and os.getuid()==os.geteuid()!=0 and sys.flags.isolated and\n         sys.flags.no_site and sys.dont_write_bytecode and args==[])\n    fd=inherited_fd()\n    # Consume original descriptor to EOF and close before any nested reader.\n    with os.fdopen(fd,\"rb\") as f:config=f.read(CONFIG_CAP+1)\n    result=execute(config,sys.stdin.buffer.read(REQUEST_CAP+1),fixed_reader)\n    if result.receipt[\"status\"]==\"UNKNOWN_NO_PAYLOAD\":raise Unknown(\"UNKNOWN_OPAQUE_READ\")\n    need(result.receipt[\"status\"]==\"LOCAL_SCOPED_PAYLOAD_EXACT\" and type(result.raw) is bytes)\n    count=sys.stdout.buffer.write(result.raw);need(count==len(result.raw));sys.stdout.buffer.flush()\nif __name__==\"__main__\":\n    try:main(sys.argv[1:])\n    except Unknown:\n        print(\"UNKNOWN_OPAQUE_READ\",file=sys.stderr);sys.exit(3)\n    except (Hold,ValueError,TypeError,KeyError,OverflowError,RecursionError,OSError):\n        print(\"HOLD_OPAQUE_READ\",file=sys.stderr);sys.exit(2)\n"
+    },
+    "test_opaque.py": {
+      "bytes": 4881,
+      "sha256": "9e56107bc0dc6db15761bc4835608411d8393520c96942fff6bb22e4c6ff1a9f",
+      "utf8": "import dataclasses,os,subprocess,sys,tempfile,unittest\nfrom pathlib import Path\nfrom types import SimpleNamespace\nfrom opaque_read import *\nfrom trusted_parent import private_write,launch\nfrom scoped_reader import Scope,DirPin,provision,directory_pin,revoke\nP=b'{\"synthetic\":\"opaque\"}\\n';M=b'{\"manifest\":\"synthetic\"}\\n'\nHANDLE=\"a\"*64\nclass Clock:\n    now=100\n    def __call__(self):return self.now\nclass Tests(unittest.TestCase):\n    def setUp(self):\n        self.tmp=tempfile.TemporaryDirectory();self.path=Path(self.tmp.name)/\"authority.sqlite\";self.clock=Clock();self.calls=0\n        self.scope=Scope(\"ACTOR\",\"SESSION\",\"NAME\",\"b\"*64,\"c\"*64,h(P),h(M),0,len(P),PACKAGE_PIN)\n        self.ref=provision(path=self.path,directory=directory_pin(self.path.parent),scope=self.scope,ttl_seconds=10,clock=self.clock)\n    def tearDown(self):self.tmp.cleanup()\n    def config(self):\n        return dict(schema=SCHEMA,handle=HANDLE,scope=dataclasses.asdict(self.scope),ref=dataclasses.asdict(self.ref),\n                    authority_path=str(self.path),packet=P.decode(),manifest=M.decode())\n    def req(self,handle=HANDLE):return c(dict(schema=REQUEST_SCHEMA,handle=handle))\n    def reader(self,p,m,s):\n        self.calls+=1;return SimpleNamespace(returncode=0,stderr=b\"\",stdout=p)\n    def run_it(self,conf=None,req=None,reader=None):\n        return execute(c(self.config()) if conf is None else conf,self.req() if req is None else req,reader or self.reader,clock=self.clock)\n    def test_exact_positive(self):\n        r=self.run_it();self.assertEqual(r.raw,P);self.assertEqual(self.calls,1)\n    def test_wrong_handle_no_child(self):\n        with self.assertRaises(Hold):self.run_it(req=self.req(\"0\"*64))\n        self.assertEqual(self.calls,0)\n    def test_extra_path_request_hold(self):\n        with self.assertRaises(Hold):self.run_it(req=c(dict(schema=REQUEST_SCHEMA,handle=HANDLE,path=\"/x\")))\n        self.assertEqual(self.calls,0)\n    def test_malformed_config(self):\n        for b in [b'{\"x\":1,\"x\":2}',b\"\\xff\",c(self.config())+b\" \",b\"x\"*(CONFIG_CAP+1)]:\n            with self.subTest(b=b[:20]),self.assertRaises(Hold):self.run_it(conf=b)\n        self.assertEqual(self.calls,0)\n    def test_wrong_scope_and_reader_pin(self):\n        for change in [dict(actor=\"OTHER\"),dict(session=\"OTHER\"),dict(project_id=\"0\"*64),dict(version_sha256=\"0\"*64),dict(reader_package_sha256=\"0\"*64)]:\n            x=self.config();x[\"scope\"].update(change)\n            with self.subTest(change=change),self.assertRaises(Hold):self.run_it(conf=c(x))\n        self.assertEqual(self.calls,0)\n    def test_revoke_and_expire_before_child(self):\n        revoke(path=self.path,ref=self.ref,requested=self.scope,clock=self.clock)\n        r=self.run_it();self.assertIsNone(r.raw);self.assertFalse(r.receipt[\"reader_child_started\"]);self.assertEqual(self.calls,0)\n    def test_expired_before_child(self):\n        self.clock.now=110;r=self.run_it();self.assertIsNone(r.raw);self.assertFalse(r.receipt[\"reader_child_started\"]);self.assertEqual(self.calls,0)\n    def test_revoke_after_child(self):\n        def child(p,m,s):\n            out=self.reader(p,m,s);revoke(path=self.path,ref=self.ref,requested=self.scope,clock=self.clock);return out\n        r=self.run_it(reader=child);self.assertIsNone(r.raw);self.assertTrue(r.receipt[\"reader_child_started\"])\n        self.assertEqual(self.calls,1)\n    def test_wrong_reader_payload(self):\n        r=self.run_it(reader=lambda *a:SimpleNamespace(returncode=0,stderr=b\"\",stdout=b\"wrong\"))\n        self.assertIsNone(r.raw)\n    def test_actual_consumed_pipe_replay(self):\n        config=c(self.config());rfd,wfd=os.pipe()\n        try:\n            assert os.write(wfd,config)==len(config);os.close(wfd);wfd=-1\n            env=dict(DF_P086_TRUSTED_CONFIG_FD=str(rfd),PATH=os.defpath,LC_ALL=\"C.UTF-8\")\n            cmd=[sys.executable,\"-I\",\"-S\",\"-B\",str(Path(__file__).parent/\"opaque_read.py\")]\n            a=subprocess.run(cmd,input=self.req(\"0\"*64),pass_fds=(rfd,),env=env,capture_output=True,timeout=5)\n            b=subprocess.run(cmd,input=self.req(),pass_fds=(rfd,),env=env,capture_output=True,timeout=5)\n            self.assertEqual((a.returncode,a.stdout,a.stderr),(2,b\"\",b\"HOLD_OPAQUE_READ\\n\"))\n            self.assertEqual((b.returncode,b.stdout,b.stderr),(2,b\"\",b\"HOLD_OPAQUE_READ\\n\"))\n        finally:\n            if wfd>=0:os.close(wfd)\n            os.close(rfd)\n    def test_actual_parent_wrong_handle(self):\n        a=launch(c(self.config()),self.req(\"0\"*64));self.assertTrue(a.config_write_complete)\n        self.assertEqual((a.returncode,a.stdout,a.stderr),(2,b\"\",b\"HOLD_OPAQUE_READ\\n\"))\n    def test_no_overwrite_helper(self):\n        f=Path(self.tmp.name)/\"stage\"\n        private_write(f,b\"one\")\n        with self.assertRaises(FileExistsError):private_write(f,b\"two\")\n        self.assertEqual(f.read_bytes(),b\"one\")\nif __name__==\"__main__\":unittest.main(verbosity=2)\n"
+    },
+    "trusted_parent.py": {
+      "bytes": 1827,
+      "sha256": "9944967450b4aa59f689c2bc3cdb56c27fb1b4fc60e00f5971731bed37a0d2a4",
+      "utf8": "\"\"\"Trusted local parent: one private inherited FIFO plus opaque stdin request.\"\"\"\nfrom pathlib import Path\nimport os,subprocess,sys,threading\nfrom dataclasses import dataclass\nROOT=Path(__file__).parent\n@dataclass(frozen=True)\nclass LaunchResult:\n    returncode:int\n    stdout:bytes\n    stderr:bytes\n    config_written:int\n    config_write_complete:bool\n\ndef private_write(path,raw):\n    with os.fdopen(os.open(path,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600),\"wb\") as f:assert f.write(raw)==len(raw)\n\ndef launch(config,request):\n    \"\"\"Single fixed child; no retry. Parent consumes stdout/EOF via communicate.\"\"\"\n    assert type(config) is bytes and 0<len(config)<=196608 and type(request) is bytes and 0<len(request)<=256\n    rfd,wfd=os.pipe()\n    env=dict(DF_P086_TRUSTED_CONFIG_FD=str(rfd),PATH=os.defpath,LC_ALL=\"C.UTF-8\")\n    try:\n        child=subprocess.Popen([sys.executable,\"-I\",\"-S\",\"-B\",str(ROOT/\"opaque_read.py\")],\n            stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,pass_fds=(rfd,),env=env)\n    except Exception:\n        os.close(rfd);os.close(wfd);raise\n    os.close(rfd)\n    state={\"n\":0,\"ok\":False}\n    def writer():\n        try:\n            view=memoryview(config)\n            while view:\n                n=os.write(wfd,view)\n                if n<=0:raise OSError(\"short config\")\n                state[\"n\"]+=n;view=view[n:]\n            state[\"ok\"]=state[\"n\"]==len(config)\n        except OSError:\n            pass\n        finally:os.close(wfd)\n    thread=threading.Thread(target=writer,daemon=True);thread.start()\n    try:out,err=child.communicate(request,timeout=10)\n    except subprocess.TimeoutExpired:\n        child.kill();child.communicate();thread.join(2);raise\n    thread.join(2)\n    return LaunchResult(child.returncode,out,err,state[\"n\"],state[\"ok\"] and not thread.is_alive())\n"
+    }
+  },
+  "limitations": [
+    "Same UID trusted host, no platform identity or cross-process anti-replay; receipt is local EOF/exit not independent platform receipt, no formal G0. Separate Q04 live cuts, not atomic revocation guarantee.",
+    "No model/provider/real data/PC or release; registration/opaque-handle hashes redacted in actual observations."
+  ],
+  "observations": {
+    "root-observation.json": {
+      "metadata": {
+        "actor_session_root_attested_synthetic_only": true,
+        "actual_host_child_calls": 1,
+        "actual_model_invocations": 0,
+        "config_bytes": 2306,
+        "config_inherited_fifo": true,
+        "config_pipe_written_bytes": 2306,
+        "config_sha256": "55efa55f5174bb9796da5fa1b70b7bbb50dd2e6474900af08b17723b1090ec46",
+        "exact_reader_tree_pre_and_post": true,
+        "execution_authorized": false,
+        "fixed_reader_calls_through_positive_path": 1,
+        "formal_G0_proven": false,
+        "independent_pin_custody": false,
+        "model_supplied_paths": false,
+        "no_auto_retry": true,
+        "package_sha256": "e53f8154ac3aa242d97fd41efe530350fcfb0b70fa447786bf9b6b8975d81e8e",
+        "parent_communicate_eof_and_exit_observed": true,
+        "parent_exit": 0,
+        "parent_stderr_bytes": 0,
+        "parent_stdout_bytes": 468,
+        "parent_stdout_exact": true,
+        "parent_stdout_sha256": "e822d557bfd1c372596a215061221f320abc7ab2edb0c36c18e849718dd2515e",
+        "platform_actor_independently_verified": false,
+        "provider_calls": 0,
+        "raw_handle_emitted": false,
+        "raw_payload_emitted": false,
+        "request_bytes": 115,
+        "request_only_opaque_handle": true,
+        "request_sha256": "60a2b774c03f9e3dfd2da839f32ebd2cae19bbd0057623cafccdbab6cf071f7f",
+        "scope_sha256": "67568a59b89b65fcee1d2724f522216e8dce143652a77a50996184967d43a6c3",
+        "source_archive_blob": "d45d014fc033ea8411415b2fd17c61b3cdd390fa",
+        "source_archive_commit": "03ef3a5bc576a13c5b31b6e1fac6a1778cbf7cf5",
+        "source_observation_sha256": "13200f80945cf807034a5a364680e4d11e32eeecfd7ab253ec6759a08dbf3976",
+        "status": "PASS_ACTUAL_INHERITED_CONFIG_OPAQUE_HANDLE_READ"
+      },
+      "unredacted_sha256": "f14f76e463b1be444c7218bf7bb5745f9e67198ab957c498518a8cb68292551c"
+    },
+    "synthetic-observation.json": {
+      "metadata": {
+        "actual_live_positive_invoked": false,
+        "actual_parent_bad_handle_control_passed": true,
+        "actual_root_recipe_invoked": false,
+        "actual_wrong_handle_replay_controls_passed": true,
+        "execution_authorized": false,
+        "independent_identity_proven": false,
+        "model_invocations": 0,
+        "provider_calls": 0,
+        "status": "PASS_SYNTHETIC_OPAQUE_CONFIG_CONTROLS",
+        "tests_passed": 12
+      },
+      "unredacted_sha256": "d563b1277a089bc924ff7b7fc9e5eeb9fb0278f1c75c4a0f52345eeed62dd96e"
+    }
+  },
+  "prior": {
+    "blob": "d45d014fc033ea8411415b2fd17c61b3cdd390fa",
+    "commit": "03ef3a5bc576a13c5b31b6e1fac6a1778cbf7cf5"
+  },
+  "review": "Independent scoped static GO; worker/root 12/12. Inherited FIFO bounded consumed and closed; model request only handle. Parent exact captured output/exit and configuration written; ordinary failure may leave partial output rejected at parent boundary.",
+  "round": "P086",
+  "status": "PASS_ACTUAL_INHERITED_CONFIG_OPAQUE_HANDLE_READ"
+}
