@@ -1,0 +1,53 @@
+{
+  "status": "DRAFT_FOR_OWNER_REVIEW",
+  "vision_base": "3f713fabd857643c319153b5dbce353ef973153b",
+  "prd": "vision/prd/DF-PRD-V1.5-DRAFT-01.md",
+  "synthesis": "vision/prd/DF-PRD-V1.5-RESEARCH-SYNTHESIS-01.md",
+  "sources": [
+    {
+      "path": "vision/STRATEGY-ATLAS-R5.md",
+      "sha": "607d00baa4f5c8e6dd8b09bcedacf32385c77485",
+      "bytes": 10704,
+      "same": true
+    },
+    {
+      "path": "vision/inspiration-vault/DF-INSPIRATION-VAULT.md",
+      "sha": "736051bc8347f451e1f9ad2a16407b90fce1416b",
+      "bytes": 49293,
+      "same": true
+    },
+    {
+      "path": "vision/research/V15-EBR/V15-EBR-S01.md",
+      "sha": "dfbd944819cde26734a9a40fde8c2423cfafea52",
+      "bytes": 4705,
+      "same": true
+    },
+    {
+      "path": "vision/research/AMCIA/AMCIA-S02-UNIFIED-FRAMEWORK.md",
+      "sha": "a2a03fe217f5d3543d36be8f23a181bc3dec4fd1",
+      "bytes": 1827,
+      "same": true
+    },
+    {
+      "path": "vision/research/DF-V15-ACCESS-PROBE-001.md",
+      "sha": "991e82692a402ccb74844c14feb6a1081f4abc91",
+      "bytes": 3062,
+      "same": true
+    }
+  ],
+  "groups": [
+    {
+      "mission": "native_access",
+      "seats": 2
+    },
+    {
+      "mission": "track_A_and_B",
+      "seats": 2
+    },
+    {
+      "mission": "evaluation_and_scope_challenge",
+      "seats": 2
+    }
+  ],
+  "v1_acceptance_delta": 0
+}
