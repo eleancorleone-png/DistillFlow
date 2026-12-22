@@ -1,0 +1,71 @@
+{
+  "actual": {
+    "corrected_write_check": "len(raw)",
+    "declared_required_fields": 27,
+    "exact_stdout_and_private_file_digest": "1c8ce18fee44291d70f57165ebebebf95515bf38bef4a8891486667bbea85b23",
+    "new_reader_calls": 1,
+    "old_occurrence_replayed": false,
+    "older_source_observation_reads": 0,
+    "optimizer_recomputed": false,
+    "packet_bytes": 3386,
+    "root_recipe_sha256": "afd87ff2e42b4f1002e15e365cda3e6dab50ab24d67084de9d4c6617bfc9f67f",
+    "same_reader_package_sha256": "e53f8154ac3aa242d97fd41efe530350fcfb0b70fa447786bf9b6b8975d81e8e"
+  },
+  "files": {
+    "root-observation.json": {
+      "bytes": 2151,
+      "sha256": "1b42ae39d7fd2474d4655260db9393dd2572861c3b631f3c70b845ed94a70167",
+      "utf8": "{\"actual_reader_program_calls\":1,\"exact_declared_required_fields\":27,\"exact_package_tree\":true,\"execution_authorized\":false,\"independent_custody_verified\":false,\"independent_fixed_declaration_verified\":true,\"manifest_sha256\":\"b95c0747946e6509fa20a4c15b75f10ce9deb35a392a072ab620da7be71c23ef\",\"model_handoff_performed\":false,\"model_invocations\":0,\"older_source_observation_reads\":0,\"optimizer_rerun\":false,\"original_source_facts_reverified\":false,\"package_sha256\":\"e53f8154ac3aa242d97fd41efe530350fcfb0b70fa447786bf9b6b8975d81e8e\",\"packet_bytes\":3386,\"packet_sha256\":\"1c8ce18fee44291d70f57165ebebebf95515bf38bef4a8891486667bbea85b23\",\"prior_failed_latch_sha256\":\"c01d3528f1172097353103a77712a10f4a79e5841ed9d9ce87407d702bb6f345\",\"prior_failed_occurrence\":\"P080\",\"prior_failure_archive_blob\":\"47737417707fe3a4d46a2c3cadc4ee200abfe0cd\",\"prior_failure_archive_commit\":\"6c5fd4e22c6385bec46296a58323d5d72ba6b895\",\"prior_reader_calls\":0,\"provider_calls\":0,\"raw_payload_in_archive_metadata\":false,\"reader_stdout_equals_producer_bytes\":true,\"request_bytes\":6622,\"request_sha256\":\"38837956b28f761e40a35fe87f650800d7b70d2fc9667945f21fe04699d71511\",\"semantic_completeness_proven\":false,\"source_archive_blob\":\"3a2f144534ba5a5c7b350be9f86e245ff4dc6c6a\",\"source_archive_commit\":\"837518c9d23065f13070b40ffc8bfc749f6dc8b8\",\"stage_records\":[{\"bytes\":329,\"file\":\"stage-01.json\",\"sha256\":\"ff1a1474e88b2c45225fbbc32134fc2531c8133bc51b9624948b9b4cdfaa37a5\",\"stage\":\"RECOVERY_LATCH_AND_PRIOR_HOLD_CONFIRMED\"},{\"bytes\":393,\"file\":\"stage-02.json\",\"sha256\":\"f54ae794e34a0f4df935441f31fdc8be9059d600a263a1336c004e9af4a37832\",\"stage\":\"INPUTS_AND_TREE_VERIFIED\"},{\"bytes\":198,\"file\":\"stage-03.json\",\"sha256\":\"98dcc67212861791ec877eada2c7aa2c391bbbd504f895ad36d1616583193cd2\",\"stage\":\"READER_INVOCATION_START\"},{\"bytes\":167,\"file\":\"stage-04.json\",\"sha256\":\"754caeb1a99f6e201ca4e82e9b5860f0111fcb551d58de7e6dead5f9e2cf6f4e\",\"stage\":\"READER_OUTPUT_AND_TREE_VERIFIED\"},{\"bytes\":166,\"file\":\"stage-05.json\",\"sha256\":\"6ea33398399e2c35fb521e276c32bf4983430e0185ef852f72d63272a8165f6e\",\"stage\":\"PRIVATE_READBACK_PERSISTED\"}],\"status\":\"PASS_ACTUAL_P081_RECOVERY_CONTEXT_PACKET_EXACT_READ\"}\n"
+    },
+    "stage-01.json": {
+      "bytes": 329,
+      "sha256": "ff1a1474e88b2c45225fbbc32134fc2531c8133bc51b9624948b9b4cdfaa37a5",
+      "utf8": "{\"occurrence\":\"P081\",\"prior_failure_archive_blob\":\"47737417707fe3a4d46a2c3cadc4ee200abfe0cd\",\"prior_failure_archive_commit\":\"6c5fd4e22c6385bec46296a58323d5d72ba6b895\",\"prior_latch_sha256\":\"c01d3528f1172097353103a77712a10f4a79e5841ed9d9ce87407d702bb6f345\",\"prior_reader_calls\":0,\"stage\":\"RECOVERY_LATCH_AND_PRIOR_HOLD_CONFIRMED\"}\n"
+    },
+    "stage-02.json": {
+      "bytes": 393,
+      "sha256": "f54ae794e34a0f4df935441f31fdc8be9059d600a263a1336c004e9af4a37832",
+      "utf8": "{\"manifest_sha256\":\"b95c0747946e6509fa20a4c15b75f10ce9deb35a392a072ab620da7be71c23ef\",\"occurrence\":\"P081\",\"package_sha256\":\"e53f8154ac3aa242d97fd41efe530350fcfb0b70fa447786bf9b6b8975d81e8e\",\"packet_sha256\":\"1c8ce18fee44291d70f57165ebebebf95515bf38bef4a8891486667bbea85b23\",\"request_sha256\":\"38837956b28f761e40a35fe87f650800d7b70d2fc9667945f21fe04699d71511\",\"stage\":\"INPUTS_AND_TREE_VERIFIED\"}\n"
+    },
+    "stage-03.json": {
+      "bytes": 198,
+      "sha256": "98dcc67212861791ec877eada2c7aa2c391bbbd504f895ad36d1616583193cd2",
+      "utf8": "{\"occurrence\":\"P081\",\"reader_invocation_intended\":true,\"request_sha256\":\"38837956b28f761e40a35fe87f650800d7b70d2fc9667945f21fe04699d71511\",\"result_observed\":false,\"stage\":\"READER_INVOCATION_START\"}\n"
+    },
+    "stage-04.json": {
+      "bytes": 167,
+      "sha256": "754caeb1a99f6e201ca4e82e9b5860f0111fcb551d58de7e6dead5f9e2cf6f4e",
+      "utf8": "{\"occurrence\":\"P081\",\"stage\":\"READER_OUTPUT_AND_TREE_VERIFIED\",\"stdout_bytes\":3386,\"stdout_sha256\":\"1c8ce18fee44291d70f57165ebebebf95515bf38bef4a8891486667bbea85b23\"}\n"
+    },
+    "stage-05.json": {
+      "bytes": 166,
+      "sha256": "6ea33398399e2c35fb521e276c32bf4983430e0185ef852f72d63272a8165f6e",
+      "utf8": "{\"occurrence\":\"P081\",\"readback_bytes\":3386,\"readback_sha256\":\"1c8ce18fee44291d70f57165ebebebf95515bf38bef4a8891486667bbea85b23\",\"stage\":\"PRIVATE_READBACK_PERSISTED\"}\n"
+    },
+    "synthetic-observation.json": {
+      "bytes": 964,
+      "sha256": "3d0ba5a3c42de55abb2c7284201b25aeb197e757e4860467f81985e8446776d1",
+      "utf8": "{\"actual_recovery_recipe_invoked\":false,\"execution_authorized\":false,\"helper_tests_passed\":4,\"manifest_sha256\":\"b95c0747946e6509fa20a4c15b75f10ce9deb35a392a072ab620da7be71c23ef\",\"model_invocations\":0,\"original_folder_modified\":false,\"package_sha256\":\"e53f8154ac3aa242d97fd41efe530350fcfb0b70fa447786bf9b6b8975d81e8e\",\"packet_read_by_worker\":false,\"prior_archive_blob\":\"47737417707fe3a4d46a2c3cadc4ee200abfe0cd\",\"prior_archive_commit\":\"6c5fd4e22c6385bec46296a58323d5d72ba6b895\",\"prior_latch_bytes\":44,\"prior_latch_sha256\":\"c01d3528f1172097353103a77712a10f4a79e5841ed9d9ce87407d702bb6f345\",\"prior_observation_absent\":true,\"prior_occurrence\":\"P080\",\"prior_private_readback_absent\":true,\"prior_reader_invocations\":0,\"prior_recipe_replayed\":false,\"provider_calls\":0,\"reader_code_unchanged\":true,\"reader_invocations_by_worker\":0,\"root_recipe_sha256\":\"afd87ff2e42b4f1002e15e365cda3e6dab50ab24d67084de9d4c6617bfc9f67f\",\"status\":\"PASS_P081_RECOVERY_HELPER_SYNTHETIC_ONLY\"}\n"
+    },
+    "test_private_write.py": {
+      "bytes": 2059,
+      "sha256": "c1c7ffc159734e08ad8301259dc4853eaada3db3b64c15858b2b3e28f9e20130",
+      "utf8": "\"\"\"Exercise actual corrected root helper; no packet or reader invocation.\"\"\"\nfrom pathlib import Path\nimport os,stat,tempfile,unittest\nfrom unittest.mock import patch\nimport root_recipe as recipe\n\nclass Tests(unittest.TestCase):\n    def setUp(self):\n        self.tmp=tempfile.TemporaryDirectory()\n        self.path=Path(self.tmp.name)\n        self.root=patch.object(recipe,\"ROOT\",self.path)\n        self.root.start()\n    def tearDown(self):\n        self.root.stop();self.tmp.cleanup()\n    def test_full_write(self):\n        data=b\"full synthetic bytes\\0\\n\"\n        recipe.private_write(\"full\",data)\n        f=self.path/\"full\"\n        self.assertEqual(f.read_bytes(),data)\n        self.assertEqual(stat.S_IMODE(f.stat().st_mode),0o600)\n    def test_no_overwrite(self):\n        recipe.private_write(\"existing\",b\"first\")\n        with self.assertRaises(FileExistsError):recipe.private_write(\"existing\",b\"second\")\n        self.assertEqual((self.path/\"existing\").read_bytes(),b\"first\")\n    def test_short_write_holds(self):\n        real=os.fdopen\n        class ShortWriter:\n            def __init__(self,fd,mode):self.f=real(fd,mode)\n            def __enter__(self):return self\n            def __exit__(self,*args):self.f.close()\n            def write(self,data):return self.f.write(data[:-1])\n        with patch.object(recipe.os,\"fdopen\",side_effect=ShortWriter):\n            with self.assertRaises(AssertionError):recipe.private_write(\"partial\",b\"abc\")\n        self.assertEqual((self.path/\"partial\").read_bytes(),b\"ab\")\n        with self.assertRaises(FileExistsError):recipe.private_write(\"partial\",b\"abc\")\n        self.assertEqual((self.path/\"partial\").read_bytes(),b\"ab\")\n    def test_stage_write_and_hash(self):\n        stage=recipe.record_stage(1,\"SYNTHETIC\",field=0)\n        body=(self.path/stage[\"file\"]).read_bytes()\n        self.assertEqual(recipe.h(body),stage[\"sha256\"])\n        self.assertEqual(len(body),stage[\"bytes\"])\n        with self.assertRaises(FileExistsError):recipe.record_stage(1,\"REPEAT\")\nif __name__==\"__main__\":unittest.main(verbosity=2)\n"
+    }
+  },
+  "limitations": [
+    "Only actual program reader, no new model, real data, provider, original PC, independent factual verification, semantic completeness, custody, or formal acceptance. Original failed occurrence remains HOLD.",
+    "Same package and exact original declared fact set, packet payload not archived again."
+  ],
+  "next": "A distinct fresh model handoff could test whether 27 precise facts are sufficient for constrained review; separately authorize actual new model trial.",
+  "prior_failure": {
+    "actual_reader_calls": 0,
+    "blob": "47737417707fe3a4d46a2c3cadc4ee200abfe0cd",
+    "commit": "6c5fd4e22c6385bec46296a58323d5d72ba6b895",
+    "failure": "len(file) at pre-reader stage",
+    "latch_preserved": true
+  },
+  "review": "Independent static GO; actual helper 4/4 tests root and worker. Five stages recorded. Stage 3 is invocation intention only; stage 4 validated output, stage 5 write and close, not crash durability.",
+  "round": "P081",
+  "status": "PASS_ACTUAL_P081_RECOVERY_CONTEXT_PACKET_EXACT_READ"
+}
