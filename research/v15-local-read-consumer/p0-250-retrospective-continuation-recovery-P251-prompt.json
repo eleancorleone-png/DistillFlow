@@ -1,0 +1,84 @@
+{
+  "scope": "P250 retrospective correction and C13-style restored handoff, not historical backfill and not separate new engineering round",
+  "related": [
+    "P248 design",
+    "P249 B1 stage1 receipt",
+    "P250 B1 stage2 receipt"
+  ],
+  "numbering": "P248 B1 one overall objective, P249/P250 separately allocated historical evidence IDs, not three independent formal objectives. Preserve exact history; next unused archive ID P251. Future one numbered engineering round per objective, stages attached under it rather than new round for review/archive.",
+  "evidence": {
+    "visible_gaps": [
+      {
+        "round": "P242",
+        "completion": "2026-12-22T18:03:58.814130+00:00",
+        "next_user": "2026-12-22T18:41:05.439139+00:00",
+        "visible_gap_seconds": 2226.625
+      },
+      {
+        "round": "P243",
+        "completion": "2026-12-22T18:45:15.281519+00:00",
+        "next_user": "2026-12-22T18:52:26.212691+00:00",
+        "visible_gap_seconds": 430.931
+      },
+      {
+        "round": "P246",
+        "completion": "2026-12-22T19:02:40.173121+00:00",
+        "next_user": "2026-12-22T19:03:54.535069+00:00",
+        "visible_gap_seconds": 74.362
+      },
+      {
+        "round": "P247",
+        "completion": "2026-12-22T19:07:49.563709+00:00",
+        "next_user": "2026-12-22T19:14:22.509656+00:00",
+        "visible_gap_seconds": 392.946
+      },
+      {
+        "round": "P250",
+        "completion": "2026-12-22T19:26:35.083186+00:00",
+        "next_user": "2026-12-22T19:28:24.000000+00:00",
+        "visible_gap_seconds": 108.917
+      }
+    ],
+    "within_approved_trials_completed_stages_without_extra_user_prompts": true,
+    "actual_recent_platform_fail_at_boundary": "not established; examined prior related scheduled checks had finished before relevant intervals; no complete platform internal task/quota telemetry",
+    "repo_navigation": "vision-archive .handoff STATE/NEXT_TASK stale W04 2026-12-04; dev-handoff current V1-191 HOLD historical scope; V1.5 PRD approved separate. Do not restart or edit historical V1/vision bootstrap state.",
+    "C_current_matches_fixed": "eefca1824eb29b051f85b4061d1d2adea62f4000",
+    "missing_prior_formal_records": "No verified per-round A eight-dimensional scores and C13 cold-author/new-reviser final prompt before closing P242/P243/P246/P247/P250. Content/static reviewers are not A scores; P025 OPERATOR_CHOICE_ONLY not actual task dispatch. Current recovery review not backdating old scores."
+  },
+  "diagnosis": "Confirmed execution-level completion judgment mistake: closed local round/report and left no independently revised executable prompt actually started when ordinary work remained. Complex G2 stage contributes harder independent selection and more legitimate approvals, but not evidence of general inability or model degradation. Model internal version/quality change and platform scheduler/quota root cause UNKNOWN. Formal trial explicit gates still legitimate; do not use scoped HOLD globally.",
+  "self_retrospective_A": {
+    "scores": {
+      "instruction_accuracy": 6,
+      "history": 9,
+      "substantive_efficiency": 6,
+      "independent_problem_solving": 8,
+      "orchestration": 7,
+      "implementation_quality": 7,
+      "evidence_honesty": 9,
+      "continuity": 3
+    },
+    "status": "WATCH",
+    "basis": "P250 actual two-stage complete, exact archival/reviewer result, B slower and unknown costs retained; missed C13 and repeated visible gaps. Historical contemporaneous scores absent; no retroactive trend inference."
+  },
+  "independent_retrospective_A": {
+    "scores": {
+      "instruction_accuracy": 9,
+      "history": 9,
+      "substantive_efficiency": 7,
+      "independent_problem_solving": 8,
+      "orchestration": 8,
+      "implementation_quality": 8,
+      "evidence_honesty": 9,
+      "continuity": 6
+    },
+    "status": "WATCH",
+    "basis": "Fresh retrospective evaluator read P246–250 plus governance actual originals; P246 both final11/11 with late format mismatch; P249 exact ZIP static only; P250 B actual one packet read claimed and exact output, slower observed; initial prep/owner/user-cost unknown; actual task within trial progressed; inter-round missing C13 roles. Prior scores unverified. No model rotation/retirement recommendation."
+  },
+  "roles": {
+    "cold_draft": "new retrospective independent evaluator (not prior implementation, not contemporaneous backfill)",
+    "final_prompt_review": "another new independent reviewer, not draft author or prior implementation; directly revised draft; actual model configuration unverified"
+  },
+  "draft_summary": "P251｜G2 多任务四臂工程评价准备（独立冷审起草稿）。模型 Dot 当前可用高推理模型；普通云端公开安全隔离工程。固定 P246–P250、V1.5 PRD、C v2.6 §13 及 A–F，G0/G1 限定，G2 未成立。选择至少两个实际未完成且不同类型的公开工程任务，优先离线交付与项目版本接续，仅确有必要 A/B 场景；制作固定输入、任务、真实阶段更新、四臂同等工具与权限、独立质量判据及反例。实际生成并回读任务包、验证一致性和判据，复用 P025/P239/P248/P250 计量，记录准备/验证/复审；提出预冻结样本、质量非劣、成本/Owner 标准，未知保持 UNKNOWN。无合格任务不造；不启动正式试验/费用/私有数据/L2。完成 A 及 C13 下一步接续。",
+  "reviewed_final_prompt": "修订定稿 P251 / G2 真任务候选包与计量就绪\n模型：Dot 当前原生可用强模型（优先 GPT-6.3 Astra High，实际配置不可见标 unverified）；模式：现有普通开发；工作区：隔离云端公开安全 scratch，DistillFlow vision-archive。继承 A–F/C§13–14/E§15、现行 PRD 与 Owner 已授权普通云端研发、脱敏追加归档。不得运行新的真实模型受试任务、额外付费、原机或私有数据、正式实验/验收、权限/契约变更。常规独立冷审与提示词改稿不属于受试席。\n基线：P250 74601ff5d466935b6d83c94b5a774464fa6f4b16（本轮最新实证）；P248 52bc1772fff16f1b3448cf4d177584f791f39a87；P247 a989f7cabec070e5903b9d7f58aee88ed968238f；P246 02627a7e4bc537d08f8c5adcdcf0cd5e3986a6e9；PRD 2f1663b9a94f8e746012623d5649ae77e1e7fe15。P246 A 活跃可行、阶段一格式偏差；P250 B 实际替代恢复但观察 77.27s 对 50.55s，净收益未知；G0/G1 限定接受，G2 未成立。\n立即执行：在第一次固定输入读取前记录真实 root UTC/同钟单调时间。用现成 AEM/STATE/固定近期记录定位至少两个彼此不同且未解决、现在即有产品价值的实际公开工程任务；读原件，记录未解决证据、已有实现检查和缺口。优先检视 P250 仅数据 sidecar（实际 invocation receipt 的 P239 映射与核对尚未运行）是否存在真实新普通工程记录需要一个本地只读、无执行权限的核对适配器；若已有实现/无真实新证据则放弃。第二任务从近期固定活跃工程缺口选，绝不从 deferred_not_authorized 的旧研究库强行激活，不把旧 W04 STATE 当当前待办。不得重做 A/B 机制、传输验证或已完成包装。若没有第二个真实任务，只交付实际合格者和准确差距。\n对每个合格任务在本地实际冻结任务卡、原始输入清单（ref/path/blob/length/raw SHA256）、任务可独评的交付要求、对照及 A/B/AB 四臂映射、独立 oracle/反例和计量模板；复用 P239/P243/P025 现有工具，实际写出不可覆盖的候选包并回读 SHA。所有臂同一原始事实、P0/模型/资源/工具/评价；control 可使用成熟常规工具和选择性读、笔记，不弱化基线；A 只引入适配于真实决策的已证确定性方法，B 只从各臂自己的已经完成前序产物选择旧事实，保持原件可回退，不给其他臂的状态或新增任务答案。只有后续真实产品变更/必要续作才值得 B，若尚未发生标条件任务、不得伪造变更，不计已就绪。候选任务和预期解保持分离；独立核验可见范围，采用可行随机/交错次序、公平盲评，不承诺平台可保证的隔离/盲法。预先定义记录非使用、错放行等停止条件、失败与所有尝试、可比 root 边界、独立合格分母、成本和 Owner 时间；并行共享开销不重复计入。单调时钟不可比时 null，native bill/cache/token 未见即 UNKNOWN。候选 20% 仅是预案，确认性样本/非劣/收益阈值由 Owner 在曝光前冻结；此次不启动受试。\n退出：实际交付本地任务卡+共用输入哈希+分臂输出规格+预先锁定 oracle+分配方案+本轮真实准备时钟与独立核验结果；无可用任务则只记真实证据、最小缺条件并依 E§15 转向别的授权有效工作，不发明任务/额外 gate。普通任务就绪不等于正式放行。记录 A 八维自评；由新独立冷审评分、读定稿和权威依据起草下一轮，再由另一个新独立提示词复审者直接改稿；完成公开安全不覆盖归档、固定 ref 回读后按 C§13 开工条件继续，不再额外例行确认。若需 formal trial/新费/实际保护数据，最小专项征询；其余照常推进。\n实质修订/未核实：排除休眠研究库和 stale W04 STATE/NEXT_TASK；sidecar 仅 data spec，真实新任务及已有适配器尚未核实，首选候选不是既定合格。第二任务未证实。P246/247/248/250、PRD、C/E、核心理念直接读；该复审席未独立全读 A/B/D/F 现行原文及 P207/239，unverified。未写入、未派受试、未收费。",
+  "decision": "Current task scope ordinary cloud preparation only. Read back final prompt, then directly launch P251 actual first action in this same turn; archive or draft alone NOT_STARTED. Formal G2 trial still needs bounded permission and thresholds; no new governance scheduling system."
+}
