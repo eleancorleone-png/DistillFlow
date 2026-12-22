@@ -1,0 +1,46 @@
+{
+  "schema": "DF6-W09-NATIVE-SELECTED-ENCRYPTED/1",
+  "status": "PASS_HOSTED_NATIVE_SYNTHETIC_SELECTED_BYTES_DELIVERED_TO_PRIVATE_STAGING",
+  "head": "37a0e2ec7313fd8ff115fac3107bfdef9e59bc7b",
+  "run": 51033991931,
+  "job": 157564966774,
+  "run_attempt": 1,
+  "source_product": "84546b409bb62dfeacf6783c691311d07be33762",
+  "witness": "6b934155a4a4506195e3de9da7c5feb2b9d22146",
+  "workflow_sha256": "7336243e310edb192aa4860be6021a1d05bf54159cbd07a8bbab79f0302ecc91",
+  "artifact": {
+    "id": 17536177738,
+    "name": "df-w09-selected-51033991931",
+    "zip_bytes": 3571,
+    "zip_sha256": "97cc2996dcd40a9a202c72a84d8e88d526aa80b38bf79d517ed654562905e11b",
+    "ciphertext_sha256": "d9f9147cfad9e26a719af5d66b7f6397261c316cee6b8e03cb485df887f4065e",
+    "expires": "2026-12-23T10:29:32Z"
+  },
+  "markers": [
+    "2026-12-22T10:27:34.6114884Z DF3_PRIVATE_ACL_SEMANTIC_OK",
+    "2026-12-22T10:27:41.9073344Z DF_W09_SELECTED_PREP_OK",
+    "2026-12-22T10:27:59.1160925Z DF3_BUILD_OK",
+    "2026-12-22T10:29:31.3805000Z DF3_ORDINARY_AND_READBACK_OK",
+    "2026-12-22T10:29:31.6489268Z DF3_BUILD_DIR=PASS",
+    "2026-12-22T10:29:31.6489922Z DF3_SOURCE_DIR=PASS",
+    "2026-12-22T10:29:31.6492174Z DF3_NATIVE_DIR=PASS",
+    "2026-12-22T10:29:31.6494712Z DF3_WORKSPACE_OWNER=PASS GROUP=PASS DACL=PASS EXACT=PASS",
+    "2026-12-22T10:29:32.0282919Z DF_W09_ENCRYPTED_NATIVE_SELECTED_READY",
+    "2026-12-22T10:29:32.0284335Z DF_W09_CIPHERTEXT_SHA256=d9f9147cfad9e26a719af5d66b7f6397261c316cee6b8e03cb485df887f4065e",
+    "2026-12-22T10:29:33.4236480Z DF_W09_ENCRYPTED_EXPORT_CLEAN"
+  ],
+  "root_receive": {
+    "zip_exact": true,
+    "one_encrypted_member": true,
+    "recipient_session_synthetic_only": true,
+    "private_decrypt": true,
+    "body_bytes": 237,
+    "body_sha256": "88638755dea0d74dedf6cdbd9feae80dc7d3450328b5d132b91c986b9dcfb67b",
+    "envelope_sha256": "4069603c7d94920060e824317c9301687e0236be6af0414fce272cffb19b2dd4",
+    "fixed_codec_verified": true
+  },
+  "cold_review": "PASS_HOSTED_EVIDENCE: actual job all steps success, independently checked exact marker timings, artifact metadata exact head/run, ciphertext only; did not access plaintext or decrypt. Local receive results are root-observed.",
+  "scope": "Owner approved once 2026-12-22T18:27:12+08:00, no AWS/no original-machine action/no model call, synthetic only. Original raw envelope never placed in publicly readable artifact; only encrypted member, retention 1 day; exact selected body retained in private temporary staging.",
+  "next": "Separate explicit authorization for owner-only selected synthetic body plan and actual new-model read; no model transcription, raw exact body not yet delivered to actual model.",
+  "formal_acceptance": false
+}
