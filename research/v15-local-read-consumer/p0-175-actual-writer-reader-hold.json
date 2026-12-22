@@ -1,0 +1,33 @@
+{
+  "round": "P175",
+  "status": "WRITER_EIGHT_COMPLETE_READER_SETUP_FAILURE_QUALITY_AND_COST_UNKNOWN",
+  "scope": "SYNTHETIC_DECISION_PROXY_ONLY",
+  "candidate": "c999f54bb0c21e9651669e6b059ff1a64c2495a8",
+  "run_id": 51067992702,
+  "writer_job_id": 157680970118,
+  "reader_job_id": 157681242677,
+  "actual_writer_markers": [
+    "2026-12-22T13:21:09.0676946Z DF175_APPROVED_TRIGGER_ADMITTED",
+    "2026-12-22T13:21:09.3848302Z DF175_CRYPTO_PROFILE_PASS",
+    "2026-12-22T13:21:09.4295464Z DF175_TRANSFER_PRESENT",
+    "2026-12-22T13:21:16.7760002Z DF175_WRITER_TERMINAL COMPLETE_ALL_EIGHT_UNGRADED",
+    "2026-12-22T13:21:16.8517797Z DF175_ENCRYPTED_AUDIT_PASS"
+  ],
+  "writer_conclusion": "success",
+  "reader_conclusion": "failure",
+  "reader_first_step": "Set up job",
+  "reader_error": "Unable to resolve action actions/download-artifact@d3f86a106a0bac45b974a6288964c90dbdf5c8093, unable to find version",
+  "artifact": {
+    "id": 17550078456,
+    "name": "df175-encrypted-audit",
+    "bytes": 98117,
+    "digest": "sha256:d162e3c3cd472d061f236c3c3c8285ef682dfe2243df97b939c699adf9acd0cd",
+    "expired": false
+  },
+  "paid_dispatch": "writer reported eight complete ungraded",
+  "actual_billed_cny": null,
+  "quality": "UNKNOWN_READER_NOT_RUN",
+  "known_usage": "UNKNOWN_PENDING_AUDIT",
+  "no_retry": true,
+  "next": "Reader-only recovery of exact existing encrypted audit; no model calls or rerun of original workflow. Preserve Reader setup failure."
+}
