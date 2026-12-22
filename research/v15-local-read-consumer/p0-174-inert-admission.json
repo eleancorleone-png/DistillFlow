@@ -1,0 +1,25 @@
+{
+  "round": "P174",
+  "scope": "INERT_OFFLINE_ADMISSION_PREPARATION",
+  "base": "ed52e00062737752c0ecd1fca624b34d845c60e6",
+  "source_sha256": {
+    "admission.py": "f9e04fcc87e29bd1717e3ce35918efb17eff9fc09915ea21012b4ac8552a9790",
+    "test_admission.py": "8a22bf5b52054099f54312a8eae49ed803015ba9c966efaa85742f7500ecd246"
+  },
+  "existing_paid_branch_head": "beb8c39883e7f165cb7d69fd6af101f476dfc6fc",
+  "provider_source_sha256": "690dcaf961f8001ba5c0dde5d6e61f1f46716126c663974bcef731f76b137671",
+  "actual": {
+    "source_pins_match": true,
+    "synthetic_metadata_denials": 6,
+    "synthetic_event_denials": 5,
+    "real_git_gate_invoked": false,
+    "provider_imported": false,
+    "secret_read": false,
+    "workflow_dispatched": false,
+    "actual_model_calls": 0,
+    "actual_charge": 0
+  },
+  "review": "Cold review GO inert preparation; checked protected trigger requires independent owner configuration, exact branch/event/first-attempt parent, source directory bound to checkout. Added synthetic event conditions and final tests passed. Actual protected environment not qualified or invoked.",
+  "boundary": "No paid trigger branch modified, no live event, no actual payment permission. Requires explicit owner one-off approval and existing exact-commit protection, no policy bypass. Existing transport key reuse only within authorized experiment.",
+  "next": "Finish bounded live-entry and encrypted evidence packaging only for authorized one-off; wait for separate owner budget approval before any actual dispatch."
+}
