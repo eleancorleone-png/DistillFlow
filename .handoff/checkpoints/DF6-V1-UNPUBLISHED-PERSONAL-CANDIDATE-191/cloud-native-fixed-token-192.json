@@ -1,0 +1,35 @@
+{
+  "schema": "DF192-CLOUD-NATIVE-TOKEN-ELEVATION/1",
+  "outcome": "PASS_NATIVE_FIXED_ELEVATION_CONTROLS_ONLY",
+  "base_original_hold": "a693fc2a48d95782849fbf096b3b11be06b71443",
+  "branch": "work/w14-token-elevation-fixed-192",
+  "work_head": "f546ffcd1edeb5b5149e56585127de3cd467fe11",
+  "work_tree": "d3499d54ea9d8f506fc66969dd743184f887a8fb",
+  "run_id": 51043130772,
+  "job_id": 157596068919,
+  "runner": "github-hosted Windows Server 2022",
+  "observed": [
+    "2026-12-22T11:14:17.9925303Z DF192_ELEVATED {\"control\": \"elevated\", \"elevated\": 1, \"fixed_return_length\": 4, \"integrity_rid\": 12288, \"ordinary_admitted\": false, \"reported_length\": 4, \"sid_match\": true, \"zero_length_probe_error\": 24, \"zero_length_probe_ok\": false}",
+    "2026-12-22T11:14:33.9062786Z DF192_ORDINARY {\"control\":\"ordinary\",\"elevated\":0,\"fixed_return_length\":4,\"integrity_rid\":8192,\"ordinary_admitted\":true,\"reported_length\":4,\"sid_match\":true,\"zero_length_probe_error\":24,\"zero_length_probe_ok\":false}",
+    "2026-12-22T11:14:34.7281753Z DF192_CLEANUP_DONE",
+    "2026-12-22T11:14:34.7282186Z DF192_NATIVE_FIXED_ELEVATION_CONTROLS_OK"
+  ],
+  "interpretation": "Both positive ordinary and negative elevated controls reproduced original error 24 with zero-byte length query; direct typed 4-byte TOKEN_ELEVATION read succeeded with distinct valid values (0/1), matching SID and medium/high mandatory integrity. The zero-length result is diagnostic, never an admission. Cleanup confirmed.",
+  "independent_review": {
+    "scope": "Static review of initial detached 8bb8ed026f5460f24f9a3104d28f32e75952c858",
+    "verdict": "GO bounded native probe",
+    "caveat": "independent cleanup even on profile HOLD; corrected in executed child of archive base"
+  },
+  "boundary": {
+    "product_attempted": false,
+    "original_machine_touched": false,
+    "original_account_preserved": true,
+    "formal_acceptance": false,
+    "new_original_attempt_permission_required": true
+  },
+  "next": "Owner may authorize one reset of existing temporary ordinary account, use the verified typed fixed-size read while preserving original SID/integrity/profile/path/ACL and product admission; if valid consume still-unused exact 191 original synthetic trial once; otherwise stop.",
+  "references": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-token_elevation",
+    "https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-gettokeninformation"
+  ]
+}
