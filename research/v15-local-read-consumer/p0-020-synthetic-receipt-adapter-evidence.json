@@ -1,0 +1,100 @@
+{
+  "schema": "DF-V15-P0-020",
+  "status": "PASS_BOUNDED_SYNTHETIC_ADAPTER",
+  "base": "8748f7245187af182f4c28fb4dccbbe8e2aabdda",
+  "sources": [
+    {
+      "path": "v15_p020_adapter.py",
+      "sha256": "5ada8ca1c92b89ae2148a323187175fce65819cf024bc6735810488307751d50",
+      "utf8": "\"\"\"P0-020: one synthetic P011-style receipt adapter, not an acceptance engine.\"\"\"\nfrom dataclasses import dataclass\nimport hashlib\nimport json\n\nimport v15_engineering_decision as decision\nimport v15_linux_selected_document as document\nimport v15_linux_selected_receipt as receipt\nfrom v15_installed_preview_context import unique_rows, reject_constant\n\nSCHEMA = \"DF-V15-P020-SYNTHETIC-P011-RECEIPT/1\"\nMETHODS = {\"BUILD\":\"INDEPENDENT_EXACT_REBUILD\",\n           \"INSTALL\":\"ACTUAL_INSTALLED_SELFTEST\",\n           \"QUALITY\":\"ACTUAL_SELECTED_READ_NEGATIVES\"}\nMARKER = \"P011_SYNTHETIC_SELF_TEST_OK PROJECT_UNCHANGED REVOKED_ZERO_BYTES NO_G0\"\n\n\n@dataclass(frozen=True)\nclass Proof:\n    \"\"\"Trusted external validator result, not extracted from the receipt.\"\"\"\n    gate: str\n    candidate_sha256: str\n    source: document.SourcePin\n    method: str\n    verdict: str\n    proof_ref: str\n    proof_sha256: str\n\n\ndef reported(gate, record, candidate):\n    if type(record) is not dict:\n        return \"UNKNOWN\"\n    if gate == \"BUILD\":\n        if (record.keys() == {\"sha256\", \"size\", \"deterministic\"}\n                and record[\"sha256\"] == candidate and type(record[\"size\"]) is int\n                and record[\"size\"] > 0 and type(record[\"deterministic\"]) is bool):\n            return \"PASS\" if record[\"deterministic\"] else \"FAIL\"\n    elif gate == \"INSTALL\":\n        if (record.keys() == {\"status\", \"package_sha256\", \"source_removed\", \"correct_exit\", \"stdout\"}\n                and record[\"package_sha256\"] == candidate and record[\"source_removed\"] is True\n                and type(record[\"correct_exit\"]) is int):\n            if (record[\"status\"] == \"PASS_FRESH_SYNTHETIC_LINUX_INSTALL\"\n                    and record[\"correct_exit\"] == 0 and record[\"stdout\"] == MARKER):\n                return \"PASS\"\n            if (record[\"status\"] == \"FAIL_FRESH_SYNTHETIC_LINUX_INSTALL\"\n                    and record[\"correct_exit\"] > 0 and record[\"stdout\"] == \"\"):\n                return \"FAIL\"\n    elif gate == \"QUALITY\":\n        if (record.keys() == {\"candidate_sha256\", \"method\", \"wrong_scope_zero_bytes\",\n                              \"post_revoke_zero_bytes\"}\n                and record[\"candidate_sha256\"] == candidate\n                and record[\"method\"] == METHODS[\"QUALITY\"]\n                and type(record[\"wrong_scope_zero_bytes\"]) is bool\n                and type(record[\"post_revoke_zero_bytes\"]) is bool):\n            return (\"PASS\" if record[\"wrong_scope_zero_bytes\"]\n                    and record[\"post_revoke_zero_bytes\"] else \"FAIL\")\n    return \"UNKNOWN\"\n\n\ndef translate(raw, *, expected_source, observed_source, candidate, proofs):\n    \"\"\"Use only after selected-document admission and external proof validation.\"\"\"\n    document.source_scope(expected_source)\n    receipt.require(type(observed_source) is document.SourcePin\n                    and observed_source == expected_source\n                    and decision.digest_pin(candidate)\n                    and type(raw) is bytes and 0 < len(raw) <= document.MAX_DOCUMENT\n                    and hashlib.sha256(raw).hexdigest() == expected_source.sha256\n                    and type(proofs) is tuple and len(proofs) <= 3)\n    row = json.loads(raw.decode(\"utf-8\"), object_pairs_hook=unique_rows,\n                     parse_constant=reject_constant)\n    receipt.require(type(row) is dict and row.keys() == {\"schema\", \"build\", \"run\", \"cold_review\"}\n                    and row[\"schema\"] == SCHEMA and receipt.canonical(row) == raw)\n\n    votes = {}\n    for proof in proofs:\n        receipt.require(type(proof) is Proof and proof.gate in METHODS\n                        and proof.gate not in votes\n                        and proof.verdict in (\"PASS\", \"FAIL\", \"UNKNOWN\")\n                        and type(proof.proof_ref) is str and 0 < len(proof.proof_ref) <= 128\n                        and decision.digest_pin(proof.proof_sha256)\n                        and proof.proof_sha256 != expected_source.sha256)\n        votes[proof.gate] = proof\n\n    fields = {\"BUILD\": \"build\", \"INSTALL\": \"run\", \"QUALITY\": \"cold_review\"}\n    checks, audit = [], []\n    for gate in decision.GATES:\n        shape = reported(gate, row[fields[gate]], candidate)\n        proof = votes.get(gate)\n        matched = (proof is not None and proof.source == expected_source\n                   and proof.candidate_sha256 == candidate and proof.method == METHODS[gate]\n                   and proof.verdict == shape and shape in (\"PASS\", \"FAIL\"))\n        state = shape if matched else \"UNKNOWN\"\n        checks.append(dict(kind=gate, candidate_sha256=candidate, status=state))\n        audit.append(dict(kind=gate, status=state, source_sha256=expected_source.sha256,\n                          proof_ref=proof.proof_ref if matched else None,\n                          proof_sha256=proof.proof_sha256 if matched else None))\n    output = receipt.canonical(dict(schema=decision.EVIDENCE, candidate_sha256=candidate,\n                                    requested_action=\"INSTALL\", checks=checks))\n    return output, tuple(audit)\n"
+    },
+    {
+      "path": "trusted_p020_host.py",
+      "utf8": "import hashlib,json,os,pathlib,subprocess,tempfile,sys\nG=\"/workspace/shared/df-drive-mirror-g3Vfh9/repo.git\"; P=\"research/v15-local-read-consumer/\"\ndef git(ref,path):return subprocess.check_output([\"git\",\"-C\",G,\"show\",ref+\":\"+path])\ndef archive(ref,path,key):return {x[\"path\"]:x[\"utf8\"].encode() for x in json.loads(git(ref,P+path))[key]}\np11=archive(\"77512a150792861249e85d3898bb787a77bbd9fb\",\"p0-011-installed-candidate-evidence.json\",\"new_sources\")\np7=archive(\"d4e4b23dcf83d651f4fff6b13bec058d85e44542\",\"p0-007-selection-keeper-evidence.json\",\"new_reusable_sources\")\np14=archive(\"2dc3a7411079726f68c063c96eb6b587941c4442\",\"p0-014-installed-document-evidence.json\",\"new_sources\")\np19=archive(\"8748f7245187af182f4c28fb4dccbbe8e2aabdda\",\"p0-019-installed-engineering-decision-evidence.json\",\"new_sources\")\nrows={n:git(\"98b5e23a2026cab0dd3030f5fcfd6554865e98d8\",n) for n in [\"distillflow/q04_future_authority.py\",\"distillflow/personal_rt_custody.py\",\"distillflow/verify.py\"]}\nrows[\"v15_installed_preview_context.py\"]=git(\"c7fa00c7f12dab361fc91b3e505c011830801324\",\"tools/v15_installed_preview_context.py\")\nrows.update({n:p14[n] for n in [\"v15_linux_selected_receipt.py\",\"v15_selected_read_entry.py\",\"v15_linux_selected_document.py\"]})\nrows[\"v15_synthetic_selection_keeper.py\"]=p7[\"v15_synthetic_selection_keeper.py\"]\nrows[\"__main__.py\"]=p11[\"__main__.py\"];rows[\"v15_engineering_decision.py\"]=p19[\"v15_engineering_decision.py\"]\nns={};exec(compile(p19[\"p019_pack.py\"],\"p019_pack.py\",\"exec\"),ns)\nraw=ns[\"build\"](rows)\nassert hashlib.sha256(raw).hexdigest()==\"761ba6f7104ec6032b2f5ce6841052b6bf9074cf4acb8204d7b4f5de70e508a6\"\ncandidate=pathlib.Path(\"/workspace/shared/df-v15-p020-candidate.py\").read_bytes()\nassert hashlib.sha256(candidate).hexdigest()==\"5ada8ca1c92b89ae2148a323187175fce65819cf024bc6735810488307751d50\"\nwith tempfile.TemporaryDirectory(prefix=\"df-p020-exact-\",dir=\"/tmp\") as tmp:\n root=pathlib.Path(tmp); dest=root/\"installed\"\n ns[\"install\"](raw,hashlib.sha256(raw).hexdigest(),dest)\n # Adapter is staged separately to test on exact P019 installed dependencies; not a product package.\n (root/\"v15_p020_adapter.py\").write_bytes(candidate)\n sys.path[:0]=[str(root),str(dest)]\n import v15_p020_adapter as a\n import v15_engineering_decision as d\n import v15_linux_selected_document as doc\n import v15_linux_selected_receipt as rec\n from dataclasses import replace\n def pin(raw,name=\"x\"):\n  return doc.SourcePin(\"synthetic/engineering\",\"a\"*40,name+\".json\",hashlib.sha1(b\"blob \"+str(len(raw)).encode()+b\"\\0\"+raw,usedforsecurity=False).hexdigest(),hashlib.sha256(raw).hexdigest())\n cand=\"1\"*64; wrong=\"2\"*64\n build=dict(sha256=cand,size=123,deterministic=True)\n run=dict(status=\"PASS_FRESH_SYNTHETIC_LINUX_INSTALL\",package_sha256=cand,source_removed=True,correct_exit=0,stdout=a.MARKER)\n quality=dict(candidate_sha256=cand,method=a.METHODS[\"QUALITY\"],wrong_scope_zero_bytes=True,post_revoke_zero_bytes=True)\n results={}\n def case(label,b=build,i=run,q=quality,variant=\"normal\",expect=\"PASS\"):\n  raw=rec.canonical(dict(schema=a.SCHEMA,build=b,run=i,cold_review=q))\n  p=pin(raw)\n  proofs=tuple(a.Proof(g,cand,p,a.METHODS[g],(\"FAIL\" if g==\"QUALITY\" and isinstance(q,dict) and q.get(\"post_revoke_zero_bytes\") is False else \"PASS\"),\"synthetic-proof-\"+g,hashlib.sha256((\"proof\"+g).encode()).hexdigest()) for g in d.GATES)\n  if variant==\"none\":proofs=()\n  if variant==\"old\":proofs=tuple(replace(x,candidate_sha256=wrong) for x in proofs)\n  if variant==\"different_source\":proofs=tuple(replace(x,source=pin(raw,\"y\")) for x in proofs)\n  if variant==\"wrong_method\":proofs=tuple(replace(x,method=a.METHODS[\"BUILD\"]) if x.gate==\"INSTALL\" else x for x in proofs)\n  if variant==\"missing_install\":proofs=tuple(x for x in proofs if x.gate!=\"INSTALL\")\n  if variant==\"duplicates\":proofs=(proofs[0],proofs[0])\n  obs=pin(raw,\"y\") if variant==\"wrong_selected\" else p\n  try:out,audit=a.translate(raw,expected_source=p,observed_source=obs,candidate=cand,proofs=proofs)\n  except Exception:\n   assert expect==\"DENIED\",label\n   results[label]=\"DENIED\";return\n  interpreted=json.loads(d.evaluate(out,d.DecisionPin(pin(out,\"derived\"),cand,\"INSTALL\")))\n  assert interpreted[\"status\"]==expect and interpreted[\"execution_authorized\"] is False,(label,interpreted)\n  results[label]={\"status\":interpreted[\"status\"],\"missing\":interpreted[\"missing\"],\"blocked\":interpreted[\"blocked\"]}\n case(\"all_valid\")\n case(\"static_GO\",q=\"GO\",expect=\"UNKNOWN\")\n case(\"self_report_no_proof\",variant=\"none\",expect=\"UNKNOWN\")\n case(\"wrong_candidate_proofs\",variant=\"old\",expect=\"UNKNOWN\")\n case(\"other_source_proofs\",variant=\"different_source\",expect=\"UNKNOWN\")\n case(\"wrong_method\",variant=\"wrong_method\",expect=\"UNKNOWN\")\n case(\"missing_install\",variant=\"missing_install\",expect=\"UNKNOWN\")\n case(\"green_without_marker\",i=dict(run,stdout=\"\"),expect=\"UNKNOWN\")\n case(\"failed_quality\",q=dict(quality,post_revoke_zero_bytes=False),expect=\"FAIL\")\n case(\"duplicate\",variant=\"duplicates\",expect=\"DENIED\")\n case(\"wrong_selection\",variant=\"wrong_selected\",expect=\"DENIED\")\n print(json.dumps({\"status\":\"PASS_P020_PORTABLE_ADAPTER_WITH_EXACT_INSTALLED_P019\",\"cases\":results,\"case_count\":len(results),\"adapter_sha256\":hashlib.sha256(candidate).hexdigest(),\"base_package_sha256\":hashlib.sha256(raw).hexdigest(),\"actions\":0,\"scope\":\"direct synthetic trusted adapter; not actual proof verification or native product integration\"}))\n"
+    }
+  ],
+  "actual_runtime": {
+    "status": "PASS_P020_PORTABLE_ADAPTER_WITH_EXACT_INSTALLED_P019",
+    "cases": {
+      "all_valid": {
+        "status": "PASS",
+        "missing": [],
+        "blocked": []
+      },
+      "static_GO": {
+        "status": "UNKNOWN",
+        "missing": [
+          "QUALITY"
+        ],
+        "blocked": []
+      },
+      "self_report_no_proof": {
+        "status": "UNKNOWN",
+        "missing": [
+          "BUILD",
+          "INSTALL",
+          "QUALITY"
+        ],
+        "blocked": []
+      },
+      "wrong_candidate_proofs": {
+        "status": "UNKNOWN",
+        "missing": [
+          "BUILD",
+          "INSTALL",
+          "QUALITY"
+        ],
+        "blocked": []
+      },
+      "other_source_proofs": {
+        "status": "UNKNOWN",
+        "missing": [
+          "BUILD",
+          "INSTALL",
+          "QUALITY"
+        ],
+        "blocked": []
+      },
+      "wrong_method": {
+        "status": "UNKNOWN",
+        "missing": [
+          "INSTALL"
+        ],
+        "blocked": []
+      },
+      "missing_install": {
+        "status": "UNKNOWN",
+        "missing": [
+          "INSTALL"
+        ],
+        "blocked": []
+      },
+      "green_without_marker": {
+        "status": "UNKNOWN",
+        "missing": [
+          "INSTALL"
+        ],
+        "blocked": []
+      },
+      "failed_quality": {
+        "status": "FAIL",
+        "missing": [],
+        "blocked": [
+          "QUALITY"
+        ]
+      },
+      "duplicate": "DENIED",
+      "wrong_selection": "DENIED"
+    },
+    "case_count": 11,
+    "adapter_sha256": "5ada8ca1c92b89ae2148a323187175fce65819cf024bc6735810488307751d50",
+    "base_package_sha256": "761ba6f7104ec6032b2f5ce6841052b6bf9074cf4acb8204d7b4f5de70e508a6",
+    "actions": 0,
+    "scope": "direct synthetic trusted adapter; not actual proof verification or native product integration"
+  },
+  "review": "Independent cold review recomputed exact staged SHA and static GO only for bounded trusted synthetic adapter; proof_ref may contain sensitive locator, do not archive raw audit; proof objects asserted externally, not authenticated or independently retrieved.",
+  "prior_agent": "Original draft agent self-reported 12 synthetic checks for distinct SHA 4a0e050f..., not used to assert exact staged source tested. Root verified 11 cases on 5ada8ca1... with rebuilt exact P019 package.",
+  "limits": "No actual source/validator authority, no proof of underlying occurrence, no real task or formal qualification; only synthetic data and trusted proof stub. Adapter staged separately, not a new installed product.",
+  "feedback": "Do not turn CI green or prose review GO into actual quality evidence. Keep mismatch UNKNOWN and do not permit execution; actual evidence validator remains missing.",
+  "next": "Evaluate whether to attach real allowed proof adapter versus stop further synthetic work; next real record only with separate authorization."
+}
