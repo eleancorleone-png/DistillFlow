@@ -1,0 +1,24 @@
+name: V1.5 P0-005 Linux selected synthetic receipt
+on:
+  push:
+    branches: [work/v15-linux-selected-receipt-005]
+permissions:
+  contents: read
+jobs:
+  linux-selected-receipt:
+    if: ${{ github.run_attempt == 1 && github.repository == 'eleancorleone-png/DistillFlow' && !github.event.created && github.event.before == '8739e99927a9ebed0fe91833cf827ba9a9bb341b' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify checkout and physical Linux synthetic tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git show -s --format=%P HEAD)" = "8739e99927a9ebed0fe91833cf827ba9a9bb341b"
+          test "$(id -u)" -ne 0
+          python3 -I -B -S tools/check_v15_linux_selected_receipt_005.py
