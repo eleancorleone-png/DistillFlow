@@ -1,0 +1,201 @@
+{
+  "round": "P142",
+  "scope": "REAL_HOSTED_NO_SECRET_SYNTHETIC_ORCHESTRATION",
+  "commit": "5e045ef0d7908a595d344214f4b5e82a99f92532",
+  "run": 51008800028,
+  "job": 157479566873,
+  "artifact_id": 17525876779,
+  "artifact_sha256": "840b2e6804e04deefcad3e8e1269ab187a65c74a04f363ed5f9df524ab9682d0",
+  "decision": "PASS_DUMMY_ORCHESTRATION_ONLY",
+  "observation": {
+    "ledger": {
+      "actual_billed_cny": null,
+      "attempts": 11,
+      "cap_units": 10000000000,
+      "complete": 11,
+      "conservative_obligation_units": 110000,
+      "known_peak_estimate_units": 110000,
+      "occurrence": "1e9a1afaf0b9ee454207b873e60f816c08ce4723d47f41264e619714773ef6b9",
+      "resume_authorized": false,
+      "unknown_or_pending": 0
+    },
+    "mode": "dummy",
+    "nav": {
+      "calls": 1,
+      "output_bytes": 3191
+    },
+    "schema": "DF-LONG-OBSERVATION/1",
+    "summary": {
+      "attempted_calls": 11,
+      "formal_quality": false,
+      "reports": [
+        {
+          "calls": 2,
+          "lane": "BASELINE",
+          "model_finished": true,
+          "source_hashes": {
+            "continuity.py": "2eaee5742aef20111f5bb33f69ed8cf6885d1e5e886c727025073a99d6cba01a",
+            "current_reader.py": "e4f1115ce7f9c6cdaa5359832f3c541dcccc722ac60c79939bff599f8dc3e9c2",
+            "integration.py": "6e9f80c147018c1dcc00273b0fef44264da6b090c1bb92aa0cb6f29efb4013db",
+            "read_history.py": "d6919ba6da03318d9df3062aefa8c41de7f78a68dc8c96416e7c1fe14c48ce10",
+            "storage.py": "51b888a785c0ef008a64931d81d519f9d6c8cc6b0ce95ee7a527a5e4610afe18",
+            "test_kit.py": "05659ad9357a51f8f35656facef48b495e542b7ca8552959504c122169c7a52c",
+            "unit.py": "8b32f3950383f3f999e16067474da5750542925ddfb92ca1b8137e0a57b3d4c9",
+            "v16_cli.py": "e32e09230683f60d027ae95ba9145e712031abc9bf8aeb0cc1d27343afb8a772"
+          },
+          "stage": 1,
+          "status": "PUBLIC_STAGE_INCOMPLETE",
+          "tests": {
+            "unit": "FAIL"
+          }
+        },
+        {
+          "calls": 2,
+          "lane": "TREATMENT",
+          "model_finished": true,
+          "source_hashes": {
+            "continuity.py": "2eaee5742aef20111f5bb33f69ed8cf6885d1e5e886c727025073a99d6cba01a",
+            "current_reader.py": "e4f1115ce7f9c6cdaa5359832f3c541dcccc722ac60c79939bff599f8dc3e9c2",
+            "integration.py": "6e9f80c147018c1dcc00273b0fef44264da6b090c1bb92aa0cb6f29efb4013db",
+            "read_history.py": "d6919ba6da03318d9df3062aefa8c41de7f78a68dc8c96416e7c1fe14c48ce10",
+            "storage.py": "51b888a785c0ef008a64931d81d519f9d6c8cc6b0ce95ee7a527a5e4610afe18",
+            "test_kit.py": "05659ad9357a51f8f35656facef48b495e542b7ca8552959504c122169c7a52c",
+            "unit.py": "8b32f3950383f3f999e16067474da5750542925ddfb92ca1b8137e0a57b3d4c9"
+          },
+          "stage": 1,
+          "status": "PUBLIC_STAGE_INCOMPLETE",
+          "tests": {
+            "unit": "FAIL"
+          }
+        },
+        {
+          "calls": 1,
+          "lane": "TREATMENT",
+          "model_finished": true,
+          "source_hashes": {
+            "continuity.py": "2eaee5742aef20111f5bb33f69ed8cf6885d1e5e886c727025073a99d6cba01a",
+            "current_reader.py": "e4f1115ce7f9c6cdaa5359832f3c541dcccc722ac60c79939bff599f8dc3e9c2",
+            "integration.py": "6e9f80c147018c1dcc00273b0fef44264da6b090c1bb92aa0cb6f29efb4013db",
+            "read_history.py": "d6919ba6da03318d9df3062aefa8c41de7f78a68dc8c96416e7c1fe14c48ce10",
+            "storage.py": "51b888a785c0ef008a64931d81d519f9d6c8cc6b0ce95ee7a527a5e4610afe18",
+            "test_kit.py": "05659ad9357a51f8f35656facef48b495e542b7ca8552959504c122169c7a52c",
+            "unit.py": "8b32f3950383f3f999e16067474da5750542925ddfb92ca1b8137e0a57b3d4c9"
+          },
+          "stage": 2,
+          "status": "PUBLIC_STAGE_INCOMPLETE",
+          "tests": {
+            "integration": "FAIL"
+          }
+        },
+        {
+          "calls": 2,
+          "lane": "BASELINE",
+          "model_finished": true,
+          "source_hashes": {
+            "continuity.py": "2eaee5742aef20111f5bb33f69ed8cf6885d1e5e886c727025073a99d6cba01a",
+            "current_reader.py": "e4f1115ce7f9c6cdaa5359832f3c541dcccc722ac60c79939bff599f8dc3e9c2",
+            "integration.py": "6e9f80c147018c1dcc00273b0fef44264da6b090c1bb92aa0cb6f29efb4013db",
+            "read_history.py": "d6919ba6da03318d9df3062aefa8c41de7f78a68dc8c96416e7c1fe14c48ce10",
+            "storage.py": "51b888a785c0ef008a64931d81d519f9d6c8cc6b0ce95ee7a527a5e4610afe18",
+            "test_kit.py": "05659ad9357a51f8f35656facef48b495e542b7ca8552959504c122169c7a52c",
+            "unit.py": "8b32f3950383f3f999e16067474da5750542925ddfb92ca1b8137e0a57b3d4c9",
+            "v16_cli.py": "e32e09230683f60d027ae95ba9145e712031abc9bf8aeb0cc1d27343afb8a772"
+          },
+          "stage": 2,
+          "status": "PUBLIC_STAGE_INCOMPLETE",
+          "tests": {
+            "integration": "FAIL"
+          }
+        },
+        {
+          "calls": 1,
+          "lane": "BASELINE",
+          "model_finished": true,
+          "source_hashes": {
+            "continuity.py": "2eaee5742aef20111f5bb33f69ed8cf6885d1e5e886c727025073a99d6cba01a",
+            "current_reader.py": "e4f1115ce7f9c6cdaa5359832f3c541dcccc722ac60c79939bff599f8dc3e9c2",
+            "integration.py": "6e9f80c147018c1dcc00273b0fef44264da6b090c1bb92aa0cb6f29efb4013db",
+            "read_history.py": "d6919ba6da03318d9df3062aefa8c41de7f78a68dc8c96416e7c1fe14c48ce10",
+            "storage.py": "51b888a785c0ef008a64931d81d519f9d6c8cc6b0ce95ee7a527a5e4610afe18",
+            "test_kit.py": "05659ad9357a51f8f35656facef48b495e542b7ca8552959504c122169c7a52c",
+            "unit.py": "8b32f3950383f3f999e16067474da5750542925ddfb92ca1b8137e0a57b3d4c9",
+            "v16_cli.py": "e32e09230683f60d027ae95ba9145e712031abc9bf8aeb0cc1d27343afb8a772"
+          },
+          "stage": 3,
+          "status": "PUBLIC_STAGE_INCOMPLETE",
+          "tests": {
+            "integration": "FAIL",
+            "unit": "FAIL"
+          }
+        },
+        {
+          "calls": 1,
+          "lane": "TREATMENT",
+          "model_finished": true,
+          "source_hashes": {
+            "continuity.py": "2eaee5742aef20111f5bb33f69ed8cf6885d1e5e886c727025073a99d6cba01a",
+            "current_reader.py": "e4f1115ce7f9c6cdaa5359832f3c541dcccc722ac60c79939bff599f8dc3e9c2",
+            "integration.py": "6e9f80c147018c1dcc00273b0fef44264da6b090c1bb92aa0cb6f29efb4013db",
+            "read_history.py": "d6919ba6da03318d9df3062aefa8c41de7f78a68dc8c96416e7c1fe14c48ce10",
+            "storage.py": "51b888a785c0ef008a64931d81d519f9d6c8cc6b0ce95ee7a527a5e4610afe18",
+            "test_kit.py": "05659ad9357a51f8f35656facef48b495e542b7ca8552959504c122169c7a52c",
+            "unit.py": "8b32f3950383f3f999e16067474da5750542925ddfb92ca1b8137e0a57b3d4c9"
+          },
+          "stage": 3,
+          "status": "PUBLIC_STAGE_INCOMPLETE",
+          "tests": {
+            "integration": "FAIL",
+            "unit": "FAIL"
+          }
+        },
+        {
+          "calls": 1,
+          "lane": "TREATMENT",
+          "model_finished": true,
+          "source_hashes": {
+            "continuity.py": "2eaee5742aef20111f5bb33f69ed8cf6885d1e5e886c727025073a99d6cba01a",
+            "current_reader.py": "e4f1115ce7f9c6cdaa5359832f3c541dcccc722ac60c79939bff599f8dc3e9c2",
+            "integration.py": "6e9f80c147018c1dcc00273b0fef44264da6b090c1bb92aa0cb6f29efb4013db",
+            "read_history.py": "d6919ba6da03318d9df3062aefa8c41de7f78a68dc8c96416e7c1fe14c48ce10",
+            "storage.py": "51b888a785c0ef008a64931d81d519f9d6c8cc6b0ce95ee7a527a5e4610afe18",
+            "test_kit.py": "05659ad9357a51f8f35656facef48b495e542b7ca8552959504c122169c7a52c",
+            "unit.py": "8b32f3950383f3f999e16067474da5750542925ddfb92ca1b8137e0a57b3d4c9"
+          },
+          "stage": 4,
+          "status": "PUBLIC_STAGE_INCOMPLETE",
+          "tests": {
+            "integration": "FAIL",
+            "unit": "FAIL"
+          }
+        },
+        {
+          "calls": 1,
+          "lane": "BASELINE",
+          "model_finished": true,
+          "source_hashes": {
+            "continuity.py": "2eaee5742aef20111f5bb33f69ed8cf6885d1e5e886c727025073a99d6cba01a",
+            "current_reader.py": "e4f1115ce7f9c6cdaa5359832f3c541dcccc722ac60c79939bff599f8dc3e9c2",
+            "integration.py": "6e9f80c147018c1dcc00273b0fef44264da6b090c1bb92aa0cb6f29efb4013db",
+            "read_history.py": "d6919ba6da03318d9df3062aefa8c41de7f78a68dc8c96416e7c1fe14c48ce10",
+            "storage.py": "51b888a785c0ef008a64931d81d519f9d6c8cc6b0ce95ee7a527a5e4610afe18",
+            "test_kit.py": "05659ad9357a51f8f35656facef48b495e542b7ca8552959504c122169c7a52c",
+            "unit.py": "8b32f3950383f3f999e16067474da5750542925ddfb92ca1b8137e0a57b3d4c9",
+            "v16_cli.py": "e32e09230683f60d027ae95ba9145e712031abc9bf8aeb0cc1d27343afb8a772"
+          },
+          "stage": 4,
+          "status": "PUBLIC_STAGE_INCOMPLETE",
+          "tests": {
+            "integration": "FAIL",
+            "unit": "FAIL"
+          }
+        }
+      ],
+      "resume_authorized": false,
+      "status": "FINISHED_PUBLIC_STAGES_UNSCORED",
+      "terminal_reason": null
+    },
+    "trigger": "5e045ef0d7908a595d344214f4b5e82a99f92532"
+  },
+  "interpretation": "Actual hosted 8 checkpoints, 11 simulated responses, 12 genuine candidate-facing suites FAIL as intentionally incomplete, cleanup verified assertion, one exact P076 navigation call, no provider traffic or fee. Synthetic ledger estimates not actual cost. No generated model code or hidden grading.",
+  "next": "Frozen paid entry and encrypted audit after review; separately qualify hidden grading transport."
+}
