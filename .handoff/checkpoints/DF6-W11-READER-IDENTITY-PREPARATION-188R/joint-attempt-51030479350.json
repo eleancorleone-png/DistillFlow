@@ -1,0 +1,39 @@
+{
+  "schema": "DF6-W11-188-JOINT-ATTEMPT/1",
+  "source": "043ecf537b20398ae3cc774bcf37e7c5b7a0f052",
+  "run": 51030479350,
+  "prior_reader_bootstrap": {
+    "run": 51028081492,
+    "job": 157544782807,
+    "identity_env": "masked_present",
+    "challenge": "PASS"
+  },
+  "jobs": [
+    {
+      "id": 157552950771,
+      "job": "ready/check",
+      "conclusion": "failure",
+      "explanation": "checkout and digest-pinned age setup passed; private Reader identity variable empty in job log; HOLD_DF188_READER_READY_NO_AWS"
+    },
+    {
+      "id": 157554431540,
+      "job": "writer",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 157554433523,
+      "job": "reader",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 157554431568,
+      "job": "verify_joint",
+      "conclusion": "failure",
+      "marker": "DF188_JOINT_HOLD_NO_RETRY"
+    }
+  ],
+  "result": "HOLD_BEFORE_CUSTODY_WRITE",
+  "aws_operations": "NONE_FROM_THIS_WORKFLOW",
+  "scope": "One authorized occurrence, no replay. Absence in reusable job vs present in direct job is observed; reason for GitHub secret injection discrepancy not proven.",
+  "next": "Use direct protected jobs with the same environment and job-level permissions, no secret reconfiguration or broader credentials; separate new authorization required for live dispatch."
+}
