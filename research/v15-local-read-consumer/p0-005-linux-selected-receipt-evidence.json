@@ -1,0 +1,45 @@
+{
+  "schema": "DF-V15-P0-005/1",
+  "status": "PASS_LINUX_PHYSICAL_SYNTHETIC_SELECTED_RECEIPT",
+  "source": {
+    "sha": "8b879ec5daf8fc106a20cf36a490a017a159e01d",
+    "tree": "7d8bdadf6ac634f8a0d3a91f206a348ad687d99b",
+    "parent": "8739e99927a9ebed0fe91833cf827ba9a9bb341b",
+    "branch": "work/v15-linux-selected-receipt-005",
+    "paths": [
+      "tools/v15_linux_selected_receipt.py",
+      "tools/check_v15_linux_selected_receipt_005.py",
+      ".github/workflows/v15-linux-selected-receipt-005.yml"
+    ]
+  },
+  "ci": {
+    "run": 50945531079,
+    "job": 157271912788,
+    "lines": [
+      "2026-12-22T01:32:45.4349725Z test_exact (__main__.Tests.test_exact) ... ok",
+      "2026-12-22T01:32:45.4351696Z test_hardlink (__main__.Tests.test_hardlink) ... ok",
+      "2026-12-22T01:32:45.4358894Z test_midread_replacement (__main__.Tests.test_midread_replacement) ... ok",
+      "2026-12-22T01:32:45.4380473Z test_public_directory (__main__.Tests.test_public_directory) ... ok",
+      "2026-12-22T01:32:45.4382666Z test_public_leaf (__main__.Tests.test_public_leaf) ... ok",
+      "2026-12-22T01:32:45.4386807Z test_revoked_before (__main__.Tests.test_revoked_before) ... ok",
+      "2026-12-22T01:32:45.4390474Z test_revoked_before_return (__main__.Tests.test_revoked_before_return) ... ok",
+      "2026-12-22T01:32:45.4393291Z test_same_content_replacement (__main__.Tests.test_same_content_replacement) ... ok",
+      "2026-12-22T01:32:45.4395977Z test_symlink (__main__.Tests.test_symlink) ... ok",
+      "2026-12-22T01:32:45.4398847Z test_wrong_digest (__main__.Tests.test_wrong_digest) ... ok",
+      "2026-12-22T01:32:45.4401253Z test_wrong_directory_identity (__main__.Tests.test_wrong_directory_identity) ... ok",
+      "2026-12-22T01:32:45.4404054Z test_wrong_project_same_bytes (__main__.Tests.test_wrong_project_same_bytes) ... ok",
+      "2026-12-22T01:32:45.4406883Z test_wrong_revision_same_bytes (__main__.Tests.test_wrong_revision_same_bytes) ... ok",
+      "2026-12-22T01:32:45.4413213Z Ran 13 tests in 0.007s",
+      "2026-12-22T01:32:45.4416107Z DF_V15_P005_PASS 13 PHYSICAL_SYNTHETIC_TESTS NO_NATIVE_DOT NO_PROVIDER G0_NOT_RUN"
+    ],
+    "conclusion": "success"
+  },
+  "review": "GO fixed source; only prototype; final grant check is local not atomic transport",
+  "reuse": "P0-001 bounded canonical consumer and native held descriptor pattern from V1 installer. No change to V1 Windows product guard.",
+  "scope": "GitHub hosted ordinary Linux UID, explicit tmpfs owned synthetic fixture; trusted caller supplies independent selection. No native Dot project access, real authority, same-UID isolation proof, G0, G1 or G2.",
+  "friction": "Public GitHub transport is not suitable for ordinary private work. A local synthetic guard has now been implemented and exercised.",
+  "next": {
+    "status": "SELECTED_NOT_DISPATCHED",
+    "goal": "Try actual Dot cloud environment directly, using the fixed P0-005 implementation, an isolated synthetic fixture and exact bytes, without GitHub log relay. Record supported native execution and unverified authority; if environment unsupported, keep HOLD and exhaust supported existing path without altering user PC."
+  }
+}
