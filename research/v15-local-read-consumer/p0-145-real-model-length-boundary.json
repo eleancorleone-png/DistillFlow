@@ -1,0 +1,49 @@
+{
+  "round": "P145",
+  "scope": "ACTUAL_DEEPSEEK_LONG_PROSPECTIVE_SINGLE_OCCURRENCE",
+  "commit": "57682eb7aacb98614f1800d14b3188cd72e01092",
+  "run": 51010023600,
+  "job": 157483687378,
+  "artifact": {
+    "id": 17526231406,
+    "sha256": "8913a9058d1dc378c271d645d7b5eeecd68eaf424a62999a1d89fa305ec214ea",
+    "authenticated_private_recovery": true
+  },
+  "result": "TERMINAL_NO_RESUME",
+  "attempts": 5,
+  "accepted_complete": 4,
+  "unknown_in_original_ledger": 1,
+  "verified_raw_response": {
+    "count": 5,
+    "consistent_usage": true,
+    "model": "deepseek-flash",
+    "fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "tokens": 37727,
+    "cache_hit_input": 22016,
+    "cache_miss_input": 11334,
+    "output": 4377,
+    "price_estimate_cny": 0.05856464,
+    "actual_billed_cny": null,
+    "raw_fifth_sha256": "72e05d58ba17bf5f0aa4f9ea31a9e3d4408dea75bc25ccf9ee8e81628cf44a69",
+    "fifth_finish_reason": "length",
+    "fifth_completion_tokens": 4096,
+    "fifth_tool_arguments_complete_json": false
+  },
+  "original_ledger": {
+    "complete_estimate_cny": 0.02465232,
+    "conservative_obligation_cny": 2.05742032,
+    "immutable": true,
+    "unknown_retained": true
+  },
+  "actual_effects": {
+    "baseline_reads": 3,
+    "public_test_failed": true,
+    "test_cleanup_verified": true,
+    "partial_call_executed": false,
+    "stage_checkpoints": 0,
+    "treatment_calls": 0,
+    "independent_grade": "NOT_ELIGIBLE_NO_FINAL_CANDIDATE"
+  },
+  "decision": "Do not re-trigger or infer benefit. Distinguish metered completed-but-truncated response from uncertain transport. Increase bounded output and use exact incremental edits, explicit non-execution correction only for known complete usage and finish length, future separate Owner approval.",
+  "price_reference": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+}
