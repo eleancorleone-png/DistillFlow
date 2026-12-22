@@ -1,0 +1,87 @@
+{
+  "scope": "HISTORICAL_ESTIMATE_ONLY",
+  "rates_units_per_token": {
+    "hit": 4,
+    "miss": 200,
+    "output": 800
+  },
+  "studies": [
+    {
+      "round": "P126",
+      "quality": "EQUAL_6_OF_6_ALL_ARMS_ONE_SYNTHETIC_TASK",
+      "actual_invoice": null,
+      "metrics": {
+        "A": {
+          "hit": 640,
+          "miss": 2791,
+          "output": 261,
+          "estimate_units": 769560,
+          "tool_used": 4
+        },
+        "A_PLUS_B": {
+          "hit": 512,
+          "miss": 3138,
+          "output": 194,
+          "estimate_units": 784848,
+          "tool_used": 4
+        },
+        "B": {
+          "hit": 640,
+          "miss": 3727,
+          "output": 381,
+          "estimate_units": 1052760,
+          "tool_used": 5
+        },
+        "BASELINE": {
+          "hit": 640,
+          "miss": 2179,
+          "output": 248,
+          "estimate_units": 636760,
+          "tool_used": 3
+        }
+      }
+    },
+    {
+      "round": "P147",
+      "quality": "BOTH_INCOMPLETE_NO_REQUIRED_IMPLEMENTATION",
+      "actual_invoice": null,
+      "metrics": {
+        "BASELINE": {
+          "hit": 581888,
+          "miss": 40655,
+          "output": 27419,
+          "estimate_units": 32393752,
+          "optional_nav_calls": null
+        },
+        "TREATMENT": {
+          "hit": 809728,
+          "miss": 48427,
+          "output": 69256,
+          "estimate_units": 68329112,
+          "optional_nav_calls": 0
+        }
+      }
+    },
+    {
+      "round": "P153",
+      "quality": "BOTH_PUBLIC_INCOMPLETE_NO_SUCCESSFUL_PAIRED_QUALITY",
+      "actual_invoice": null,
+      "metrics": {
+        "BASELINE": {
+          "hit": 814080,
+          "miss": 62211,
+          "output": 13768,
+          "estimate_units": 26712920,
+          "optional_nav_calls": null
+        },
+        "TREATMENT": {
+          "hit": 778112,
+          "miss": 62810,
+          "output": 15782,
+          "estimate_units": 28300048,
+          "optional_nav_calls": 0
+        }
+      }
+    }
+  ]
+}
