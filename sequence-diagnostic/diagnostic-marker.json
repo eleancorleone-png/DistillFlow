@@ -1,0 +1,10 @@
+{
+  "schema": "DF-P178-DIAGNOSTIC-ONLY/1",
+  "original_run": 51067992702,
+  "original_sha": "c999f54bb0c21e9651669e6b059ff1a64c2495a8",
+  "artifact_id": 17550078456,
+  "artifact_sha256": "d162e3c3cd472d061f236c3c3c8285ef682dfe2243df97b939c699adf9acd0cd",
+  "scope": "EXISTING_SYNTHETIC_AUDIT_FIXED_LABELS_ONLY",
+  "provider_calls": 0,
+  "no_retry": true
+}
