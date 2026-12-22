@@ -1,0 +1,30 @@
+{
+  "round": "P114",
+  "scope": "LOCAL_PRELAUNCH_ONLY_NO_REAL_SOURCE_ACCESS",
+  "status": "PASS_CORRECTED_EXACT_INSTALL_PREFLIGHT",
+  "previous_failure_archive": "8f9ffc0a354565f4fff8551c5896dea3f41d3f54",
+  "source_script_sha256": "4469f2b57bce44ceceda022943771f6c6e79fccc688c453c317d57dedb0f2f59",
+  "package_sha256": "2d885dc37ffa829f049006b026d7c311e787e86a4f53cad54b93be8d43e0ed69",
+  "changes": [
+    "fresh private install extracted from exact pinned ZIP",
+    "isolated no-site no-bytecode flags mandatory; assertions enabled",
+    "exact package member set+content before import and h.verify before source blob acquisition",
+    "record result, payload calls and output size/hash before admission assertion; immutable attempt latch"
+  ],
+  "actual_preflight": {
+    "imports_complete": true,
+    "exact_tree_prepost": true,
+    "no_pycache": true,
+    "isolated": true,
+    "no_site": true,
+    "bytecode_disabled": true,
+    "source_script_syntax": true,
+    "actual_attempt_latch_absent": true,
+    "real_source_read": false
+  },
+  "review": "Static GO for newly authorized one-shot; recommended -I -S -B and pre-import exact set added; P113 outcome remains unknown",
+  "old_install_preserved": true,
+  "site_deployed": false,
+  "paid_calls": 0,
+  "formal_acceptance": false
+}
