@@ -1,8 +1,8 @@
 """Vetted AES-GCM envelope. No network/install; key only from external env."""
 from pathlib import Path
 import os,sys,json,hashlib,stat,io,zipfile,re,argparse
-ZIP_SHA="956192401d2b5e07ff01731b0c46d4a5532a65c05d039ef4158b451b00c1eec5"
-MANIFEST_SHA="a5a2b9cd6d16cf0010bc1380e077e38547ddf622b22f14ec7534bb577fe28332"
+ZIP_SHA="fdacca9f5ef53996ddabfc8daaddb4de8bcc1ee77c89697b4a6f69bbe968dfe7"
+MANIFEST_SHA="ee4e4249e2c7eeaad8887d158ec29085c802183225bebf2179ca0cfcf2213cd9"
 MAGIC=b"DFG2-AESGCM-1\0"
 CAP=12*1024*1024
 def need(x):

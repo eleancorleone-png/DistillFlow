@@ -49,7 +49,7 @@ jobs:
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DF_G2_DEEPSEEK_API_KEY }}
         run: |
-          python -I -S -B "$RUNNER_TEMP/df-g2-metered-candidate/entry.py" --execute-approved --manifest-sha a5a2b9cd6d16cf0010bc1380e077e38547ddf622b22f14ec7534bb577fe28332 --approval-reference "$(cat "$RUNNER_TEMP/df-g2-approval-reference")"
+          python -I -S -B "$RUNNER_TEMP/df-g2-metered-candidate/entry.py" --execute-approved --manifest-sha ee4e4249e2c7eeaad8887d158ec29085c802183225bebf2179ca0cfcf2213cd9 --approval-reference "$(cat "$RUNNER_TEMP/df-g2-approval-reference")"
       - name: Collect only synthetic audit outputs locally
         id: collect
         if: always() && steps.trigger.outputs.mode == 'paid' && steps.unpack.outcome == 'success'

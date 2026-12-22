@@ -1,8 +1,8 @@
 """Trusted local CI preflight. No credential access, network, or dispatch."""
 import os,sys,json,hashlib,re,stat,zipfile,subprocess
 from pathlib import Path
-ZIP_SHA="956192401d2b5e07ff01731b0c46d4a5532a65c05d039ef4158b451b00c1eec5"
-MANIFEST_SHA="a5a2b9cd6d16cf0010bc1380e077e38547ddf622b22f14ec7534bb577fe28332"
+ZIP_SHA="fdacca9f5ef53996ddabfc8daaddb4de8bcc1ee77c89697b4a6f69bbe968dfe7"
+MANIFEST_SHA="ee4e4249e2c7eeaad8887d158ec29085c802183225bebf2179ca0cfcf2213cd9"
 BRANCH="refs/heads/experiment/df-g2-metered-pilot"
 MEMBERS=78
 def need(x):
@@ -16,7 +16,7 @@ def strict(b):
 def safe(n):
     return type(n) is str and 0<len(n)<=256 and not n.startswith("/") and "\\" not in n and all(re.fullmatch(r"[A-Za-z0-9_.-]+",p) and p not in (".","..") for p in n.split("/"))
 def extract(p,dest):
-    st=p.lstat();need(stat.S_ISREG(st.st_mode) and st.st_nlink==1 and st.st_size==193718 and h(p.read_bytes())==ZIP_SHA)
+    st=p.lstat();need(stat.S_ISREG(st.st_mode) and st.st_nlink==1 and st.st_size==194608 and h(p.read_bytes())==ZIP_SHA)
     with zipfile.ZipFile(p) as z:
         entries=z.infolist();names=[i.filename for i in entries]
         need(len(entries)==len(set(names))==MEMBERS and all(safe(n) for n in names))
