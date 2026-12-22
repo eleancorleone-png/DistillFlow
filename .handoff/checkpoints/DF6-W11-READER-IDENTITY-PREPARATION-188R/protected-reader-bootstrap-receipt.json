@@ -1,0 +1,38 @@
+{
+  "schema": "DF6-W11-188R-PROTECTED-READER-BOOTSTRAP/1",
+  "prior_unknown": "9ba8bf946d838f55c6c054ebbbb1c6e0e3518c9c",
+  "user_approval": "2026-12-22T17:57:34+08:00",
+  "source": "3392c34505a66db09b273af248dda18fcbe4f13c",
+  "tree": "68b5ab5ef469796b462ae4b703b3a69b4b5a221c",
+  "run_id": 51028081492,
+  "bootstrap_job": 157544782807,
+  "verify_job": 157545404387,
+  "markers": [
+    "DF188_READER_BOOTSTRAP_NO_AWS",
+    "DF188_PUBLIC_RECEIPT_VERIFIED_NO_AWS"
+  ],
+  "job_results": [
+    "success",
+    "success"
+  ],
+  "local_gate_controls": 6,
+  "actual_receipt": {
+    "attempt": 1,
+    "reader_ready": "e60bd6af3ac4764afa52c51e22c67455005e407420981669e0829c81e3edc873",
+    "recipient": "age1pq1fndhgcq95p7ejz4prsyptcx8weysjm79h7m702snlwwvg7nqps536l83skt2qvsf0j74vk4czwsymnmhfnsrhq8rwgjhr9y4dcske3grns4zf2nf9yp544ju2lxfy3z4h4uest8rgz40kev62ax9yjgf3cam9n9066jdc89fajphvexgs5e990t63txavdze5lq8ak99gquj56rxs2fxx8rh2dpcgepcglmsg2twv99ajayzz8smq7kur83a2zmpq7detdcqm9xpsme2sm55cnlhys2m5tyvgspv8sdv9fe3zpcr7jsjmz34wf299e5vx4frjympjz6hgu6ylgv2z23645kdzau47yatzxgve46y6wzggknmdg8pqwncqcmehkkr3v4eh5e4tssdmffqj2xdveftx32r06pcwqgr7pf58w98qcss4w9ht69d8du382y54x6ks6sqv00zd0fmqs8vjxxgdkrzv2y9zz4uf06zk6y3v5vkgsqtfcf504thjxwknjdml9ffguvsp5gmauh604apnslsxprfc6pymunfdzjcha7zyf264dh76cyyg69cqytkf08h8pz3rnqv2cqjmdu85d7sfxadza272sqxahqtfxe9dhe3528mv3krps85lxtv3p6fhh5e0akm9whqt2ctju6rs5j42t0u3yju3pz3sk88pskp4mukmf094fkwcr3gyc47qzdckmf9ecp2pe4ys8zpsyxr8wcqps4qxn8ey97frnqgvdgzu4yuvcppmq4xkua8wyzgmxpea25ddft2ctpg0ewvvl5a2ptmqgkrnrre8j9np5pmxum6764tla53ttjfc2wxw2vyhtp4skfet9nk7k2p5zwv42k6wzkr0yeerp4r6yzspdse0pejqq7agd52tf5zl0png3ggy4yrds29eftxjy4thlxrcrv5hjmkcw4rcz8dauncwtwzp5tfh874cv9q6aq7ugty7vw9m9yck0xp5uhhe883k9g4f5qsfds63j6kjewfeffwp4xwckw9s6hytdys2a63u93gk0ykkrfml0tkj4fvzchuev6dmcuyss3pjph2kk5w8dh9eqmyqaghqkme9rm6emtsvetqzs07vycvn6t4zegkku86d3ns9fc3ve568g6gnxctgfswtgh0u3wxg3nm562xyvjtqsqk3stcdx327cu43kqt775z5jhlclk9wk52vgxzxfvmcwut5tsx5k8nqfeywh9f6kjcke62dl59j30qxf8wvpk8lu9pufm8rw8gvakk73lw8jmqke5pur0n2p9avnx0927tyz4vmgvckadtpmadsnjqsuxv05csknf6pw7jd383pw0ucfmhnwdqd4v9eyy39dgacrygg5xzv9m64xsk6m5utuhpgr8h2wsxhqm6a4dn2xvz37pmcs2muyjt7unzknj9pd5f0j35kzylewtdsuslvstyj726spyt5ksqtyxgdqzuep3r9zmxvkpmgnj0qs3wx4g47n9m6t8xf96gp0ahq2n00ptnhgs406hewlk7s53undecv5gw694p5p5zxtjpyadq7726hsu5tfg4rupq8srxfslvq9qguxuvclsuuyu80dcgf0depdqus3rnw822kqdgk8cgcqyfxpupsp5l5n7tuvjg3gtzyrj30fk6wex9q0a6wlxprmrxgpmuv79ms9vlc9c5esvz2ydvv0qhvelwv5cwdsufd7v3he0jr9frn3c24fjcrs9m6x82326hyajqnz8jysu0p0ft6hrrsgh2qvmfq27s5g38e3sgv2mh8lghy6wkfpzkrp68mwe544fftv4780mf9suzxympt6r99ulsugu3tssu9qkkhqd8mf5epcqcvmv0gfy4897fw079pek224t09u9z3djvzqh7h0xv2q4hzmszfc24s0l242qccq8yycyftecg",
+    "recipient_sha256": "fb1731310b9a21e38c0033e7b9eee8f75bf58013740bdd32efc60459561b68f2",
+    "ref": "refs/heads/experiment/aws-custody-probe",
+    "repo": "eleancorleone-png/DistillFlow",
+    "run": "51028081492",
+    "scope": "DF188-READER-READY-1",
+    "source": "3392c34505a66db09b273af248dda18fcbe4f13c"
+  },
+  "independent_root_digest_recomputed": true,
+  "scope": "Current actual protected Reader identity was observed usable in newly generated same-run synthetic age encrypt/decrypt challenge; separate public receipt verification and root hash check. Public key accepted only for future separately authorized transmissions. C03 PUT still UNKNOWN with no pre-PUT public binding; no retrospective claims.",
+  "no_secret_export": true,
+  "no_aws": true,
+  "no_oidc": true,
+  "no_model": true,
+  "no_formal_acceptance": true,
+  "next": "Use verified future public recipient to prepare same-occurrence 188R native private source envelope → independently controlled S3 Writer → protected Reader exact version with actual clean observation and reopen. Preserve existing exact scopes, no public raw data or locator, zero retry. Fresh scoped approval required."
+}
