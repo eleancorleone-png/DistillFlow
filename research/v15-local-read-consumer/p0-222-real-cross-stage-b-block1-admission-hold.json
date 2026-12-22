@@ -1,0 +1,31 @@
+{
+  "round": "P222",
+  "base": "cffd5c0ad5dbdac05a60bc73e33135675d65d078",
+  "scope": "P221_BLOCK1_FAILED_ADMISSION_NOT_ACTUALLY_DISPATCHED",
+  "owner_approval": "One first native matched B block approved 2026-12-23 00:06:42 UTC+08",
+  "actual_neutral_observations": [
+    {
+      "status": "STOP_READ_ONLY_PROFILE",
+      "checked": "2026-12-22T16:07:19Z",
+      "smoke_executed": false,
+      "exit": null,
+      "ordinary_writable": false,
+      "source_inspected": false
+    },
+    {
+      "status": "STOP_READ_ONLY_PROFILE",
+      "checked": "2026-12-22T16:07:24Z",
+      "smoke_executed": false,
+      "exit": null,
+      "ordinary_writable": false,
+      "source_inspected": false
+    }
+  ],
+  "decision": "Both fresh seats attached exact Dot cloud environment but active sandbox permissions explicitly read-only, no ordinary write readiness. Per frozen protocol neither ran neutral smoke or scored task; no replacement, no retry, no escalation. No actual model engineering outcome, exposure, quality or speed comparison; neither outcome counted as qualified task, admission failure recorded separately. P218 four-seat had actual writable neutral success; changed admission is observed, underlying platform reason UNKNOWN.",
+  "cost": {
+    "actual_task_calls": 0,
+    "extra_paid_api_calls": 0,
+    "provider_native_cost": null
+  },
+  "next": "Continue ordinary authorized product engineering in separately authorized writable environment if available, never treat it as P221 continuation experiment or bypass read-only assignment. Consider fresh preregistered read-only task variant or genuinely writable common seat availability, only after new bounded authorization; no forced task retry. G2 remains open."
+}
