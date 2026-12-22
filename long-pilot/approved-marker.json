@@ -1,12 +1,16 @@
 {
-  "schema": "DF-BOUNDED-TOOL-SMOKE/1",
-  "fixture_sha256": "e4f53b9c95c29a32e756c3cb9e453e3e0283a726eb5d6b03f50fc939421412d5",
-  "max_attempts": 6,
-  "max_minutes": 10,
-  "max_peak_reserve_cny": 12.976128,
+  "schema": "DF-PAIRED-ENGINEERING-REPAIR/1",
+  "fixture_sha256": "4ca1335fe1ff5ba6d80fedda84a6fca540c01a3268ec7befac2f7d1604a5050b",
+  "max_attempts": 120,
+  "max_attempts_per_lane": 60,
+  "max_minutes": 90,
+  "max_estimate_cny": 100,
+  "max_estimate_cny_per_lane": 50,
   "max_output_tokens": 8192,
   "max_input_bound": 1048576,
+  "metered_length_correction": true,
+  "typed_common_interface": true,
   "model": "deepseek-flash",
-  "scope": "PUBLIC_SYNTHETIC_TOOL_COMPATIBILITY_ONLY",
+  "scope": "PUBLIC_SYNTHETIC_ENGINEERING_ONLY",
   "no_retry": true
 }
