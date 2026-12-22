@@ -1,0 +1,37 @@
+{
+  "round": "P181",
+  "scope": "ORDINARY_HOSTED_SYNTHETIC_MOCK_ONLY",
+  "base": "5c767b161f22e039ab6d318d2e0ced2b3b569e12",
+  "work_commit": "313d8363e581e3c57209e6c6785def0bfd5e004b",
+  "work_tree": "4add3b74004d10b7b930793c8a1be72d47c77d74",
+  "actual": {
+    "run": 51071635974,
+    "writer_job": 157693433870,
+    "reader_job": 157693589824,
+    "conclusion": "success",
+    "writer_marker": "DF181_MOCK_WRITER_PASS",
+    "reader": {
+      "artifact_id": "17552846120",
+      "combined_grade_and_diagnostic": true,
+      "digest": "5eae86ad7369ba06b8d8977ca41c2c3ff511413feb0fc3b25a3287af5d90e77d",
+      "expected_mock_failure": true,
+      "head": "313d8363e581e3c57209e6c6785def0bfd5e004b",
+      "model_calls": 0,
+      "owner_variable_changes": 0,
+      "public_dummy_key_only": true,
+      "run": "51071635974"
+    },
+    "artifact": {
+      "id": 17552846120,
+      "bytes": 91652,
+      "digest": "sha256:5eae86ad7369ba06b8d8977ca41c2c3ff511413feb0fc3b25a3287af5d90e77d"
+    }
+  },
+  "source_sha256": {
+    "chain.py": "5660ef1a3512f57c28434e3baf0aeb002598b15be0062b2d7573896261594d32",
+    "test_metadata.py": "b589c07586e1ed14b283a58e93db9c24224dfa7f61533b0426a45f82363ff3b1",
+    "workflow.yml": "cdb2552711d0bd03470a61c9cbef07d0caf64e878146746fd8e84d824e29fd32"
+  },
+  "review": "Independent actual marker/metadata verified exact same run/head/branch/ID/digest, zero model calls and owner variable changes. Public mock key does not prove confidentiality/authorship. Separate runner does not prove independent admin custody.",
+  "decision": "One ordinary hosted occurrence automatically carried Writer artifact output to read-only API Reader, verified exact transfer and combined grade+diagnostic. Reuse this connection in next separately owner-approved paid trial with original stronger protected gate and real approved crypto profile. No self-modification of owner confirmation variable. No proof actual protected single-pin paid trial yet."
+}
