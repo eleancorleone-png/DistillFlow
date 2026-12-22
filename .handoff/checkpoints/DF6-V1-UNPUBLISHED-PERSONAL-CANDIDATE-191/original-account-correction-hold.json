@@ -1,0 +1,47 @@
+{
+  "schema": "DF191-ORIGINAL-ACCOUNT-READINESS/1",
+  "candidate_sha256": "49b39371598df04c89be99f8cbdee44e0782319aa1b3d64152f6ecac0a14533f",
+  "status": "HOLD_ORIGINAL_ADMISSION",
+  "product_attempt_consumed": false,
+  "first_attempt": {
+    "result": "TOKEN_INFORMATION_HOLD",
+    "account_created": true,
+    "admin_group_member": false,
+    "registered_profile_present": true
+  },
+  "authorized_correction": {
+    "account_password_reset_count": 1,
+    "token_user": {
+      "length": 44,
+      "first_error": 122,
+      "second_error": 0,
+      "outcome": "PASS"
+    },
+    "token_integrity_level": {
+      "length": 28,
+      "first_error": 122,
+      "second_error": 0,
+      "outcome": "PASS"
+    },
+    "token_elevation": {
+      "length": 4,
+      "first_error": 24,
+      "outcome": "HOLD",
+      "fixed_size_read_performed": false
+    },
+    "child_exit": 2,
+    "credential_released": true,
+    "local_log_sha256": "f238919d0eca351382227071f597db14789414f027cd373d3f62e6a5b8098390"
+  },
+  "owner_decision": "retain temporary account, repair and verify cloud first",
+  "limitations": [
+    "No product started on original host",
+    "No change to existing accounts, previous ACLs or safety policy",
+    "No formal acceptance or new evidence of product failure"
+  ],
+  "next": "Native typed TOKEN_ELEVATION query on GitHub-hosted Windows, with ordinary and elevated controls; no product rerun; new authorization before original account reset or retry.",
+  "references": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-token_elevation",
+    "https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-gettokeninformation"
+  ]
+}
