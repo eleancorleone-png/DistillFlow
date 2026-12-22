@@ -1,0 +1,75 @@
+{
+  "round": "P232",
+  "base": "296513e5e0cb77ea1330618fdb59b418464b5a30",
+  "scope": "ACTUAL_NATURAL_PROFILE_GAP_AND_CROSS_SCOPE_CONTINUATION_COUNTEREVIDENCE",
+  "actual_profile_gap": {
+    "matrix": [
+      {
+        "commit": "0e3b2b61c3fde484f328dd3fa2671124b35c59c2",
+        "path": "research/v15-local-read-consumer/p0-231-native-direct-docs-synthetic-transfer-results.json",
+        "exit": 0,
+        "tree": ""
+      },
+      {
+        "commit": "0e3b2b61c3fde484f328dd3fa2671124b35c59c2",
+        "path": "research/v15-local-read-consumer/p0-225-g2-sample-and-measurement-planning.json",
+        "exit": 0,
+        "tree": "100644 blob bae7a423b9d0c69c6307bdb7aec8cd76ec1e2934\tresearch/v15-local-read-consumer/p0-225-g2-sample-and-measurement-planning.json"
+      },
+      {
+        "commit": "296513e5e0cb77ea1330618fdb59b418464b5a30",
+        "path": "research/v15-local-read-consumer/p0-231-native-direct-docs-synthetic-transfer-results.json",
+        "exit": 0,
+        "tree": "100644 blob ea80dd922b5fec4e4300017ef75ad8e4535a83a6\tresearch/v15-local-read-consumer/p0-231-native-direct-docs-synthetic-transfer-results.json"
+      },
+      {
+        "commit": "296513e5e0cb77ea1330618fdb59b418464b5a30",
+        "path": "research/v15-local-read-consumer/p0-225-g2-sample-and-measurement-planning.json",
+        "exit": 0,
+        "tree": "100644 blob bae7a423b9d0c69c6307bdb7aec8cd76ec1e2934\tresearch/v15-local-read-consumer/p0-225-g2-sample-and-measurement-planning.json"
+      }
+    ],
+    "profile_sha256": "1dc7eed463a55cbb5b69f81723e289b715c1e204a2d252aa4758e46780dca2d9",
+    "profile_bytes": 1332,
+    "actual_old_profile_function_result": "Profile pin mismatch"
+  },
+  "actual_B_pure_replay": {
+    "actual_source_sha256": "db6da1fe1f8d71a7f8e6f256a85d40919c81deb39a9ecc365950db0589c3c1b0",
+    "mapped_rows": [
+      {
+        "number": 228,
+        "receipt_sha256": "0d9995b2c08d112c6868c97edf25e2e7356b1de5f1ce2ebdefaf02e185c5509b",
+        "execution": "PASS",
+        "review": "PASS",
+        "local_verified": true,
+        "archive": "READBACK_EXACT",
+        "archive_commit": "0b31e7865966db79badd636f5b1633d47588b9ea",
+        "observed_archive_sha256": "0d9995b2c08d112c6868c97edf25e2e7356b1de5f1ce2ebdefaf02e185c5509b",
+        "scope": "LOCAL_PUBLIC_METADATA_WITNESS_PRODUCT"
+      },
+      {
+        "number": 231,
+        "receipt_sha256": "dfbbb393bde7f4903900e306fd84c7d8dbf98df7e3c7aff536bb61af1d54bb10",
+        "execution": "PASS",
+        "review": "PASS",
+        "local_verified": true,
+        "archive": "READBACK_EXACT",
+        "archive_commit": "296513e5e0cb77ea1330618fdb59b418464b5a30",
+        "observed_archive_sha256": "dfbbb393bde7f4903900e306fd84c7d8dbf98df7e3c7aff536bb61af1d54bb10",
+        "scope": "SYNTHETIC_DOCS_TRANSFER"
+      }
+    ],
+    "unscoped_base": {
+      "round": 231,
+      "commit": "296513e5e0cb77ea1330618fdb59b418464b5a30",
+      "receipt_sha256": "dfbbb393bde7f4903900e306fd84c7d8dbf98df7e3c7aff536bb61af1d54bb10"
+    },
+    "product_choice_from_228": "HOLD_CONTINUATION_FACTS",
+    "interpretation": "Both scope-local passes, but P025 has no scope field. The base from newest passing transfer is not the intended product package base. A deliberate product-goal choice fails."
+  },
+  "interpretation": {
+    "profile": "The latest natural public snapshot includes P231, prior P225 lacks it; P228 correctly refuses the new profile pin as outside two approved data profiles. This is practical update friction, not access-control defect. Any revised data-only registry must preserve fixed reviewed P223 executable identity, no permission expansion.",
+    "B": "P025 core expected trusted host supplies scoped facts. Actual scope-local product P228 PASS and synthetic-transfer P231 PASS, when both mapped to unscoped Round, choose latest P231; intended product choice anchored P228 is rejected. This is not a defect within properly prefiltered P025 usage, rather actual integration gap for heterogeneous work. Do not allow generic 'latest PASS' to determine arbitrary task state, and do not rewrite history or use synthetic pass as product evidence.",
+    "priority": "Use a minimal explicit task-scope/goal selection adapter that reuses P025 exact pure code with only relevant verified rows; keep other evidence separately visible, no execution permission, automatically generated tasks or governance layer. Validate with actual P228/P231 and no-scope/unknown/nonpass examples. Then evaluate genuine actual task with proper scoped B state; older P218 result applies prior implementation only. Do not claim G2."
+  }
+}
