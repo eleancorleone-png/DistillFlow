@@ -1,0 +1,25 @@
+{
+  "schema": "DF-V15-P0-036/1",
+  "status": "PASS_ACTUAL_GIT_CARRIER_STRUCTURAL_TRANSFER",
+  "base": "7a68d3cc6bc7a8c234aebfb90568cf3ed3eca1d7",
+  "scope": "User-authorized initial mirror of already public committed Git refs/history. Read back exact privately stored generated backup, no new user project content read by model, no private folder ID or signed URL archived, no permission changes or alternative GitHub write channel.",
+  "carrier": {
+    "expected_sha256": "7755897c1904fe020db000e7a9457fd116253f596a731862d445ffaa8f696893",
+    "remote_metadata_sha256": "7755897c1904fe020db000e7a9457fd116253f596a731862d445ffaa8f696893",
+    "actual_download_sha256": "7755897c1904fe020db000e7a9457fd116253f596a731862d445ffaa8f696893",
+    "bytes": 12352033,
+    "read": "Drive connector exact file reference streamed through authorized signed transfer, not bearer token from user; no endpoint disclosed."
+  },
+  "actual_restore": {
+    "fresh_empty_bare_repository": true,
+    "bundle_verify_exit": 0,
+    "git_fsck_exit": 0,
+    "matches_frozen_refs": true,
+    "ref_count": 439,
+    "ref_list_sha256": "4aca36a34fcfe467d5113bd5b125eef495ff666b572b7ad1cd0011b4d9991319",
+    "vision_archive": "8748f7245187af182f4c28fb4dccbbe8e2aabdda"
+  },
+  "review": "Independent agent independently verified local received carrier SHA/size and freshly enumerated restored refs digest, exact compare zero; fsck log empty, did not rerun content inspection or network. Same storage administration, not independent external custody or G0.",
+  "feedback": "F05 structural transfer principle applied to a real storage change: verified Git bundle carries identical immutable object/commit/ref semantics across GitHub and Drive storage. Arbitrary Drive file revision does not itself become a Git commit. No proof current HEAD mirrored, successful automated sync, or product data ingestion; initial frozen mirror only.",
+  "next": "Use fixed index from mirror for external review source selection if useful, preserving branch/ref role and freshness; no repeat restore or new service."
+}
