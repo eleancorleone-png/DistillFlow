@@ -1,0 +1,122 @@
+{
+  "round": "P176",
+  "status": "ACTUAL_READER_RECOVERY_COMPLETE_BOTH_ARMS_QUALITY_FAIL",
+  "scope": "INTERNAL_SYNTHETIC_AUDIT_CONSISTENCY_ONLY",
+  "base": "def5814a74fdff1fb8d060dcb720c4e86a4426e9",
+  "original": {
+    "commit": "c999f54bb0c21e9651669e6b059ff1a64c2495a8",
+    "run": 51067992702,
+    "writer_job": 157680970118,
+    "reader_setup_failed_job": 157681242677,
+    "artifact_id": 17550078456,
+    "artifact_digest": "d162e3c3cd472d061f236c3c3c8285ef682dfe2243df97b939c699adf9acd0cd"
+  },
+  "recovery": {
+    "commit": "dd5d56b6fb956d2ad19bde2bc6442a4e51b96e0b",
+    "run": 51069322649,
+    "job": 157685537367,
+    "conclusion": "success",
+    "actual_exact_digest": true,
+    "provider_calls_added": 0
+  },
+  "grade": {
+    "actual_billed_cny": null,
+    "attempts": 8,
+    "both_quality_pass": false,
+    "cap_units": 2000000000,
+    "causal_effect_proven": false,
+    "conservative_total_obligation_units": 1389480,
+    "lanes": {
+      "BASELINE": {
+        "known_estimate_units": 982400,
+        "phases": [
+          {
+            "phase": 1,
+            "request_sha256": "08bbf0059737eeb80eddf118dc5a0be39b9656991b567f40c43143cf1416aa5f",
+            "response_sha256": "5985e723af70f237c0fade7f75077df4bbee461a2a478fb1525c650dc0b9b1e1",
+            "status": "FAIL"
+          },
+          {
+            "phase": 2,
+            "request_sha256": "1ad2d6eb742f8060261b1b4a93d4f3b1e873e71f01d5f7d0283a120d0ebb145d",
+            "response_sha256": "2da20c21c90e99996d984382cac7b015e26de50c976bedba7aea98b9103ea303",
+            "status": "FAIL"
+          },
+          {
+            "phase": 3,
+            "request_sha256": "d5f78441b0086ab3de990b576757ff59518a4382cc239ab21afa32673d94427e",
+            "response_sha256": "6713c4a3fe786a6dba621b3d2e572176ed006dfb74ac6f01ec467fd19e9cf5b1",
+            "status": "FAIL"
+          },
+          {
+            "phase": 4,
+            "request_sha256": "0a5e71086a7e07331cd6696d4c4b0a76d339b611c9bbd7ee1c26efa190262bbf",
+            "response_sha256": "0556c7f73642fc3492092118672033adb4dcdb35bb21736ac0ffbe3abf75badf",
+            "status": "FAIL"
+          }
+        ],
+        "usage": {
+          "completion_tokens": 112,
+          "prompt_cache_hit_tokens": 6400,
+          "prompt_cache_miss_tokens": 4336,
+          "prompt_tokens": 10736,
+          "total_tokens": 10848
+        }
+      },
+      "TREATMENT": {
+        "known_estimate_units": 407080,
+        "phases": [
+          {
+            "phase": 1,
+            "request_sha256": "08bbf0059737eeb80eddf118dc5a0be39b9656991b567f40c43143cf1416aa5f",
+            "response_sha256": "59dec4e62d18520d97583a1e50779e546ba1750194adf4b4a58c7cef6bd8aee7",
+            "status": "FAIL"
+          },
+          {
+            "phase": 2,
+            "request_sha256": "a6eb9981b0b6bc718b174f288e3fe15ce7d403d9bcd9a38bdd4e15ef780da894",
+            "response_sha256": "1346a0bd5f137e55376c2a94cb797510d7065f34dbf60cb9a693f4a8acc8cd41",
+            "status": "FAIL"
+          },
+          {
+            "phase": 3,
+            "request_sha256": "20e9300ca5f71688d36fc88f967dbca69a7435f273ee3ca5b07dc8d8b6b5636c",
+            "response_sha256": "45d7f2109ae6b8ac7446c26ed4e0ad5f0460141b77556565c97e8a609185169e",
+            "status": "FAIL"
+          },
+          {
+            "phase": 4,
+            "request_sha256": "ab9c78e4d72b1eb7739d4c960a9a5b2b75ae3b5317de81db8a77b80114b0520d",
+            "response_sha256": "c7b1a66d381d1075767bbe23ec766459d686a143254c5424acae9f4631c541dd",
+            "status": "FAIL"
+          }
+        ],
+        "usage": {
+          "completion_tokens": 102,
+          "prompt_cache_hit_tokens": 5120,
+          "prompt_cache_miss_tokens": 1525,
+          "prompt_tokens": 6645,
+          "total_tokens": 6747
+        }
+      }
+    },
+    "pending_obligation_units": 0,
+    "provider_independently_authenticated": false,
+    "raw_answers_disclosed": false,
+    "schema": "DF-P173-AUDIT-GRADE/1",
+    "scope": "INTERNAL_SYNTHETIC_AUDIT_CONSISTENCY_ONLY",
+    "unknown": 0
+  },
+  "derived": {
+    "estimated_reduction_pct": 58.56270358306188,
+    "baseline_cache_rate": 0.5961251862891207,
+    "treatment_cache_rate": 0.7705041384499624,
+    "estimated_total_cny": 0.0138948,
+    "baseline_cny": 0.009824,
+    "treatment_cny": 0.0040708,
+    "total_token_reduction_pct": 37.804203539823014
+  },
+  "independent_review": "Independently retrieved exact job marker. Reconciled 8 attempts unknown=0, pending=0; both arms 4 FAIL. Cost delta −575320 ledger units, 58.5627% lower; total tokens −37.8042%; hit ratio 59.6125%→77.0504%. Actual invoice null; no causal or cost per successful work. Raw answers not disclosed.",
+  "limits": "Exact failure classification unavailable in this grade; don't infer format or semantic cause. Separate hosted reader verified encrypted audit in shared administrative environment, not independently authenticated provider invoice/custody. No replay.",
+  "next": "Add diagnostic categories to future audit without modifying frozen P175/P176; if needed, diagnose exact existing artifact only under separately approved protected read, not new model call."
+}
