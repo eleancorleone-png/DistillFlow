@@ -1,0 +1,48 @@
+# Review only. Do not install or trigger without current private Reader identity,
+# pinned native sources, exact compile review and the unconsumed 188 approval.
+name: DF188 exact once synthetic independent custody
+on:
+  push:
+    branches: [experiment/aws-custody-probe]
+    paths: [".github/workflows/df188-live-once.yml"]
+permissions: {}
+jobs:
+  ready:
+    if: >-
+      github.repository == 'eleancorleone-png/DistillFlow' &&
+      github.ref == 'refs/heads/experiment/aws-custody-probe' &&
+      github.event.before == '7dc5c8ab0aaf41badf4edc7f156cfd7bbcd83c69' &&
+      github.event.created == false && github.event.deleted == false &&
+      github.run_attempt == 1
+    permissions:
+      contents: read
+    uses: ./.github/workflows/w11-188-protected-reader-ready.yml
+    with:
+      expected_head: ${{ github.sha }}
+  writer:
+    needs: ready
+    if: needs.ready.result == 'success' && needs.ready.outputs.reader_ready != ''
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/w11-188-protected-native-writer.yml
+    with:
+      expected_head: ${{ github.sha }}
+      readiness: ${{ needs.ready.outputs.reader_ready }}
+      target_pin: '@@PRIVATE_TARGET_COMMITMENT_SHA256@@'
+  reader:
+    needs: [ready, writer]
+    if: >-
+      needs.writer.result == 'success' && needs.writer.outputs.ciphertext != '' &&
+      needs.writer.outputs.scope_commitment != '' && needs.writer.outputs.version_digest != ''
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/w11-188-protected-reader-exact.yml
+    with:
+      expected_head: ${{ github.sha }}
+      readiness: ${{ needs.ready.outputs.reader_ready }}
+      ciphertext: ${{ needs.writer.outputs.ciphertext }}
+      version_digest: ${{ needs.writer.outputs.version_digest }}
+      scope_commitment: ${{ needs.writer.outputs.scope_commitment }}
+      target_pin: '@@PRIVATE_TARGET_COMMITMENT_SHA256@@'
