@@ -1,0 +1,32 @@
+{
+  "status": "PASS_NATIVE_PRIVATE_WRITER_HANDOFF_NO_AWS",
+  "candidate": "6b934155a4a4506195e3de9da7c5feb2b9d22146",
+  "run_id": 50933702527,
+  "job_id": 157232211886,
+  "scope": {
+    "github_hosted_windows_ordinary_synthetic": true,
+    "reader_protected_environment": false,
+    "aws": false,
+    "oidc": false,
+    "actual_model": false,
+    "owner_computer": false,
+    "formal_acceptance_delta": 0
+  },
+  "cold_review": "Direct audit compared native donor, seven modified files, pin graph, private transport and cleanup order; allowed one no-AWS witness.",
+  "safe_log_markers": [
+    "2026-12-22T00:18:50.9727632Z DF3_PRIVATE_ACL_SEMANTIC_OK",
+    "2026-12-22T00:19:12.2228485Z DF3_BUILD_OK",
+    "2026-12-22T00:20:31.1033913Z DF3_PRIMARY=PASS STEP=RECEIPT REASON=OK PRODUCT_WRITE=CONFIRMED CURRENT=PASS WRONG_BINDING_REFUSED=PASS",
+    "2026-12-22T00:20:34.5911704Z DF3_CLEANUP=PASS TREE=PASS PROCESS=PASS SOURCE_PRIVATE=PASS ACL_OWNER=PASS ACL_GROUP=PASS ACL_DACL=PASS ACL_EXACT=PASS PROFILE_ACTION=PASS ACCOUNT_ACTION=PASS ACCOUNT_SID=PASS PROFILE_RECORD=PASS PROFILE_PATH=PASS FIXTURE=PASS DISPOSE=PASS",
+    "2026-12-22T00:20:34.5957433Z DF3_ORDINARY_AND_READBACK_OK",
+    "2026-12-22T00:20:34.7672730Z DF3_BUILD_DIR=PASS",
+    "2026-12-22T00:20:34.7673275Z DF3_SOURCE_DIR=PASS",
+    "2026-12-22T00:20:34.7675721Z DF3_WORKSPACE_OWNER=PASS GROUP=PASS DACL=PASS EXACT=PASS",
+    "2026-12-22T00:20:34.8367594Z DF188_NATIVE_PRIVATE_HANDOFF_PASS NO_AWS NO_OIDC NO_PROVIDER NO_ARTIFACT"
+  ],
+  "payload_marker_observed": false,
+  "remaining": [
+    "Operator-installed one-use Reader key and actual protected Reader challenge",
+    "Audited same-run S3 Writer/Reader integration using exact returned version under existing roles and one bounded approval"
+  ]
+}
