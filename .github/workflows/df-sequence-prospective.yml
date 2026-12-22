@@ -1,0 +1,121 @@
+name: P175 single approved synthetic sequential comparison
+on:
+  push:
+    branches: [experiment/df-g2-metered-pilot]
+    paths: ['sequence-pair/approved-marker.json']
+permissions:
+  contents: read
+concurrency:
+  group: df-g2-sequence-one-occurrence
+  cancel-in-progress: false
+env:
+  DF_G2_CRYPTO_PYTHON: '3.14.4'
+  DF_G2_CRYPTO_VERSION: '46.0.5'
+  DF_G2_CRYPTO_BACKEND_SHA: '4a4bebae869f4dbacfe6740ab0deda6c68bedb15c6bc359fea788424cf673f85'
+jobs:
+  writer:
+    if: github.run_attempt == 1 && github.ref == 'refs/heads/experiment/df-g2-metered-pilot' && github.event_name == 'push' && github.event.before == 'beb8c39883e7f165cb7d69fd6af101f476dfc6fc' && !github.event.forced && !github.event.created && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: df-g2-metered-pilot
+    outputs:
+      audit_uploaded: ${{ steps.upload.outcome }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Exact approved trigger and fixed synthetic inputs, no provider key
+        id: gate
+        env:
+          DF_G2_APPROVED_TRIGGER_SHA: ${{ vars.DF_G2_APPROVED_TRIGGER_SHA }}
+        run: |
+          python -I -S -B - <<'PY'
+          import os,sys,pathlib,json
+          root=pathlib.Path.cwd()
+          sys.path.insert(0,str(root/'sequence-pair/host'))
+          from admission import gate
+          event=json.loads(pathlib.Path(os.environ['GITHUB_EVENT_PATH']).read_bytes())
+          gate(os.environ,root,event)
+          marker=json.loads((root/'sequence-pair/approved-marker.json').read_bytes())
+          assert marker==dict(schema='DF-P175-ONE-APPROVED-PAIR/1',fixture_sha256='36b9a2bf999170af537a8977a3ca055d68a3bb7591cd9fa1b6623adbdff8dfd0',model='deepseek-flash',max_attempts=8,max_attempts_per_lane=4,max_estimate_cny=20,no_retry=True,scope='SYNTHETIC_DECISION_PROXY_ONLY')
+          assert 'DEEPSEEK_API_KEY' not in os.environ
+          print('DF175_APPROVED_TRIGGER_ADMITTED')
+          PY
+      - name: Verify existing encryption profile before any spend
+        run: python -I -B sequence-pair/host/seal_seq.py check-profile
+      - name: Verify configured transfer secret present without provider key
+        env:
+          DF_G2_TRANSPORT_KEY: ${{ secrets.DF_G2_TRANSFER_KEY }}
+        run: |
+          python -I -S -B - <<'PY'
+          import os,re
+          assert re.fullmatch('[a-f0-9]{64}',os.environ.pop('DF_G2_TRANSPORT_KEY'))
+          assert 'DEEPSEEK_API_KEY' not in os.environ
+          print('DF175_TRANSFER_PRESENT')
+          PY
+      - name: One approved bounded occurrence only
+        id: trial
+        env:
+          DF_G2_APPROVED_TRIGGER_SHA: ${{ vars.DF_G2_APPROVED_TRIGGER_SHA }}
+          DEEPSEEK_API_KEY: ${{ secrets.DF_G2_DEEPSEEK_API_KEY }}
+        run: python -I -S -B sequence-pair/host/paid_entry.py approved-once
+      - name: Encrypt bounded raw synthetic audit without provider credential
+        id: encrypt
+        if: always() && steps.trial.outcome != 'skipped' && steps.gate.outcome == 'success'
+        env:
+          DF_G2_TRANSPORT_KEY: ${{ secrets.DF_G2_TRANSFER_KEY }}
+        run: python -I -B sequence-pair/host/seal_seq.py encrypt 36b9a2bf999170af537a8977a3ca055d68a3bb7591cd9fa1b6623adbdff8dfd0
+      - id: upload
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.encrypt.outcome == 'success'
+        with:
+          name: df175-encrypted-audit
+          path: ${{ runner.temp }}/df-seq-encrypted/audit.enc
+          if-no-files-found: error
+          retention-days: 7
+  reader:
+    needs: writer
+    if: always() && needs.writer.outputs.audit_uploaded == 'success' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: df-g2-metered-pilot
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify same approved trigger, exact source and no provider key
+        env:
+          DF_G2_APPROVED_TRIGGER_SHA: ${{ vars.DF_G2_APPROVED_TRIGGER_SHA }}
+        run: |
+          python -I -S -B - <<'PY'
+          import os,sys,pathlib,json
+          root=pathlib.Path.cwd()
+          sys.path.insert(0,str(root/'sequence-pair/host'))
+          from admission import gate
+          gate(os.environ,root,json.loads(pathlib.Path(os.environ['GITHUB_EVENT_PATH']).read_bytes()))
+          assert 'DEEPSEEK_API_KEY' not in os.environ
+          print('DF175_READER_ADMITTED')
+          PY
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a6288964c90dbdf5c8093
+        with:
+          name: df175-encrypted-audit
+          path: ${{ runner.temp }}/df175-reader-artifact
+      - name: Authenticate and privately recover audit in separate job
+        env:
+          DF_G2_TRANSPORT_KEY: ${{ secrets.DF_G2_TRANSFER_KEY }}
+        run: python -I -B sequence-pair/host/seal_seq.py decrypt 36b9a2bf999170af537a8977a3ca055d68a3bb7591cd9fa1b6623adbdff8dfd0 "$RUNNER_TEMP/df175-reader-artifact/audit.enc"
+      - name: Independent fixed oracle quality and ledger audit, no provider key
+        run: |
+          python -I -S -B - <<'PY'
+          import hashlib,json,os,sys,pathlib
+          sys.path.insert(0,str(pathlib.Path.cwd()/'sequence-pair/host'))
+          from grade import grade
+          assert 'DEEPSEEK_API_KEY' not in os.environ and 'DF_G2_TRANSPORT_KEY' not in os.environ
+          occ=hashlib.sha256((os.environ['GITHUB_SHA']+':'+os.environ['GITHUB_RUN_ID']).encode()).hexdigest()
+          g=grade(pathlib.Path(os.environ['RUNNER_TEMP'])/'df-seq-recovered',occ,2000000000)
+          print('DF175_READER_GRADE '+json.dumps(g,sort_keys=True,separators=(',',':')),flush=True)
+          PY

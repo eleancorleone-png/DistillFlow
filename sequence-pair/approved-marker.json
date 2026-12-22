@@ -1,0 +1,10 @@
+{
+  "schema": "DF-P175-ONE-APPROVED-PAIR/1",
+  "fixture_sha256": "36b9a2bf999170af537a8977a3ca055d68a3bb7591cd9fa1b6623adbdff8dfd0",
+  "model": "deepseek-flash",
+  "max_attempts": 8,
+  "max_attempts_per_lane": 4,
+  "max_estimate_cny": 20,
+  "no_retry": true,
+  "scope": "SYNTHETIC_DECISION_PROXY_ONLY"
+}
