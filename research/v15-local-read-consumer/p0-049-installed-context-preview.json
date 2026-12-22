@@ -1,0 +1,69 @@
+{
+  "schema": "DF-V15-P0-049/1",
+  "status": "PASS_ACTUAL_INSTALLED_PROPOSAL_CONTEXT_PREVIEW",
+  "base": "bc35faa50d81c7726dd14d08c185f85311d8b6be",
+  "scope": "One actual own previously prepared public engineering proposal, no new user/third-party source or provider. Synthetic controls only. Proposal is not current approved intent.",
+  "sources": [
+    {
+      "path": "context_preview_cli.py",
+      "sha256": "d620cebf6c5ca7c3dcbea5a7eed2a71133af1efdaa3eb20aaebc134a9de6f39f",
+      "utf8": "\"\"\"Bounded local proposal preview. Generated context is data, never approved instructions.\"\"\"\nimport sys,os,json\nfrom pathlib import Path\nsys.path.insert(0,str(Path(__file__).resolve().parent))\nimport intent_projection as i\nimport context_wire as c\nCAP=65536\nHEADER=i.canon(dict(schema=\"DF-V15-P049-PREVIEW/1\",scope=\"PROPOSAL_ONLY\",approval_granted=False,execution_authorized=False,cache_benefit=\"UNKNOWN\",data_not_authority=True))\ndef preview(raw,request_pin,project,base_pin,delta_pin):\n    i.need(type(raw) is bytes and 0<len(raw)<=CAP and i.hx(request_pin) and i.sha(raw)==request_pin)\n    x=json.loads(raw.decode(\"utf-8\",errors=\"strict\"),object_pairs_hook=i.unique,parse_constant=i.bad)\n    i.need(i.fields(x,(\"schema\",\"base\",\"delta\")) and x[\"schema\"]==\"DF-V15-P049-PREVIEW-INPUT/1\"\n           and type(x[\"base\"]) is str and type(x[\"delta\"]) is str and i.canon(x)==raw)\n    base=x[\"base\"].encode(\"utf-8\");delta=x[\"delta\"].encode(\"utf-8\")\n    p=i.project(base_raw=base,base_sha=base_pin,delta_raw=delta,delta_sha=delta_pin,expected_project=project)\n    i.need(p[\"scope\"]==\"PROPOSAL_ONLY\" and p[\"approval_granted\"] is False and p[\"execution_authorized\"] is False)\n    ids=tuple(v[\"id\"] for v in p[\"stable_rows\"])\n    full,split,_=c.encode(p[\"proposed\"],ids,project)\n    wire=full if len(full)<=len(split) else split\n    i.need(c.recover(wire,project,p[\"proposed_sha256\"])==i.canon(p[\"proposed\"]))\n    return HEADER+wire\ndef main(args):\n    i.need(sys.platform.startswith(\"linux\") and os.getuid()==os.geteuid()!=0 and sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)\n    i.need(len(args)==9 and args[0]==\"context-preview\" and args[1]==\"--request-sha\" and args[3]==\"--project\" and args[5]==\"--base-sha\" and args[7]==\"--delta-sha\")\n    out=preview(sys.stdin.buffer.read(CAP+1),args[2],args[4],args[6],args[8])\n    i.need(0<len(out)<=CAP);sys.stdout.buffer.write(out)\nif __name__==\"__main__\":\n    try:main(sys.argv[1:])\n    except (ValueError,TypeError,KeyError,OverflowError,RecursionError,OSError):\n        print(\"HOLD_CONTEXT_PREVIEW\",file=sys.stderr);sys.exit(2)\n"
+    }
+  ],
+  "package": {
+    "sha256": "610f5a9646bab095fdce4d95f023f1bcdb4f61f788abef092e5b5abd75685c0c",
+    "bytes": 127846,
+    "members": 29,
+    "base_package": "c81ac4d538df2fe39051d1038c958f52b1e25685e763e36d2395c79dc8fae000",
+    "added": [
+      {
+        "path": "intent_projection.py",
+        "sha256": "6d91460f7be9a27f91d598a1a7e71b8f0382166cf50c652ee752764dbe6eb3a6"
+      },
+      {
+        "path": "context_wire.py",
+        "sha256": "21062e2a251070aff37d9327ff0588ef4b8ba04ee605c82c2d24c44c2861641c"
+      },
+      {
+        "path": "context_preview_cli.py",
+        "sha256": "d620cebf6c5ca7c3dcbea5a7eed2a71133af1efdaa3eb20aaebc134a9de6f39f"
+      }
+    ],
+    "deterministic_rebuild": true
+  },
+  "actual_runtime": {
+    "status": "PASS_ACTUAL_INSTALLED_PROPOSAL_CONTEXT_PREVIEW",
+    "package_sha256": "610f5a9646bab095fdce4d95f023f1bcdb4f61f788abef092e5b5abd75685c0c",
+    "prelaunch_tree_exact": true,
+    "actual_child_calls": 1,
+    "actual_local_prepared_inputs": 2,
+    "actual_request_sha256": "47bab7aa62989903fd46dd3f1ad58d7076dedd4881aeee83f74722676c8191e1",
+    "actual_request_bytes": 2345,
+    "actual_output_sha256": "f8cfc6ca90df17fe98fcc410a2b708c3f76568075acdbdd589e3001eca5fe11f",
+    "actual_output_bytes": 1422,
+    "context_wire_bytes": 1257,
+    "header_bytes": 165,
+    "snapshot_sha256": "6e3de95f31b84d41bd9d598de6f25e0cc945accb79020b74b79308c516a0be89",
+    "selected_mode": "FULL",
+    "rows": 5,
+    "exact_snapshot_verified": true,
+    "synthetic_positive": 1,
+    "controls": {
+      "wrong_request_pin": "HOLD_NO_OUTPUT",
+      "wrong_project": "HOLD_NO_OUTPUT",
+      "wrong_base": "HOLD_NO_OUTPUT",
+      "wrong_delta": "HOLD_NO_OUTPUT",
+      "noncanonical": "HOLD_NO_OUTPUT",
+      "oversize": "HOLD_NO_OUTPUT",
+      "extra_fields": "HOLD_NO_OUTPUT",
+      "old_row_mismatch": "HOLD_NO_OUTPUT"
+    },
+    "source_document_reads": 0,
+    "provider_payload_calls": 0,
+    "cache_benefit": "UNKNOWN",
+    "approval_granted": false
+  },
+  "review": "Independent exact static GO. Fixed PROPOSAL_ONLY header and closed bounded exact input, reconstruction and pin verification. Complete caller stdout needed; same-UID point-in-time package check. Content free text remains data, not authority. Full default is local uncached byte choice, no cache benefit claim.",
+  "feedback": "Root actually consumed exact five-row preview from installed entry. Critically the proposal goal ('Apply projection to one actual owned engineering work plan') already occurred in P047: correct bytes are not automatically current unfinished work. Do not rerun old goal. P049 package close to existing size cap, no gratuitous growth.",
+  "next": "Use current actual archive evidence to distinguish verified completed bounded goal from still-open proposal. Retain exact goal/occurrence binding, no approval inference or auto dispatch, then select new actual product value rather than re-rendering stale intent."
+}
