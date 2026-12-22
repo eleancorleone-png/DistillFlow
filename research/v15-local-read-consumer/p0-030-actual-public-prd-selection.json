@@ -1,0 +1,46 @@
+{
+  "schema": "DF-V15-P0-030/1",
+  "status": "PASS_ONE_AUTHORIZED_PUBLIC_PRD_READ_AND_ACTUAL_SELECTION",
+  "base": "33a9b91d1570451cbe28ff55777a02e1aa04ef07",
+  "scope": "Owner explicitly authorized one exact public V1.5 PRD read via installed product. No product release, no modification of PRD, no real private data or paid call.",
+  "source": {
+    "repo": "eleancorleone-png/DistillFlow",
+    "commit": "2f1663b9a94f8e746012623d5649ae77e1e7fe15",
+    "path": "vision/prd/DF-PRD-V1.5-DRAFT-01.md",
+    "blob": "284a263d357418a63cc3fda3f2c7993a6877a46d",
+    "sha256": "4b1999e728a1e1cf7e998f958a76ae605923fa97be45159b2f880ddf63ccaf91",
+    "bytes": 10869,
+    "actual_metadata_calls": 4,
+    "actual_payload_calls": 1,
+    "independent_pin": "exact prior restored public mirror, separate Git object and SHA read"
+  },
+  "actual_runtime": {
+    "status": "PASS_ACTUAL_PUBLIC_PRD_READ",
+    "package_sha256": "f1a9e1df531fc98c714830abf0cb7ab06e0ec1aa1c7f3b33d30518a8113f1f18",
+    "body_bytes": 10869,
+    "body_sha256": "4b1999e728a1e1cf7e998f958a76ae605923fa97be45159b2f880ddf63ccaf91",
+    "envelope_bytes": 15013,
+    "captured_callbacks": [
+      "verified_metadata_capture",
+      "exact_payload_capture"
+    ],
+    "source_unchanged": true,
+    "replay_zero": true,
+    "revoked_zero": true,
+    "fixture_cleanup": "ABSENT",
+    "external_action_count": 0
+  },
+  "host_utf8": "import pathlib,hashlib,sys,base64,json,os,tempfile,secrets\nfrom io import BytesIO\nfrom zipfile import ZipFile\nroot=pathlib.Path(\"/workspace/shared/df-p029-FnNwmD\");inst=root/\"installed\"\npackage=(root/\"p029.zip\").read_bytes();assert hashlib.sha256(package).hexdigest()==\"f1a9e1df531fc98c714830abf0cb7ab06e0ec1aa1c7f3b33d30518a8113f1f18\"\nwith ZipFile(BytesIO(package)) as z:\n for n in z.namelist():assert (inst/n).read_bytes()==z.read(n)\nsys.path.insert(0,str(inst))\nimport v15_metadata_acquisition as a\nimport v15_p029_selected_document as d\nimport v15_linux_selected_document as legacy\nimport v15_linux_selected_receipt as r\nimport v15_selected_read_entry as e\nimport v15_synthetic_selection_keeper as k\nassert os.getuid()==os.geteuid()!=0 and sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode\npin=legacy.SourcePin(\"eleancorleone-png/DistillFlow\",\"2f1663b9a94f8e746012623d5649ae77e1e7fe15\",\"vision/prd/DF-PRD-V1.5-DRAFT-01.md\",\"284a263d357418a63cc3fda3f2c7993a6877a46d\",\"4b1999e728a1e1cf7e998f958a76ae605923fa97be45159b2f880ddf63ccaf91\")\nbody=pathlib.Path(sys.argv[1]).read_bytes()\nassert len(body)==10869 and hashlib.sha256(body).hexdigest()==pin.sha256\ncalls=[];meta=json.loads(pathlib.Path(sys.argv[2]).read_bytes())\ndef resolve(repo,commit,path):\n calls.append(\"verified_metadata_capture\");assert (repo,commit,path)==(meta[\"repo\"],meta[\"commit\"],meta[\"path\"])\n return a.Resolved(repo,commit,path,meta[\"blob\"],meta[\"size\"],meta[\"mode\"],True)\ndef fetch(repo,blob):\n calls.append(\"exact_payload_capture\")\n assert repo==meta[\"repo\"] and blob==meta[\"blob\"]\n return a.Blob(repo,blob,len(body),base64.b64encode(body).decode(\"ascii\"))\nac=a.acquire_extended(pin,10869,resolve=resolve,fetch=fetch,still_selected=lambda p:p==pin)\nassert calls==[\"verified_metadata_capture\",\"exact_payload_capture\"]\nwith tempfile.TemporaryDirectory(prefix=\"df-p030-selected-\",dir=\"/tmp\") as tmp:\n p=pathlib.Path(tmp);project=p/\"project\";authority=p/\"authority\";project.mkdir(mode=0o700);authority.mkdir(mode=0o700)\n leaf=project/r.LEAF\n with leaf.open(\"xb\") as f:f.write(ac.private_receipt)\n leaf.chmod(0o600);before=(r.signature(project.stat()),r.signature(leaf.stat()))\n sel=r.Selection(ac.project,ac.revision,ac.receipt_sha256,r.object_id(project.stat()),before[1],1)\n keeper=k.enroll(authority,sel,release=hashlib.sha256((inst/\"SOURCE-PROVENANCE.json\").read_bytes()).hexdigest())\n fd=os.open(project,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)\n handle=secrets.token_hex(16);req=r.canonical(dict(schema=e.SCHEMA,handle=handle))\n try:\n  with d.bind(fd,sel,keeper,handle=handle,source=pin,size=10869) as call:\n   status,out=call(req);assert status==0 and out==body\n   assert call(req)==e.DENIED\n  k.revoke(keeper)\n  with d.bind(fd,sel,keeper,handle=handle,source=pin,size=10869) as call:assert call(req)==e.DENIED\n  assert before==(r.signature(project.stat()),r.signature(leaf.stat())) and leaf.read_bytes()==ac.private_receipt\n finally:os.close(fd)\nassert not p.exists()\nprint(json.dumps(dict(result=dict(status=\"PASS_ACTUAL_PUBLIC_PRD_READ\",package_sha256=hashlib.sha256(package).hexdigest(),body_bytes=len(out),body_sha256=hashlib.sha256(out).hexdigest(),envelope_bytes=len(ac.private_receipt),captured_callbacks=calls,source_unchanged=True,replay_zero=True,revoked_zero=True,fixture_cleanup=\"ABSENT\",external_action_count=0),body=out.decode(\"utf-8\")),ensure_ascii=False))\n",
+  "actual_model_consumption": "main Dot read the exact installed output, no hand-transcribed input, then selected next increment; source is a public fixed previously Owner-approved PRD, not novel real task fact for formal G1.",
+  "requirements_interpretation": {
+    "FR01": "One conversational window, Dot independently locates and calls selected authorized read; no manual copying.",
+    "FR02": "Scope actor/session/project/range/version/expiry separately; version and digest are not authorization.",
+    "FR03": "Separate access, actual invocation, task completion; UNKNOWN retained.",
+    "FR04": "Same-read provenance, minimized public log, independent observation.",
+    "gates": "G0 actual channel before G1 actual task before G2 net benefit; current A/B prototype results cannot substitute; neither transparent intervention nor native MCP is mandated.",
+    "compatibility": "PRD's proposed 8KiB first preview not widened; P029 opt-in extended public document profile is separate. User's single explicit approval applied."
+  },
+  "selected_next": "P031 provide a stable bounded trusted-host local selected-document bridge; remove per-record custom Python staging in current Dot cloud route, use existing P029 and selected pin, no arbitrary project read and no new proof of owner authority. Then evaluate actual real channel scope/version/currentness rather than keep deepening A/B before G0.",
+  "not_verified": "Native product tool discovery, independent invocation attribution, final production authorization and selected private user project; no formal gates closed.",
+  "cleanup": "Provider raw staging deleted after SHA match; fixture removed; do not archive raw PRD."
+}
