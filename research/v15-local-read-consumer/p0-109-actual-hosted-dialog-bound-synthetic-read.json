@@ -1,0 +1,99 @@
+{
+  "round": "P109",
+  "scope": "ACTUAL_HOSTED_SYNTHETIC_ENGINEERING_ONLY",
+  "status": "PASS_ACTUAL_HOSTED_DIALOG_BOUND_SYNTHETIC_READ",
+  "p107_failure_commit": "4004de803acb7f0119c2af6307a9fdc62e664a63",
+  "p108_fix_commit": "39f2f6083ba6028c42c3723bb815b8ffc9ae194a",
+  "source_commit": "0979e5e96fea35ad1ed0c4faede2e660a2097c1d",
+  "worker_sha256": "9c6e9012f700ce58373a4ce30782878da58c66fd189aeb29fa4041059d033b5a",
+  "deployment_artifact_sha256": "321e600653829846fe9f2f2ff12e87615a5dd7b8ff5a4ce3d86927974bd8bbca",
+  "owner_private_policy_preserved": true,
+  "owner_actions": {
+    "actual_posts": 2,
+    "http_statuses": [
+      200,
+      200
+    ],
+    "exact_origin": true,
+    "independent_action_markers": [
+      "ACTIVATED_BOTH",
+      "REVOKED_CONTROL"
+    ],
+    "initial_rows": 0,
+    "after_confirmation": [
+      "ACTIVE",
+      "REVOKED"
+    ]
+  },
+  "controls": [
+    {
+      "name": "ordinary_distinct_chat_before_consumption",
+      "status": "DENIED_NO_BODY",
+      "body_bytes": 0,
+      "independent_receipt_hash_match": true
+    },
+    {
+      "name": "wrong_project",
+      "status": "DENIED_NO_BODY",
+      "body_bytes": 0,
+      "independent_receipt_hash_match": true
+    },
+    {
+      "name": "wrong_version",
+      "status": "DENIED_NO_BODY",
+      "body_bytes": 0,
+      "independent_receipt_hash_match": true
+    },
+    {
+      "name": "wrong_range",
+      "status": "DENIED_NO_BODY",
+      "body_bytes": 0,
+      "independent_receipt_hash_match": true
+    },
+    {
+      "name": "exact_selected_read",
+      "status": "PREPARED_BODY",
+      "body_bytes": 64,
+      "independent_receipt_hash_match": true
+    },
+    {
+      "name": "known_consumed_negative",
+      "status": "DENIED_NO_BODY",
+      "body_bytes": 0,
+      "independent_receipt_hash_match": true
+    },
+    {
+      "name": "revoked",
+      "status": "DENIED_NO_BODY",
+      "body_bytes": 0,
+      "independent_receipt_hash_match": true
+    }
+  ],
+  "positive_exact_body_sha256": "d9219f1f064d35d73073562cf59cc2f831f42d6703f637b7fa4a72a84b2869ae",
+  "positive_exact_return_bytes": 64,
+  "receipt_count": 7,
+  "unique_server_nonces": 7,
+  "final_states": [
+    "CONSUMED",
+    "REVOKED"
+  ],
+  "immutable_pins_equal": true,
+  "python_crosscheck": true,
+  "private_retained_evidence_sha256": "bf324c8ec5ddb85ffc0bf0054395f7ed1a51577514e26655cc6b3c7e1b27d955",
+  "no_automatic_retry": true,
+  "paid_api_calls": 0,
+  "real_private_project_data": false,
+  "independent_administrative_domain": false,
+  "client_delivery_verified_by_server": false,
+  "model_visible_body_observed_by_dot": true,
+  "native_agent_independence": false,
+  "formal_g0": "NOT_ESTABLISHED",
+  "formal_g1": "NOT_ESTABLISHED",
+  "formal_g2": "NOT_ESTABLISHED",
+  "formal_acceptance": false,
+  "independent_cold_review": {
+    "verdict": "PASS_WITH_SCOPE",
+    "checks": "All seven unique response nonces, exact receipt and body or null hashes, prior ordinary negative with unconsumed grant, exact pinned rows and two owner action markers confirmed from private evidence. No live calls.",
+    "limits": "Same-admin synthetic only; not formal G0/G1/G2, raw ordinary connector transport, independent actor/custody, or billing proof."
+  }
+}
