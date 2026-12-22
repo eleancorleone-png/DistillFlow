@@ -1,0 +1,116 @@
+{
+  "round": "P219",
+  "base": "50179ccaa3e519a02a8be3e647480aef16e502a7",
+  "scope": "ACTUAL_NATURAL_PUBLIC_UPDATE_AND_REAL_DOWNSTREAM_CONSUMER_GAP",
+  "old": "e8eec35ba0d54cf9a67fcb30a8dcb65a45dee420",
+  "new": "50179ccaa3e519a02a8be3e647480aef16e502a7",
+  "actual_public_ref_observation": "Regular public git ls-remote confirmed exact vision-archive tip; one metadata-only depth1 fetch of that exact public commit into a new local copy. No credential use, no remote writes. Subsequent local metadata/CLI operations used no lazy fetch and empty allowed network protocols.",
+  "actual_metadata_matrix": [
+    {
+      "commit": "950307518ea1a8369c29a18c7fed936ad2acfe1b",
+      "type": "commit",
+      "path": "research/v15-local-read-consumer/p0-193-existing-pilot-plan-provenance.json",
+      "exit": 0,
+      "tree": "100644 blob df6b3dc0688f55fca9c75d7a885a9d6a428de398\tresearch/v15-local-read-consumer/p0-193-existing-pilot-plan-provenance.json"
+    },
+    {
+      "commit": "950307518ea1a8369c29a18c7fed936ad2acfe1b",
+      "type": "commit",
+      "path": "research/v15-local-read-consumer/p0-088-frozen-prospective-pilot.json",
+      "exit": 0,
+      "tree": "100644 blob e14d60db6c58746f63aaf5709fa23a489bfa9b81\tresearch/v15-local-read-consumer/p0-088-frozen-prospective-pilot.json"
+    },
+    {
+      "commit": "950307518ea1a8369c29a18c7fed936ad2acfe1b",
+      "type": "commit",
+      "path": "research/v15-local-read-consumer/p0-218-actual-native-four-arm-source-free-witness-results.json",
+      "exit": 0,
+      "tree": ""
+    },
+    {
+      "commit": "950307518ea1a8369c29a18c7fed936ad2acfe1b",
+      "type": "commit",
+      "path": "research/v15-local-read-consumer/p0-216-current-exact-local-review-candidate-rebuild.json",
+      "exit": 0,
+      "tree": ""
+    },
+    {
+      "commit": "e8eec35ba0d54cf9a67fcb30a8dcb65a45dee420",
+      "type": "commit",
+      "path": "research/v15-local-read-consumer/p0-193-existing-pilot-plan-provenance.json",
+      "exit": 0,
+      "tree": "100644 blob df6b3dc0688f55fca9c75d7a885a9d6a428de398\tresearch/v15-local-read-consumer/p0-193-existing-pilot-plan-provenance.json"
+    },
+    {
+      "commit": "e8eec35ba0d54cf9a67fcb30a8dcb65a45dee420",
+      "type": "commit",
+      "path": "research/v15-local-read-consumer/p0-088-frozen-prospective-pilot.json",
+      "exit": 0,
+      "tree": "100644 blob e14d60db6c58746f63aaf5709fa23a489bfa9b81\tresearch/v15-local-read-consumer/p0-088-frozen-prospective-pilot.json"
+    },
+    {
+      "commit": "e8eec35ba0d54cf9a67fcb30a8dcb65a45dee420",
+      "type": "commit",
+      "path": "research/v15-local-read-consumer/p0-218-actual-native-four-arm-source-free-witness-results.json",
+      "exit": 0,
+      "tree": ""
+    },
+    {
+      "commit": "e8eec35ba0d54cf9a67fcb30a8dcb65a45dee420",
+      "type": "commit",
+      "path": "research/v15-local-read-consumer/p0-216-current-exact-local-review-candidate-rebuild.json",
+      "exit": 0,
+      "tree": ""
+    },
+    {
+      "commit": "50179ccaa3e519a02a8be3e647480aef16e502a7",
+      "type": "commit",
+      "path": "research/v15-local-read-consumer/p0-193-existing-pilot-plan-provenance.json",
+      "exit": 0,
+      "tree": "100644 blob df6b3dc0688f55fca9c75d7a885a9d6a428de398\tresearch/v15-local-read-consumer/p0-193-existing-pilot-plan-provenance.json"
+    },
+    {
+      "commit": "50179ccaa3e519a02a8be3e647480aef16e502a7",
+      "type": "commit",
+      "path": "research/v15-local-read-consumer/p0-088-frozen-prospective-pilot.json",
+      "exit": 0,
+      "tree": "100644 blob e14d60db6c58746f63aaf5709fa23a489bfa9b81\tresearch/v15-local-read-consumer/p0-088-frozen-prospective-pilot.json"
+    },
+    {
+      "commit": "50179ccaa3e519a02a8be3e647480aef16e502a7",
+      "type": "commit",
+      "path": "research/v15-local-read-consumer/p0-218-actual-native-four-arm-source-free-witness-results.json",
+      "exit": 0,
+      "tree": "100644 blob 4e7c720ed3b8047162bf3ccef42f72d5946ec428\tresearch/v15-local-read-consumer/p0-218-actual-native-four-arm-source-free-witness-results.json"
+    },
+    {
+      "commit": "50179ccaa3e519a02a8be3e647480aef16e502a7",
+      "type": "commit",
+      "path": "research/v15-local-read-consumer/p0-216-current-exact-local-review-candidate-rebuild.json",
+      "exit": 0,
+      "tree": "100644 blob 9d1564bf2d2ab5f06cdc4e2099504de77b17622d\tresearch/v15-local-read-consumer/p0-216-current-exact-local-review-candidate-rebuild.json"
+    }
+  ],
+  "actual_installed_like_runtime": [
+    {
+      "prepare_exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "p0-193-existing-pilot-plan-provenance.json",
+      "exit": 0,
+      "stdout": "{\"acceptance_evaluated\": false, \"commit\": \"50179ccaa3e519a02a8be3e647480aef16e502a7\", \"execution_authority\": false, \"expected_curated_blob\": \"df6b3dc0688f55fca9c75d7a885a9d6a428de398\", \"observed_object\": \"df6b3dc0688f55fca9c75d7a885a9d6a428de398\", \"path\": \"research/v15-local-read-consumer/p0-193-existing-pilot-plan-provenance.json\", \"payload_bytes_read\": false, \"pinned_url\": \"https://github.com/eleancorleone-png/DistillFlow/blob/50179ccaa3e519a02a8be3e647480aef16e502a7/research/v15-local-read-consumer/p0-193-existing-pilot-plan-provenance.json\", \"preview_sha256\": \"9c73af57a5dc2036337db5ea36765e1de8af520eeed26b9c4b2a72a378b9e5c7\", \"receipt_sha256\": \"9d1506b271f5b8983ab54dc148b96dc678a7f55eba9e51e95a06cf7aed4c836d\", \"remote_current_state_verified\": false, \"scope\": \"local_curated_metadata_selection_only\", \"snapshot\": \"fetched_ref_snapshot\", \"status\": \"matches_curated_git_blob\"}\n",
+      "stderr": ""
+    },
+    {
+      "path": "p0-218-actual-native-four-arm-source-free-witness-results.json",
+      "exit": 2,
+      "stdout": "",
+      "stderr": "Selection stopped: ValueError: Unknown selection.\n"
+    }
+  ],
+  "actual_scope": "P215 exact ZIP source-free local extraction and existing prepare/select entries reused; copied snapshot local origin ref advanced only to independently observed public commit. P193 unchanged and selectable on natural new snapshot; P216/P218 actual new records exist, neither existed older snapshots. P218 selection correctly denied as unregistered, demonstrating real limitation rather than a security defect.",
+  "decision": "AEM preview's fixed curated records limit actual ongoing project use. Candidate next genuine task: permit explicitly selected fixed public metadata entries (initial P216 and P218 new actual records) without making all repository data accessible or changing permissions; preserve existing legacy output and prior curated defaults, distinguish absence vs changed/known, no record body or deployment. Downstream actual revised-package verification and fresh context across natural new version can create longer multi-stage continuity comparison. Do not fabricate changed state or repeat P217 witness. Product work can proceed only in local authorized workspace.",
+  "quality_limit": "Existing refusal is correct for fixed contract. No G2 claim or actual next model trial started."
+}
