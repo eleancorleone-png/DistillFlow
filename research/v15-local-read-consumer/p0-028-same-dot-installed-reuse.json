@@ -1,0 +1,45 @@
+{
+  "schema": "DF-V15-P0-028/1",
+  "status": "PASS_SAME_DOT_NEW_TURN_EXISTING_PACKAGE_REUSE",
+  "base": "075d8c857634c99255537ecec6b20bccf2ee66fd",
+  "scope": "Own generated current engineering state only. No new package/install, no external data, no provider or real model API, no formal acceptance.",
+  "actual_runtime": {
+    "status": "PASS_SAME_DOT_NEW_TURN_REUSE",
+    "package_sha256": "7e102e36d7b7fda67e447a0fa1710ecc58cf552c06243563673084a9e8081454",
+    "manifest_sha256": "404f5d95130406fb0997371179a835187eb6c2f486a53f12853a2940c7473558",
+    "files_verified": 17,
+    "package_bytes": 83118,
+    "invocation_exit": 0,
+    "actual_output": {
+      "archive_debt": [],
+      "base": {
+        "commit": "075d8c857634c99255537ecec6b20bccf2ee66fd",
+        "receipt_sha256": "b95d654e5b4323b78247bb88a0c8346f3bfd4d1a81cbba3ca5fd4eebceb411d4",
+        "round": 27
+      },
+      "execution_authorized": false,
+      "next_round": 28,
+      "prohibited": [
+        "AUTO_RETRY_ARCHIVE",
+        "AUTO_DISPATCH",
+        "CLAIM_FORMAL_ACCEPTANCE"
+      ],
+      "schema": "DF-V15-P027-ADVISORY/1",
+      "status": "ADVISORY_ONLY"
+    },
+    "input_bytes": 533,
+    "input_sha256": "2a61bb420c3e205800d072da1327a16e84227a26c16f12dabd6232ed38b6b6aa",
+    "same_installed_path": true,
+    "new_install_count": 0,
+    "new_build_count": 0,
+    "external_action_count": 0,
+    "provider_calls": 0,
+    "old_raw_records_read": 0,
+    "platform_limit": "same UID point-in-time file checks; no adversarial process isolation or automatic host tool registration"
+  },
+  "host_verifier_and_invocation_utf8": "import hashlib,json,os,pathlib,stat,subprocess,sys\nfrom io import BytesIO\nfrom zipfile import ZipFile\nroot=pathlib.Path(\"/workspace/shared/df-p027-iMwTCY\")\ninstalled=root/\"installed\"\nassert sys.platform.startswith(\"linux\") and os.getuid()==os.geteuid()!=0\ndef digest(x):return hashlib.sha256(x).hexdigest()\ndef own_file(p,*,allow_archive=False):\n    s=p.lstat();assert stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_uid==os.getuid() and stat.S_IMODE(s.st_mode) in ((0o600,0o644) if allow_archive else (0o600,))\n    return p.read_bytes()\nroot_info=root.lstat();assert stat.S_ISDIR(root_info.st_mode) and root_info.st_uid==os.getuid() and stat.S_IMODE(root_info.st_mode)==0o700\npackage=own_file(root/\"p027.zip\",allow_archive=True)\nassert len(package)==83118 and digest(package)==\"7e102e36d7b7fda67e447a0fa1710ecc58cf552c06243563673084a9e8081454\"\nfor d in (installed,installed/\"distillflow\"):\n    st=d.lstat();assert stat.S_ISDIR(st.st_mode) and st.st_uid==os.getuid() and stat.S_IMODE(st.st_mode)==0o700\nwith ZipFile(BytesIO(package)) as z:\n    names=z.namelist();assert len(names)==len(set(names))==17\n    expected=set(names)\n    actual=set()\n    for p in installed.rglob(\"*\"):\n        if p==installed/\"distillflow\":continue\n        actual.add(p.relative_to(installed).as_posix())\n    assert actual==expected\n    for n in names:assert own_file(installed/n)==z.read(n)\n    manifest=digest(z.read(\"SOURCE-PROVENANCE.json\"))\n# Reuse installed packet producer with new already observed archive fact.\nsys.path.insert(0,str(installed));import continuation_packet as c\ndef exact(n,d,commit):return c.Round(n,d,\"PASS\",\"PASS\",True,\"READBACK_EXACT\",commit,d)\np27=exact(27,\"b95d654e5b4323b78247bb88a0c8346f3bfd4d1a81cbba3ca5fd4eebceb411d4\",\"075d8c857634c99255537ecec6b20bccf2ee66fd\")\nchoice=c.Choice(28,27,p27.archive_commit,p27.receipt_sha256,\"Use already-installed verified continuation command after a new turn\",\"Own current verified artifact only; no data/provider calls or dispatch.\")\npacket=c.canonical(c.packet((p27,),choice))\nargs=[sys.executable,\"-I\",\"-S\",\"-B\",str(installed/\"continuation_cli.py\"),\"continuation\",\"--packet-sha\",digest(packet),\"--base-round\",\"27\",\"--base-commit\",p27.archive_commit,\"--base-receipt\",p27.receipt_sha256]\nrun=subprocess.run(args,input=packet,capture_output=True,timeout=5)\nassert run.returncode==0 and not run.stderr\nout=json.loads(run.stdout);assert out[\"base\"][\"round\"]==27 and out[\"next_round\"]==28 and out[\"archive_debt\"]==[] and out[\"execution_authorized\"] is False\nwith ZipFile(BytesIO(package)) as z:\n for n in names:assert own_file(installed/n)==z.read(n)\nprint(json.dumps(dict(status=\"PASS_SAME_DOT_NEW_TURN_REUSE\",package_sha256=digest(package),manifest_sha256=manifest,files_verified=len(names),package_bytes=len(package),\n    invocation_exit=run.returncode,actual_output=out,input_bytes=len(packet),input_sha256=digest(packet),same_installed_path=True,new_install_count=0,new_build_count=0,external_action_count=0,provider_calls=0,old_raw_records_read=0,platform_limit=\"same UID point-in-time file checks; no adversarial process isolation or automatic host tool registration\")))\n",
+  "diagnostic": "Initial point-in-time check did not invoke the product: existing ZIP mode 0644 inside root-owned 0700 directory. Verified actual parent and no group/other write; allowed existing ZIP 0600 or 0644 only in owner-only directory, installed tree remains 0600 files/0700 directories. Corrected guard then exact CLI once. No permission changes.",
+  "review": "Independent recommendation to reuse exact package when visible and provable; check fixed digest and closed members. Same-UID trust limit unchanged; no hostile-process guarantee.",
+  "feedback": "Fresh root turn immediately reused already installed product and current packet after full exact 17-file tree comparison. No rebuild or reinstall; no raw history re-read. This is actual usable cloud command; no native MCP tool exposure.",
+  "next": "Generic bounded selected-document intake profile so model can re-use P015/P021 for differently sized authorized records without per-record source code. Preserve original cap and authorization; synthetic only until explicitly authorized."
+}
