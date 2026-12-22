@@ -1,0 +1,72 @@
+{
+  "schema": "DF-V15-P0-013/1",
+  "status": "PASS_INSTALLED_MAIN_DOT_CROSS_TURN",
+  "fixed_package": "5528e2d6f337eb29ad916cfb6bec927d5b91783048e67a3eacbb75c9544750de",
+  "base": "b6f887bf3a9a37ced12053978f4e388063b56186",
+  "source": {
+    "path": "trusted_cross_turn.py",
+    "sha256": "a36c83b25003a8b8a4eb80a7554fbfd0cea160bf732230671d072d6911a7c29f",
+    "utf8": "\"\"\"P013 trusted synthetic installed cross-turn harness. No project paths from task requests.\"\"\"\nimport dataclasses,hashlib,json,os,pathlib,secrets,stat,sys\nROOT=pathlib.Path(__file__).resolve().parent\nsys.path.insert(0,str(ROOT))\nimport p012_pack as package\nPACKAGE_SHA=\"5528e2d6f337eb29ad916cfb6bec927d5b91783048e67a3eacbb75c9544750de\"\nINSTALL=ROOT/\"install-parent\"/\"candidate\"\nassert os.getuid()==os.geteuid()!=0\nassert stat.S_IMODE(ROOT.stat().st_mode)==0o700\ndef check_install():\n    members=package.verified((ROOT/\"candidate.zip\").read_bytes(),PACKAGE_SHA)\n    assert {str(p.relative_to(INSTALL)) for p in INSTALL.rglob(\"*\") if p.is_file()}==set(members)\n    for n,b in members.items():\n        p=INSTALL/n\n        assert p.is_file() and not p.is_symlink() and p.read_bytes()==b\n    sys.path.insert(0,str(INSTALL))\n    from importlib.util import find_spec\n    for name in (\"v15_linux_selected_receipt\",\"v15_synthetic_selection_keeper\",\"v15_selected_read_entry\"):\n        assert find_spec(name).origin==str(INSTALL/(name+\".py\"))\ncheck_install()\nimport v15_linux_selected_receipt as r\nimport v15_synthetic_selection_keeper as k\nimport v15_selected_read_entry as api\n\ndef make():\n    values=[secrets.randbelow(90)+10 for _ in range(3)]\n    nonce=secrets.token_hex(8)\n    body=dict(status=\"LOCAL_PREVIEW_ONLY\",current=\"REVISION\",draft_status=\"UNSENT\",\n              intent=[dict(role=\"goal\",text=\"Count three synthetic stacks.\"),\n                      dict(role=\"confirmed\",text=f\"North={values[0]}; first.\"),\n                      dict(role=\"confirmed\",text=f\"Middle={values[1]}.\"),\n                      dict(role=\"confirmed\",text=f\"West={values[2]}; last.\"),\n                      dict(role=\"confirmed\",text=f\"Return challenge {nonce}.\")])\n    revision=secrets.token_hex(32)\n    a,b=[secrets.token_hex(32) for _ in range(2)]\n    assert a!=b\n    selections={}; snaps={}\n    for slot,ident in ((\"a\",a),(\"b\",b)):\n        parent=ROOT/slot;parent.mkdir(mode=0o700)\n        project=parent/\"project\";project.mkdir(mode=0o700)\n        raw=r.canonical(dict(schema=r.SCHEMA,project=ident,revision=revision,preview=body))\n        leaf=project/r.LEAF\n        with leaf.open(\"xb\") as f:f.write(raw)\n        leaf.chmod(0o600)\n        sel=r.Selection(ident,revision,hashlib.sha256(raw).hexdigest(),r.object_id(project.stat()),r.signature(leaf.stat()),1)\n        selections[slot]=dataclasses.asdict(sel)\n        snaps[slot]=[r.signature(project.stat()),r.signature(leaf.stat())]\n        if slot==\"a\":chosen=sel\n    assert selections[\"a\"][\"project_object\"]!=selections[\"b\"][\"project_object\"]\n    auth=ROOT/\"authority\";auth.mkdir(mode=0o700)\n    pin=k.enroll(auth,chosen,release=PACKAGE_SHA,ttl=900)\n    pdata=dataclasses.asdict(pin);pdata[\"root\"]=\"authority\"\n    data=dict(schema=\"DF-V15-P013-TRUSTED-SYNTHETIC-CONTROL/1\",selection=selections,pin=pdata,\n              snapshots=snaps,root_object=r.object_id(ROOT.stat()))\n    cfg=ROOT/\"control.json\"\n    with cfg.open(\"xb\") as f:f.write(r.canonical(data))\n    cfg.chmod(0o600)\n    answer=r.canonical(dict(challenge=nonce,sum=sum(values)))\n    print(json.dumps(dict(control_sha256=hashlib.sha256(cfg.read_bytes()).hexdigest(),\n        root_object=r.object_id(ROOT.stat()),preview_sha256=hashlib.sha256(r.canonical(body)).hexdigest(),\n        oracle_sha256=hashlib.sha256(answer).hexdigest(),same_visible_body=True,\n        package_sha256=PACKAGE_SHA,created_only_no_read=True)))\n\ndef resume(expected,rootdev,rootino):\n    assert r.object_id(ROOT.stat())==(int(rootdev),int(rootino))\n    config=(ROOT/\"control.json\").read_bytes()\n    assert hashlib.sha256(config).hexdigest()==expected\n    o=json.loads(config);assert o[\"schema\"]==\"DF-V15-P013-TRUSTED-SYNTHETIC-CONTROL/1\"\n    assert tuple(o[\"root_object\"])==r.object_id(ROOT.stat())\n    def selection(slot):\n        s=o[\"selection\"][slot]\n        return r.Selection(s[\"project\"],s[\"revision\"],s[\"receipt_sha256\"],tuple(s[\"project_object\"]),tuple(s[\"receipt_signature\"]),s[\"generation\"])\n    a,b=selection(\"a\"),selection(\"b\")\n    z=o[\"pin\"];assert z[\"root\"]==\"authority\"\n    pin=k.KeeperPin(ROOT/\"authority\",tuple(z[\"root_object\"]),tuple(z[\"db_object\"]),z[\"registration\"],z[\"release\"],z[\"manifest\"])\n    assert a.project!=b.project and pin.release==PACKAGE_SHA\n    fd=os.open(ROOT,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)\n    parents=[];fds=[]\n    try:\n        for name in (\"a\",\"b\"):\n            parent=os.open(name,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,dir_fd=fd);parents.append(parent)\n            f=os.open(\"project\",os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,dir_fd=parent);fds.append(f)\n        fa,fb=fds\n        handle=secrets.token_hex(16)\n        req=r.canonical(dict(schema=api.SCHEMA,handle=handle))\n        try:\n            with api.bind_selected(fb,a,pin,handle=handle):\n                raise AssertionError(\"wrong project accepted at bind\")\n        except r.Hold:wrong_fd=True\n        with api.bind_selected(fb,b,pin,handle=handle) as call:assert call(req)==api.DENIED\n        wrong_scope=True\n        with api.bind_selected(fa,dataclasses.replace(a,revision=\"0\"*64),pin,handle=handle) as call:assert call(req)==api.DENIED\n        stale=True\n        with api.bind_selected(fa,a,pin,handle=handle) as call:\n            code,wire=call(req);assert code==0 and wire\n            assert call(req)==api.DENIED\n        k.revoke(pin)\n        with api.bind_selected(fa,a,pin,handle=handle) as call:assert call(req)==api.DENIED\n        unchanged=True\n        for i,(slot,s) in enumerate(((\"a\",a),(\"b\",b))):\n            leaf=os.stat(r.LEAF,dir_fd=fds[i],follow_symlinks=False)\n            actual=[list(r.signature(os.fstat(fds[i]))),list(r.signature(leaf))]\n            assert actual==o[\"snapshots\"][slot]\n        print(json.dumps(dict(status=\"PASS_INSTALLED_MAIN_DOT_CROSS_TURN\",preview=json.loads(wire),\n             preview_sha256=hashlib.sha256(wire).hexdigest(),wrong_fd_rejected=wrong_fd,\n             same_visible_other_scope_denied=wrong_scope,stale_denied=stale,new_binding_after_revoked_denied=True,\n             selected_read_count=1,both_project_signatures_unchanged=unchanged,package_sha256=PACKAGE_SHA,\n             same_root_object=True)))\n    finally:\n        for x in reversed(fds+parents):os.close(x)\n        os.close(fd)\nif __name__==\"__main__\":\n    if sys.argv[1:]==[\"init\"]:make()\n    elif len(sys.argv)==5 and sys.argv[1]==\"resume\":resume(*sys.argv[2:])\n    else:raise RuntimeError(\"HOLD_BAD_MODE\")\n"
+  },
+  "turn_a": {
+    "control_sha256": "78d5eb81b37008299cacc53559bcdbe7ce5b9f891469fbb0166103ffa09cf1f4",
+    "preview_sha256": "445202c36908cad81e23d6e308bfc6acfffb133c85f887eb8e1c0c8ea89558d4",
+    "oracle_sha256": "6e0d03b597901d8b896533d2462673a8e19e8873a1d94e0a5e3fb2c129a45125",
+    "same_visible_body": true,
+    "package_sha256": "5528e2d6f337eb29ad916cfb6bec927d5b91783048e67a3eacbb75c9544750de",
+    "created_only_no_read": true
+  },
+  "turn_b": {
+    "status": "PASS_INSTALLED_MAIN_DOT_CROSS_TURN",
+    "preview": {
+      "current": "REVISION",
+      "draft_status": "UNSENT",
+      "intent": [
+        {
+          "role": "goal",
+          "text": "Count three synthetic stacks."
+        },
+        {
+          "role": "confirmed",
+          "text": "North=79; first."
+        },
+        {
+          "role": "confirmed",
+          "text": "Middle=34."
+        },
+        {
+          "role": "confirmed",
+          "text": "West=61; last."
+        },
+        {
+          "role": "confirmed",
+          "text": "Return challenge 22a6b21f95d73658."
+        }
+      ],
+      "status": "LOCAL_PREVIEW_ONLY"
+    },
+    "preview_sha256": "445202c36908cad81e23d6e308bfc6acfffb133c85f887eb8e1c0c8ea89558d4",
+    "wrong_fd_rejected": true,
+    "same_visible_other_scope_denied": true,
+    "stale_denied": true,
+    "new_binding_after_revoked_denied": true,
+    "selected_read_count": 1,
+    "both_project_signatures_unchanged": true,
+    "package_sha256": "5528e2d6f337eb29ad916cfb6bec927d5b91783048e67a3eacbb75c9544750de",
+    "same_root_object": true
+  },
+  "actual_dot_answer": {
+    "challenge": "22a6b21f95d73658",
+    "sum": 174,
+    "sha": "6e0d03b597901d8b896533d2462673a8e19e8873a1d94e0a5e3fb2c129a45125",
+    "matched": true
+  },
+  "cleanup": "OWNED_CROSS_TURN_SYNTHETIC_ROOT_ABSENT",
+  "review": "GO exact harness in isolation. Reviewer inspected only source, not control or fixture; root actual execution and runtime teardown. Reuse source and installed bytes, no root identity disclosed.",
+  "limits": "Same managed cloud, main Dot cross-turn actual installed selection; no separate writable subagent, indefinite retention, production auth, real project/G0 formal, native app or actual usage cost claim.",
+  "feedback": "Selected installed synthetic project now resumes across actual Dot turns, same-name/same-visible other project refused. Next material gap is a reusable installed document profile for real authorized project records; avoid repeating synthetic persistence.",
+  "next": {
+    "status": "SELECTED_NOT_DISPATCHED",
+    "goal": "Build minimal installed selected-document profile reusing P009 exact-byte decoding plus P012 opaque selected read, with independent trusted source pins, bounded UTF-8, fixed scope and no arbitrary task paths. Test only new synthetic controls; no new real-file reads until separate authorized pilot."
+  }
+}
