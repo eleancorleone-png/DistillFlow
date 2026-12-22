@@ -1,0 +1,349 @@
+name: DF188 native private Writer handoff witness (no AWS)
+on:
+  push:
+    branches: [work/w11-native-private-handoff-188]
+permissions: {}
+jobs:
+  witness:
+    if: github.event.before == '84546b409bb62dfeacf6783c691311d07be33762' && github.event.created == false && github.event.deleted == false && github.run_attempt == 1 && github.repository == 'eleancorleone-png/DistillFlow'
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - name: Reserve protected source and build roots
+        id: reserve
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          function Get-DfDir($path) {
+              $i=Get-Item -LiteralPath $path -Force
+              if (!$i.PSIsContainer -or ($i.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+                  $i.FullName -ine $path) { throw 'scope' }
+              return $i
+          }
+          function AceSet([Security.AccessControl.RawAcl]$acl) {
+              if ($null -eq $acl -or $acl.Count -ne 2) { throw 'ACE_COUNT' }
+              $result = foreach ($e in $acl) {
+                  if ($e -isnot [Security.AccessControl.CommonAce] -or
+                      $e.AceType -ne [Security.AccessControl.AceType]::AccessAllowed -or
+                      $e.AceFlags -ne [Security.AccessControl.AceFlags]'ContainerInherit, ObjectInherit') {
+                      throw 'ACE_SHAPE'
+                  }
+                  '{0}:{1}:{2}:{3}' -f $e.SecurityIdentifier.Value,[int]$e.AccessMask,[int]$e.AceType,[int]$e.AceFlags
+              }
+              return (@($result | Sort-Object) -join ';')
+          }
+          function Assert-DfPrivate($path) {
+              $i=Get-DfDir $path
+              if ($i.Parent.FullName -ine $env:RUNNER_TEMP -or $i.Name -cnotmatch '\Adf[bs]-[0-9a-f]{32}\z') { throw 'scope' }
+              $acl=Get-Acl -LiteralPath $path -ErrorAction Stop
+              $expected=[Security.AccessControl.RawSecurityDescriptor]::new('D:P(A;OICI;FA;;;BA)(A;OICI;FA;;;SY)')
+              $actual=[Security.AccessControl.RawSecurityDescriptor]::new($acl.GetSecurityDescriptorBinaryForm(),0)
+              $self=[Security.Principal.WindowsIdentity]::GetCurrent().User
+              if (!$acl.AreAccessRulesProtected -or
+                  !($actual.ControlFlags -band [Security.AccessControl.ControlFlags]::DiscretionaryAclProtected) -or
+                  $null -eq $actual.Owner -or
+                  (!$actual.Owner.Equals($self) -and
+                   !$actual.Owner.IsWellKnown([Security.Principal.WellKnownSidType]::BuiltinAdministratorsSid)) -or
+                  (AceSet $actual.DiscretionaryAcl) -cne (AceSet $expected.DiscretionaryAcl)) { throw 'private' }
+          }
+          function Get-DfWorkspace {
+              $i=Get-DfDir $env:GITHUB_WORKSPACE
+              if (@(Get-ChildItem -Force -LiteralPath $i.FullName).Count) { throw 'workspace' }
+              $acl=Get-Acl -LiteralPath $i.FullName
+              foreach ($part in 'Owner','Group','Access','Owner, Group, Access') {
+                  $text=$acl.GetSecurityDescriptorSddlForm([Security.AccessControl.AccessControlSections]$part)
+                  if (!$text) { throw 'empty' }
+                  [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($text)))
+              }
+          }
+          $made=@()
+          try {
+              if (!$IsWindows -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or
+                  $env:GITHUB_REF -cne 'refs/heads/work/w11-native-private-handoff-188' -or $env:GITHUB_RUN_ATTEMPT -cne '1' -or
+                  $env:GITHUB_EVENT_NAME -cne 'push' -or $env:GITHUB_REPOSITORY -cne 'eleancorleone-png/DistillFlow') { throw 'guard' }
+              if (!([Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent())).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'role' }
+              $before=(Get-DfWorkspace) -join ','
+              $null=Get-DfDir $env:RUNNER_TEMP
+              $id=[guid]::NewGuid().ToString('N')
+              Add-Type -TypeDefinition @'
+          using System;
+          using System.Runtime.InteropServices;
+          public static class DfCreate {
+              [StructLayout(LayoutKind.Sequential)]
+              struct SA { public int size; public IntPtr sd; public int inherit; }
+              [DllImport("kernel32.dll",CharSet=CharSet.Unicode,ExactSpelling=true)]
+              static extern bool CreateDirectoryW(string name,ref SA attr);
+              public static bool Create(string name,byte[] descriptor) {
+                  var pin=GCHandle.Alloc(descriptor,GCHandleType.Pinned);
+                  try {
+                      var attr=new SA {size=Marshal.SizeOf(typeof(SA)),sd=pin.AddrOfPinnedObject()};
+                      return CreateDirectoryW(name,ref attr);
+                  } finally {pin.Free();}
+              }
+          }
+          '@
+              $sec=[Security.AccessControl.DirectorySecurity]::new()
+              $sec.SetSecurityDescriptorSddlForm('D:P(A;OICI;FA;;;BA)(A;OICI;FA;;;SY)')
+              foreach ($prefix in 'dfs-','dfb-') {
+                  $path=Join-Path $env:RUNNER_TEMP ($prefix+$id)
+                  if (![DfCreate]::Create($path,$sec.GetSecurityDescriptorBinaryForm())) { throw 'create' }
+                  $made+=$path
+                  Assert-DfPrivate $path
+              }
+              Write-Output 'DF3_PRIVATE_ACL_SEMANTIC_OK'
+              [IO.File]::AppendAllText($env:GITHUB_OUTPUT,"ticket=$id,$before" + [Environment]::NewLine)
+          } catch {
+              $state=if ($made.Count) {'PASS'} else {'NOT_OWNED'}
+              foreach ($path in $made) {
+                  try {
+                      $null=Get-DfDir $path
+                      [IO.Directory]::Delete($path,$false)
+                      if (Test-Path -LiteralPath $path) { throw 'present' }
+                  } catch { $state='UNKNOWN' }
+              }
+              $workspace='UNKNOWN'
+              try {
+                  if ($before) { $workspace=if (((Get-DfWorkspace) -join ',') -ceq $before) {'PASS'} else {'MISMATCH'} }
+              } catch { $workspace='UNKNOWN' }
+              Write-Output ('DF3_WORKSPACE_EXACT='+$workspace)
+              Write-Output ('DF3_BOOTSTRAP_CLEANUP='+$state)
+              Write-Output 'DF3_HOLD_PREFLIGHT'
+              exit 1
+          }
+      - name: Verify the single reviewed child before executing its drivers
+        env:
+          DF_TICKET: ${{ steps.reserve.outputs.ticket }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'echo DF3_SOURCE_HOLD' ERR
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_REF" = refs/heads/work/w11-native-private-handoff-188
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$GITHUB_REPOSITORY" = eleancorleone-png/DistillFlow
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          idraw=$(printf '%s' "$DF_TICKET" | cut -d, -f1)
+          [[ "$idraw" =~ ^[0-9a-f]{32}$ ]]
+          cd "$(cygpath -u "$RUNNER_TEMP")/dfs-$idraw" 2>/dev/null
+          git init -q . 2>/dev/null
+          git -c credential.helper= fetch --quiet --no-tags https://github.com/eleancorleone-png/DistillFlow "$GITHUB_SHA" 2>/dev/null
+          git -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD 2>/dev/null
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -1 HEAD)" = "$GITHUB_SHA 84546b409bb62dfeacf6783c691311d07be33762"
+          test "$(git rev-parse HEAD^{tree}:tools/v3-build.py)" = "$(git hash-object tools/v3-build.py)"
+          test "$(git rev-parse HEAD^1^{tree})" = 9a5aba5a5c67e57b2ba47685e4b7cd0ccdd1fd0d
+          test "$(git rev-parse HEAD^^)" = 8af1e61184c192417a3771361bca59c8855c52f0
+          test "$(git rev-parse --is-shallow-repository)" = false
+          test "$(git diff --no-renames --name-only HEAD^ HEAD)" = "$(printf '%s\n' .github/workflows/private-v3-once.yml tools/async_local_lifecycle.py tools/async_native_register_v2.py tools/editor-extension.cjs tools/editor-package.json tools/editor-test.cjs tools/installed_read_launcher.py tools/local_lifecycle.py tools/native_register_v2.py tools/ordinary_editor.py tools/ordinary_installed_editor_harness.py tools/production_owned_stdio.py tools/production_read_session.py tools/v3-build.py tools/v3-ordinary.ps1 tools/v3-pins.json tools/windows_inherited_byte_pipe.py tools/windows_pipe_writer.py)"
+          echo 'ae202f9e700cbbf879db7e7e38944eb59f14dcd70385d59dcdecb23b9472dddb  tools/v3-build.py' | sha256sum --check --status
+          echo '101b6ac76446216041759c39658b35615814c0da8461870b2c293da8515de724  tools/v3-ordinary.ps1' | sha256sum --check --status
+          echo '560fb6d1f53078b6a6504370889dbae0ac8dd567fd9b17ed1a1db26bca343200  tools/v3-pins.json' | sha256sum --check --status
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Rebuild, verify, run one ordinary-account fixture and clean up
+        if: always() && steps.reserve.outcome == 'success'
+        env:
+          DF_READY: ${{ job.status }}
+          DF_TICKET: ${{ steps.reserve.outputs.ticket }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          function Get-DfDir($path) {
+              $i=Get-Item -LiteralPath $path -Force
+              if (!$i.PSIsContainer -or ($i.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+                  $i.FullName -ine $path) { throw 'scope' }
+              return $i
+          }
+          function AceSet([Security.AccessControl.RawAcl]$acl) {
+              if ($null -eq $acl -or $acl.Count -ne 2) { throw 'ACE_COUNT' }
+              $result = foreach ($e in $acl) {
+                  if ($e -isnot [Security.AccessControl.CommonAce] -or
+                      $e.AceType -ne [Security.AccessControl.AceType]::AccessAllowed -or
+                      $e.AceFlags -ne [Security.AccessControl.AceFlags]'ContainerInherit, ObjectInherit') {
+                      throw 'ACE_SHAPE'
+                  }
+                  '{0}:{1}:{2}:{3}' -f $e.SecurityIdentifier.Value,[int]$e.AccessMask,[int]$e.AceType,[int]$e.AceFlags
+              }
+              return (@($result | Sort-Object) -join ';')
+          }
+          function Assert-DfPrivate($path) {
+              $i=Get-DfDir $path
+              if ($i.Parent.FullName -ine $env:RUNNER_TEMP -or $i.Name -cnotmatch '\Adf[bs]-[0-9a-f]{32}\z') { throw 'scope' }
+              $acl=Get-Acl -LiteralPath $path -ErrorAction Stop
+              $expected=[Security.AccessControl.RawSecurityDescriptor]::new('D:P(A;OICI;FA;;;BA)(A;OICI;FA;;;SY)')
+              $actual=[Security.AccessControl.RawSecurityDescriptor]::new($acl.GetSecurityDescriptorBinaryForm(),0)
+              $self=[Security.Principal.WindowsIdentity]::GetCurrent().User
+              if (!$acl.AreAccessRulesProtected -or
+                  !($actual.ControlFlags -band [Security.AccessControl.ControlFlags]::DiscretionaryAclProtected) -or
+                  $null -eq $actual.Owner -or
+                  (!$actual.Owner.Equals($self) -and
+                   !$actual.Owner.IsWellKnown([Security.Principal.WellKnownSidType]::BuiltinAdministratorsSid)) -or
+                  (AceSet $actual.DiscretionaryAcl) -cne (AceSet $expected.DiscretionaryAcl)) { throw 'private' }
+          }
+          function Get-DfWorkspace {
+              $i=Get-DfDir $env:GITHUB_WORKSPACE
+              if (@(Get-ChildItem -Force -LiteralPath $i.FullName).Count) { throw 'workspace' }
+              $acl=Get-Acl -LiteralPath $i.FullName
+              foreach ($part in 'Owner','Group','Access','Owner, Group, Access') {
+                  $text=$acl.GetSecurityDescriptorSddlForm([Security.AccessControl.AccessControlSections]$part)
+                  if (!$text) { throw 'empty' }
+                  [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($text)))
+              }
+          }
+          function Clear-DfOwned($path) {
+              try {
+                  Assert-DfPrivate $path
+                  foreach ($entry in Get-ChildItem -Force -LiteralPath $path -Recurse) {
+                      if ($entry.Attributes -band [IO.FileAttributes]::ReparsePoint) { return 'UNSAFE' }
+                  }
+                  Remove-Item -LiteralPath $path -Force -Recurse -ErrorAction Stop
+                  if (@(Get-ChildItem -Force -LiteralPath $env:RUNNER_TEMP -ErrorAction Stop |
+                        Where-Object { $_.FullName -ieq $path }).Count) { return 'PRESENT' }
+                  return 'PASS'
+              } catch { return 'ERROR' }
+          }
+          function Enter-DfSource($source,$stage) {
+              Assert-DfPrivate $source
+              Assert-DfPrivate $stage
+              if (@(Get-ChildItem -LiteralPath $stage -Force).Count) { throw 'stage' }
+              Set-Location -LiteralPath $source
+          }
+          $phase='PREFLIGHT'
+          $pass=$false
+          $privateEnvelope=$null
+          $verified=$false
+          $buildState=$sourceState='UNKNOWN'
+          $ws=@('UNKNOWN','UNKNOWN','UNKNOWN','UNKNOWN')
+          try {
+              if ($env:DF_TICKET -cnotmatch '\A[0-9a-f]{32}(,[A-F0-9]{64}){4}\z') { throw 'ticket' }
+              $id,$before=$env:DF_TICKET.Split(',')
+              $source=Join-Path $env:RUNNER_TEMP ('dfs-'+$id)
+              $stage=Join-Path $env:RUNNER_TEMP ('dfb-'+$id)
+              $verified=$true
+              if ($env:DF_READY -cne 'success') { $phase='SOURCE_OR_SETUP'; throw 'prior' }
+              Enter-DfSource $source $stage
+            $env:PYTHONPATH=$null
+            $env:PYTHONHOME=$null
+            $env:PYTHONSAFEPATH=$null
+            $py=(Get-Item -LiteralPath (Join-Path $env:pythonLocation 'python.exe')).FullName
+            if ((Get-FileHash tools/v3-build.py).Hash -ne 'ae202f9e700cbbf879db7e7e38944eb59f14dcd70385d59dcdecb23b9472dddb') { throw 'driver' }
+            $phase='BUILD'
+            $lines=@(& $py -I -B -S tools/v3-build.py $stage 2>$null)
+            if ($LASTEXITCODE -ne 0 -or $lines.Count -ne 1 -or $lines[0] -cne 'DF3_BUILD_OK') {
+              if ($lines.Count -eq 1 -and $lines[0] -cmatch '\ADF3_HOLD_(TREE|PRODUCT|ROTATE|WHEELS|SCHEMA|ASSETS)\z') { $phase=$Matches[1] }
+              throw 'build'
+            }
+            Write-Output 'DF3_BUILD_OK'
+            $phase='EDITOR_ARCHIVE'
+            $editorZip=Join-Path $stage 'editor.zip'
+            & curl.exe -q --fail --silent --show-error --max-time 180 --max-filesize 364487471 --output $editorZip 'https://vscode.download.prss.microsoft.com/dbazure/download/stable/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/VSCode-win32-x64-1.151.1.zip'
+            if ($LASTEXITCODE -ne 0 -or (Get-Item -LiteralPath $editorZip).Length -ne 364487471 -or
+                (Get-FileHash -LiteralPath $editorZip).Hash -ne '4e6ab3d7468ea9c0aeb743c81a38af44031605be9e410f62d6f830ed5e46d75a') { throw 'editor archive' }
+            $phase='ORDINARY'
+            if ((Get-FileHash tools/v3-ordinary.ps1).Hash -ne '101b6ac76446216041759c39658b35615814c0da8461870b2c293da8515de724') { throw 'runner' }
+            $result=@(& ./tools/v3-ordinary.ps1 -PythonExe $py -Stage $stage -PrivateEnvelope ([ref]$privateEnvelope))
+            if ($result.Count -ne 1 -or $result[0] -cne 'DF3_ORDINARY_CLEAN') { throw 'result' }
+            Write-Output 'DF3_ORDINARY_AND_READBACK_OK'
+            $pass=$true
+          } catch {
+              if ($_.Exception.Message -ceq 'DF3_CLEANUP') { $phase='ACCOUNT_CLEANUP' }
+              elseif ($_.Exception.Message -ceq 'DF3_UNKNOWN') { $phase='EVIDENCE_UNKNOWN' }
+          } finally {
+              if ($verified) {
+                  try {
+                      Set-Location -LiteralPath $env:GITHUB_WORKSPACE
+                      $buildState=Clear-DfOwned $stage
+                      $sourceState=Clear-DfOwned $source
+                  } catch { $pass=$false }
+                  try {
+                      $after=@(Get-DfWorkspace)
+                      if ($after.Count -ne 4) { throw 'missing' }
+                      for ($j=0;$j -lt 4;$j++) {
+                          $ws[$j]=if ($after[$j] -ceq $before[$j]) {'PASS'} else {'MISMATCH'}
+                      }
+                  } catch { $ws=@('UNKNOWN','UNKNOWN','UNKNOWN','UNKNOWN') }
+              }
+          }
+          Write-Output ('DF3_BUILD_DIR='+$buildState)
+          Write-Output ('DF3_SOURCE_DIR='+$sourceState)
+          Write-Output ('DF3_WORKSPACE_OWNER='+$ws[0]+' GROUP='+$ws[1]+' DACL='+$ws[2]+' EXACT='+$ws[3])
+          if (!$pass) { Write-Output ('DF3_HOLD_'+$phase) }
+          if (!$pass -or $buildState -cne 'PASS' -or $sourceState -cne 'PASS' -or
+              $ws -cne 'PASS') {
+              if ($null -ne $privateEnvelope) { [Array]::Clear($privateEnvelope,0,$privateEnvelope.Length) }
+              Write-Output 'DF3_HOLD'; exit 1
+          }
+          $receiver=@'
+          import hashlib,json,re,sys
+          def h(v): return hashlib.sha256(v).hexdigest()
+          def wire(v): return json.dumps(v,sort_keys=True,separators=(',', ':'),ensure_ascii=False,allow_nan=False).encode('utf-8')+b'\n'
+          def unique(pairs):
+              value=dict(pairs)
+              if len(value)!=len(pairs): raise ValueError()
+              return value
+          def load(v): return json.loads(v,object_pairs_hook=unique)
+          def need(x):
+              if not x: raise ValueError()
+          try:
+              raw=sys.stdin.buffer.read(32769)
+              need(0<len(raw)<=32768)
+              parts=load(raw)
+              need(type(parts) is list and len(parts)==4 and all(type(x) is str for x in parts) and wire(parts)==raw)
+              before,request,response,end=(x.encode('utf-8') for x in parts)
+              reserve=load(before)
+              need(reserve.keys()=={'occurrence','binding','project_id','current','expected_body_sha256'})
+              need(reserve['current']=='REVISION' and bool(re.fullmatch('[a-f0-9]{32}',reserve['occurrence'])))
+              need(wire(reserve)==before)
+              need(end==wire(dict(occurrence=reserve['occurrence'],terminal='CLEAN',
+                  reserve_sha256=h(before),request_sha256=h(request),response_sha256=h(response),
+                  sender_exit=0,responder_exit=0)))
+              req,rep=load(request),load(response)
+              need(req['method']=='tools/call' and type(req['id']) in (int,str)
+                   and type(req['id']) is type(rep['id']) and req['id']==rep['id'])
+              body=load(rep['result']['content'][0]['text'])
+              need(h(wire(body))==reserve['expected_body_sha256'])
+          except Exception:
+              raise SystemExit(74) from None
+          print('DF188_PRIVATE_RECEIVER_OK')
+          '@
+          $proc188=$null
+          try {
+              if ($privateEnvelope -isnot [byte[]] -or $privateEnvelope.Length -lt 1 -or
+                  $privateEnvelope.Length -gt 32768) { throw 'DF188_ENVELOPE_ABSENT' }
+              $start188=[Diagnostics.ProcessStartInfo]::new()
+              $start188.FileName=$py
+              $start188.WorkingDirectory=$env:GITHUB_WORKSPACE
+              $start188.UseShellExecute=$false
+              $start188.RedirectStandardInput=$true
+              $start188.RedirectStandardOutput=$true
+              $start188.RedirectStandardError=$true
+              $start188.Environment.Clear()
+              foreach ($oskey in @('SystemRoot','WINDIR')) {
+                  $start188.Environment[$oskey]=[Environment]::GetEnvironmentVariable($oskey)
+              }
+              foreach ($arg188 in @('-I','-B','-S','-c',$receiver)) { $start188.ArgumentList.Add($arg188) }
+              $proc188=[Diagnostics.Process]::new()
+              $proc188.StartInfo=$start188
+              if (!$proc188.Start()) { throw 'DF188_RECEIVER' }
+              $out188=$proc188.StandardOutput.ReadToEndAsync()
+              $err188=$proc188.StandardError.ReadToEndAsync()
+              # Binary private stdin, once. The envelope is never a command-line argument.
+              $proc188.StandardInput.BaseStream.Write($privateEnvelope,0,$privateEnvelope.Length)
+              $proc188.StandardInput.Close()
+              if (!$proc188.WaitForExit(10000) -or !$out188.Wait(2000) -or !$err188.Wait(2000) -or
+                  $proc188.ExitCode -ne 0 -or $err188.Result.Length -ne 0 -or
+                  $out188.Result.TrimEnd() -cne 'DF188_PRIVATE_RECEIVER_OK') { throw 'DF188_RECEIVER' }
+          } catch {
+              Write-Output 'DF188_HOLD_PRIVATE_RECEIVER_NO_RETRY'
+              exit 1
+          } finally {
+              if ($null -ne $privateEnvelope) { [Array]::Clear($privateEnvelope,0,$privateEnvelope.Length) }
+              if ($null -ne $proc188) {
+                  try { if (!$proc188.HasExited) { $proc188.Kill(); $null=$proc188.WaitForExit(2000) } } catch {}
+                  $proc188.Dispose()
+              }
+          }
+          Write-Output 'DF188_NATIVE_PRIVATE_HANDOFF_PASS NO_AWS NO_OIDC NO_PROVIDER NO_ARTIFACT'
