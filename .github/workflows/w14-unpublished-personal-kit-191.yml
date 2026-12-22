@@ -1,0 +1,144 @@
+name: W14 unpublished current personal offline kit
+on:
+  push:
+    branches: [work/w14-unpublished-personal-kit-191]
+    paths:
+      - .github/workflows/w14-unpublished-personal-kit-191.yml
+      - tools/build_personal_cloud_install_kit.py
+      - tools/OFFLINE_INSTALL_KIT_CURRENT_191.md
+permissions:
+  contents: read
+env:
+  PRODUCT_COMMIT: 98b5e23a2026cab0dd3030f5fcfd6554865e98d8
+  PRODUCT_TREE: 8ca0f5a3efeece17e9dad9b6a39730675a3eaccc
+  PRODUCT_PIN: 69cac0df070350a90902776a33d246fc941648189632a88ba282d51bac1a5d6c
+  INSTALLER_PIN: 792a3b7ab82e3d42f7c81b57c2a135f55a38cd9f21c55b578aee0a7122cace32
+jobs:
+  assemble:
+    if: >-
+      github.run_attempt == 1 && github.repository == 'eleancorleone-png/DistillFlow' &&
+      github.event.before == '98b5e23a2026cab0dd3030f5fcfd6554865e98d8' && github.event.after == github.sha && !github.event.created && !github.event.deleted && !github.event.forced
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            lane: linux
+          - os: windows-2022
+            lane: windows
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    outputs:
+      linux: ${{ steps.assemble.outputs.linux }}
+      windows: ${{ steps.assemble.outputs.windows }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+      - name: Build and verify the exact four-member rehearsal without uploading
+        id: assemble
+        shell: pwsh
+        env:
+          DF191_LANE: ${{ matrix.lane }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          if ($env:RUNNER_ENVIRONMENT -cne "github-hosted") { throw "DF191_HOST" }
+          if ($IsLinux -and (id -u) -eq "0") { throw "DF191_ROOT" }
+          $p = git show -s --format=%P HEAD
+          if ($LASTEXITCODE -ne 0 -or $p -cne $env:PRODUCT_COMMIT) { throw "DF191_PARENT" }
+          @'
+          from hashlib import sha256
+          import json
+          import os
+          from pathlib import Path
+          import stat
+          import subprocess
+          import sys
+          from tempfile import TemporaryDirectory
+          from zipfile import ZIP_STORED, ZipFile
+
+          env = os.environ
+          def digest(data):
+              return sha256(data).hexdigest()
+          def git(*args):
+              return subprocess.check_output(['git', *args], timeout=15)
+          def build(target, product, installer, variant='--current-personal-kit-guide'):
+              return subprocess.run([sys.executable, '-B', '-S', 'tools/build_personal_cloud_install_kit.py',
+                                     '--output', str(target), '--candidate-commit', product,
+                                     '--kit-source-commit', env['GITHUB_SHA'],
+                                     '--kit-source-installer-sha256', installer, variant],
+                                    capture_output=True, timeout=240)
+          assert git('rev-parse', 'HEAD').decode().strip() == env['GITHUB_SHA']
+          with TemporaryDirectory(prefix='df191-') as stage:
+              root = Path(stage)
+              for name, prod, inst in (
+                  ('wrong-product', '1fad667d04c37c18898d849a3f14e9a310440db6', env['INSTALLER_PIN']),
+                  ('wrong-installer', env['PRODUCT_COMMIT'], '0'*64),
+              ):
+                  missing = root / (name + '.zip')
+                  denied = build(missing, prod, inst)
+                  assert denied.returncode == 2 and not denied.stdout and not missing.exists()
+                  assert json.loads(denied.stderr)['status'] == 'HOLD'
+              stale = root / 'wrong-guide.zip'
+              denied = build(stale, env['PRODUCT_COMMIT'], env['INSTALLER_PIN'], '--grouped-reopen-guide')
+              assert denied.returncode == 2 and not denied.stdout and not stale.exists()
+              assert json.loads(denied.stderr)['status'] == 'HOLD'
+              kit = root / 'rehearsal.zip'
+              result = build(kit, env['PRODUCT_COMMIT'], env['INSTALLER_PIN'])
+              assert result.returncode == 0 and not result.stderr
+              receipt = json.loads(result.stdout)
+              raw = kit.read_bytes()
+              assert receipt == dict(status='PACKED_OFFLINE_INSTALL_KIT', candidate_commit=env['PRODUCT_COMMIT'],
+                                    candidate_tree=env['PRODUCT_TREE'], kit_source_commit=env['GITHUB_SHA'],
+                                    package_label='distillflow-personal-cloud@0.91.0',
+                                    outer_sha256=digest(raw), inner_sha256=env['PRODUCT_PIN'],
+                                    installer_sha256=env['INSTALLER_PIN'], bytes=len(raw),
+                                    installer_source_commit=env['GITHUB_SHA'],
+                                    guide_variant='CURRENT_187_CANDIDATE')
+              want = {'INSTALL.md', 'bundle_installer.py', 'distillflow-product.zip', 'kit-manifest.json'}
+              with ZipFile(kit) as z:
+                  entries = z.infolist()
+                  assert len(entries) == 4 and {e.filename for e in entries} == want
+                  assert all(e.compress_type == ZIP_STORED and e.filename == e.orig_filename
+                             and stat.S_ISREG(e.external_attr >> 16) for e in entries)
+                  bodies = {name:z.read(name) for name in want}
+              guide = bodies['INSTALL.md']
+              assert guide == git('show', env['GITHUB_SHA'] + ':tools/OFFLINE_INSTALL_KIT_CURRENT_191.md')
+              assert b'--include-reopen-bindings' in guide
+              assert digest(bodies['distillflow-product.zip']) == env['PRODUCT_PIN']
+              assert digest(bodies['bundle_installer.py']) == env['INSTALLER_PIN']
+              assert len(bodies['distillflow-product.zip']) == 1316012
+              info = {k:dict(bytes=len(v),sha256=digest(v)) for k,v in bodies.items()}
+              manifest = json.loads(bodies['kit-manifest.json'])
+              assert manifest == dict(schema='DF-PERSONAL-CLOUD-INSTALL-KIT/1', candidate_commit=env['PRODUCT_COMMIT'],
+                                      candidate_tree=env['PRODUCT_TREE'], package_label=receipt['package_label'],
+                                      inner_sha256=env['PRODUCT_PIN'], kit_source_commit=env['GITHUB_SHA'],
+                                      members={k:v for k,v in info.items() if k != 'kit-manifest.json'})
+              exactly = json.dumps(dict(outer=digest(raw),bytes=len(raw),members=info),sort_keys=True,separators=(',',':'))
+          assert not root.exists()
+          assert env['DF191_LANE'] in ('linux','windows')
+          with open(env['GITHUB_OUTPUT'],'a',encoding='ascii',newline='\n') as f:
+              f.write(env['DF191_LANE'] + '=' + exactly + '\n')
+          print('DF191_KIT ' + exactly)
+          print('DF191_SCOPE NO_INSTALL_NO_UPLOAD_NO_RELEASE_WRONG_PINS_NO_OUTPUT_CLEANUP_VERIFIED')
+          '@ | python -I -B -S -
+          if ($LASTEXITCODE -ne 0) { throw "DF191_ASSEMBLE" }
+  identical:
+    needs: assemble
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    env:
+      LINUX: ${{ needs.assemble.outputs.linux }}
+      WINDOWS: ${{ needs.assemble.outputs.windows }}
+    steps:
+      - name: Confirm outer bytes and each exact member match
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$LINUX" && test "$LINUX" = "$WINDOWS"
+          printf 'DF191_CROSS_OS_MATCH %s\n' "$LINUX"
