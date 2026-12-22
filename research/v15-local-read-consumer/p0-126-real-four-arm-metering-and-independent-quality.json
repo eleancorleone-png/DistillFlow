@@ -1,0 +1,128 @@
+{
+  "schema": "DF-V15-ENGINEERING-RECEIPT/1",
+  "round": "P126",
+  "status": "PASS_REAL_COMPLETE_FOUR_ARM_MEASUREMENT_NO_COST_BENEFIT_ON_THIS_TASK",
+  "previous": "813731c74fa213412a962b37c282a936d795b44c",
+  "commit": "3078b67a4f611766bcf6bc6288b0f25a214833c5",
+  "branch": "experiment/df-g2-metered-pilot",
+  "run": 50998829347,
+  "job": 157446734787,
+  "github_conclusion": "success",
+  "approved": {
+    "one_occurrence": true,
+    "max_calls": 8,
+    "cap_cny": 16.07,
+    "no_retry": true,
+    "existing_transport_key_reuse_one_occurrence": true,
+    "new_nonce_distinct_from_prior_fixture_and_audit": true
+  },
+  "artifact": {
+    "id": 17521513892,
+    "zip_bytes": 29122,
+    "zip_sha256": "5c1673a38578d15ec16174d195f82dd12f165c98d4c5cbae0cfec8e65171923e",
+    "audit_cipher_sha256": "f1493166887b44691225e7851a8f9cf90675149fc1b300dbca1002a573834367",
+    "download_exact": true,
+    "authenticated_decryption": true,
+    "manifest_exact": true,
+    "raw_responses_and_answers_not_public": true
+  },
+  "provider": {
+    "model": "deepseek-flash",
+    "same_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "responses": 8,
+    "attempts": 8,
+    "receipts_and_provider_raw_usage_fields_match": true,
+    "final_answers_match_response_bytes": true,
+    "usage_sum_and_rate_arithmetic_verified": true,
+    "pricing": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+    "metrics": {
+      "actual_billed": null,
+      "arms": {
+        "A": {
+          "cache_hit": 640,
+          "cache_hit_pct": 18.65,
+          "cache_miss": 2791,
+          "cny": 0.0076956,
+          "cost_delta_pct": 20.86,
+          "input": 3431,
+          "output": 261,
+          "time_ns": 1826839637,
+          "tool_bytes": 5631,
+          "tool_calls": 4,
+          "total": 3692
+        },
+        "A_PLUS_B": {
+          "cache_hit": 512,
+          "cache_hit_pct": 14.03,
+          "cache_miss": 3138,
+          "cny": 0.00784848,
+          "cost_delta_pct": 23.26,
+          "input": 3650,
+          "output": 194,
+          "time_ns": 2058034174,
+          "tool_bytes": 5997,
+          "tool_calls": 4,
+          "total": 3844
+        },
+        "B": {
+          "cache_hit": 640,
+          "cache_hit_pct": 14.66,
+          "cache_miss": 3727,
+          "cny": 0.0105276,
+          "cost_delta_pct": 65.33,
+          "input": 4367,
+          "output": 381,
+          "time_ns": 2098585000,
+          "tool_bytes": 7060,
+          "tool_calls": 5,
+          "total": 4748
+        },
+        "BASELINE": {
+          "cache_hit": 640,
+          "cache_hit_pct": 22.7,
+          "cache_miss": 2179,
+          "cny": 0.0063676,
+          "cost_delta_pct": 0,
+          "input": 2819,
+          "output": 248,
+          "time_ns": 1886925669,
+          "tool_bytes": 4130,
+          "tool_calls": 3,
+          "total": 3067
+        }
+      },
+      "total_estimated_cny": 0.03243928,
+      "total_tokens": 15351
+    },
+    "p124_previous_estimated_cny": 0.003078
+  },
+  "quality": {
+    "blind_seats": 4,
+    "exact_frozen_rubric_sha256": "4718e2676c40a82e3120e6334f68987c92d46f3d132cf2633d7474f7af93f540",
+    "strict_json_all": true,
+    "exact_field_set_all": true,
+    "parsed_equality_all": true,
+    "semantic_equivalence_all": true,
+    "scores_by_arm": {
+      "BASELINE": "6/6",
+      "A": "6/6",
+      "B": "6/6",
+      "A_PLUS_B": "6/6"
+    },
+    "raw_answers_distinct_hashes": 1,
+    "byte_equality_to_rubric": false
+  },
+  "limits": {
+    "one_synthetic_task": true,
+    "fixed_arm_order": true,
+    "prior_baseline_request_may_warm_cache": true,
+    "local_tool_time_not_measured": true,
+    "provider_times_only": true,
+    "actual_bill_not_verified": true,
+    "quality_ceiling": true,
+    "possible_prior_synthetic_fixture_exposure_not_proven": true,
+    "no_causal_effect_claim": true,
+    "no_formal_G2": true
+  },
+  "decision": "All arms qualified; baseline is least observed estimated-cost route for this case. Do not mandate optional tools. Reuse evidence for a selective routing hypothesis and pre-register representative harder tasks/negative controls before further paid trials, without chasing positive results."
+}
