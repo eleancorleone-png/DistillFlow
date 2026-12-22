@@ -1,0 +1,33 @@
+{
+  "round": "P191",
+  "base": "7e3f7fa80fbb2818469de7f37885537d4fcb1709",
+  "scope": "MEASUREMENT_FEASIBILITY_ONLY",
+  "reviewed_sources": [
+    "008e47813a02714a35f1e034df3974bca345b177:vision/prd/DF-PRD-V1.5-DRAFT-01.md",
+    "7e3f7fa80fbb2818469de7f37885537d4fcb1709:research/v15-local-read-consumer/p0-190-g2-qualified-cost-accounting.json"
+  ],
+  "observed": {
+    "recent_p190": {
+      "start_utc": "2026-12-22T14:09:37.913442Z",
+      "completed_utc": "2026-12-22T14:12:22.469969Z",
+      "elapsed_seconds": 164.556527,
+      "qualification": "Activity timestamp difference; not isolated execution time, actual task critical path or G2 comparison.",
+      "owner_active_minutes": "UNKNOWN",
+      "provider_task_tokens": "UNKNOWN",
+      "provider_cache": "UNKNOWN",
+      "provider_actual_task_cost": "UNKNOWN"
+    },
+    "current_task_meter": "No current per-task provider cost/usage measurement established. Operational timestamps are observable. Do not infer provider fees from quota/pricing or bytes."
+  },
+  "decision": {
+    "primary_dot": "Prospective one genuine ordinary cloud task can collect actual independent quality and observed wall intervals, rework and explicitly recorded owner interventions. Freeze scope/source/version and rubric before work; record UNKNOWN for absent telemetry. Do not manufacture work or retrospective control.",
+    "g2": "Single observation cannot prove causal benefit; matched four-arm trial and owner-frozen threshold/sample size/budget remain necessary. A metered different model is supplementary, not primary-Dot proof.",
+    "authorization": "No paid/private dispatch or new permissions. No formal G2 claim."
+  },
+  "prompt_review": "Independent reviewer conditional GO for prospective natural real task only; no extra paid/private data. Freeze scope, identity, quality rubric, stop/retry rules and metrics before work. Single lane process evidence only.",
+  "next": {
+    "status": "WAITING_FOR_NEXT_ACTUAL_AUTHORIZED_TASK_OR_EXPLICIT_PILOT_SCOPE",
+    "reason": "Do not manufacture synthetic rounds for observed gain. Exact next real task and independent judge rubric need identification prior to prospective comparison. Other effective work can continue."
+  },
+  "cold_review": "GO preparation only; elapsed Activity admin interval not isolated execution/comparator, G2 remains UNKNOWN. Capture the next genuinely needed authorized cloud task once prospectively with frozen quality criteria, actual timing boundaries, rework and prompts; independent quality review. No fabricated task/control. No metered-model substitution for Dot telemetry."
+}
