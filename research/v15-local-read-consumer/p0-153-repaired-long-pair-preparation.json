@@ -1,0 +1,28 @@
+{
+  "schema": "DF-V15-P153-REPAIRED-LONG-PAIR-PREP/1",
+  "status": "PREPARED_NOT_ACTIVATED_REQUIRES_NEW_PAID_AUTHORIZATION",
+  "parent": "6ae913ac857c932091a132bb705995de245c542b",
+  "experiment_branch": "experiment/df-g2-metered-pilot",
+  "expected_branch_head": "37c5f784d812a8854402dd1768d9aaadc763934b",
+  "candidate": "338f2c64290ac46c6e91f1c51ecaf9a2ce7671a4",
+  "tree": "0de545c988ec90e613e5329e644bebc883382fb2",
+  "marker": {
+    "schema": "DF-PAIRED-ENGINEERING-REPAIR/1",
+    "fixture_sha256": "4ca1335fe1ff5ba6d80fedda84a6fca540c01a3268ec7befac2f7d1604a5050b",
+    "max_attempts": 120,
+    "max_attempts_per_lane": 60,
+    "max_minutes": 90,
+    "max_estimate_cny": 100,
+    "max_estimate_cny_per_lane": 50,
+    "max_output_tokens": 8192,
+    "max_input_bound": 1048576,
+    "metered_length_correction": true,
+    "typed_common_interface": true,
+    "model": "deepseek-flash",
+    "scope": "PUBLIC_SYNTHETIC_ENGINEERING_ONLY",
+    "no_retry": true
+  },
+  "verification": "Independent exact source static GO to ask Owner; no paid trigger. Depth2 parent/branch/owner pin, protected environment, actual qualified fixed Docker image, only trial step gets provider key, encryption step only transfer secret and only ciphertext artifact.",
+  "authorization_required": "Owner new one occurrence and ¥100 estimated budget maximum; set existing DF_G2_APPROVED_TRIGGER_SHA to exact candidate, existing secrets and permissions unchanged, normal platform approval.",
+  "boundaries": "No payment guarantee or actual result. Shared 90 minutes; two separate 50 estimated lane guards, max 60 requests each; UNKNOWN global stop and no retry. No private project data, no release/formal acceptance. Separate candidate-bound frozen independent grading after actual authenticated recovery, only if candidate ready."
+}
