@@ -1,0 +1,106 @@
+{
+  "round": "P205",
+  "scope": "OWNER_APPROVED_ONE_HOSTED_PUBLIC_NEGATIVE_VALIDATION",
+  "prior_public_positives": [
+    "P115 actual exact public F03 read and independent occurrence evidence",
+    "P118 actual public natural updated engineering decision and independent review",
+    "P199 static migration/same conversation provenance",
+    "P200 Owner confirmed supported initial scope, no acceptance"
+  ],
+  "source": {
+    "repo": "eleancorleone-png/DistillFlow",
+    "ref": "f02ca5d84fb35fb111f9b5e75ab2ad5c49cf3a38",
+    "path": "research/v15-local-read-consumer/p0-186-proposal-revision/new-state.json",
+    "blob": "48307e5fb5afa05fcd1a603fb5d66827ea882483",
+    "sha256": "ff7ac4a33fefa5e4fd3079e91a4efb9889179aff68dcd260465a4d6504e932de",
+    "bytes": 2162,
+    "scope": "public fixed synthetic state; negative-only validation; do not transmit body"
+  },
+  "preparation": {
+    "old_grant_terminal": "CONSUMED visually confirmed by Owner screenshot",
+    "same_site_version": 4,
+    "same_public_source_commit": "52be5bdd0010a099f9a97bd3aca8b02c6cf8d301",
+    "private_audience_unchanged": true,
+    "native_secret_update_revision": 8,
+    "private_redeployment_status": "succeeded",
+    "fresh_binding_metadata_valid": true,
+    "metadata_not_authorization": true,
+    "owner_activated": true,
+    "owner_revoked": true
+  },
+  "actual": {
+    "wrong_project": {
+      "error": true,
+      "blocks": 1,
+      "status": "DENIED_NO_BODY",
+      "body_bytes": 0,
+      "receiptKeys": [
+        "automatic_retry",
+        "body_bytes",
+        "body_sha256",
+        "client_delivery_verified",
+        "dialog_only",
+        "schema",
+        "scope",
+        "server_nonce",
+        "status"
+      ],
+      "expectedNoBody": true
+    },
+    "wrong_version": {
+      "error": true,
+      "blocks": 1,
+      "status": "DENIED_NO_BODY",
+      "body_bytes": 0,
+      "expectedNoBody": true,
+      "receiptKeys": [
+        "automatic_retry",
+        "body_bytes",
+        "body_sha256",
+        "client_delivery_verified",
+        "dialog_only",
+        "schema",
+        "scope",
+        "server_nonce",
+        "status"
+      ]
+    },
+    "revoked": {
+      "error": true,
+      "blocks": 1,
+      "status": "DENIED_NO_BODY",
+      "body_bytes": 0,
+      "expectedNoBody": true,
+      "receiptKeys": [
+        "automatic_retry",
+        "body_bytes",
+        "body_sha256",
+        "client_delivery_verified",
+        "dialog_only",
+        "schema",
+        "scope",
+        "server_nonce",
+        "status"
+      ]
+    },
+    "no_positive_body_read": true,
+    "no_automatic_retry": true,
+    "paid_provider_calls": 0,
+    "server_log_window": {
+      "public_receipt_markers": 3,
+      "revoked_nonce_exact": true,
+      "revoked_canonical_sha256_exact": true,
+      "wrong_project_and_version_per_receipt_independent_binding": "NOT_RETAINED; direct observed responses plus aggregate markers only"
+    }
+  },
+  "review": "Independent cold review GO for three bounded observed negative controls. Revoked exact nonce+canonical hash independently correlated; earlier two direct responses only, aggregate logs not individually bound. No new positive in this campaign, deliberately not repeated; earlier same-source actual public positive P115/P118 retained separately. No formal acceptance, whole-route assurance, session-wide authority or G2 promotion.",
+  "convergence": {
+    "G0": "Three actual hosted public negative controls zero body; prior actual positive retained; remaining independent per-control correlation limitation explicit, formal acceptance not declared.",
+    "G1": "Existing public natural update and judgment, Owner scope selected; formal acceptance separate.",
+    "G2": "UNKNOWN; no comparative gain evidence from this security validation."
+  },
+  "next": {
+    "status": "READY_FOR_SCOPED_G0_G1_EVIDENCE_DECISION_WITHOUT_REPLAY",
+    "scope": "Conclude technical evidence checklist with limitations and offer narrowly scoped formal Owner review only if desired; no replay of prior positives or negative campaign, G2 independent. No new permission or spending."
+  }
+}
