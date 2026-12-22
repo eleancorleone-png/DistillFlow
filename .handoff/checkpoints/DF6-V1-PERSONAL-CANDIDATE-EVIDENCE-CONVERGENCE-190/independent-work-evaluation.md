@@ -1,0 +1,2 @@
+# 190 独立冷评 v1_cold_190
+实际固定证据、GitHub compare：98b5 领先 f635 两提交、零落后；三产品模块改动，187 98b5 内包 69cac0df… 1,316,012 B/102项，普通实际安装、11 admissions、4 guard closes、9 cleanup、正确一次/错 pin 零，实际 terminal envelope=false，本地 synthetic version adapter。182/183/181 仅 f635 外包证据可精确复用；189 84546 两个不同发生，不能迁移全部事实。选择 98b5 为最新 coherent source，f635 备用。推荐 191 复用 182 builder 跨OS 确切四文件，普通 Windows exact outer 选择与 dual UNSENT profile/正确错误绑定/守卫关闭，无 AWS/模型/原机发布。A评分：10,10,9,9,9,8,10,10，75/80；只读本轮无 CI/写操作。前两轮同口径证明不充分，无补造。

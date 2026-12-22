@@ -1,0 +1,29 @@
+{
+  "read_only": true,
+  "actual_source_trees": {
+    "84546b409bb62dfeacf6783c691311d07be33762": "9a5aba5a5c67e57b2ba47685e4b7cd0ccdd1fd0d",
+    "f6351277ddf4ecf84cae634e133d237a1de50cf2": "9d1f795068078db7a09a75ef2064d36b87d9391c",
+    "98b5e23a2026cab0dd3030f5fcfd6554865e98d8": "8ca0f5a3efeece17e9dad9b6a39730675a3eaccc"
+  },
+  "ancestry": {
+    "f635_to_98b5_commits": 2,
+    "behind": 0,
+    "changed_paths": 7,
+    "changed_product_modules": [
+      "distillflow/local_custody_reopen.py",
+      "distillflow/local_custody_seal.py",
+      "distillflow/local_verify_result.py"
+    ]
+  },
+  "sources": [
+    "181",
+    "182",
+    "183",
+    "184R",
+    "185",
+    "186",
+    "187",
+    "189"
+  ],
+  "formal_unchanged": true
+}

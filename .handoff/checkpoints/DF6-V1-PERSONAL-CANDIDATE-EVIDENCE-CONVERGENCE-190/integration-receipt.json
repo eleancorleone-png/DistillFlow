@@ -1,0 +1,39 @@
+{
+  "task_id": "DF6-V1-PERSONAL-CANDIDATE-EVIDENCE-CONVERGENCE-190",
+  "status": "PASS_READONLY_CANDIDATE_SELECTION_NOT_DISTRIBUTED",
+  "source_commit": "98b5e23a2026cab0dd3030f5fcfd6554865e98d8",
+  "formal_acceptance_delta": 0,
+  "verification": {
+    "fixed_archive": "fdd4c78a84c2d0d77e9ff376a47ca48a92c148df",
+    "last_verified_outer": {
+      "source": "f6351277ddf4ecf84cae634e133d237a1de50cf2",
+      "sha256": "a45673687e37a33e1294813ce5c9a2a34a26df2e0c62180c17624936d007db2d",
+      "package_label": "0.91.0",
+      "bytes": 1353852
+    },
+    "recommended_product": {
+      "source": "98b5e23a2026cab0dd3030f5fcfd6554865e98d8",
+      "tree": "8ca0f5a3efeece17e9dad9b6a39730675a3eaccc",
+      "prior_inner_sha256": "69cac0df070350a90902776a33d246fc941648189632a88ba282d51bac1a5d6c",
+      "prior_inner_bytes": 1316012,
+      "prior_inner_members": 102,
+      "package_label": "0.91.0",
+      "outer": "NOT_BUILT_OR_PROVEN"
+    },
+    "actual_seams_donor": {
+      "source": "84546b409bb62dfeacf6783c691311d07be33762",
+      "package_label": "0.92.0 registration candidate",
+      "w09_run": 51033991931,
+      "w11_run": 51031528411,
+      "proofs_not_transitive": true
+    },
+    "difference_files": {
+      "donor_to_last_outer": 58,
+      "last_outer_to_latest": 7
+    },
+    "aem_refresh": "SOURCE_OR_DELTA_UNVERIFIED; old derived package not advanced. Actual STATE/NEXT_TASK verified against 189.",
+    "independent_cold": "GO 98b5 latest coherent product; f635 fallback; 75/80; no formal acceptance",
+    "execution": "READ_ONLY_PUBLIC_FIXED_RECORDS"
+  },
+  "next": "Build latest exact 98b5 unpublished outer kit and candidate-bound native selected/dual profile check, ordinary synthetic cloud only. No real model or AWS repeat."
+}

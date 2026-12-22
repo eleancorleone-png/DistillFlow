@@ -1,0 +1,61 @@
+{
+  "archive_base": "fdd4c78a84c2d0d77e9ff376a47ca48a92c148df",
+  "task_id": "DF6-V1-PERSONAL-CANDIDATE-EVIDENCE-CONVERGENCE-190",
+  "receipt": ".handoff/checkpoints/DF6-V1-PERSONAL-CANDIDATE-EVIDENCE-CONVERGENCE-190/integration-receipt.json",
+  "work_branch": "work/w11-private-guarded-dual-custody-reopen-186",
+  "work_head": "98b5e23a2026cab0dd3030f5fcfd6554865e98d8",
+  "history": [],
+  "evidence": [
+    "actions-excerpts.json"
+  ],
+  "reviews": {
+    "executor": "dot",
+    "self": {
+      "seat": "dot",
+      "file": "self-evaluation.md"
+    },
+    "cold": {
+      "seat": "v1_cold_190",
+      "file": "independent-work-evaluation.md"
+    },
+    "draft": {
+      "seat": "v1_cold_190",
+      "file": "next-execution-draft.md"
+    },
+    "review": {
+      "seat": "v1_review_191",
+      "file": "next-prompt-review.md"
+    },
+    "final": {
+      "seat": "v1_review_191",
+      "file": "next-execution-prompt.md"
+    },
+    "platform_evidence": null,
+    "disagreement": "Both recommend 98b5; f635 is existing exact external package alternative. Formal scope unchanged, platform-isolation metadata not proven for review seats; ordinary synthetic scope allowed."
+  },
+  "candidates": [
+    {
+      "task_id": "DF6-V1-UNPUBLISHED-PERSONAL-CANDIDATE-191",
+      "owner_required": false,
+      "blockers": [],
+      "dependencies": [
+        "current_task"
+      ],
+      "scope": "synthetic_offline_product_development",
+      "goal": "Fixed unpublished personal four-file kit for 98b5 and candidate-bound native selected/dual compatibility.",
+      "value": "Retain latest dual reopen capability and close exact packaging gap without redoing model/AWS.",
+      "cost": "Ordinary existing Windows/Linux hosted synthetic CI only; no extra fees or other access.",
+      "validation": "Cross-OS exact outer, expected prior inner, candidate-bound native selected/grouped dual positive/wrong binding controls and cleanup.",
+      "resume": "Verify selected fixed product and historical builder; freeze unpublished candidate and only necessary fresh package-dependent checks.",
+      "review_admission": {
+        "profile": "ordinary_synthetic_development",
+        "task_id": "DF6-V1-UNPUBLISHED-PERSONAL-CANDIDATE-191",
+        "data": "synthetic_only",
+        "effects": "isolated_ci_or_local_synthetic_tests_only",
+        "reviewer": "v1_review_191",
+        "prompt_sha256": "ae1d4592bc3fd1201f490a0209fa0463fd3a8e9f1f7ffb13ef5483216b5d6793",
+        "review_sha256": "ea8a0499bac0493ab030a6b4e93f9b56b95b4821a37b1062421eeaa2250891c1"
+      }
+    }
+  ]
+}
