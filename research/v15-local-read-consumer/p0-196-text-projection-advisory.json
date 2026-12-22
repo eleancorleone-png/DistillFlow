@@ -1,0 +1,120 @@
+{
+  "round": "P196",
+  "scope": "LOCAL_SYNTHETIC_CONTINUATION_ONLY_OPTIONAL_DIAGNOSTIC_CANDIDATE",
+  "base": "ae2f2c3dedd7987f7e96d4502588d75a0e1540e1",
+  "source_origin": "research/v15-local-read-consumer/p0-165-versioned-synthetic-kit",
+  "original_sources": [
+    {
+      "name": "entry.py",
+      "blob": "4beade2e4706437ac4121feec7fba63a6d21ea24",
+      "sha256": "137b49e2e48dff3aef8ace183bf3a495df589db0cad85138a275c42d7b324c32"
+    },
+    {
+      "name": "read_text.py",
+      "blob": "d2de6003d1e47bf42a03bfa750d8a5d02ad7c829",
+      "sha256": "733e39eef8729620193ed2254214e5f651bed0d4ee751d681bfa758030409fef"
+    },
+    {
+      "name": "read_many.py",
+      "blob": "decee5b6a3c33f8f3586a19f49908ae3c6bf32ff",
+      "sha256": "8fd8b38cdd36e6ebc826b56d915f079a0b73e6f39754194d5caee55f08bfea36"
+    },
+    {
+      "name": "storage.py",
+      "blob": "bec1b08b5be3319826b2e50c6eab340c4cd844d9",
+      "sha256": "51b888a785c0ef008a64931d81d519f9d6c8cc6b0ce95ee7a527a5e4610afe18"
+    },
+    {
+      "name": "v16.py",
+      "blob": "33771b9204b16b107555a6be7ff22ae9c52c5e64",
+      "sha256": "d8fe53996fdaa15ee858f708d7cd9fb32e86dc59355513717a0d92e92d9c2602"
+    },
+    {
+      "name": "v16_cli.py",
+      "blob": "5f50fd8b1e0908aba618ce4c162ae0455aa1b96d",
+      "sha256": "c144c33b01cde5e644cdf24f7e9e72eea636321288784653d0f051ec6c221317"
+    },
+    {
+      "name": "build.py",
+      "blob": "4024573b1ab220494e978f2b67e112165e98532d",
+      "sha256": "ef325911ab724a9cfc8619bbaa2c7e6b47992e7a3d2978f40e1a24b1d7e6f945"
+    },
+    {
+      "name": "test_kit.py",
+      "blob": "1818351ff70e2ae85a83b8867f20558f88e01782",
+      "sha256": "ba38d5b46fb59a6c58741f685e5a986277a35c8693f11230866cef11c200ec6d"
+    }
+  ],
+  "candidate_changed_sources": {
+    "entry.py": {
+      "sha256": "0c29d509c9a55bab58434cea7529a411236e9970cef91060985e1bb646552b69",
+      "utf8": "\"\"\"Optional POSIX local synthetic toolkit; caller must select exact operation.\n\nThis is not a release, installed production trust root, or authorization API.\nThe caller must independently pin the package and checkpoint.\n\"\"\"\nimport hashlib, os, stat, sys\nfrom pathlib import Path\nHERE=Path(__file__).resolve().parent\nPINS={\n'storage.py':'51b888a785c0ef008a64931d81d519f9d6c8cc6b0ce95ee7a527a5e4610afe18',\n'v16.py':'d8fe53996fdaa15ee858f708d7cd9fb32e86dc59355513717a0d92e92d9c2602',\n'v16_cli.py':'c144c33b01cde5e644cdf24f7e9e72eea636321288784653d0f051ec6c221317',\n'read_many.py':'8fd8b38cdd36e6ebc826b56d915f079a0b73e6f39754194d5caee55f08bfea36',\n'read_text.py':'894997df47ee67dcdf0754ba8779cb6cc56b864b9b358129adf5871e3f471d3c',\n}\n\ndef admit():\n    if os.name!='posix' or os.geteuid()==0 or not(sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):\n        return False\n    info=HERE.lstat()\n    if not stat.S_ISDIR(info.st_mode) or info.st_uid!=os.geteuid() or info.st_mode&0o077:\n        return False\n    expected={'entry.py','SOURCE-PROVENANCE.json',*PINS}\n    if {p.name for p in HERE.iterdir()}!=expected:\n        return False\n    for name in expected:\n        info=(HERE/name).lstat()\n        if not stat.S_ISREG(info.st_mode) or info.st_uid!=os.geteuid():\n            return False\n    for name,pin in PINS.items():\n        p=HERE/name\n        if not stat.S_ISREG(p.lstat().st_mode) or hashlib.sha256(p.read_bytes()).hexdigest()!=pin:\n            return False\n    return True\n\ndef run():\n    # Do not import a candidate member before the fixed-member check.\n    try:\n        if not admit():return 2,b'{\"status\":\"DENIED\"}\\n'\n    except OSError:return 2,b'{\"status\":\"DENIED\"}\\n'\n    sys.path.insert(0,str(HERE))\n    import sqlite3, v16, read_many, read_text\n    from storage import Store,Hold\n    try:\n        v16.require(len(sys.argv)==3)\n        op,path=sys.argv[1:]\n        raw=sys.stdin.buffer.read(262145)\n        v16.require(len(raw)<=262144)\n        if op=='init':\n            q=v16.parse(raw);v16.keys(q,'scope','create')\n            v16.require(q['scope']=='LOCAL_SYNTHETIC_CONTINUATION_ONLY' and q['create'] is True)\n            p=Path(path).absolute();parent=p.parent\n            info=parent.lstat()\n            v16.require(parent.resolve()==parent and stat.S_ISDIR(info.st_mode)\n                        and info.st_uid==os.geteuid() and not(info.st_mode&0o077))\n            try:\n                p.lstat()\n            except FileNotFoundError:\n                pass\n            else:\n                raise Hold('EXISTING_STORE')\n            try:\n                s=Store.create(p)\n                return 0,v16.canonical({'status':'CREATED','checkpoint':s.checkpoint()})\n            except BaseException as exc:\n                # Once reservation is attempted, partial creation is possible.\n                # Keep the state for independent diagnosis; never retry or remove.\n                raise v16.Unknown('CREATE_OUTCOME_UNKNOWN') from exc\n        if op=='read-many':return 0,read_many.read_many(path,raw)\n        if op=='read-text':\n            selected=read_many.read_many(path,raw)\n            try:\n                return 0,read_text.project(selected)\n            except read_text.TextProjectionLimit:\n                return 2,b'{\"status\":\"DENIED\",\"advisory\":\"TEXT_PROJECTION_LIMIT\"}\\n'\n        v16.require(op in ('commit','commit-before','commit-after','read','verify'))\n        return v16.execute(op,path,raw)\n    except v16.Unknown:\n        return 75,b''\n    except (Hold,OSError,sqlite3.Error,ValueError,TypeError,OverflowError,RecursionError):\n        return 2,b'{\"status\":\"DENIED\"}\\n'\n\nif __name__=='__main__':\n    code,out=run()\n    if out:\n        try:\n            sys.stdout.buffer.write(out);sys.stdout.buffer.flush()\n        except (OSError,KeyboardInterrupt):\n            code=75\n    raise SystemExit(code)\n"
+    },
+    "read_text.py": {
+      "sha256": "894997df47ee67dcdf0754ba8779cb6cc56b864b9b358129adf5871e3f471d3c",
+      "utf8": "\"\"\"Explicit selected UTF-8 data projection (local synthetic only).\n\nValues are quoted data, not instructions or new grants. The original\nbase64 read remains available; this format can be larger for escaped text.\n\"\"\"\nimport sys\nfrom pathlib import Path\nimport sqlite3\n\nsys.path.insert(0, str(Path(__file__).resolve().parent))\nimport v16\nfrom storage import Hold\nfrom read_many import read_many, MAX_INPUT, MAX_OUTPUT\n\nSCOPE = 'LOCAL_SYNTHETIC_CONTINUATION_ONLY'\n\n\nclass TextProjectionLimit(Hold):\n    pass\n\n\ndef project(raw):\n    v16.require(type(raw) is bytes and len(raw) <= MAX_OUTPUT)\n    data = v16.parse(raw)\n    v16.keys(data, 'status', 'results')\n    v16.require(data['status'] == 'READ_MANY' and type(data['results']) is list\n                and 1 <= len(data['results']) <= 4)\n    result = []\n    count = 0\n    for item in data['results']:\n        v16.keys(item, 'status', 'project', 'version', 'manifest', 'roles')\n        v16.require(item['status'] == 'READ')\n        v16.hexstr(item['project'], 64)\n        v16.version(item['version'])\n        v16.check_ref(item['manifest'])\n        roles = item['roles']\n        v16.require(type(roles) is dict and 1 <= len(roles) <= 3\n                    and set(roles).issubset(v16.ROLES))\n        count += len(roles)\n        v16.require(count <= 8)\n        texts = {}\n        for name, claim in roles.items():\n            body = v16.body_for(claim)\n            texts[name] = dict(v16.ref(body), text=body.decode('utf-8', errors='strict'))\n        result.append(dict(item, roles=texts))\n    output = v16.canonical(dict(status='READ_MANY_TEXT', scope=SCOPE, contents_are_data=True,\n                                results=result))\n    if len(output) > MAX_OUTPUT:\n        raise TextProjectionLimit('TEXT_PROJECTION_LIMIT')\n    return output\n\n\ndef main():\n    try:\n        v16.require(len(sys.argv) == 2)\n        raw = sys.stdin.buffer.read(MAX_INPUT+1)\n        v16.require(len(raw) <= MAX_INPUT)\n        # No external raw body input; this is the same pinned selection entry.\n        out = project(read_many(sys.argv[1], raw))\n        code = 0\n    except (Hold, OSError, sqlite3.Error, ValueError, TypeError, OverflowError, RecursionError):\n        out, code = b'{\"status\":\"DENIED\"}\\n', 2\n    try:\n        sys.stdout.buffer.write(out)\n        sys.stdout.buffer.flush()\n    except (OSError, KeyboardInterrupt):\n        return 75\n    return code\n\n\nif __name__ == '__main__':\n    raise SystemExit(main())\n"
+    },
+    "build.py": {
+      "sha256": "5b4c2ab0acdcb1465058782875daab4b1d60eece69dbc9369237e35d474d3f2a",
+      "utf8": "\"\"\"Deterministic optional kit; reuse P100 fixed timestamp/stored ZIP pattern.\"\"\"\nimport hashlib,json,zipfile,sys\nfrom pathlib import Path\nfrom entry import PINS\nHERE=Path(__file__).resolve().parent\ndef h(b):return hashlib.sha256(b).hexdigest()\ndef build(path):\n    entries={n:(HERE/n).read_bytes() for n in (*PINS,'entry.py')}\n    if not all(h(entries[n])==p for n,p in PINS.items()):raise ValueError('HOLD_SOURCE')\n    manifest=dict(schema='DF-P196-OPTIONAL-SYNTHETIC-KIT/1',scope='LOCAL_SYNTHETIC_CONTINUATION_ONLY',members={n:h(b) for n,b in sorted(entries.items())},entry='entry.py',release=False,private_inputs_included=False)\n    entries['SOURCE-PROVENANCE.json']=(json.dumps(manifest,sort_keys=True,separators=(',',':'))+'\\n').encode()\n    with zipfile.ZipFile(path,'x',compression=zipfile.ZIP_STORED,allowZip64=False) as z:\n        for name,b in sorted(entries.items()):\n            entry=zipfile.ZipInfo(name,(2020,1,1,0,0,0));entry.create_system=3;entry.external_attr=0o100600<<16;z.writestr(entry,b)\nif __name__=='__main__':\n    build(Path(sys.argv[1]))\n"
+    }
+  },
+  "rebuild": "Copy eight exact original P165 source files into an isolated local synthetic candidate directory; replace only the three changed source members with the exact UTF-8 above. Existing module pins unchanged except new text module; new builder schema. No overwrite of archived P165. Run unchanged test_kit.py in old and new source directory, and differential test with explicit old/new directories. No production/public release.",
+  "test_source": "\"\"\"Local public synthetic fixture; no provider, private data, or implicit fallback.\"\"\"\nimport base64,hashlib,json,os,pathlib,subprocess,sys,tempfile,zipfile\ndef h(b):return hashlib.sha256(b).hexdigest()\ndef c(v):return (json.dumps(v,ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\\n').encode()\ndef role(b):return {'sha256':h(b),'size':len(b),'body_base64':base64.b64encode(b).decode()}\ndef run():\n    if len(sys.argv)!=3:raise ValueError('expected original and candidate source directories')\n    srcs=[pathlib.Path(x).resolve() for x in sys.argv[1:]]\n    def need(ok,label):\n        if not ok:raise AssertionError(label)\n    with tempfile.TemporaryDirectory(prefix='df196-compare-') as t:\n        root=pathlib.Path(t);entries=[]\n        for i,src in enumerate(srcs):\n            pkg=root/f'{i}.zip'\n            p=subprocess.run([sys.executable,'-B',str(src/'build.py'),str(pkg)],cwd=src,capture_output=True,timeout=20)\n            need(p.returncode==0 and not p.stderr,'build')\n            dest=root/f'installed-{i}';dest.mkdir(mode=0o700)\n            with zipfile.ZipFile(pkg) as z:\n                names=z.namelist();need(len(names)==len(set(names))==7 and all('/' not in n and n not in ('.','..') for n in names),'package names')\n                for n in names:(dest/n).write_bytes(z.read(n))\n            entries.append(dest/'entry.py')\n        store=root/'store'\n        def call(i,op,q,code=0,raw=None):\n            p=subprocess.run([sys.executable,'-I','-S','-B',str(entries[i]),op,str(store)],input=c(q) if raw is None else raw,cwd=root,capture_output=True,timeout=20)\n            need(p.returncode==code and not p.stderr,f'{i}:{op}:status')\n            return p.stdout\n        init={'scope':'LOCAL_SYNTHETIC_CONTINUATION_ONLY','create':True}\n        cp=json.loads(call(0,'init',init))['checkpoint'];tip=None;project='a'*64\n        roles=('decision','evidence','policy')\n        for n in range(1,5):\n            bodies={k:(b'\\x00'*32768 if n==4 else (f'ordinary {n} {k} 中文\\r\\n').encode()) for k in roles}\n            q=dict(checkpoint=cp,project=project,version=n,expected_tip=tip,operation_id=h(str(n).encode())[:32],roles={k:role(v) for k,v in bodies.items()})\n            result=json.loads(call(0,'commit',q));tip=result['manifest'];cp=result['checkpoint']\n        db=store/'private.sqlite';before=h(db.read_bytes())\n        sel=lambda n,ks:dict(selection={'type':'VERSION','version':n},roles=ks)\n        query=lambda selections:dict(checkpoint=cp,project=project,selections=selections)\n        normal=query([sel(1,['decision'])]);single=query([sel(4,['decision'])]);over=query([sel(4,list(roles))])\n        for q in (normal,single):\n            need(call(0,'read-text',q)==call(1,'read-text',q),'exact normal/escape output')\n        old=call(0,'read-text',over,2);new=call(1,'read-text',over,2)\n        need(old==b'{\"status\":\"DENIED\"}\\n','old limit')\n        need(new==b'{\"status\":\"DENIED\",\"advisory\":\"TEXT_PROJECTION_LIMIT\"}\\n','new limit static')\n        base=call(0,'read-many',over);explicit=call(1,'read-many',over)\n        need(base==explicit and len(explicit)<=393216,'explicit base64 unchanged')\n        parsed=json.loads(explicit);need(set(parsed['results'][0]['roles'])==set(roles),'roles exact')\n        need(all(base64.b64decode(r['body_base64'])==b'\\x00'*32768 for r in parsed['results'][0]['roles'].values()),'exact selected bodies')\n        denied=b'{\"status\":\"DENIED\"}\\n'\n        for q in (dict(over,project='b'*64),dict(over,checkpoint=dict(cp,head='0'*64)),query([sel(5,['decision'])]),query([sel(4,['decision']),sel(4,['policy'])])):\n            need(call(1,'read-text',q,2)==denied,'wrong binding no advisory')\n        need(call(1,'read-text',{},2,raw=b'{bad json')==denied,'invalid input no advisory')\n        # Compare exact candidate data read behavior before and after deliberately tampered local synthetic package.\n        p=entries[1].parent/'read_text.py';p.write_bytes(p.read_bytes()+b'# changed\\n')\n        need(call(1,'read-text',over,2)==denied,'tamper no advisory')\n        need(h(db.read_bytes())==before,'store unchanged')\n        print(json.dumps({'scope':'LOCAL_SYNTHETIC_CONTINUATION_ONLY','old_limit_generic':True,'new_limit_static':True,'normal_and_single_escape_byte_equal':True,'explicit_base64_equal':True,'explicit_base64_bytes':len(explicit),'wrong_binding_controls':4,'malformed_control':True,'tamper_control':True,'store_unchanged':True,'no_provider_calls':True,'automatic_fallback':False},sort_keys=True))\n    print('DF196_CLEANUP_PASS')\nif __name__=='__main__':run()\n",
+  "origin_issue": "P164 previously observed escape-heavy text 197046 B vs base64 44063 B and a synthetic over-limit test generic DENIED. P165 exact selected local optional text projection returns same generic denial for final serialization limit as selection/admission errors. Not a real user-facing or security failure.",
+  "actual": {
+    "historical_and_candidate_regression": "DF165_RESULT {\"cache_directory_denied\": true, \"deterministic\": true, \"exact_read\": true, \"extra_member_denied\": true, \"fresh_extraction\": true, \"members\": 7, \"no_overwrite\": true, \"occupied_directory_unchanged\": true, \"package_bytes\": 31973, \"package_sha256\": \"1865adf3dcd2a795987f62b475453816cf1effaf8ad89ae6ab7697aa07931a0d\", \"read_only_db_unchanged\": true, \"scope\": \"LOCAL_SYNTHETIC_CONTINUATION_ONLY\", \"tamper_denied\": true, \"versions\": 3, \"wrong_pin_denied\": true}\nDF165_CLEANUP_PASS\nDF165_RESULT {\"cache_directory_denied\": true, \"deterministic\": true, \"exact_read\": true, \"extra_member_denied\": true, \"fresh_extraction\": true, \"members\": 7, \"no_overwrite\": true, \"occupied_directory_unchanged\": true, \"package_bytes\": 32265, \"package_sha256\": \"9723d9f040d8406eb9189c877e77d3f34dc22ceea1224bf44c6af76933c56fa5\", \"read_only_db_unchanged\": true, \"scope\": \"LOCAL_SYNTHETIC_CONTINUATION_ONLY\", \"tamper_denied\": true, \"versions\": 3, \"wrong_pin_denied\": true}\nDF165_CLEANUP_PASS\n",
+    "differential": "{\"automatic_fallback\": false, \"explicit_base64_bytes\": 131683, \"explicit_base64_equal\": true, \"malformed_control\": true, \"new_limit_static\": true, \"no_provider_calls\": true, \"normal_and_single_escape_byte_equal\": true, \"old_limit_generic\": true, \"scope\": \"LOCAL_SYNTHETIC_CONTINUATION_ONLY\", \"store_unchanged\": true, \"tamper_control\": true, \"wrong_binding_controls\": 4}\nDF196_CLEANUP_PASS\n",
+    "original_hashes_unchanged": {
+      "entry.py": "137b49e2e48dff3aef8ace183bf3a495df589db0cad85138a275c42d7b324c32",
+      "read_text.py": "733e39eef8729620193ed2254214e5f651bed0d4ee751d681bfa758030409fef",
+      "build.py": "ef325911ab724a9cfc8619bbaa2c7e6b47992e7a3d2978f40e1a24b1d7e6f945",
+      "read_many.py": "8fd8b38cdd36e6ebc826b56d915f079a0b73e6f39754194d5caee55f08bfea36",
+      "storage.py": "51b888a785c0ef008a64931d81d519f9d6c8cc6b0ce95ee7a527a5e4610afe18",
+      "v16.py": "d8fe53996fdaa15ee858f708d7cd9fb32e86dc59355513717a0d92e92d9c2602",
+      "v16_cli.py": "c144c33b01cde5e644cdf24f7e9e72eea636321288784653d0f051ec6c221317",
+      "test_kit.py": "ba38d5b46fb59a6c58741f685e5a986277a35c8693f11230866cef11c200ec6d"
+    },
+    "no_paid_or_provider_calls": true,
+    "no_real_data": true
+  },
+  "review": "Independent design and final cold review GO for local synthetic candidate: actual stage diff exactly build.py/entry.py/read_text.py, SHA match; unchanged read_many, final cap only after strict validated projection, static rc2 no content/size/IDs; other invalids unchanged. Cold reviewer inspected differential fixture without rerunning. Selected/pinned synthetic data is not itself real authorization. Consumer compatibility remains unproved, no automatic read or fallback allowed.",
+  "limits": [
+    "No automatic base64 retry/fallback; callers can use only existing explicit permitted operation.",
+    "P165 existing strict exact generic-denial consumers might need opt-in interpretation; candidate is new version, not mutation of old contract.",
+    "No formal G0/G1/G2, actual provider, production or Windows qualification."
+  ],
+  "convergence_notes": {
+    "scope": "PACD optional work preference, not rule or diagnosis of platform/ability; use existing task checklist, re-open only with evidence.",
+    "remaining": [
+      {
+        "id": "G0",
+        "status": "TECHNICAL_PUBLIC_CHANNEL_OBSERVED_FORMAL_SCOPE_OPEN",
+        "evidence": "P115/P118",
+        "action": "Verify concrete supported host and exact independent evidence boundaries before any formal acceptance; no redundant trial."
+      },
+      {
+        "id": "G1",
+        "status": "PUBLIC_NATURAL_UPDATE_AND_ACTION_OBSERVED_FORMAL_SCOPE_OPEN",
+        "evidence": "P118",
+        "action": "Resolve only missing real scope or evidence; do not replay proven natural update."
+      },
+      {
+        "id": "G2",
+        "status": "UNKNOWN",
+        "evidence": "P126 contrary cost signal, P147/P153/P176 incomplete or zero qualification",
+        "action": "Fresh real matched meaningful work and quality first, cost telemetry unknown; prospective observation not formal causal benefit, separate trial approval."
+      },
+      {
+        "id": "P196-consumer",
+        "status": "LOCAL_CANDIDATE_VALIDATED",
+        "action": "P197 identify existing model-facing consumer and, if exact entry actually exists, make opt-in static advisory interpretation preserve rc2 and no body/no retries. Otherwise record unavailable, return to remaining goals. No additional read."
+      }
+    ]
+  },
+  "next": {
+    "round": "P197",
+    "status": "READY_FOR_EXISTING_CONSUMER_CHECK",
+    "scope": "Locate existing actual consumer that interprets P165 read-text responses. With exact public source, determine whether a minimal rendering-only change is genuinely needed and test only if applicable. No new channel, grant, wrapper solely for round count, or automatic fallback."
+  }
+}
