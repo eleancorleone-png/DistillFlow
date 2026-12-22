@@ -17,7 +17,7 @@ if (!$native.PSIsContainer -or ($native.Attributes -band [IO.FileAttributes]::Re
     $repository -ine $NativeRoot -or $native.Parent.FullName -ine $env:RUNNER_TEMP -or
     $native.Name -cnotmatch '\Adf188-native-[0-9a-f]{32}\z') { throw 'DF120_NATIVE_SCOPE' }
 if ((& git -C $live rev-parse HEAD) -cne $env:GITHUB_SHA -or $LASTEXITCODE -ne 0) { throw 'DF120_LIVE_SOURCE' }
-if ((& git -C $live rev-list --parents -1 HEAD) -cne ($env:GITHUB_SHA+' 043ecf537b20398ae3cc774bcf37e7c5b7a0f052') -or $LASTEXITCODE -ne 0) { throw 'DF120_LIVE_PARENT' }
+if ((& git -C $live rev-list --parents -1 HEAD) -cne ($env:GITHUB_SHA+' 4c1ed533f88fe478f755e1803c4f9e4bf8b32c11') -or $LASTEXITCODE -ne 0) { throw 'DF120_LIVE_PARENT' }
 if (@(& git -C $live status --porcelain --untracked-files=all).Count -or $LASTEXITCODE -ne 0) { throw 'DF120_LIVE_DIRTY' }
 if ((& git -C $repository rev-parse HEAD) -cne '6b934155a4a4506195e3de9da7c5feb2b9d22146' -or $LASTEXITCODE -ne 0) { throw 'DF120_NATIVE_SOURCE' }
 if ((& git -C $repository rev-parse 'HEAD^{tree}') -cne '2495ba2f28f88b44c7f26c6cdfd9982ca2f78d9b' -or $LASTEXITCODE -ne 0) { throw 'DF120_NATIVE_TREE' }
