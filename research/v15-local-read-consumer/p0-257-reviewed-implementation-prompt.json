@@ -1,0 +1,8 @@
+{
+  "round": "P257",
+  "base": "4f8a528b515d67176292ea95fa47dc9f7427bb21",
+  "base_blob": "769b526acd45ae034cfef5f9703e28179a5ce4f4",
+  "scope": "ordinary pure-data empty-observation reconciliation; synthetic test fixtures isolated; no real trial",
+  "reviewed_task": "Exact P255/P256 plan, private join, narrow validated fixed dependencies and independent inputs; actual path accepts canonical [] LF only, nonempty actual denied. Eight frozen private planned identities NOT_STARTED; all timestamps, clock, latency, output/digest/bytes, actual tokens/cache/cost, owner time null, quality UNKNOWN, no actual observation; planned=8, attempted=0, real_seats=0, observed_qualified=0, unit cost null/UNDEFINED_ZERO_DENOMINATOR, no efficacy statistics. Separate SYNTHETIC_TEST_ONLY fixture validator with independently held expected five identifiers + occurrence/clock where relevant; strict status semantics, concrete failure/unknown, COMPLETE requires ordered same-scope times and result/readback digest/len, reject unknown-as-zero, joint tamper, malformed types, duplicate/wrong bindings or actual authority. No synthetic fixture in actual ledger; no event production, dispatch, model, fee, new task or scores. Reuse P239 names and P252/P253 caution; not general framework. Actual root one local empty join/readback after author tests and static cold GO. After P257 reassess whether instrumentation is enough to discuss D and proposed actual eight attempts; no endless infrastructure.",
+  "workflow": "P256 cold read fixed archive then drafted; distinct independent reviewer read P255/P256/P239/P252/P253 and refined actual empty vs synthetic fixtures. Owner approved ordinary engineering only. Preparation 2026-12-22T20:11:52.308854+00:00."
+}
