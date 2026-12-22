@@ -1,0 +1,146 @@
+{
+  "actual": {
+    "exact_payload_bytes": 468,
+    "existing_Q04_sha256": "ceb85f7680eccf7e2309dd4fd8b29e7e7b53c416dfea9dec7fc70082e9af67ca",
+    "one_actual_reader_call": true,
+    "post_revoke_new_request_denied_before_reader_callback": true,
+    "redactions": "Registration identifiers withheld from archived observations; no private grant artifacts.",
+    "root_explicit_revocation": true,
+    "root_recipe_sha256": "f121b81c0271d4f9a9713c8cf49e7e7885d2bbc6be2f3dcd3362835b1ac78461",
+    "ttl_seconds": 60
+  },
+  "dogfood": "Correct selection plus existing expiry/revoke guard integrated with rebuilt reader; actual new synthetic packet read and subsequent revoked request rejected without new child.",
+  "files": {
+    "scoped_reader.py": {
+      "bytes": 6585,
+      "sha256": "09b92538839051e613c2fed60e036baa8efa21dfadbd71cdf4460d8e3bfb0b99",
+      "utf8": "\"\"\"Trusted local controller seam over existing Q04 FutureAuthority.\nSynthetic actor/session labels only; no OS/platform identity, independent pin custody,\nprotected deployment or formal G0 claim. No candidate access to authority methods.\n\"\"\"\nfrom dataclasses import dataclass,asdict\nimport hashlib,json,os,stat,re,time\nfrom pathlib import Path\nfrom distillflow.q04_future_authority import FutureAuthority,AuthorityHold\n\nSCOPE=\"LOCAL_SYNTHETIC_READER_SCOPE_ONLY\"\nclass Hold(RuntimeError):pass\ndef need(ok):\n    if not ok:raise Hold(\"HOLD_SCOPED_READER\")\ndef h(b):return hashlib.sha256(b).hexdigest()\ndef c(x):return json.dumps(x,sort_keys=True,separators=(\",\",\":\"),ensure_ascii=False,allow_nan=False).encode()+b\"\\n\"\ndef hx(v):return type(v) is str and re.fullmatch(\"[a-f0-9]{64}\",v) is not None\ndef ident(v):return type(v) is str and re.fullmatch(\"[A-Za-z0-9][A-Za-z0-9_:-]{0,79}\",v) is not None\ndef integer(v,lo,hi):return type(v) is int and lo<=v<=hi\ndef utc_seconds():return time.time_ns()//1_000_000_000\n\n@dataclass(frozen=True)\nclass Scope:\n    actor:str\n    session:str\n    project_name:str\n    project_id:str\n    version_sha256:str\n    packet_sha256:str\n    manifest_sha256:str\n    range_start:int\n    range_length:int\n    reader_package_sha256:str\n    scope:str=SCOPE\n\n@dataclass(frozen=True)\nclass DirPin:\n    device:int\n    inode:int\n    uid:int\n    mode:int\n\n@dataclass(frozen=True)\nclass Ref:\n    registration_sha256:str\n    scope_sha256:str\n    release_sha256:str\n    directory:DirPin\n\n@dataclass(frozen=True)\nclass Outcome:\n    raw:bytes|None\n    receipt:dict\n\ndef scope_ok(x):\n    return type(x) is Scope and all(ident(v) for v in (x.actor,x.session,x.project_name)) and all(hx(v) for v in\n        (x.project_id,x.version_sha256,x.packet_sha256,x.manifest_sha256,x.reader_package_sha256)) and integer(x.range_start,0,65536) and integer(x.range_length,1,65536) and type(x.scope) is str and x.scope==SCOPE\ndef scope_pin(x):need(scope_ok(x));return h(c(asdict(x)))\ndef directory_pin(path):\n    need(type(path) is Path or isinstance(path,Path))\n    need(path.is_absolute() and \"..\" not in path.parts)\n    info=path.lstat()\n    need(stat.S_ISDIR(info.st_mode) and info.st_uid==os.geteuid() and stat.S_IMODE(info.st_mode)==0o700)\n    return DirPin(info.st_dev,info.st_ino,info.st_uid,stat.S_IMODE(info.st_mode))\ndef dir_ok(p):\n    return type(p) is DirPin and all(type(v) is int and v>=0 for v in (p.device,p.inode,p.uid,p.mode)) and p.mode==0o700\ndef path_check(path,pin):\n    need(isinstance(path,Path) and path.is_absolute() and path.name==\"authority.sqlite\" and dir_ok(pin) and directory_pin(path.parent)==pin)\ndef ref_ok(ref):\n    return type(ref) is Ref and hx(ref.registration_sha256) and hx(ref.scope_sha256) and hx(ref.release_sha256) and dir_ok(ref.directory)\n\ndef provision(*,path,directory,scope,ttl_seconds,clock=utc_seconds):\n    \"\"\"Root only; fixed path and exclusively new existing Q04 grant.\"\"\"\n    need(scope_ok(scope) and integer(ttl_seconds,1,120))\n    path_check(path,directory)\n    authority=FutureAuthority.create(path,release_sha256=scope.reader_package_sha256,manifest_sha256=scope_pin(scope),\n                                     ttl_seconds=ttl_seconds,clock=clock)\n    return Ref(authority.registration_sha256,scope_pin(scope),scope.reader_package_sha256,directory)\n\ndef live(*,path,ref,requested,clock):\n    need(ref_ok(ref) and scope_ok(requested) and scope_pin(requested)==ref.scope_sha256 and requested.reader_package_sha256==ref.release_sha256)\n    path_check(path,ref.directory)\n    authority=FutureAuthority.open(path,registration_sha256=ref.registration_sha256,clock=clock)\n    state=authority.snapshot()\n    need(state[\"facts\"][\"manifest_sha256\"]==ref.scope_sha256 and state[\"facts\"][\"release_sha256\"]==ref.release_sha256)\n    return state[\"cutoff\"]\ndef revoke(*,path,ref,requested,clock=utc_seconds):\n    need(ref_ok(ref) and scope_ok(requested) and scope_pin(requested)==ref.scope_sha256 and requested.reader_package_sha256==ref.release_sha256)\n    path_check(path,ref.directory)\n    a=FutureAuthority.open(path,registration_sha256=ref.registration_sha256,clock=clock)\n    # Explicit root revocation. No claim of independent time.\n    a.revoke()\n\ndef base_receipt(ref,started,status,stage):\n    out=dict(schema=\"DF-V15-P085-SCOPED-LOCAL-READER/1\",status=status,stage=stage,reader_child_started=started,\n        raw_payload_returned=status==\"LOCAL_SCOPED_PAYLOAD_EXACT\",scope=SCOPE,root_attested_actor_session_labels=True,\n        same_uid_trust_domain=True,os_identity_proven=False,platform_actor_authenticated=False,\n        independent_pin_custody=False,formal_G0_proven=False,execution_authorized=False,no_auto_fallback=True,no_auto_retry=True)\n    if ref_ok(ref):out.update(registration_sha256=ref.registration_sha256,scope_sha256=ref.scope_sha256,reader_package_sha256=ref.release_sha256)\n    return out\n\ndef read(*,path,ref,requested,packet,manifest,reader,clock=utc_seconds):\n    \"\"\"Trusted controller checks live scope pre/post; child stdout withheld until both.\n    Reader currently serves entire packet only, so a partial range is not admitted.\n    \"\"\"\n    started=False;stage=\"BEFORE_CHILD\"\n    try:\n        need(ref_ok(ref) and scope_ok(requested) and callable(reader) and\n             type(packet) is bytes and type(manifest) is bytes and 0<len(packet)<=65536 and 0<len(manifest)<=65536 and\n             h(packet)==requested.packet_sha256 and h(manifest)==requested.manifest_sha256 and\n             requested.range_start==0 and requested.range_length==len(packet))\n        pre=live(path=path,ref=ref,requested=requested,clock=clock)\n        started=True;stage=\"CHILD_OUTCOME\"\n        child=reader(packet,manifest,requested)\n        need(type(child.returncode) is int and child.returncode==0 and type(child.stderr) is bytes and child.stderr==b\"\" and\n             type(child.stdout) is bytes and child.stdout==packet)\n        stage=\"AFTER_CHILD_LIVE_CHECK\"\n        post=live(path=path,ref=ref,requested=requested,clock=clock)\n        need(post>=pre)\n        receipt=base_receipt(ref,started,\"LOCAL_SCOPED_PAYLOAD_EXACT\",\"COMPLETE\")\n        receipt.update(pre_live_cut=pre,post_live_cut=post,payload_sha256=h(child.stdout),payload_bytes=len(child.stdout),\n                       child_exit=0,child_stderr_bytes=0)\n        return Outcome(child.stdout,receipt)\n    except (Hold,AuthorityHold,OSError,ValueError,TypeError,AttributeError,KeyError):\n        return Outcome(None,base_receipt(ref,started,\"HOLD_NO_PAYLOAD\",stage))\n    except Exception:\n        return Outcome(None,base_receipt(ref,started,\"UNKNOWN_NO_PAYLOAD\",stage))\n"
+    },
+    "test_scoped_reader.py": {
+      "bytes": 4801,
+      "sha256": "8b6895af437de8649c174b6816b1f5c99e31d17a41f6c542cd27b976e70ee075",
+      "utf8": "import dataclasses,tempfile,unittest\nfrom pathlib import Path\nfrom types import SimpleNamespace\nfrom scoped_reader import *\nP=b'{\"synthetic\":true}\\n';M=b'{\"manifest\":\"synthetic\"}\\n'\ndef fixture():\n    return Scope(\"ACTOR_A\",\"SESSION_A\",\"same_name\",\"a\"*64,\"b\"*64,h(P),h(M),0,len(P),\"c\"*64)\nclass Clock:\n    def __init__(self):self.now=100\n    def __call__(self):return self.now\nclass Tests(unittest.TestCase):\n    def setUp(self):\n        self.tmp=tempfile.TemporaryDirectory();self.dir=Path(self.tmp.name);self.path=self.dir/\"authority.sqlite\"\n        self.dp=directory_pin(self.dir);self.clock=Clock();self.scope=fixture();self.calls=0\n    def tearDown(self):self.tmp.cleanup()\n    def grant(self):\n        return provision(path=self.path,directory=self.dp,scope=self.scope,ttl_seconds=10,clock=self.clock)\n    def child(self,packet,manifest,scope):\n        self.calls+=1;return SimpleNamespace(returncode=0,stderr=b\"\",stdout=packet)\n    def run_read(self,ref,scope=None,child=None,packet=P,manifest=M):\n        return read(path=self.path,ref=ref,requested=scope or self.scope,packet=packet,manifest=manifest,reader=child or self.child,clock=self.clock)\n    def assert_denied(self,r,started=False):\n        self.assertIsNone(r.raw);self.assertEqual(r.receipt[\"reader_child_started\"],started);self.assertFalse(r.receipt[\"raw_payload_returned\"])\n    def test_positive_and_revoke(self):\n        ref=self.grant();r=self.run_read(ref)\n        self.assertEqual(r.raw,P);self.assertEqual(r.receipt[\"status\"],\"LOCAL_SCOPED_PAYLOAD_EXACT\")\n        self.assertEqual(self.calls,1)\n        revoke(path=self.path,ref=ref,requested=self.scope,clock=self.clock)\n        self.assert_denied(self.run_read(ref));self.assertEqual(self.calls,1)\n    def test_wrong_actor_session_project_version_range(self):\n        ref=self.grant()\n        for change in [dict(actor=\"ACTOR_B\"),dict(session=\"SESSION_B\"),dict(project_id=\"d\"*64),dict(version_sha256=\"0\"*64),\n                       dict(range_start=1,range_length=len(P)-1),dict(reader_package_sha256=\"0\"*64),dict(manifest_sha256=\"0\"*64)]:\n            with self.subTest(change=change):self.assert_denied(self.run_read(ref,dataclasses.replace(self.scope,**change)))\n        self.assertEqual(self.calls,0)\n    def test_wrong_packet_manifest_bytes(self):\n        ref=self.grant()\n        self.assert_denied(self.run_read(ref,packet=P+b\" \"))\n        self.assert_denied(self.run_read(ref,manifest=M+b\" \"))\n        self.assertEqual(self.calls,0)\n    def test_expired_before_child(self):\n        ref=self.grant();self.clock.now=110\n        self.assert_denied(self.run_read(ref));self.assertEqual(self.calls,0)\n        self.clock.now=101;self.assert_denied(self.run_read(ref));self.assertEqual(self.calls,0)\n    def test_revoked_after_start(self):\n        ref=self.grant()\n        def child(p,m,s):\n            r=self.child(p,m,s);revoke(path=self.path,ref=ref,requested=self.scope,clock=self.clock);return r\n        self.assert_denied(self.run_read(ref,child=child),True)\n        self.assertEqual(self.calls,1);self.assert_denied(self.run_read(ref));self.assertEqual(self.calls,1)\n    def test_expired_after_start(self):\n        ref=self.grant()\n        def child(p,m,s):\n            r=self.child(p,m,s);self.clock.now=110;return r\n        self.assert_denied(self.run_read(ref,child=child),True);self.assertEqual(self.calls,1)\n    def test_clock_bool_and_regression(self):\n        ref=self.grant();self.clock.now=True\n        self.assert_denied(self.run_read(ref));self.clock.now=99;self.assert_denied(self.run_read(ref));self.assertEqual(self.calls,0)\n    def test_wrong_registration_directory_pin(self):\n        ref=self.grant()\n        self.assert_denied(self.run_read(dataclasses.replace(ref,registration_sha256=\"0\"*64)))\n        self.assert_denied(self.run_read(dataclasses.replace(ref,directory=dataclasses.replace(ref.directory,inode=0))))\n        self.assertEqual(self.calls,0)\n    def test_no_overwrite_grant(self):\n        ref=self.grant()\n        with self.assertRaises(AuthorityHold):self.grant()\n        self.assertEqual(self.run_read(ref).raw,P)\n    def test_invalid_scope_type(self):\n        ref=self.grant()\n        self.assert_denied(self.run_read(ref,dataclasses.replace(self.scope,range_start=False)))\n        self.assert_denied(self.run_read(ref,dataclasses.replace(self.scope,range_length=float(len(P)))))\n        self.assertEqual(self.calls,0)\n    def test_child_wrong_output_or_error(self):\n        ref=self.grant()\n        for proc in [SimpleNamespace(returncode=2,stderr=b\"HOLD\",stdout=P),SimpleNamespace(returncode=0,stderr=b\"warning\",stdout=P),\n                     SimpleNamespace(returncode=0,stderr=b\"\",stdout=b\"wrong\")]:\n            self.assert_denied(self.run_read(ref,child=lambda *a:proc),True)\nif __name__==\"__main__\":unittest.main(verbosity=2)\n"
+    }
+  },
+  "limitations": [
+    "Q04 no-effect synthetic grant reused under same UID; root-attested actor/session labels not independently authenticated, no external secure pin custody. Not G0 or production permission.",
+    "Discrete snapshots, not atomic revocation guarantees. No real project/model/provider/PC, release, or formal acceptance."
+  ],
+  "observations": {
+    "root-observation.json": {
+      "metadata": {
+        "actor_session_root_attested_synthetic_only": true,
+        "actual_reader_child_calls": 1,
+        "exact_packet_match": true,
+        "execution_authorized": false,
+        "explicit_root_revocation": true,
+        "formal_G0_proven": false,
+        "independent_custody": false,
+        "model_invocations": 0,
+        "new_request_denied_before_child": true,
+        "package_sha256": "e53f8154ac3aa242d97fd41efe530350fcfb0b70fa447786bf9b6b8975d81e8e",
+        "positive": {
+          "child_exit": 0,
+          "child_stderr_bytes": 0,
+          "execution_authorized": false,
+          "formal_G0_proven": false,
+          "independent_pin_custody": false,
+          "no_auto_fallback": true,
+          "no_auto_retry": true,
+          "os_identity_proven": false,
+          "payload_bytes": 468,
+          "payload_sha256": "fefcdc447bf71df2f4dcda7d85ca6efdf84e61bc3d821dc3e350dd09edc1fe9f",
+          "platform_actor_authenticated": false,
+          "post_live_cut": 1797914552,
+          "pre_live_cut": 1797914551,
+          "raw_payload_returned": true,
+          "reader_child_started": true,
+          "reader_package_sha256": "e53f8154ac3aa242d97fd41efe530350fcfb0b70fa447786bf9b6b8975d81e8e",
+          "root_attested_actor_session_labels": true,
+          "same_uid_trust_domain": true,
+          "schema": "DF-V15-P085-SCOPED-LOCAL-READER/1",
+          "scope": "LOCAL_SYNTHETIC_READER_SCOPE_ONLY",
+          "scope_sha256": "0fe06262c13a8d13c0f202dcc7b6f6f9260df4b34aeed24c34c8cdc4812b952b",
+          "stage": "COMPLETE",
+          "status": "LOCAL_SCOPED_PAYLOAD_EXACT"
+        },
+        "post_revoke_denial": {
+          "execution_authorized": false,
+          "formal_G0_proven": false,
+          "independent_pin_custody": false,
+          "no_auto_fallback": true,
+          "no_auto_retry": true,
+          "os_identity_proven": false,
+          "platform_actor_authenticated": false,
+          "raw_payload_returned": false,
+          "reader_child_started": false,
+          "reader_package_sha256": "e53f8154ac3aa242d97fd41efe530350fcfb0b70fa447786bf9b6b8975d81e8e",
+          "root_attested_actor_session_labels": true,
+          "same_uid_trust_domain": true,
+          "schema": "DF-V15-P085-SCOPED-LOCAL-READER/1",
+          "scope": "LOCAL_SYNTHETIC_READER_SCOPE_ONLY",
+          "scope_sha256": "0fe06262c13a8d13c0f202dcc7b6f6f9260df4b34aeed24c34c8cdc4812b952b",
+          "stage": "BEFORE_CHILD",
+          "status": "HOLD_NO_PAYLOAD"
+        },
+        "prior_model_read_repeated": false,
+        "provider_calls": 0,
+        "q04_source_sha256": "ceb85f7680eccf7e2309dd4fd8b29e7e7b53c416dfea9dec7fc70082e9af67ca",
+        "raw_payload_emitted": false,
+        "reader_request_sha256": "2e56e4d9275aedd52cd523682ae343eb45f684d8abfb8e94bf04087dd90f404c",
+        "registration_same_uid": true,
+        "scope_sha256": "0fe06262c13a8d13c0f202dcc7b6f6f9260df4b34aeed24c34c8cdc4812b952b",
+        "source_archive_blob": "34bcda3c8b306adf3150390c228ebbae51b58977",
+        "source_archive_commit": "17a83b498eb9feac1092f87e1b3fcb7061e371a1",
+        "source_observation_sha256": "720ccb819e7ab39ad0f8a5b1d04128da35489c2b7d325fb55a035f96eec70254",
+        "status": "PASS_ACTUAL_LOCAL_LIVE_SCOPE_AND_REVOCATION",
+        "ttl_seconds": 60
+      },
+      "unredacted_sha256": "13200f80945cf807034a5a364680e4d11e32eeecfd7ab253ec6759a08dbf3976"
+    },
+    "synthetic-observation.json": {
+      "metadata": {
+        "actual_root_recipe_invoked": false,
+        "exact_existing_authority_reused": true,
+        "model_invocations": 0,
+        "positive": {
+          "child_exit": 0,
+          "child_stderr_bytes": 0,
+          "execution_authorized": false,
+          "formal_G0_proven": false,
+          "independent_pin_custody": false,
+          "no_auto_fallback": true,
+          "no_auto_retry": true,
+          "os_identity_proven": false,
+          "payload_bytes": 19,
+          "payload_sha256": "cb8daed7b30399a1c3c8b83b3b7bee4b774a30fc389afc1d375e4c23a3cc4ae8",
+          "platform_actor_authenticated": false,
+          "post_live_cut": 100,
+          "pre_live_cut": 100,
+          "raw_payload_returned": true,
+          "reader_child_started": true,
+          "reader_package_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "root_attested_actor_session_labels": true,
+          "same_uid_trust_domain": true,
+          "schema": "DF-V15-P085-SCOPED-LOCAL-READER/1",
+          "scope": "LOCAL_SYNTHETIC_READER_SCOPE_ONLY",
+          "scope_sha256": "995f0b7d3fb80e5e5361cd1efbf377625aedd0ef13dcaa1f2bd07f4495db1df8",
+          "stage": "COMPLETE",
+          "status": "LOCAL_SCOPED_PAYLOAD_EXACT"
+        },
+        "provider_calls": 0,
+        "status": "PASS_SYNTHETIC_Q04_READ_SCOPE_ONLY",
+        "tests_passed": 11
+      },
+      "unredacted_sha256": "977399e7de60be9deb8383832812355d5db5a0e773abde75e8cc40d988b23568"
+    }
+  },
+  "prior": {
+    "blob": "34bcda3c8b306adf3150390c228ebbae51b58977",
+    "commit": "17a83b498eb9feac1092f87e1b3fcb7061e371a1",
+    "receipt_sha256": "c6464d42adb45a2c5337a7e8181766ef54f532587f1457a0c04587456d99adc5"
+  },
+  "review": "Independent scoped static GO, worker/root 11/11. Two live cuts are not atomic lifetime protection; pre-callback flag represents callback attempt on failure, not OS process proof. New actual positive child verified, post-revoke no callback.",
+  "round": "P085",
+  "status": "PASS_ACTUAL_LOCAL_LIVE_SCOPE_AND_REVOCATION"
+}
