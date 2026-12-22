@@ -1,0 +1,78 @@
+{
+  "schema": "DF-V15-ENGINEERING-RECEIPT/1",
+  "round": "P131",
+  "status": "PASS_NARROW_PUBLIC_DUAL_VERSION_LOCAL_QUALIFICATION_NO_OBSERVED_RETRIEVAL_REDUCTION",
+  "previous": "e79e1a909c9372b45e48e26db65f41ee324d1648",
+  "scope": "LOCAL_FIXED_PUBLIC_ARCHIVE_CONTINUATION_ONLY",
+  "owner_authorization": "one no-fee local public P104/P109 qualification only",
+  "environment": {
+    "initial_worker": "read-only mounts; no qualification attempted",
+    "root_after_normal_attach": "writable authorized cloud mounts confirmed, isolated local folder; actual trial executed once",
+    "no_original_machine": true
+  },
+  "sources": {
+    "P104": {
+      "blob": "8c8f4375897c37f246e814dd880dcc0e5fd64518",
+      "commit": "1f52d4400e94275b0617adf7e6a67f2e6d8b2720",
+      "path": "research/v15-local-read-consumer/p0-104-ordinary-dialog-correlation.json",
+      "repository": "eleancorleone-png/DistillFlow",
+      "round": "P104",
+      "sha256": "271da25718e8e07d9b3164a2282e853b8150e0f6f6776695c02e5d8fb4a44443",
+      "size": 1838
+    },
+    "P109": {
+      "blob": "f7c4af476748cd060a0dd350e04fe27ed98142d6",
+      "commit": "e3cb7affcc19410ccb0e26b77ddfd3539fd4cd7c",
+      "path": "research/v15-local-read-consumer/p0-109-actual-hosted-dialog-bound-synthetic-read.json",
+      "repository": "eleancorleone-png/DistillFlow",
+      "round": "P109",
+      "sha256": "03a92c42dc18c0481f2f14b00b5e64786e01c6c6b5352799cd4dda10cb954347",
+      "size": 3204
+    }
+  },
+  "source_files": {
+    "public_history.py": {
+      "sha256": "fd352b306d7e9559f203ecfa4ee82a763b2cc0919d8af3dd50cc0809904df176",
+      "text": "\"\"\"Fixed public archive continuation qualification. Trusted local host only; no grant authority.\"\"\"\nimport sys,time,re,hashlib\nfrom pathlib import Path\nROOT=Path(__file__).resolve().parent\nsys.path.insert(0,str(ROOT))\nfrom continuity import c,h,hx,need,parsed,valid_ref,put,Store,Hold\nSCOPE=\"LOCAL_FIXED_PUBLIC_ARCHIVE_CONTINUATION_ONLY\"\nPROJECT=h(b\"DF-P131-fixed-public-chronology-P104-P109\")\nDEPENDENCIES={\"storage.py\":\"51b888a785c0ef008a64931d81d519f9d6c8cc6b0ce95ee7a527a5e4610afe18\",\"continuity.py\":\"2eaee5742aef20111f5bb33f69ed8cf6885d1e5e886c727025073a99d6cba01a\"}\ndef meta(x,round_id):\n    need(type(x)is dict and set(x)=={\"repository\",\"commit\",\"path\",\"blob\",\"round\",\"sha256\",\"size\"} and x[\"repository\"]==\"eleancorleone-png/DistillFlow\" and x[\"round\"]==round_id and type(x[\"path\"])is str and x[\"path\"].startswith(\"research/v15-local-read-consumer/p0-\") and type(x[\"commit\"])is str and re.fullmatch(\"[0-9a-f]{40}\",x[\"commit\"]) and type(x[\"blob\"])is str and re.fullmatch(\"[0-9a-f]{40}\",x[\"blob\"]) and valid_ref({k:x[k] for k in (\"sha256\",\"size\")}))\n    return x\ndef match(raw,source):\n    need(len(raw)==source[\"size\"] and h(raw)==source[\"sha256\"] and hashlib.sha1(b\"blob \"+str(len(raw)).encode()+b\"\\0\"+raw).hexdigest()==source[\"blob\"])\ndef manifest(version,source,previous):\n    need(type(version)is int and version in (1,2) and (previous is None if version==1 else valid_ref(previous)))\n    return dict(schema=\"DF-P131-FIXED-PUBLIC-VERSION/1\",scope=SCOPE,project=PROJECT,version=version,source=meta(source,\"P104\" if version==1 else \"P109\"),previous=previous)\ndef get_manifest(store,r,version):\n    need(valid_ref(r));m=parsed(store.read_bytes(r[\"sha256\"],r[\"size\"]));need(type(m)is dict and set(m)=={\"schema\",\"scope\",\"project\",\"version\",\"source\",\"previous\"} and c(m)==c(manifest(version,m[\"source\"],m[\"previous\"])))\n    return m\ndef select(store,req,pin,now):\n    need(type(req)is dict and set(req)=={\"scope\",\"project\",\"current\",\"selected\",\"checkpoint\",\"roles\",\"expires_ns\"} and type(pin)is dict and set(pin)=={\"selection\",\"source_pins\",\"database_sha256\"})\n    need(c(req)==c(pin[\"selection\"]) and req[\"scope\"]==SCOPE and req[\"project\"]==PROJECT and valid_ref(req[\"current\"]) and c(req[\"current\"])==c(req[\"selected\"]))\n    need(type(now)is int and type(req[\"expires_ns\"])is int and 0<=now<req[\"expires_ns\"] and req[\"roles\"]==[\"current\",\"required_prior\"])\n    need(h(store.file.read_bytes())==pin[\"database_sha256\"] and c(store.checkpoint())==c(req[\"checkpoint\"]))\n    cur=get_manifest(store,req[\"current\"],2);prev=get_manifest(store,cur[\"previous\"],1)\n    need(c(cur[\"source\"])==c(pin[\"source_pins\"][\"P109\"]) and c(prev[\"source\"])==c(pin[\"source_pins\"][\"P104\"]))\n    bodies=[]\n    for role,m in ((\"current\",cur),(\"required_prior\",prev)):\n        s=m[\"source\"];b=store.read_bytes(s[\"sha256\"],s[\"size\"]);match(b,s);bodies.append(dict(role=role,source=s,body=b.decode(\"utf-8\",\"strict\")))\n    need(h(store.file.read_bytes())==pin[\"database_sha256\"] and c(store.checkpoint())==c(req[\"checkpoint\"]))\n    return c(dict(schema=\"DF-P131-SELECTED-PUBLIC-HISTORY/1\",scope=SCOPE,project=PROJECT,current=req[\"current\"],previous=cur[\"previous\"],selected=bodies))\ndef main():\n    need(len(sys.argv)==1 and sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)\n    for name,pin in DEPENDENCIES.items():need(h((ROOT/name).read_bytes())==pin)\n    req=parsed(sys.stdin.buffer.read(32769));pin=parsed((ROOT/\"trusted-pin.json\").read_bytes())\n    out=select(Store(ROOT/\"cas\"),req,pin,time.time_ns());need(sys.stdout.buffer.write(out)==len(out));sys.stdout.buffer.flush()\nif __name__==\"__main__\":\n    try:main()\n    except Exception:sys.exit(2)\n"
+    }
+  },
+  "reused": {
+    "P054_P100_storage_sha256": "51b888a785c0ef008a64931d81d519f9d6c8cc6b0ce95ee7a527a5e4610afe18",
+    "P100_continuity_sha256": "2eaee5742aef20111f5bb33f69ed8cf6885d1e5e886c727025073a99d6cba01a",
+    "synthetic_scope_unchanged": true
+  },
+  "test": {
+    "script_sha256": "d95d19f46123c89ee6194d22cda931b4ebef49ef35394c4ac993c904ad93eb02",
+    "observation_sha256": "1f05bb332404bc1cce5567bd1d5bc32223809d7f5360d3216eb72c27cf0f94e7",
+    "fresh_process": "PASS exact current+required prior selected body arrays equal ordinary batch",
+    "cas_generation": 4,
+    "store_checkpoint_scans": 2,
+    "explicit_store_object_reads": 4,
+    "database_unchanged": true,
+    "controls": {
+      "stale_selected": "exit2/zero body",
+      "wrong_project": "exit2/zero body",
+      "wrong_scope": "exit2/zero body",
+      "missing_prior": "exit2/zero body",
+      "wrong_checkpoint": "exit2/zero body",
+      "expired_exact_request_direct_before_body": "DENIED"
+    }
+  },
+  "comparisons": {
+    "raw_selected_bytes": 5042,
+    "ordinary_selected_envelope_bytes": 6181,
+    "product_envelope_bytes": 6570,
+    "product_extra_bytes": 389,
+    "ordinary_batch_calls": 1,
+    "product_selected_calls": 1,
+    "ordinary_in_process_ns": 188363,
+    "product_child_process_ns": 400767306,
+    "timing_comparable": false,
+    "actual_retrieval_saving": null
+  },
+  "cold_review": {
+    "verdict": "bounded GO, HOLD paid/G2",
+    "limits": "5 altered requests primarily rejected by exact trusted selection comparison, not independently exercised deeper policies; expiry at entry only, no expiry-during-read or revoke guarantee. Dependency pin checks after import acceptable only externally preverified trusted fixed staging, not protected bootstrap. Repo/commit/path provenance supplied by trusted host, not blob hash alone. Same UID local only; no independent custody/access authority, no live hosted read."
+  },
+  "decision": "technical public version linkage and selected body read proven, but two-record strong baseline batches equally well and smaller. Qualify full P130 real retrospective staged own-handoff if separately authorized, avoiding forced weak baseline and actual paid calls until meaningful effect and fair feasibility."
+}
