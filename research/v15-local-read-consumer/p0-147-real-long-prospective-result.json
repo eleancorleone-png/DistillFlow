@@ -1,0 +1,83 @@
+{
+  "schema": "DF-V15-P147-ACTUAL-LONG-PROSPECTIVE-RESULT/1",
+  "trial": {
+    "run_id": 51011434070,
+    "job_id": 157488468637,
+    "commit": "553822afc96f91c2c411c012021ab2c4f3e95d7f",
+    "fixture_sha256": "53382c597e18e2e8af3e201516214ad07753f7f78e82502fffed7d51890c6ab4",
+    "artifact_id": 17527671815,
+    "artifact_sha256": "286235ea8194cfe82f30cc7d60af68ac22dce46dda94579119acece8eb79f039",
+    "occurrence": "892f76b5b7e9213f7daee899c08deb709f2f6f95858e3622948504a6f274a8d8",
+    "approved_cap_cny": 100,
+    "actual_billed_cny": null,
+    "attempts": 120,
+    "complete_metered_responses": 120,
+    "unknown": 0,
+    "truncated": 0,
+    "retry": false,
+    "provider_time_seconds": 363.166794331,
+    "cap_stop": "120 total calls; 15 per stage/lane; 90 minutes was upper bound, not target"
+  },
+  "result": "BOTH_INCOMPLETE_NO_REQUIRED_IMPLEMENTATION",
+  "grade": {
+    "baseline": "FAIL_MISSING_REQUIRED_IMPLEMENTATION",
+    "treatment": "FAIL_MISSING_REQUIRED_IMPLEMENTATION",
+    "method": "Authenticated candidate hashes independently checked against frozen initial manifest and predeclared required v16.py and v16_cli.py. All eight checkpoint maps equal initial. Both final candidates missing both files. Frozen grade entry short-circuits; 32 behavioral test cases not executed, not counted as failed.",
+    "independent_review": "GO for missing implementation classification and tool-contract diagnosis only; no full quality grade or provider call."
+  },
+  "baseline": {
+    "attempts": 60,
+    "known": 60,
+    "prompt_hit": 581888,
+    "prompt_miss": 40655,
+    "completion": 27419,
+    "total_tokens": 649962,
+    "cache_hit_rate": 0.9346952740613902,
+    "peak_estimate_cny": 0.32393752,
+    "same_trace_all_miss_counterfactual_cny": 1.464438,
+    "provider_elapsed_seconds": 122.919144735,
+    "batch_refused": 47,
+    "batch_accepted": 13,
+    "write_intents": 22,
+    "accepted_writes": 0,
+    "public_stages_incomplete": 4
+  },
+  "treatment": {
+    "attempts": 60,
+    "known": 60,
+    "prompt_hit": 809728,
+    "prompt_miss": 48427,
+    "completion": 69256,
+    "total_tokens": 927411,
+    "cache_hit_rate": 0.9435684695655214,
+    "peak_estimate_cny": 0.68329112,
+    "same_trace_all_miss_counterfactual_cny": 2.270358,
+    "provider_elapsed_seconds": 240.247649596,
+    "batch_refused": 39,
+    "batch_accepted": 21,
+    "write_intents": 34,
+    "accepted_writes": 0,
+    "source_navigation_calls": 0,
+    "source_navigation_output_bytes": 0,
+    "public_stages_incomplete": 4
+  },
+  "combined": {
+    "total_tokens": 1577373,
+    "peak_estimate_cny": 1.00722864,
+    "actual_billed_cny": null
+  },
+  "diagnosis": {
+    "total_write_intents": 56,
+    "replace_intents": 53,
+    "replace_nonnull_hash_for_absent_slot": 53,
+    "baseline_extra_field_text_note": 11,
+    "baseline_replace_incorrect_start_end": 11,
+    "treatment_extra_field_text_note": 11,
+    "treatment_replace_incorrect_start_end": 12,
+    "treatment_exact_fields_but_nonnull_hash": 8,
+    "treatment_unrecognized_write_create_ops": 3,
+    "root_interface_gap": "Tool schema allowed arbitrary object for each nested operation. System prompt did not explicitly define new-file old_sha256=null, and no typed operation discriminator or actionable reason was returned. All rejected writes are consistent with frozen validator; no security weakening or historical result rewrite. No evidence a valid attempted write was rejected.",
+    "next": "Repair common tool contract before considering another paid run: explicit typed create versus edit shapes, exact null/hash semantics, singleton mutations, machine-readable non-sensitive rejection reasons, deterministic trace-based negative/positive checks; preserve old trial. No new paid occurrence authorized."
+  },
+  "boundary": "One prospective paired case with optional P076 navigation; both non-completers; no cost per successful task, no conclusion on DistillFlow causal gain or full product. Higher observed spend/time in treatment without use of optional tool cannot be attributed to navigation. No pricing invoice, private data, original machine, or formal acceptance."
+}
