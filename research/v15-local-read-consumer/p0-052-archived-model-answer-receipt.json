@@ -1,0 +1,96 @@
+{
+  "schema": "DF-V15-P0-052/1",
+  "status": "PASS_ACTUAL_ARCHIVED_MODEL_ANSWER_RECEIPT",
+  "base": "9bf1ad92524a814db7a04455cfd976ed7600bb43",
+  "scope": "Only P051 already observed and archived synthetic answer and launcher receipt; no model re-invocation, real user input, provider, original machine, external side effect or transport identity claim.",
+  "sources": [
+    {
+      "path": "answer_receipt.py",
+      "sha256": "5a845691b0c67ff596e561bdd74e3cc268868ca613c97c39cd6970c342ca5700",
+      "utf8": "\"\"\"Exact local model answer receipt; outcome is checker result, not actor/authority proof.\"\"\"\nfrom dataclasses import dataclass\nimport hashlib,json,re\ndef sha(b):return hashlib.sha256(b).hexdigest()\ndef hx(s):return type(s) is str and re.fullmatch(\"[a-f0-9]{64}\",s) is not None\nclass Hold(ValueError):pass\ndef need(x):\n    if not x:raise Hold(\"HOLD_ANSWER_RECEIPT\")\ndef unique(pairs):\n    x=dict(pairs);need(len(x)==len(pairs));return x\ndef reject(_):raise Hold(\"HOLD_NONFINITE\")\n@dataclass(frozen=True)\nclass Expected:\n    request_sha256:str\n    snapshot_sha256:str\n    package_sha256:str\n    launch_receipt_sha256:str\n    answer_sha256:str\n    checker_id:str\ndef decode(raw,cap):\n    need(type(raw) is bytes and 0<len(raw)<=cap)\n    return json.loads(raw.decode(\"utf-8\",errors=\"strict\"),object_pairs_hook=unique,parse_constant=reject)\ndef grouped_filter(records,threshold):\n    need(type(records) is tuple and 0<len(records)<=64 and type(threshold) is int and 0<=threshold<=1000)\n    ids=set();groups=set();selected=[];total=0\n    for row in records:\n        need(type(row) is tuple and len(row)==5)\n        id,active,priority,weight,grp=row\n        need(type(id) is str and re.fullmatch(\"[A-Z0-9_-]{1,32}\",id) and id not in ids\n             and type(active) is bool and type(priority) is int and 0<=priority<=1000 and type(weight) is int and -100000<=weight<=100000\n             and type(grp) is str and re.fullmatch(\"[A-Z0-9_-]{1,32}\",grp))\n        ids.add(id)\n        if active and priority>=threshold and grp not in groups:selected.append(id);total+=weight;groups.add(grp)\n    return dict(ids=selected,total=total)\ndef evaluate(*,expected,launch_raw=None,answer_raw=None,records,threshold,checker_config_sha256):\n    need(type(expected) is Expected and all(hx(v) for v in (expected.request_sha256,expected.snapshot_sha256,expected.package_sha256,\n          expected.launch_receipt_sha256,expected.answer_sha256,checker_config_sha256)) and expected.checker_id==\"GROUPED_FILTER/1\")\n    config=json.dumps(dict(records=records,threshold=threshold),sort_keys=True,separators=(\",\",\":\")).encode()\n    need(sha(config)==checker_config_sha256)\n    oracle=grouped_filter(records,threshold)\n    status=\"UNKNOWN_MISSING_OBSERVATION\"\n    if launch_raw is not None and answer_raw is not None:\n        need(type(launch_raw) is bytes and sha(launch_raw)==expected.launch_receipt_sha256)\n        l=decode(launch_raw,8192)\n        need(type(l) is dict and l.get(\"request_sha256\")==expected.request_sha256 and l.get(\"snapshot_sha256\")==expected.snapshot_sha256\n             and l.get(\"package_sha256\")==expected.package_sha256)\n        status=\"UNKNOWN_UNQUALIFIED_LAUNCH\"\n        if l.get(\"status\")==\"ADMITTED_SYNTHETIC_PREVIEW\" and l.get(\"eof\") is True and type(l.get(\"exit_code\")) is int and l[\"exit_code\"]==0 and type(l.get(\"stderr_bytes\")) is int and l[\"stderr_bytes\"]==0:\n            need(type(answer_raw) is bytes and sha(answer_raw)==expected.answer_sha256)\n            a=decode(answer_raw,4096)\n            need(type(a) is dict and a.keys()=={\"ids\",\"total\"} and type(a[\"ids\"]) is list and len(a[\"ids\"])<=64\n                 and all(type(v) is str and re.fullmatch(\"[A-Z0-9_-]{1,32}\",v) for v in a[\"ids\"]) and len(a[\"ids\"])==len(set(a[\"ids\"]))\n                 and type(a[\"total\"]) is int)\n            status=\"MATCH\" if a==oracle else \"MISMATCH\"\n    return dict(schema=\"DF-V15-P052-LOCAL-RESULT-RECEIPT/1\",status=status,request_sha256=expected.request_sha256,snapshot_sha256=expected.snapshot_sha256,\n        answer_sha256=expected.answer_sha256 if status in (\"MATCH\",\"MISMATCH\") else None,\n        answer_bytes=len(answer_raw) if status in (\"MATCH\",\"MISMATCH\") else None,checker_config_sha256=checker_config_sha256,\n        checker_id=expected.checker_id,actor_attribution=\"UNKNOWN\",model_transport_independence=\"NOT_ESTABLISHED\",execution_authorized=False,formal_acceptance=False,no_auto_retry=True)\n"
+    }
+  ],
+  "actual_runtime": {
+    "actual": {
+      "schema": "DF-V15-P052-LOCAL-RESULT-RECEIPT/1",
+      "status": "MATCH",
+      "request_sha256": "8b55e6c2d92893f2ea07ca128877f7f1bdbd660b17cea126fb3a4759bfd67f79",
+      "snapshot_sha256": "740319e792a92d58ce785fc7b1ac937d27811e743fba248aab6db8e39abaf3f5",
+      "answer_sha256": "3006e65ae1f702e38edbf8b2796afd83a6a439efb8fb71df66b2009b839f695b",
+      "answer_bytes": 28,
+      "checker_config_sha256": "2bbcbede03772e1154aeec33067f6501cbfc4924c4c913325e7e06821a7e952b",
+      "checker_id": "GROUPED_FILTER/1",
+      "actor_attribution": "UNKNOWN",
+      "model_transport_independence": "NOT_ESTABLISHED",
+      "execution_authorized": false,
+      "formal_acceptance": false,
+      "no_auto_retry": true
+    },
+    "oracle_config_sha256": "2bbcbede03772e1154aeec33067f6501cbfc4924c4c913325e7e06821a7e952b",
+    "oracle_config": {
+      "records": [
+        [
+          "A",
+          true,
+          4,
+          3,
+          "X"
+        ],
+        [
+          "B",
+          true,
+          2,
+          5,
+          "Y"
+        ],
+        [
+          "C",
+          false,
+          5,
+          7,
+          "X"
+        ],
+        [
+          "D",
+          true,
+          5,
+          2,
+          "X"
+        ],
+        [
+          "E",
+          true,
+          3,
+          11,
+          "Y"
+        ],
+        [
+          "F",
+          true,
+          4,
+          13,
+          "Y"
+        ]
+      ],
+      "threshold": 4
+    },
+    "archive_sha256": "53de7d949d6473d3fb6862b8a219d843d02527c90244ed359c7148ab40a63471",
+    "actual_model_reinvoked": false,
+    "synthetic_positive": 1,
+    "controls": {
+      "stale_goal_result": "MISMATCH",
+      "wrong_total": "MISMATCH",
+      "wrong_snapshot": "HOLD",
+      "wrong_raw_pin": "HOLD",
+      "wrong_config": "HOLD",
+      "duplicate_key": "HOLD",
+      "bool_total": "HOLD",
+      "extra_fields": "HOLD",
+      "missing_launch": "UNKNOWN",
+      "abnormal_launch": "UNKNOWN_UNQUALIFIED_LAUNCH"
+    }
+  },
+  "review": "Independent exact static GO. Deterministic task-specific oracle, strict answer shape including bool rejection. Host binds actual root-captured response, request, snapshot, checker configuration and receipt; does not independently prove semantic mapping or actor/transmission attribution. Review flagged conflated missing and abnormal launch statuses; corrected and added abnormal exit regression, revised hashes reviewed.",
+  "feedback": "Original native model response remains raw 28 bytes pinned; actual MATCH, stale answer and wrong total MISMATCH, absent launch UNKNOWN, abnormal launch UNKNOWN_UNQUALIFIED_LAUNCH. Product can consume root-captured result evidence without reasking model; not direct transport/authority or formal qualification.",
+  "next": "Consolidate only active context, continuation, method/evidence and result functions into a small separate installed V1.5 local kit, preserving old package and maintaining explicit scope. Verify actual routine use through stable entry; omit unused research wrappers rather than expand existing 128KiB candidate."
+}
