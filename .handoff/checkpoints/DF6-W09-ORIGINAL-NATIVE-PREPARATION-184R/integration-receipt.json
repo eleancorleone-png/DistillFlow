@@ -1,0 +1,42 @@
+{
+  "schema": "DF6-W09-ORIGINAL-NATIVE-PREPARATION-184R/1",
+  "scope": "Owner authorized one original Windows synthetic model handoff, setup only reached",
+  "owner_approval": "2026-12-22T17:17:23+08:00",
+  "fixed_build": "69ca43fe87f10f2d996e6646040c741177116f1d",
+  "product": "f6351277ddf4ecf84cae634e133d237a1de50cf2",
+  "outer": {
+    "sha256": "a45673687e37a33e1294813ce5c9a2a34a26df2e0c62180c17624936d007db2d",
+    "bytes": 1353852,
+    "members": 4
+  },
+  "inner_sha256": "b8b37aa385d9e72eb6c2cd93da574eee39d87ed1ef86d1e436784f3484aa1ec7",
+  "installer_sha256": "792a3b7ab82e3d42f7c81b57c2a135f55a38cd9f21c55b578aee0a7122cace32",
+  "actual": {
+    "ordinary_windows": true,
+    "exact_rebuild": true,
+    "install": true,
+    "verification": "INSTALLED_TREE_MATCH",
+    "verification_scope": "point-in-time",
+    "new_synthetic_inputs_parsed": true,
+    "guided": {
+      "status": "GUIDED_FIRST_OFFLINE_DRAFT_HOLD",
+      "exit_code": 2,
+      "confirmations": 0,
+      "stdout_bytes": 0,
+      "project_entries": 0
+    },
+    "retain_current": "NOT_RUN",
+    "review_revise_and_keep_result": "NOT_RUN",
+    "actual_model_preview_calls": 0,
+    "model_handoff": "NOT_STARTED",
+    "fee_cny": 0
+  },
+  "evidence_local_handoff_sha256": "cb32c5be361e47b58314efedf09c138a57b44f4af77d65db214221e5ab494229",
+  "separate_environment_checks": [
+    "GetUserProfileDirectoryW failed Win32 2 for current ordinary token",
+    "directory inherited OWNER RIGHTS SID not in product explicit subject set"
+  ],
+  "boundary": "Product emitted generic HOLD; exact failing conjunct not established by separate checks. No ACL/account/global config change, no published data, no retry or release/formal acceptance.",
+  "independent_review": "Exact f6351277 preview/launch.py 679–868 review: guard requires non-elevated/non-admin token and registered profile path, owner exact SID, ACL only own SID/SYSTEM/Administrators, full effective own SID, no links/reparse and stable identity/digest. OWNER RIGHTS rejection by design; not evidence it exposes content. Do not bypass user profile or alter sandbox-mandated ACL. Existing fixed installation accepted only as point-in-time evidence. Normal non-elevated genuine registered standard account and newly dedicated private compliant folder or equivalent separately reviewed personal route; current runner cannot qualify model-origin.",
+  "next": "Hold this occurrence; use W11 in parallel. Identify genuinely registered ordinary session accessible to actual native model, or reviewed equivalent host/transport reusing V1.5 real session acquisition and exact source output. New experiment only under scoped approval; no repeated original attempt, no lowering evidence."
+}
