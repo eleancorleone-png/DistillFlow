@@ -37,10 +37,10 @@ jobs:
           sha=e['GITHUB_SHA'];assert re.fullmatch('[a-f0-9]{40}',sha) and sha==e['APPROVED_TRIGGER_SHA']
           assert subprocess.run(['git','rev-parse','HEAD'],capture_output=True,check=True,text=True).stdout.strip()==sha
           p=pathlib.Path('long-pilot/fixture.zip')
-          pin='0c91c49b0613cec393aff5bbf6e39db76446c6186fe573c7c6de8552da3417cc'
+          pin='53382c597e18e2e8af3e201516214ad07753f7f78e82502fffed7d51890c6ab4'
           assert hashlib.sha256(p.read_bytes()).hexdigest()==pin
           marker=json.loads(pathlib.Path('long-pilot/approved-marker.json').read_bytes())
-          assert marker==dict(schema='DF-LONG-PROSPECTIVE/2',fixture_sha256=pin,max_attempts=120,max_minutes=90,max_estimate_cny=100,model='deepseek-flash',scope='PUBLIC_SYNTHETIC_ENGINEERING_ONLY')
+          assert marker==dict(schema='DF-LONG-PROSPECTIVE/3',fixture_sha256=pin,max_attempts=120,max_minutes=90,max_estimate_cny=100,max_output_tokens=8192,max_input_bound=1048576,metered_length_correction=True,model='deepseek-flash',scope='PUBLIC_SYNTHETIC_ENGINEERING_ONLY')
           d=pathlib.Path(e['RUNNER_TEMP'])/'df-long-host';d.mkdir(mode=0o700)
           with zipfile.ZipFile(p) as z:
               ms=z.infolist();assert len(ms)==len({x.filename for x in ms})==42
@@ -75,7 +75,7 @@ jobs:
         if: always() && steps.trial.outcome != 'skipped' && steps.gate.outcome == 'success'
         env:
           DF_G2_TRANSPORT_KEY: ${{ secrets.DF_G2_TRANSFER_KEY }}
-        run: python -I -B long-pilot/seal_audit.py encrypt 0c91c49b0613cec393aff5bbf6e39db76446c6186fe573c7c6de8552da3417cc
+        run: python -I -B long-pilot/seal_audit.py encrypt 53382c597e18e2e8af3e201516214ad07753f7f78e82502fffed7d51890c6ab4
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always() && steps.encrypt.outcome == 'success'
         with:
