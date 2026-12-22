@@ -1,30 +1,30 @@
 {
   "schema_version": 1,
   "artifact_type": "next_execution_handoff",
-  "task_id": "DF6-V1-PERSONAL-CANDIDATE-EVIDENCE-CONVERGENCE-190",
+  "task_id": "DF6-V1-UNPUBLISHED-PERSONAL-CANDIDATE-191",
   "status": "PREPARATION_PENDING_READBACK",
   "current_w07_personal": {
-    "task_id": "DF6-W09-W11-HOSTED-SYNTHETIC-EVIDENCE-CONVERGENCE-189",
-    "status": "PASS_TWO_DISTINCT_HOSTED_SYNTHETIC_ENGINEERING_SEAMS",
-    "receipt": "checkpoints/DF6-W09-W11-HOSTED-SYNTHETIC-EVIDENCE-CONVERGENCE-189/integration-receipt.json",
-    "checkpoint": "checkpoints/DF6-W09-W11-HOSTED-SYNTHETIC-EVIDENCE-CONVERGENCE-189/README.md",
-    "receipt_sha256": "19fc04dba7ceb07f411e2deb403f7c5ec452c8578f6f6aaa171670f73f19e37a",
-    "checkpoint_sha256": "fc46b5ac689cd64dba229b29c389fc1da6062c3cf81fad8970f4e79331c28d43",
+    "task_id": "DF6-V1-PERSONAL-CANDIDATE-EVIDENCE-CONVERGENCE-190",
+    "status": "PASS_READONLY_CANDIDATE_SELECTION_NOT_DISTRIBUTED",
+    "receipt": "checkpoints/DF6-V1-PERSONAL-CANDIDATE-EVIDENCE-CONVERGENCE-190/integration-receipt.json",
+    "checkpoint": "checkpoints/DF6-V1-PERSONAL-CANDIDATE-EVIDENCE-CONVERGENCE-190/README.md",
+    "receipt_sha256": "38b6949681ae0ac3bfd7360e87a1fc2696076a76ef3eae760f5556735c069cc4",
+    "checkpoint_sha256": "bafd0b852ef21ebe7e56044a6ff042abcd2c0e4122955971bd4d3b51ea07dfc6",
     "formal_acceptance_delta": 0,
-    "source_commit": "37a0e2ec7313fd8ff115fac3107bfdef9e59bc7b"
+    "source_commit": "98b5e23a2026cab0dd3030f5fcfd6554865e98d8"
   },
   "archive_navigation": {
     "latest_w07_personal_index": "checkpoints/W07-PERSONAL-RESUME-INDEX-20261214.md",
-    "latest_checkpoint": "checkpoints/DF6-W09-W11-HOSTED-SYNTHETIC-EVIDENCE-CONVERGENCE-189/README.md",
+    "latest_checkpoint": "checkpoints/DF6-V1-PERSONAL-CANDIDATE-EVIDENCE-CONVERGENCE-190/README.md",
     "global_state_pointer": ".handoff/STATE.json#/global_state",
-    "current_w07_personal_checkpoint": "checkpoints/DF6-W09-W11-HOSTED-SYNTHETIC-EVIDENCE-CONVERGENCE-189/README.md",
+    "current_w07_personal_checkpoint": "checkpoints/DF6-V1-PERSONAL-CANDIDATE-EVIDENCE-CONVERGENCE-190/README.md",
     "latest_w07_personal_index_status": "dated_history_only",
     "retained_041_checkpoint": "checkpoints/DF6-V1-SELECTED-BOUNDED-VERIFICATION-041/integration-receipt.json",
     "retained_053_checkpoint": "checkpoints/DF6-W04-INSTALLED-CANDIDATE-BUDGET-DECISION-053/integration-receipt.json",
     "latest_model_handoff_trial_checkpoint": "checkpoints/DF6-W09-CORRECTED-ONE-SYNTHETIC-MODEL-HANDOFF-116/README.md",
     "latest_kit_pin_regression_checkpoint": "checkpoints/DF6-W14-NONPUBLISHING-KIT-PIN-REGRESSION-115/README.md"
   },
-  "recommended_next": "Fixed personal candidate identity and evidence convergence for Owner review, no new execution.",
+  "recommended_next": "Fixed unpublished personal four-file kit for 98b5 and candidate-bound native selected/dual compatibility.",
   "authorized_scope": "no_new_execution_authority_from_navigation",
   "historical_archive_entry_before_R32": {
     "archive_navigation": {
@@ -2671,24 +2671,24 @@
   "continuation_disposition": {
     "status": "PREPARATION_PENDING_READBACK",
     "scope": "Real-model handoff and same-occurrence custody readiness only; no credentials, real data, dispatch, fees, deployment, formal acceptance or original PC operations",
-    "source": "checkpoints/DF6-W09-W11-HOSTED-SYNTHETIC-EVIDENCE-CONVERGENCE-189/integration-receipt.json",
+    "source": "checkpoints/DF6-V1-PERSONAL-CANDIDATE-EVIDENCE-CONVERGENCE-190/integration-receipt.json",
     "verified_latest_offline_receipt": "checkpoints/DF6-W14-REAL-WINDOWS-OFFLINE-LIFECYCLE-132/integration-receipt.json",
     "gate": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "formal_acceptance_delta": 0,
     "next_engineering": {
-      "task_id": "DF6-V1-PERSONAL-CANDIDATE-EVIDENCE-CONVERGENCE-190",
-      "goal": "Fixed personal candidate identity and evidence convergence for Owner review, no new execution.",
+      "task_id": "DF6-V1-UNPUBLISHED-PERSONAL-CANDIDATE-191",
+      "goal": "Fixed unpublished personal four-file kit for 98b5 and candidate-bound native selected/dual compatibility.",
       "owner_required": false,
       "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
       "dependencies": [
         "current_task"
       ],
-      "value": "Reuse exact two successful seams; find only acceptance-critical differences and avoid repeated synthetic tests.",
-      "cost": "Read-only public records, no CI or paid calls.",
-      "validation": "Exact source, product, artifact identity and per-claim evidence matrix; formal unchanged.",
+      "value": "Retain latest dual reopen capability and close exact packaging gap without redoing model/AWS.",
+      "cost": "Ordinary existing Windows/Linux hosted synthetic CI only; no extra fees or other access.",
+      "validation": "Cross-OS exact outer, expected prior inner, candidate-bound native selected/grouped dual positive/wrong binding controls and cleanup.",
       "blockers": [],
-      "scope": "bounded_readonly_comparator",
-      "prompt": ".handoff/checkpoints/DF6-W09-W11-HOSTED-SYNTHETIC-EVIDENCE-CONVERGENCE-189/next-execution-prompt.md",
+      "scope": "synthetic_offline_product_development",
+      "prompt": ".handoff/checkpoints/DF6-V1-PERSONAL-CANDIDATE-EVIDENCE-CONVERGENCE-190/next-execution-prompt.md",
       "review_admission": "ordinary_synthetic_development",
       "platform_evidence_status": "ABSENT",
       "status": "PREPARATION_PENDING_READBACK",
@@ -2761,19 +2761,19 @@
     "checkpoint_sha256": "13634aa76143e264ccb4b150d37ba59c772bba2e821c9b5e4b3c7cfb0576e71e"
   },
   "latest_next_engineering_preparation": {
-    "task_id": "DF6-V1-PERSONAL-CANDIDATE-EVIDENCE-CONVERGENCE-190",
-    "goal": "Fixed personal candidate identity and evidence convergence for Owner review, no new execution.",
+    "task_id": "DF6-V1-UNPUBLISHED-PERSONAL-CANDIDATE-191",
+    "goal": "Fixed unpublished personal four-file kit for 98b5 and candidate-bound native selected/dual compatibility.",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Reuse exact two successful seams; find only acceptance-critical differences and avoid repeated synthetic tests.",
-    "cost": "Read-only public records, no CI or paid calls.",
-    "validation": "Exact source, product, artifact identity and per-claim evidence matrix; formal unchanged.",
+    "value": "Retain latest dual reopen capability and close exact packaging gap without redoing model/AWS.",
+    "cost": "Ordinary existing Windows/Linux hosted synthetic CI only; no extra fees or other access.",
+    "validation": "Cross-OS exact outer, expected prior inner, candidate-bound native selected/grouped dual positive/wrong binding controls and cleanup.",
     "blockers": [],
-    "scope": "bounded_readonly_comparator",
-    "prompt": ".handoff/checkpoints/DF6-W09-W11-HOSTED-SYNTHETIC-EVIDENCE-CONVERGENCE-189/next-execution-prompt.md",
+    "scope": "synthetic_offline_product_development",
+    "prompt": ".handoff/checkpoints/DF6-V1-PERSONAL-CANDIDATE-EVIDENCE-CONVERGENCE-190/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
@@ -2810,20 +2810,20 @@
     "phase": "fixture_provision"
   },
   "round_source": {
-    "ref": "f6d0c1793ac279d7c8be996ac2f7024109cacf92",
-    "decision": ".handoff/checkpoints/DF6-W09-W11-HOSTED-SYNTHETIC-EVIDENCE-CONVERGENCE-189/decision.json",
-    "updated_at": "2026-12-22T18:40:46+08:00",
+    "ref": "016297f9c01ab08be6725c7fdaedd5e45d098644",
+    "decision": ".handoff/checkpoints/DF6-V1-PERSONAL-CANDIDATE-EVIDENCE-CONVERGENCE-190/decision.json",
+    "updated_at": "2026-12-22T18:45:59+08:00",
     "sha256": {
-      ".handoff/checkpoints/DF6-W09-W11-HOSTED-SYNTHETIC-EVIDENCE-CONVERGENCE-189/decision.json": "c0a17b4b03f8e511ff4dbe9e7f5b16673662ca2a2771e49f21cab83459fbba46",
-      ".handoff/checkpoints/DF6-W09-W11-HOSTED-SYNTHETIC-EVIDENCE-CONVERGENCE-189/actions-excerpts.json": "217e985e82c1eb1b3488e626d43cfcea58da374654226fe8e83c2fdae90ad6b1",
-      ".handoff/checkpoints/DF6-W09-W11-HOSTED-SYNTHETIC-EVIDENCE-CONVERGENCE-189/self-evaluation.md": "aa26cac96364ab4ec569ff7949171604230d6015a2a6bad6a27c42dedda9cea1",
-      ".handoff/checkpoints/DF6-W09-W11-HOSTED-SYNTHETIC-EVIDENCE-CONVERGENCE-189/independent-work-evaluation.md": "0ef137212ea0b4f3001602421f084fe6e3e75225ee8fd2f579199f760694a5c9",
-      ".handoff/checkpoints/DF6-W09-W11-HOSTED-SYNTHETIC-EVIDENCE-CONVERGENCE-189/next-execution-draft.md": "53c02c7ac8ec425205d340ce237a07964dfb0ff2f0ec1d34714e0ed94fa4d729",
-      ".handoff/checkpoints/DF6-W09-W11-HOSTED-SYNTHETIC-EVIDENCE-CONVERGENCE-189/next-prompt-review.md": "d390d0ff3aee3dd9a443857ca6e40796bdd62b02da5d7909c1a6967275b32b47",
-      ".handoff/checkpoints/DF6-W09-W11-HOSTED-SYNTHETIC-EVIDENCE-CONVERGENCE-189/next-execution-prompt.md": "bc0f2b501291f3c2dc3e98f60f77606dbb215d18f74757dd52d5d40eb9d41a13"
+      ".handoff/checkpoints/DF6-V1-PERSONAL-CANDIDATE-EVIDENCE-CONVERGENCE-190/decision.json": "dc282914133d97cbf84002196148384740e9ad037dda29cebecdf04e2f250507",
+      ".handoff/checkpoints/DF6-V1-PERSONAL-CANDIDATE-EVIDENCE-CONVERGENCE-190/actions-excerpts.json": "acb962ae62130e27ee65cc2c7c3a16f890ff2cd797c947305c6e7101a04de671",
+      ".handoff/checkpoints/DF6-V1-PERSONAL-CANDIDATE-EVIDENCE-CONVERGENCE-190/self-evaluation.md": "dc5388c65b35b1e338703633d7983a1abe18077aafce9b04fdeead035a2d3aef",
+      ".handoff/checkpoints/DF6-V1-PERSONAL-CANDIDATE-EVIDENCE-CONVERGENCE-190/independent-work-evaluation.md": "26a204476fd8d26e1802292a420b4650bca8343c59c27cab2b5c31c7c7615f31",
+      ".handoff/checkpoints/DF6-V1-PERSONAL-CANDIDATE-EVIDENCE-CONVERGENCE-190/next-execution-draft.md": "1686ee679c6a2643b611036c04bcff32ac006c64a9d3f9dbb907bffab7feede5",
+      ".handoff/checkpoints/DF6-V1-PERSONAL-CANDIDATE-EVIDENCE-CONVERGENCE-190/next-prompt-review.md": "ea8a0499bac0493ab030a6b4e93f9b56b95b4821a37b1062421eeaa2250891c1",
+      ".handoff/checkpoints/DF6-V1-PERSONAL-CANDIDATE-EVIDENCE-CONVERGENCE-190/next-execution-prompt.md": "ae1d4592bc3fd1201f490a0209fa0463fd3a8e9f1f7ffb13ef5483216b5d6793"
     },
-    "work_branch": "experiment/aws-custody-probe",
-    "work_head": "37a0e2ec7313fd8ff115fac3107bfdef9e59bc7b",
+    "work_branch": "work/w11-private-guarded-dual-custody-reopen-186",
+    "work_head": "98b5e23a2026cab0dd3030f5fcfd6554865e98d8",
     "follow_up": null,
     "reviews": {
       "executor": "dot",
@@ -2832,39 +2832,39 @@
         "file": "self-evaluation.md"
       },
       "cold": {
-        "seat": "v1_cold_189",
+        "seat": "v1_cold_190",
         "file": "independent-work-evaluation.md"
       },
       "draft": {
-        "seat": "v1_cold_189",
+        "seat": "v1_cold_190",
         "file": "next-execution-draft.md"
       },
       "review": {
-        "seat": "v1_review_190",
+        "seat": "v1_review_191",
         "file": "next-prompt-review.md"
       },
       "final": {
-        "seat": "v1_review_190",
+        "seat": "v1_review_191",
         "file": "next-execution-prompt.md"
       },
       "platform_evidence": null,
-      "disagreement": "Both independent seats and executor agree on scope and two actual hosted occurrence passes; no formal gate changes. Scores differ modestly; full platform proof not provided. Actual branch is experiment/aws-custody-probe, do not relabel it as work/*."
+      "disagreement": "Both recommend 98b5; f635 is existing exact external package alternative. Formal scope unchanged, platform-isolation metadata not proven for review seats; ordinary synthetic scope allowed."
     }
   },
   "next_engineering": {
-    "task_id": "DF6-V1-PERSONAL-CANDIDATE-EVIDENCE-CONVERGENCE-190",
-    "goal": "Fixed personal candidate identity and evidence convergence for Owner review, no new execution.",
+    "task_id": "DF6-V1-UNPUBLISHED-PERSONAL-CANDIDATE-191",
+    "goal": "Fixed unpublished personal four-file kit for 98b5 and candidate-bound native selected/dual compatibility.",
     "owner_required": false,
     "resume": "Verify actual separate reviewers, direct originals, exact scope, live refs and existing authority. Platform isolation is informational for this task.",
     "dependencies": [
       "current_task"
     ],
-    "value": "Reuse exact two successful seams; find only acceptance-critical differences and avoid repeated synthetic tests.",
-    "cost": "Read-only public records, no CI or paid calls.",
-    "validation": "Exact source, product, artifact identity and per-claim evidence matrix; formal unchanged.",
+    "value": "Retain latest dual reopen capability and close exact packaging gap without redoing model/AWS.",
+    "cost": "Ordinary existing Windows/Linux hosted synthetic CI only; no extra fees or other access.",
+    "validation": "Cross-OS exact outer, expected prior inner, candidate-bound native selected/grouped dual positive/wrong binding controls and cleanup.",
     "blockers": [],
-    "scope": "bounded_readonly_comparator",
-    "prompt": ".handoff/checkpoints/DF6-W09-W11-HOSTED-SYNTHETIC-EVIDENCE-CONVERGENCE-189/next-execution-prompt.md",
+    "scope": "synthetic_offline_product_development",
+    "prompt": ".handoff/checkpoints/DF6-V1-PERSONAL-CANDIDATE-EVIDENCE-CONVERGENCE-190/next-execution-prompt.md",
     "review_admission": "ordinary_synthetic_development",
     "platform_evidence_status": "ABSENT",
     "status": "PREPARATION_PENDING_READBACK",
