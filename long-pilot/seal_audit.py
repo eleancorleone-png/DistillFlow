@@ -28,8 +28,10 @@ def aad(trigger,fixture):
     return C(dict(schema='DF-LONG-AUDIT/1',trigger=trigger,fixture_sha256=fixture))
 def allowed(n):
     if n in ('report.json','ledger/ledger.sqlite'):return True
-    if not n.startswith('engine/private-audit/'):return False
-    x=n.split('/')[-1]
+    if type(n) is not str:return False
+    parts=n.split('/')
+    if len(parts)!=3 or parts[:2]!=['engine','private-audit']:return False
+    x=parts[2]
     return re.fullmatch(r'(?:initial-manifest|summary|[0-9]{3}-(?:request|response|truncated)|[0-9]{3}-tool-[0-9]{3}|runner-[0-9]{3}(?:-binding)?|(?:BASELINE|TREATMENT)-[1-4]-(?:unit|integration|checkpoint))\.json',x) or re.fullmatch(r'(?:BASELINE|TREATMENT)-[1-4]-source-(?:storage\.py|continuity\.py|current_reader\.py|read_history\.py|test_kit\.py|unit\.py|integration\.py|v16\.py|v16_cli\.py|test_v16\.py|notes\.md)',x)
 def audit_zip(root):
     names=[str(p.relative_to(root)) for p in root.rglob('*') if p.is_file() or p.is_symlink()]

@@ -1,4 +1,4 @@
-name: DF long prospective engineering two-lane trial
+name: DF P151 real bounded tool smoke
 on:
   push:
     branches: [experiment/df-g2-metered-pilot]
@@ -10,9 +10,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   engineering:
-    if: github.run_attempt == 1 && github.ref == 'refs/heads/experiment/df-g2-metered-pilot' && github.event_name == 'push'
+    if: github.run_attempt == 1 && github.ref == 'refs/heads/experiment/df-g2-metered-pilot' && github.event_name == 'push' && github.event.before == '553822afc96f91c2c411c012021ab2c4f3e95d7f' && !github.event.forced && !github.event.created && !github.event.deleted
     runs-on: ubuntu-latest
-    timeout-minutes: 108
+    timeout-minutes: 22
     environment: df-g2-metered-pilot
     env:
       DF_G2_CRYPTO_PYTHON: '3.14.4'
@@ -22,38 +22,41 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ github.sha }}
+          fetch-depth: 2
           persist-credentials: false
-      - name: Exact separately approved commit, synthetic fixed package
+      - name: Exact approved commit and fixed synthetic smoke package only
         id: gate
         env:
           APPROVED_TRIGGER_SHA: ${{ vars.DF_G2_APPROVED_TRIGGER_SHA }}
         run: |
           python -I -S -B - <<'PY'
-          import hashlib,os,re,zipfile,pathlib,json,subprocess
+          import hashlib,os,re,zipfile,pathlib,json,subprocess,stat
           e=os.environ
+          assert e['RUNNER_ENVIRONMENT']=='github-hosted'
           assert e['GITHUB_REF']=='refs/heads/experiment/df-g2-metered-pilot'
           assert e['GITHUB_EVENT_NAME']=='push' and e['GITHUB_RUN_ATTEMPT']=='1'
           assert e['GITHUB_REPOSITORY']=='eleancorleone-png/DistillFlow'
           sha=e['GITHUB_SHA'];assert re.fullmatch('[a-f0-9]{40}',sha) and sha==e['APPROVED_TRIGGER_SHA']
           assert subprocess.run(['git','rev-parse','HEAD'],capture_output=True,check=True,text=True).stdout.strip()==sha
+          assert subprocess.run(['git','show','-s','--format=%P','HEAD'],capture_output=True,check=True,text=True).stdout.strip()=='553822afc96f91c2c411c012021ab2c4f3e95d7f'
+          pin='e4f53b9c95c29a32e756c3cb9e453e3e0283a726eb5d6b03f50fc939421412d5'
           p=pathlib.Path('long-pilot/fixture.zip')
-          pin='53382c597e18e2e8af3e201516214ad07753f7f78e82502fffed7d51890c6ab4'
-          assert hashlib.sha256(p.read_bytes()).hexdigest()==pin
-          marker=json.loads(pathlib.Path('long-pilot/approved-marker.json').read_bytes())
-          assert marker==dict(schema='DF-LONG-PROSPECTIVE/3',fixture_sha256=pin,max_attempts=120,max_minutes=90,max_estimate_cny=100,max_output_tokens=8192,max_input_bound=1048576,metered_length_correction=True,model='deepseek-flash',scope='PUBLIC_SYNTHETIC_ENGINEERING_ONLY')
+          raw=p.read_bytes();assert len(raw)==21463 and hashlib.sha256(raw).hexdigest()==pin
+          m=json.loads(pathlib.Path('long-pilot/approved-marker.json').read_bytes())
+          assert m==dict(schema='DF-BOUNDED-TOOL-SMOKE/1',fixture_sha256=pin,max_attempts=6,max_minutes=10,max_peak_reserve_cny=12.976128,max_output_tokens=8192,max_input_bound=1048576,model='deepseek-flash',scope='PUBLIC_SYNTHETIC_TOOL_COMPATIBILITY_ONLY',no_retry=True)
           d=pathlib.Path(e['RUNNER_TEMP'])/'df-long-host';d.mkdir(mode=0o700)
+          names={'orchestrator.py','pins.json','provider.py','rolling_ledger.py','smoke149.py','smoke_entry.py','workspace_adapter.py'}
           with zipfile.ZipFile(p) as z:
-              ms=z.infolist();assert len(ms)==len({x.filename for x in ms})==42
+              ms=z.infolist();assert len(ms)==len(names)==7 and {x.filename for x in ms}==names
               for x in ms:
-                  n=x.filename
-                  assert re.fullmatch(r'[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*',n) and not any(t in ('.','..') for t in n.split('/'))
-                  assert x.create_system==3 and x.external_attr>>16==0o100600 and not x.is_dir() and 0<x.file_size<=300000
-                  q=d/n;q.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
-                  with q.open('xb') as f:f.write(z.read(x))
+                  assert x.orig_filename==x.filename and x.create_system==3 and x.external_attr>>16==0o100600 and not x.is_dir() and 0<x.file_size<=300000
+                  q=d/x.filename
+                  with q.open('xb') as f:assert f.write(z.read(x))==x.file_size
+          print('DF_P151_PINNED_SMOKE_ADMITTED')
           PY
       - name: Exact crypto profile and authenticated encryption self-test
         run: python -I -B long-pilot/seal_audit.py check-profile
-      - name: Verify transfer key present without provider key
+      - name: Check transfer key present without accessing provider key
         env:
           DF_G2_TRANSPORT_KEY: ${{ secrets.DF_G2_TRANSFER_KEY }}
         run: |
@@ -61,21 +64,19 @@ jobs:
           import os,re
           assert re.fullmatch('[a-f0-9]{64}',os.environ.pop('DF_G2_TRANSPORT_KEY'))
           assert 'DEEPSEEK_API_KEY' not in os.environ
-          print('DF_LONG_TRANSFER_PRESENT')
+          print('DF_P151_TRANSFER_PRESENT')
           PY
-      - name: Pull fixed previously qualified image before model access
-        run: docker pull docker.io/library/python@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2
-      - name: Execute one approved bounded occurrence (no retry)
+      - name: Execute one approved occurrence of six maximum tool compatibility requests
         id: trial
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DF_G2_DEEPSEEK_API_KEY }}
-        run: python -I -S -B "$RUNNER_TEMP/df-long-host/entry.py" paid
-      - name: Encrypt private raw synthetic audit; no provider key
+        run: python -I -S -B "$RUNNER_TEMP/df-long-host/smoke_entry.py" paid
+      - name: Encrypt private synthetic raw audit without provider key
         id: encrypt
         if: always() && steps.trial.outcome != 'skipped' && steps.gate.outcome == 'success'
         env:
           DF_G2_TRANSPORT_KEY: ${{ secrets.DF_G2_TRANSFER_KEY }}
-        run: python -I -B long-pilot/seal_audit.py encrypt 53382c597e18e2e8af3e201516214ad07753f7f78e82502fffed7d51890c6ab4
+        run: python -I -B long-pilot/seal_audit.py encrypt e4f53b9c95c29a32e756c3cb9e453e3e0283a726eb5d6b03f50fc939421412d5
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always() && steps.encrypt.outcome == 'success'
         with:
