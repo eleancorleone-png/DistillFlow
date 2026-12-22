@@ -1,0 +1,137 @@
+name: 192 Windows native fixed token elevation probe
+on:
+  push:
+    branches: [work/w14-token-elevation-fixed-192]
+    paths: [.github/workflows/w14-token-elevation-fixed-192.yml, tools/check_windows_token_elevation_192.py]
+permissions:
+  contents: read
+jobs:
+  native-token-controls:
+    if: github.run_attempt == 1 && github.event.before == 'a693fc2a48d95782849fbf096b3b11be06b71443' && !github.event.created && !github.event.deleted
+    runs-on: windows-2022
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Validate actual native elevated and ordinary tokens
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          if ($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:GITHUB_REPOSITORY -cne 'eleancorleone-png/DistillFlow') { throw 'HOST' }
+          $py=Join-Path $env:pythonLocation 'python.exe'
+          $script=Join-Path $env:GITHUB_WORKSPACE 'tools/check_windows_token_elevation_192.py'
+          $runner=[Security.Principal.WindowsIdentity]::GetCurrent()
+          try {
+            $line=& $py -I -S -B $script $runner.User.Value elevated
+            if ($LASTEXITCODE -ne 0) { throw 'ELEVATED_CONTROL' }
+            Write-Output "DF192_ELEVATED $line"
+          } finally { $runner.Dispose() }
+          $username='DF192'+[Guid]::NewGuid().ToString('N').Substring(0,10)
+          $public=Get-Item -LiteralPath $env:PUBLIC
+          if (!$public.PSIsContainer -or ($public.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'PUBLIC_ROOT' }
+          $root=Join-Path $public.FullName $username
+          $userRoot=Get-Item -LiteralPath (Join-Path ($env:SystemDrive+'\') 'Users')
+          if (!$userRoot.PSIsContainer -or ($userRoot.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'PROFILE_ROOT' }
+          $planned=Join-Path $userRoot.FullName $username
+          if ((Test-Path -LiteralPath $root) -or (Test-Path -LiteralPath $planned) -or (Get-LocalUser -Name $username -ErrorAction SilentlyContinue)) { throw 'PREEXISTING' }
+          $secret=[Security.SecureString]::new()
+          $account=$null
+          $proc=$null
+          $owned=$false
+          $outcome=$false
+          try {
+            $random=[byte[]]::new(40)
+            [Security.Cryptography.RandomNumberGenerator]::Fill($random)
+            foreach($ch in 'Aa7!'.ToCharArray()) { $secret.AppendChar($ch) }
+            $alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
+            foreach($byte in $random) { $secret.AppendChar($alphabet[$byte % $alphabet.Length]) }
+            [Array]::Clear($random,0,$random.Length)
+            $secret.MakeReadOnly()
+            $account=New-LocalUser -Name $username -Password $secret -AccountExpires ((Get-Date).AddHours(1)) -Description 'Disposable cloud token control'
+            $users=[Security.Principal.SecurityIdentifier]::new('S-1-5-32-545')
+            $admins=[Security.Principal.SecurityIdentifier]::new('S-1-5-32-544')
+            if (!(Get-LocalGroupMember -SID $users | Where-Object {$_.SID.Value -eq $account.SID.Value})) { Add-LocalGroupMember -SID $users -Member $account }
+            if (Get-LocalGroupMember -SID $admins | Where-Object {$_.SID.Value -eq $account.SID.Value}) { throw 'ORDINARY_GROUP' }
+            $null=New-Item -Path $root -ItemType Directory
+            $owned=$true
+            $identity=[Security.Principal.WindowsIdentity]::GetCurrent()
+            try {
+              $acl=[Security.AccessControl.DirectorySecurity]::new()
+              $acl.SetOwner($identity.User)
+              $acl.SetAccessRuleProtection($true,$false)
+              $inherit=[Security.AccessControl.InheritanceFlags]'ContainerInherit,ObjectInherit'
+              $system=[Security.Principal.SecurityIdentifier]::new('S-1-5-18')
+              foreach($sid in @($identity.User,$admins,$system)) {
+                $acl.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new($sid,'FullControl',$inherit,'None','Allow'))
+              }
+              $acl.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new($account.SID,'ReadAndExecute',$inherit,'None','Allow'))
+              Set-Acl -LiteralPath $root -AclObject $acl
+              if (!(Get-Acl -LiteralPath $root).AreAccessRulesProtected) { throw 'PROBE_ACL' }
+            } finally { $identity.Dispose() }
+            $child=Join-Path $root 'probe.py'
+            [IO.File]::Copy($script,$child,$false)
+            $start=[Diagnostics.ProcessStartInfo]::new()
+            $start.FileName=$py
+            $start.UseShellExecute=$false
+            $start.WorkingDirectory=$root
+            $start.RedirectStandardOutput=$true
+            $start.RedirectStandardError=$true
+            $start.RedirectStandardInput=$true
+            $start.LoadUserProfile=$true
+            $start.UserName=$username
+            $start.Domain=$env:COMPUTERNAME
+            $start.Password=$secret
+            $start.Environment.Clear()
+            foreach($name in @('SystemRoot','WINDIR','SystemDrive')) { $start.Environment[$name]=[Environment]::GetEnvironmentVariable($name) }
+            $start.Environment['PATH']=Join-Path $env:SystemRoot 'System32'
+            foreach($arg in @('-I','-B','-S',$child,$account.SID.Value,'ordinary')) { $start.ArgumentList.Add($arg) }
+            $proc=[Diagnostics.Process]::Start($start)
+            $proc.StandardInput.Close()
+            $output=$proc.StandardOutput.ReadToEndAsync()
+            $errors=$proc.StandardError.ReadToEndAsync()
+            if (!$proc.WaitForExit(30000)) { $proc.Kill(); throw 'ORDINARY_TIMEOUT' }
+            if ($proc.ExitCode -ne 0) { Write-Output ('DF192_WORKER_ERROR '+($errors.GetAwaiter().GetResult() -replace '[\r\n]+',' ')); throw 'ORDINARY_CONTROL' }
+            if ($errors.GetAwaiter().GetResult().Length -ne 0) { throw 'ORDINARY_STDERR' }
+            $row=$output.GetAwaiter().GetResult().Trim() | ConvertFrom-Json
+            if (!$row.ordinary_admitted -or !$row.sid_match -or $row.elevated -ne 0 -or $row.fixed_return_length -ne 4 -or $row.integrity_rid -ne 8192) { throw 'ORDINARY_RECEIPT' }
+            Write-Output ('DF192_ORDINARY '+($row | ConvertTo-Json -Compress))
+            $outcome=$true
+          } finally {
+            if ($proc) { if (!$proc.HasExited) { $proc.Kill(); $proc.WaitForExit() }; $proc.Dispose() }
+            $secret.Dispose()
+            $cleanupErrors=[Collections.Generic.List[string]]::new()
+            if ($account) {
+              try {
+              $profile=@(Get-CimInstance Win32_UserProfile -Filter "SID = '$($account.SID.Value)'")
+              if ($profile.Count) {
+                if ($profile.Count -ne 1 -or $profile[0].Loaded -or $profile[0].Special -or $profile[0].LocalPath -ine $planned) { throw 'PROFILE_CLEANUP_SCOPE' }
+                Remove-CimInstance -InputObject $profile[0]
+              }
+              if ((Test-Path -LiteralPath $planned) -or @(Get-CimInstance Win32_UserProfile -Filter "SID = '$($account.SID.Value)'").Count) { throw 'PROFILE_CLEANUP' }
+              } catch { $cleanupErrors.Add('PROFILE_HOLD') }
+              try {
+                Remove-LocalUser -SID $account.SID
+                if (Get-LocalUser -Name $username -ErrorAction SilentlyContinue) { throw 'ACCOUNT_CLEANUP' }
+              } catch { $cleanupErrors.Add('ACCOUNT_HOLD') }
+            }
+            if ($owned) {
+              try {
+              $directory=Get-Item -LiteralPath $root -Force
+              if ($directory.FullName -ine $root -or $directory.Parent.FullName -ine $public.FullName -or ($directory.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'DIR_SCOPE' }
+              $child=Join-Path $root 'probe.py'
+              if (Test-Path -LiteralPath $child) { Remove-Item -LiteralPath $child }
+              if (@(Get-ChildItem -LiteralPath $root -Force).Count) { throw 'DIR_EXTRA' }
+              Remove-Item -LiteralPath $root
+              if (Test-Path -LiteralPath $root) { throw 'DIR_CLEANUP' }
+              } catch { $cleanupErrors.Add('DIR_HOLD') }
+            }
+            if ($cleanupErrors.Count) { throw ('CLEANUP_HOLD_'+($cleanupErrors -join '_')) }
+            Write-Output 'DF192_CLEANUP_DONE'
+          }
+          if (!$outcome) { throw 'NO_ORDINARY_RESULT' }
+          Write-Output 'DF192_NATIVE_FIXED_ELEVATION_CONTROLS_OK'
