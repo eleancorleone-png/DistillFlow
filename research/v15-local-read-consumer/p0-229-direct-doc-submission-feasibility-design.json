@@ -1,0 +1,15 @@
+{
+  "round": "P229",
+  "base": "b8246f3a82e4479df4e98379a5fa998a4387a779",
+  "scope": "PREPARED_SYNTHETIC_DIRECT_DOC_SUBMISSION_CHANNEL_CHECK_NOT_G2",
+  "actual_private_reference_read": "Owner previously explicitly supplied DF-DRIVE-CHAT-001–010 summary; root actually exported exact Drive revision 2 text/plain, identity and mime matched. No private source IDs or raw contents are archived here.",
+  "findings": [
+    "Ordinary Chat 003,009,010 reported exact selected-document readback and sequential state transmission with explicit bidirectional data contracts; prior failures from unsupported export MIME, event/field schema ambiguity and older revision durability. Same-account ordinary Chat success not proof of native Dot subagent connector access or independent custody.",
+    "P226 produced two textual code proposals, but lossless transfer into reviewer files unavailable. Direct model-to-designated-document submission as primary output (not chat transcription) is a distinct legitimate alternative. Local read-only sandbox is not altered; separate connector write must be authorized and allowed by service.",
+    "Preflight synthetic only; no real project body, no sharing/permissions changes, no user credential, no automatic execution. Existing Docs connector supports requiredRevisionId; distinguish Drive vs Docs revision IDs; exact output semantic+byte check from fixed Drive revision."
+  ],
+  "proposed_test": {
+    "documents": "Two newly created private temporary native Google Docs in standard ChatGPT folder, one per native seat. Root stages exact READY marker and confirms readback/revisions. No sharing changes. One write by each explicitly authorized seat into its own document only; output canonical synthetic code-like JSON, use matching current Docs revision ID in batch update and verify new Drive revision. Root directly gets each fixed text/plain revision as tool result and compares deterministic canonical payload, no retyping. Define allowed leading BOM, CRLF/LF and one terminal paragraph newline normalization; otherwise exact UTF-8 canonical string. Two successful writes/readbacks needed to establish bounded seat transfer. All fails retained; no retry/replacement. Trash only these two temporary docs after verified cleanup if explicitly approved; no real project or protected data, no paid calls, no formal G2."
+  },
+  "status": "PROPOSAL_ONLY_OWNER_APPROVAL_REQUIRED"
+}
