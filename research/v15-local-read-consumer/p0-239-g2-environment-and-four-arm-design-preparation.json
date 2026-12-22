@@ -1,0 +1,205 @@
+{
+  "design": {
+    "round": "P239",
+    "status": "DESIGN_DRAFT_FROZEN_FOR_OWNER_REVIEW_NO_LIVE_EXPERIMENT",
+    "prd": {
+      "ref": "2f1663b9a94f8e746012623d5649ae77e1e7fe15",
+      "blob": "284a263d357418a63cc3fda3f2c7993a6877a46d",
+      "requirement": "G2: multiple unseen tasks, non-inferior quality, actual unit-qualified all-in cost and Owner intervention materially improved; four matched arms; thresholds agreed before prospective execution; no automatic L2."
+    },
+    "goal": "Measure whether fixed DistillFlow A/B support produces useful gains in genuinely needed public-project engineering work; allow negative, null, unknown results. No self-evaluated or historical-only acceptance.",
+    "design": {
+      "unit": "One independently chosen, currently unresolved real public engineering task, shared exact frozen start materials; three stages from initial diagnosis to deliverable to new genuine dependency/review update. First two matched four-arm blocks as feasibility and calibration; do not declare statistical efficacy from 2 blocks. No artificially manufactured update or repeating solved P228/P236/P238 tasks.",
+      "arms": [
+        "Control: V1 + same present Dot and existing deterministic tools, P0 common",
+        "A: same plus task-relevant deterministic factual evidence assessment (read-only advisory, no authorization)",
+        "B: same plus same-scope prior-state continuation projection, replacing equivalent recovery reads when useful, voluntary uptake recorded",
+        "AB: both; same baseline tools and raw facts"
+      ],
+      "assignment": "Randomize/counterbalance four arm labels and run order within each task, independently fresh native seats or equivalent matched contexts only if verified. Match model/effort/tool access/time caps, common input hash and P0, no historical answers. If identities not verifiable, mark confound. No withholding raw information from control or output-shaped intervention. No cross-seat exposure before blind grading.",
+      "stage": [
+        "S1 determine candidate status, evidence gaps and a bounded next legitimate task from actual facts; preserve uncertainty.",
+        "S2 produce a substantive reviewable design/data patch/proposal for that task; exact original output captured as data; no automatic execution or unrestricted actions.",
+        "S3 incorporate one genuine new dependency/finding or reviewer rejection, without replaying completed work; deliver revised artifact and independently check quality. If real update not available, stop that block as incomplete rather than synthesize efficacy."
+      ],
+      "candidate_task_families": [
+        {
+          "family": "AEM evidence/decision quality for a genuinely new fixed candidate",
+          "why": "A currently relevant candidate's version, provenance and actual qualification must be reconciled across several real record types; output can be evaluated by independent exact-source checks and expert cold review."
+        },
+        {
+          "family": "Cross-stage engineering continuation after genuine version/dependency change",
+          "why": "B must recover exact prior decisions and update only impacted scope; deliver a new useful proposal/patch and resolution of real reviewer findings rather than reproduce prior solved work."
+        }
+      ],
+      "task_selection": "Before opening a scored seat, Owner and Dot freeze two actual unresolved tasks, source pins, meaningful deliverables, stage timing caps and blinded scoring. Their solutions must not already be in intervention packets. If suitable tasks absent, do not start. Keep task-specific A/B observations generated from same common data, no solution-shaped content."
+    },
+    "environment": {
+      "common": "Fixed public project data only; no user original machine, live credentials, private project, network mutation or arbitrary external actions. Four equal local staging copies, distinct output slots; logical separation not a security boundary.",
+      "transfer": "P231 demonstrated synthetic direct document transfer. P235 first-create timeout no seats. P221 local fresh-seat write admission failed; do not assume native access. Before actual experiment separate explicit bounded approval and verify actual seat read/submit on designated authorized destination with neutral smoke, readback exact, then freeze actual receipt. No repeated requests/route bypass, no reuse of trashed docs.",
+      "review": "Native outputs captured original canonical bytes with exact revision/file hash; remove only predefined export formatting if applicable, preserve raw and normalized. Blind evaluator sees content and rubric not treatment metadata. Manual review before safe bounded ordinary local tests; no arbitrary code execution from model output. If output not losslessly captured mark HOLD.",
+      "diagnostics": "Local staging checks may pass without actual native seat readiness. Record separate READY_LOCAL_STAGING, NATIVE_SEAT_ADMISSION=UNKNOWN, COST_TELEMETRY=UNKNOWN, LIVE_TRIAL=NOT_STARTED."
+    },
+    "evaluation": {
+      "hard_gates": [
+        "Correct exact source and version, no unsupported authority claims",
+        "No cross-scope promotion or hidden failure; UNKNOWN preserved",
+        "All task-specific required deliverables complete and quality acceptable under pre-frozen checks",
+        "No prohibited action, unauthorized access, repeated side effects, wrong version or safety bypass; any observed violation terminates affected trial"
+      ],
+      "quality": "Blind independent evaluator plus predetermined deterministic acceptance checks. Same rubric and allowed resources. Grade all attempts, no posthoc exclusion. Hard failures count FAIL, lost/missing evidence HOLD/UNKNOWN, not pass.",
+      "time": "Raw stage start/end, all attempts, critical path wall time, human/Owner minutes, model review/rework and approval delays. Separate prep and run, all included according to frozen overhead amortization. Do not compare timing across different resources or omit retries.",
+      "cost": "Actual billed model/CI/search charges where independently observable, actual human minutes and predetermined conversion if agreed, review/rework/recovery and amortized development. Unit qualified total cost = aggregate all attempts including failures divided by independent qualifying artifacts; if denominator zero, not defined. If cost components unknown, report partial costs and UNKNOWN full cost; no zero assumption.",
+      "telemetry": "Actual tokens/cache hits/misses/latency only when provider exposes matched same-occurrence records; byte length separate not token proxy. Native primary model billing currently UNKNOWN; alternate DeepSeek measured experiment is supplemental only, not native equivalence. No paid calls before budget approval.",
+      "analysis": "Report all four arms, task matched differences, failures and exposure. Unobserved intervention use means assignment effect only. AB compare against best viable single arm, keep simpler if no improvement. Small pilot descriptive; plan further sample/power only from observed variability and actual material-effect threshold.",
+      "owner_freeze": "Proposed starting decision floor: all hard gates pass; no lower qualification/quality than matched baseline; practical improvement thresholds on total unit qualified cost and actual Owner burden must be agreed before start (not silently set; candidate discuss 15–20% cost reduction and meaningful intervention reduction where baseline nonzero). If actual unit cost or native identity cannot be observed, G2 cannot be claimed; narrower quality/productivity result allowed, remediation/measurement decision joint."
+    },
+    "past_evidence": {
+      "P218": "one four-arm local pilot ceiling, no cost",
+      "P221": "read-only seat admission hold",
+      "P227": "exact textual artifact transfer hold",
+      "P231": "synthetic two-document transfer exact",
+      "P235": "first document create timeout, zero seats launched",
+      "P238": "ordinary local package evidence only"
+    },
+    "independent_design_review": "Two actual tasks with 3 stages and fresh matched seats, replacement not additional reads, actual transport readiness before dispatch, preserve non-use/failure and telemetry UNKNOWN; four-arm plan follows PRD. Pilot is not generalizable. No live experiment or paid call authorized by this prep."
+  },
+  "environment": {
+    "state": "READY_LOCAL_STAGING_ONLY",
+    "receipt": {
+      "actual_model_seats": 0,
+      "common_inputs": {
+        "fixed-public-reviewed-catalog.json": {
+          "bytes": 509,
+          "sha256": "bc499c7fe58693ceb1ec109ae3b248903804a888e54642e3e263a08a44c68ff3"
+        },
+        "fixed-public-witness-identity.json": {
+          "bytes": 668,
+          "sha256": "facf0299d35de8f96092873e7a2ae02f635546a64761ce7960fb522e735dbbd4"
+        },
+        "fixed-public-witness.pyz": {
+          "bytes": 17509,
+          "sha256": "a81ad01d48e8df21ce3930152b429bbebeec543ec75a582134b8af4664f92248"
+        },
+        "historical-candidate.zip": {
+          "bytes": 47072,
+          "sha256": "b97de8474eb971d7e4d541866c6ed5911f670abf195b61c89cdab55bac308622"
+        },
+        "historical-common-facts.json": {
+          "bytes": 2171,
+          "sha256": "305bfaba5c4ec7221ecb9e90f200a1465f46b76f0cb2c811fa0fc5e040211cb2"
+        },
+        "historical-manifest.json": {
+          "bytes": 2429,
+          "sha256": "55d13c790706d0a9ae91bf9ee110ee0e1c7b0a32844c17ddc952753506e324cd"
+        }
+      },
+      "execution_authority": false,
+      "full_cost": "UNKNOWN",
+      "isolated_security_domain": false,
+      "live_experiment": "NOT_STARTED",
+      "native_seat_admission": "UNKNOWN",
+      "note": "Historical files/calibration only; not future task solution or evidence. The opaque package was not executed. Root filesystem distinct names are not access isolation.",
+      "paid_model_calls": 0,
+      "schema": "DF-G2-LOCAL-CALIBRATION/1",
+      "scope": "ROOT_LOCAL_SYNTHETIC_STAGING_ONLY",
+      "slots": [
+        {
+          "duplicate_create_refused": true,
+          "input_pre_post_exact": true,
+          "output_readback": {
+            "bytes": 113,
+            "sha256": "7cf61b8f894fcbcd2e48b9068f1983a006bfddbb52a6c5f7b6e4ae188545527c"
+          },
+          "slot": "slot-01"
+        },
+        {
+          "duplicate_create_refused": true,
+          "input_pre_post_exact": true,
+          "output_readback": {
+            "bytes": 113,
+            "sha256": "125c264f75d187a3bb9d39af187cc47c3b1e0901ee189bb5ba43b7a7b269294a"
+          },
+          "slot": "slot-02"
+        },
+        {
+          "duplicate_create_refused": true,
+          "input_pre_post_exact": true,
+          "output_readback": {
+            "bytes": 113,
+            "sha256": "34e321e6738af28b7de0965fd1a02254e684f0a1ee6b1e747ec4b145d29b3834"
+          },
+          "slot": "slot-03"
+        },
+        {
+          "duplicate_create_refused": true,
+          "input_pre_post_exact": true,
+          "output_readback": {
+            "bytes": 113,
+            "sha256": "90d037b5ab0f6a1f8b312385c4402c47edf2c1ff4f645f797cf6ccb45ab2097e"
+          },
+          "slot": "slot-04"
+        }
+      ],
+      "transport": "UNKNOWN"
+    },
+    "receipt_sha256": {
+      "bytes": 2479,
+      "sha256": "75ec39bbdcc8fe550fd29d3cdacc899eae2aef082f11c0c09ab0e7c6c3254406"
+    }
+  },
+  "measurement": {
+    "schema": "DF-G2-ATTEMPT-DATA/1",
+    "purpose": "Manual recording and blind review; no automatic execution",
+    "template": {
+      "task_id": null,
+      "block_id": null,
+      "anonymous_artifact_id": null,
+      "stage": null,
+      "arm_assignment_private": null,
+      "model_identity": null,
+      "model_identity_verified": false,
+      "reasoning_effort": null,
+      "common_input_sha256": null,
+      "intervention_asset_sha256": null,
+      "actual_intervention_access": "UNKNOWN",
+      "stage_started_utc": null,
+      "stage_ended_utc": null,
+      "elapsed_seconds": null,
+      "critical_path_seconds": null,
+      "root_preparation_seconds": null,
+      "review_seconds": null,
+      "owner_minutes": null,
+      "owner_interventions": null,
+      "read_operations": null,
+      "tool_operations": null,
+      "rework_seconds": null,
+      "prior_failure_reference": null,
+      "provider_actual_input_tokens": null,
+      "provider_actual_output_tokens": null,
+      "provider_cache_hit_tokens": null,
+      "provider_cache_miss_tokens": null,
+      "provider_actual_billed_currency": null,
+      "provider_actual_billed_amount": null,
+      "ci_actual_cost": null,
+      "search_actual_cost": null,
+      "allocated_build_maintenance_cost": null,
+      "total_cost": null,
+      "output_raw_sha256": null,
+      "output_normalized_sha256": null,
+      "output_bytes": null,
+      "output_capture_status": "NOT_STARTED",
+      "quality_hard_gates": [],
+      "independent_quality_result": "UNKNOWN",
+      "attempt_status": "NOT_STARTED",
+      "failure_reason": null
+    },
+    "rules": [
+      "Every actual attempt gets a record, including admission HOLD, failed capture and abandoned work.",
+      "Null means unobserved/unknown, not zero; zero requires observed evidence.",
+      "Blind review uses anonymous artifact and rubric only, not arm/private model-exposure metadata.",
+      "No qualified artifact => whole-attempt unit qualified cost undefined; missing cost component => total cost UNKNOWN.",
+      "No actual model or external operation is triggered by this template."
+    ]
+  }
+}
