@@ -1,0 +1,88 @@
+{
+  "schema": "DF-V15-P0-012/1",
+  "status": "PASS_INSTALLED_SELECTED_SYNTHETIC_READ",
+  "base": "77512a150792861249e85d3898bb787a77bbd9fb",
+  "new_sources": [
+    {
+      "path": "p012_pack.py",
+      "sha256": "d0a0da46c4c94e07e0a0b678b83041511a03ac82bec86822bf17f748f3fa2871",
+      "utf8": "\"\"\"Deterministic build and separately pinned external synthetic installation.\"\"\"\nimport hashlib\nfrom io import BytesIO\nimport json\nimport os\nfrom pathlib import Path\nimport re\nimport stat\nimport sys\nfrom zipfile import ZipFile, ZipInfo, ZIP_STORED\n\nV1 = \"98b5e23a2026cab0dd3030f5fcfd6554865e98d8\"\nPROVENANCE = \"SOURCE-PROVENANCE.json\"\nPINS = {\n    \"distillflow/q04_future_authority.py\": (V1, \"e4ef1089500188c6cc7bce735c4d40a257bca63c\",\n        \"ceb85f7680eccf7e2309dd4fd8b29e7e7b53c416dfea9dec7fc70082e9af67ca\"),\n    \"distillflow/personal_rt_custody.py\": (V1, \"6595584b77274159aa4c1f4c37780ab97a6ddfe6\",\n        \"348dfec50ff9defa74f6ddfe1e258b426c971f18ac335c968053f17f0bf4d213\"),\n    \"distillflow/verify.py\": (V1, \"6273afd4809020910c00abcb0d37d43bb10d056b\",\n        \"4c9d6bc56e04898f96dcf734a2f9f3560358368c21c0029c0e677e5e25d4327e\"),\n    \"v15_installed_preview_context.py\": (\"c7fa00c7f12dab361fc91b3e505c011830801324\",\n        \"70975641a9a6c1c65f98698e55d326e31fa5878b\",\n        \"6ba7136fae94f0d8617d31ff98d3e3da0a3cd6e8c2e3b94e2bc95c562fc171dd\"),\n    \"v15_linux_selected_receipt.py\": (\"8b879ec5daf8fc106a20cf36a490a017a159e01d\",\n        \"634275be4771299c3d9104f5e3249f75663c9dc0\",\n        \"17a801b32079ef5071952457dd90807020af1104031ed8dbb7962fbd7ab2a6c3\"),\n    \"v15_synthetic_selection_keeper.py\": (\"d4e4b23dcf83d651f4fff6b13bec058d85e44542#new_reusable_sources\",\n        None, \"7af15e7c320cdf4ef700e771fd3dd485b418c26c9f7d8e78560e7901b5b16407\"),\n}\nSOURCES = set(PINS) | {\"__main__.py\", \"v15_selected_read_entry.py\"}\nCAP = 131072\n\ndef check(ok):\n    if not ok:\n        raise ValueError(\"P011_PACKAGE_HOLD\")\n\ndef sha(data):\n    return hashlib.sha256(data).hexdigest()\n\ndef metadata(rows):\n    check(set(rows) == SOURCES)\n    for name, (_, _, expected) in PINS.items():\n        check(sha(rows[name]) == expected)\n    for name, data in rows.items():\n        check(type(data) is bytes and 0 < len(data) <= 16384)\n        compile(data, name, \"exec\")\n    record = dict(\n        schema=\"DF-V15-P012-SYNTHETIC-CANDIDATE/1\", entry=\"self-test\",\n        trusted_host_api=\"v15_selected_read_entry.bind_selected\",\n        members={\n            name: dict(source=PINS[name][0], git_blob=PINS[name][1], sha256=sha(data))\n            if name in PINS else dict(source=(\"reviewed-P011-self-test\" if name == \"__main__.py\" else \"reviewed-P012-selected-read\"), sha256=sha(data))\n            for name, data in rows.items()\n        })\n    return json.dumps(record, sort_keys=True, separators=(\",\", \":\")).encode(\"ascii\") + b\"\\n\"\n\ndef build(rows):\n    entries = dict(rows, **{PROVENANCE: metadata(rows)})\n    output = BytesIO()\n    with ZipFile(output, \"w\", compression=ZIP_STORED, allowZip64=False) as archive:\n        for name, data in sorted(entries.items()):\n            info = ZipInfo(name, (2020, 1, 1, 0, 0, 0))\n            info.create_system = 3\n            info.external_attr = 0o100600 << 16\n            archive.writestr(info, data)\n    return output.getvalue()\n\ndef verified(raw, expected):\n    check(type(raw) is bytes and 0 < len(raw) <= CAP\n          and type(expected) is str and re.fullmatch(r\"[a-f0-9]{64}\", expected)\n          and sha(raw) == expected)\n    with ZipFile(BytesIO(raw)) as archive:\n        infos = archive.infolist()\n        check([i.filename for i in infos] == sorted(SOURCES | {PROVENANCE}))\n        rows = {}\n        for info in infos:\n            check(info.filename == info.orig_filename and info.compress_type == ZIP_STORED\n                  and info.flag_bits == 0 and 0 < info.file_size <= 16384)\n            rows[info.filename] = archive.read(info)\n    note = rows.pop(PROVENANCE)\n    check(note == metadata(rows) and build(rows) == raw)\n    return dict(rows, **{PROVENANCE: note})\n\ndef install(raw, expected, destination):\n    entries = verified(raw, expected)\n    destination = Path(destination)\n    parent = destination.parent\n    info = parent.lstat()\n    check(sys.platform.startswith(\"linux\") and os.geteuid() == os.getuid() != 0\n          and destination.is_absolute() and destination.name not in (\"\", \".\", \"..\")\n          and parent.resolve(strict=True) == parent and stat.S_ISDIR(info.st_mode)\n          and info.st_uid == os.geteuid() and stat.S_IMODE(info.st_mode) == 0o700)\n    destination.mkdir(mode=0o700, exist_ok=False)\n    (destination / \"distillflow\").mkdir(mode=0o700)\n    for name, data in entries.items():\n        flags = os.O_CREAT | os.O_EXCL | os.O_WRONLY\n        with os.fdopen(os.open(destination / name, flags, 0o600), \"wb\") as out:\n            check(out.write(data) == len(data))\n    return destination / \"__main__.py\"\n"
+    },
+    {
+      "path": "v15_selected_read_entry.py",
+      "sha256": "85602e3e8ae8f092cd0968a13e45f091b8e017289fb376a4d5eb16f4e27fa7ca",
+      "utf8": "\"\"\"P0-012 installed synthetic selected read. Internal trusted-host API only.\"\"\"\nfrom contextlib import contextmanager\nimport hmac\nimport json\nimport os\nimport re\nimport sys\nfrom threading import Lock\n\nimport v15_linux_selected_receipt as receipt\nimport v15_synthetic_selection_keeper as keeper\nfrom v15_installed_preview_context import normalize, unique_rows, reject_constant\n\nSCHEMA = \"DF-V15-P012-SELECTED-READ/1\"\nDENIED = (2, b\"\")\n\ndef valid_handle(value):\n    return type(value) is str and re.fullmatch(r\"[0-9a-f]{32}\", value) is not None\n\ndef requested_handle(raw):\n    if type(raw) is not bytes or not 0 < len(raw) <= 256:\n        return None\n    try:\n        row = json.loads(raw.decode(\"utf-8\"), object_pairs_hook=unique_rows,\n                         parse_constant=reject_constant)\n        if (type(row) is dict and row.keys() == {\"schema\", \"handle\"}\n                and row[\"schema\"] == SCHEMA and valid_handle(row[\"handle\"])\n                and receipt.canonical(row) == raw):\n            return row[\"handle\"]\n    except (ValueError, TypeError, RecursionError):\n        pass\n    return None\n\n@contextmanager\ndef bind_selected(project_fd, selection, pin, *, handle):\n    \"\"\"Only independently trusted synthetic host calls this API.\n    Input cannot set scope; handle equality is routing, not identity.\"\"\"\n    if not (sys.platform.startswith(\"linux\") and os.geteuid() == os.getuid() != 0\n            and sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode\n            and type(project_fd) is int and project_fd >= 0\n            and type(selection) is receipt.Selection and type(pin) is keeper.KeeperPin\n            and valid_handle(handle)):\n        raise receipt.Hold(\"HOLD_V15_SELECTED_READ\")\n    try:\n        owned = os.dup(project_fd)\n    except OSError:\n        raise receipt.Hold(\"HOLD_V15_SELECTED_READ\") from None\n    lock = Lock()\n    closed = spent = False\n    try:\n        project = os.fstat(owned)\n        if not (receipt.private(project, True)\n                and receipt.object_id(project) == selection.project_object):\n            raise receipt.Hold(\"HOLD_V15_SELECTED_READ\")\n\n        def dispatch(request):\n            nonlocal spent\n            selected = requested_handle(request)\n            if selected is None or not hmac.compare_digest(handle, selected):\n                return DENIED\n            with lock:\n                if closed or spent:\n                    return DENIED\n                spent = True  # accepted attempt used even on HOLD, never auto-resend\n                try:\n                    return 0, normalize(keeper.read(owned, selection, pin))\n                except Exception:\n                    return DENIED\n\n        yield dispatch\n    finally:\n        with lock:\n            closed = True\n            os.close(owned)\n"
+    },
+    {
+      "path": "trusted_host.py",
+      "sha256": "28f00829853fd2ef7d0be8d526c34dc4765bf614568c1c7b362894d9ee800ed1",
+      "utf8": "\"\"\"Actual P012 installed API witness (trusted isolated synthetic host only).\"\"\"\nimport dataclasses, hashlib, json, os, pathlib, secrets, sys, tempfile\nfrom importlib.util import find_spec\nfrom unittest import mock\n\ninstall=pathlib.Path(sys.argv[1]).resolve(strict=True)\nassert len(sys.argv)==2 and os.getuid()==os.geteuid()!=0\nsys.path.insert(0,str(install))\nmods=(\"v15_selected_read_entry\",\"v15_linux_selected_receipt\",\"v15_synthetic_selection_keeper\",\"v15_installed_preview_context\")\nfor name in mods: assert find_spec(name).origin==str(install/(name+\".py\"))\nassert list(find_spec(\"distillflow\").submodule_search_locations)==[str(install/\"distillflow\")]\nimport v15_selected_read_entry as api\nimport v15_linux_selected_receipt as r\nimport v15_synthetic_selection_keeper as k\nassert pathlib.Path(api.__file__).parent==install\nwith tempfile.TemporaryDirectory(prefix=\"df-v15-012-fixture-\",dir=\"/tmp\") as tmp:\n    root=pathlib.Path(tmp); project=root/\"project\"; authority=root/\"authority\"\n    project.mkdir(mode=0o700); authority.mkdir(mode=0o700)\n    values=[secrets.randbelow(100)+1 for _ in range(3)]; challenge=secrets.token_hex(8)\n    body=dict(status=\"LOCAL_PREVIEW_ONLY\",current=\"REVISION\",draft_status=\"UNSENT\",\n      intent=[dict(role=\"goal\",text=\"Sum three synthetic stacks.\"),\n              dict(role=\"confirmed\",text=f\"North={values[0]}; first.\"),\n              dict(role=\"confirmed\",text=f\"Middle={values[1]}.\"),\n              dict(role=\"confirmed\",text=f\"West={values[2]}; last.\"),\n              dict(role=\"confirmed\",text=f\"Return nonce {challenge}.\")])\n    pid=secrets.token_hex(32);rid=secrets.token_hex(32)\n    raw=r.canonical(dict(schema=r.SCHEMA,project=pid,revision=rid,preview=body))\n    leaf=project/r.LEAF\n    with leaf.open(\"xb\") as f:f.write(raw)\n    leaf.chmod(0o600)\n    before=(r.signature(project.stat()),r.signature(leaf.stat()))\n    sel=r.Selection(pid,rid,hashlib.sha256(raw).hexdigest(),r.object_id(project.stat()),before[1],1)\n    release=hashlib.sha256((install/\"SOURCE-PROVENANCE.json\").read_bytes()).hexdigest()\n    pin=k.enroll(authority,sel,release=release)\n    h=secrets.token_hex(16)\n    request=r.canonical(dict(schema=api.SCHEMA,handle=h))\n    expected=r.canonical(body)\n    answer=hashlib.sha256(r.canonical(dict(challenge=challenge,sum=sum(values)))).hexdigest()\n    fd=os.open(project,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)\n    try:\n        real_read=k.read\n        with mock.patch.object(k,\"read\",wraps=real_read) as count:\n            with api.bind_selected(fd,sel,pin,handle=h) as call:\n                assert call(b'{\"bad\":true}\\n')==api.DENIED\n                assert call(r.canonical(dict(schema=api.SCHEMA,handle=\"0\"*32 if h!=\"0\"*32 else \"1\"*32)))==api.DENIED\n                assert call(r.canonical(dict(schema=api.SCHEMA,handle=h,path=\"extra\")))==api.DENIED\n                assert count.call_count==0\n                status,preview=call(request)\n                assert (status,preview)==(0,expected) and count.call_count==1\n                assert call(request)==api.DENIED and count.call_count==1\n            assert call(request)==api.DENIED and count.call_count==1\n            with api.bind_selected(fd,dataclasses.replace(sel,revision=\"0\"*64),pin,handle=h) as wrong:\n                assert wrong(request)==api.DENIED\n                assert wrong(request)==api.DENIED and count.call_count==2\n            k.revoke(pin)\n            with api.bind_selected(fd,sel,pin,handle=h) as revoked:\n                assert revoked(request)==api.DENIED\n                assert revoked(request)==api.DENIED and count.call_count==3\n            (authority/k.NAME).rename(authority/\"withdrawn.sqlite3\")\n            with api.bind_selected(fd,sel,pin,handle=h) as missing:\n                assert missing(request)==api.DENIED and count.call_count==4\n        assert before==(r.signature(project.stat()),r.signature(leaf.stat())) and raw==leaf.read_bytes()\n        result=dict(status=\"PASS_INSTALLED_SELECTED_SYNTHETIC_READ\",preview=json.loads(preview),\n          preview_sha256=hashlib.sha256(preview).hexdigest(),expected_answer_sha256=answer,\n          malformed_wrong_handle_extra_denied_before_keeper=True,actual_valid_read_count=1,\n          replay_and_closed_denied=True,wrong_revision_same_bytes_denied=True,\n          revoked_and_missing_denied=True,project_unchanged=True,keeper_calls_total=4)\n    finally:\n        os.close(fd)\nassert not root.exists()\nresult[\"fixture_cleanup\"]=\"ABSENT\"\nprint(json.dumps(result))\n"
+    }
+  ],
+  "build": {
+    "size": 47922,
+    "sha256": "5528e2d6f337eb29ad916cfb6bec927d5b91783048e67a3eacbb75c9544750de",
+    "entry_sha256": "85602e3e8ae8f092cd0968a13e45f091b8e017289fb376a4d5eb16f4e27fa7ca",
+    "pack_sha256": "d0a0da46c4c94e07e0a0b678b83041511a03ac82bec86822bf17f748f3fa2871",
+    "p011_selftest_sha": "693fdaf29fafe95de76f9fb74954bc31f73ba2e808e96452f99955c26ca6f42a"
+  },
+  "actual_runtime": {
+    "status": "PASS_INSTALLED_SELECTED_SYNTHETIC_READ",
+    "preview": {
+      "current": "REVISION",
+      "draft_status": "UNSENT",
+      "intent": [
+        {
+          "role": "goal",
+          "text": "Sum three synthetic stacks."
+        },
+        {
+          "role": "confirmed",
+          "text": "North=95; first."
+        },
+        {
+          "role": "confirmed",
+          "text": "Middle=67."
+        },
+        {
+          "role": "confirmed",
+          "text": "West=44; last."
+        },
+        {
+          "role": "confirmed",
+          "text": "Return nonce 4e2ec09b500b8dd7."
+        }
+      ],
+      "status": "LOCAL_PREVIEW_ONLY"
+    },
+    "preview_sha256": "66631659e0842c0e7fd155cf23451103ac66ff72206fa615062072b3b18b953a",
+    "expected_answer_sha256": "5a769b5d777f7764826f544a2d65532f94f6da1eabae3933031dcb77cb074a52",
+    "malformed_wrong_handle_extra_denied_before_keeper": true,
+    "actual_valid_read_count": 1,
+    "replay_and_closed_denied": true,
+    "wrong_revision_same_bytes_denied": true,
+    "revoked_and_missing_denied": true,
+    "project_unchanged": true,
+    "keeper_calls_total": 4,
+    "fixture_cleanup": "ABSENT",
+    "package_sha256": "5528e2d6f337eb29ad916cfb6bec927d5b91783048e67a3eacbb75c9544750de",
+    "source_removed": true,
+    "installed_files": 9,
+    "legacy_selftest_exit": 0,
+    "host_exit": 0
+  },
+  "root_continuation": {
+    "challenge": "4e2ec09b500b8dd7",
+    "sum": 206,
+    "sha": "5a769b5d777f7764826f544a2d65532f94f6da1eabae3933031dcb77cb074a52",
+    "match": true
+  },
+  "cleanup": "OWNED_PACKAGE_INSTALL_AND_SOURCE_ABSENT",
+  "independent_review": "GO exact source/package 47,922 bytes, independently recomputed archive digest, old self-test unchanged. Reviewer did not execute installer. One-shot per binding is not durable replay prevention or caller identity; no atomic transport revoke guarantee.",
+  "scope": "New installed synthetic trusted-host entry in own managed cloud, source removed, no provider or private user data. Opaque handle only, no arbitrary task path, real keeper checks. No native plugin/production G0/G1/G2, no Owner PC, no V1 changes.",
+  "feedback": "Installed API now consumes external generated synthetic tasks instead of selftest solely. Need make same selected session continue across main Dot turns, and bound cross-project identity without forcing delegated access.",
+  "next": {
+    "status": "SELECTED_NOT_DISPATCHED",
+    "goal": "Reuse P012 package and P008 actual main-Dot cross-turn persistence: two isolated same-name synthetic projects, one exact trusted selection, externally pinned caller handoff. Execute installed selected-read from next root turn with correct and stale/wrong-project refusals; no real project or new access."
+  }
+}
