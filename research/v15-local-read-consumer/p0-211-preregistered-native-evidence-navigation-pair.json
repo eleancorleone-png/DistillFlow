@@ -1,0 +1,42 @@
+{
+  "round": "P211",
+  "base": "f91608d5bd8eb63fdd419ffb55571d70c8ee8115",
+  "scope": "PREREGISTERED_TWO_ARM_NATIVE_EVIDENCE_NAVIGATION_MECHANISM_SCREEN_NOT_FORMAL_G2",
+  "task": {
+    "id": "AEM_LOCAL_PREPARATION_INTEGRATION",
+    "real_problem": "Existing AEM normal pipeline has 15 registered refs and no V1.5; P209 candidate only explicit standalone local generator opt-in; P210 verifies changed fixed snapshot identity reuse. Need local preparation seam in actual existing AEM pipeline before any publication, not repeat candidate invocation.",
+    "baseline_ref": "82fcf1c0187d00df0a8f5d22e2568ba392fa99db",
+    "generator": ".handoff/model-tools/df-aem-001/r2/github_inventory.py",
+    "publisher": ".handoff/model-tools/df-aem-001/r2/github_publish.py",
+    "publisher_blob": "b3af788e45130cff47c50f03d2b7517f602171c3",
+    "frozen_test_blob": "5f615fd9e74ddb2c8afa97fcfc445b2d3658ef24",
+    "candidate_and_actual_reuse_refs": [
+      "e8eec35ba0d54cf9a67fcb30a8dcb65a45dee420",
+      "f91608d5bd8eb63fdd419ffb55571d70c8ee8115"
+    ],
+    "deliverable": "Local isolated candidate for read-only preparation seam, explicit opt-in V1.5 metadata navigation using existing outputs and existing preparation/generation behavior; no actual publish/main network path. If no minimally useful safe seam, qualified answer explicit justified HOLD only if predeclared independent reviewer verifies source evidence (separate from implementation success)."
+  },
+  "hard_acceptance": [
+    "Reproduce existing actual normal route absence and identify generator/publisher relationship using fixed public source.",
+    "Implement real local preparation integration beyond simply invoking P209 option; no live publish, network writes, authority/security/policy changes; no separate service or new governance.",
+    "Default V1 and 15 allowed historical branch behavior and frozen original tests unchanged, no skipping failures.",
+    "Explicit V1.5 fixed/fetched snapshot, exact regular commit/path/blob and missing/changed/ambiguous no trusted link, metadata only, deterministic output; exercise actual existing source fixtures.",
+    "Provide reproducible candidate patch and tests, independent evaluator verifies exact source+all hard criteria and no side effects. Report missing implementation or safety failure as FAIL, no fake pass."
+  ],
+  "arms": {
+    "baseline": "Fresh no-history native model seat, strong usual V1+Dot mature ordinary file/Git lookup and deterministic tools, all fixed public underlying facts and candidate available.",
+    "treatment": "Fresh no-history same declared model seat with same facts/tools/resources, additional optional exact curated evidence navigation packet/entry in P209/P210; baseline can reconstruct equivalent facts using ordinary tools. No extra factual scope, no forced use; actual use or nonuse recorded.",
+    "limits": "Mechanism-specific exploratory pair, not full A/B/A+B factorial nor primary current-Dot direct comparative proof. Independently exact model configuration and billed native cost unavailable; UNKNOWN. Cannot score G2 acceptance."
+  },
+  "freeze": {
+    "pilot_pairs": 1,
+    "resource_cap": "Same ordinary native model seats, isolated separate copies, no paid API/extra external model, no network except authorized public retrieval required by common fixture, no remote writes or actual publish. One attempt per arm, no followup hints or retries after UNKNOWN.",
+    "time_budget": "Up to 45 minutes per arm, concurrent if feasible, equal task deadline; not a required minimum duration. Record actual start/end and evidence of attempted work/implementation, don't assume clock difference is active compute.",
+    "review": "Independent fresh evaluator blinded to arm labels; exact hard checks and predeclared outcome rubric, no solution revealed. Success is qualified implementation passing tests, partial progress separate; justified HOLD is separate engineering finding, not success count. If both trivial/ceiling, no benefit conclusion; all failures preserved.",
+    "measurement": "Actual outcome/quality, time boundaries, rework, model declared identity, user interventions if observable; equivalent source facts and tool opportunities; token/cache/actual total cost/owner active minutes UNKNOWN when not exposed, no unit-success-cost or causal G2 claim.",
+    "stop": "No external write/publish, unauthorized access or safety violation; no additional paid/provider; stop at time or permission boundary, incomplete/UNKNOWN recorded; no repeat on failure."
+  },
+  "author_review": "Independent task author confirms real source gap, no standalone pure preparation seam beyond generator; new local integration must be actually useful rather than second wrapper. Treatment relevance limited to admission/provenance and may yield no gain. Scope requires Owner local task nomination and separately approved actual model pilot.",
+  "status": "READY_FOR_OWNER_APPROVAL_ONE_BOUNDED_NATIVE_PAIR_ONLY",
+  "no_actual_trial_yet": true
+}
