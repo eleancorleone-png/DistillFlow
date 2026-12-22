@@ -1,0 +1,1657 @@
+{
+  "schema": "DF-V15-P0-064/1",
+  "status": "PASS_SYNTHETIC_PAIRED_OBSERVATION_ACCOUNTING",
+  "base": "d8b00d95b67c6c7c57331a58c19caf1f97e82b8f",
+  "scope": "Synthetic preparation for future separately authorized paired model evaluation only. No actual benchmark, model/provider calls, fee, user data or original machine. No performance claim.",
+  "sources": [
+    {
+      "path": "paired_accounting.py",
+      "sha256": "8a94afb3e864a68b22545385cf3d54fa7fe8a248acc0f0601142fee9be89e050",
+      "utf8": "\"\"\"Closed typed paired observation accounting, not a benchmark runner or causal estimator.\"\"\"\nfrom dataclasses import dataclass\nimport re\n\nMETRICS=(\"input_tokens\",\"cached_input_tokens\",\"output_tokens\",\"elapsed_ms\",\"billed_micro\")\nROLES=(\"BASELINE\",\"TREATMENT\",\"REFERENCE\")\nQUALITIES=(\"PASS\",\"FAIL\",\"UNKNOWN\")\nSCOPES=(\"SYNTHETIC_TEST_ONLY\",\"ACTUAL_OBSERVATION_ACCOUNTING\")\nMAX_CASES=128\nMAX_VALUE=10**15\nclass Hold(ValueError):pass\ndef need(ok):\n    if not ok:raise Hold(\"HOLD_PAIRED_ACCOUNTING\")\ndef hx(x):return type(x) is str and re.fullmatch(\"[a-f0-9]{64}\",x) is not None\ndef ident(x):return type(x) is str and re.fullmatch(\"[A-Za-z][A-Za-z0-9_:-]{0,79}\",x) is not None\ndef currency(x):return type(x) is str and re.fullmatch(\"[A-Z]{3}\",x) is not None\n\n@dataclass(frozen=True)\nclass Case:\n    id:str\n    task_sha256:str\n    checker_sha256:str\n\n@dataclass(frozen=True)\nclass Role:\n    name:str\n    model_sha256:str\n    profile_sha256:str\n    method_sha256:str\n\n@dataclass(frozen=True)\nclass Plan:\n    scope:str\n    cases:tuple\n    baseline:Role\n    treatment:Role\n    reference:Role|None=None\n\n@dataclass(frozen=True)\nclass Metric:\n    value:int\n    source_sha256:str\n    accounting_scope:str\n    currency:str|None=None\n\n@dataclass(frozen=True)\nclass Observation:\n    case_id:str\n    role:str\n    task_sha256:str\n    checker_sha256:str\n    model_sha256:str\n    profile_sha256:str\n    method_sha256:str\n    quality:str\n    outcome_source_sha256:str\n    observation_scope:str\n    input_tokens:Metric|None=None\n    cached_input_tokens:Metric|None=None\n    output_tokens:Metric|None=None\n    elapsed_ms:Metric|None=None\n    billed_micro:Metric|None=None\n\ndef validate(plan,observations):\n    need(type(plan) is Plan and type(plan.scope) is str and plan.scope in SCOPES and type(plan.cases) is tuple and 1<=len(plan.cases)<=MAX_CASES)\n    cases={}\n    for c in plan.cases:\n        need(type(c) is Case and ident(c.id) and c.id not in cases and hx(c.task_sha256) and hx(c.checker_sha256))\n        cases[c.id]=c\n    roles={}\n    for name,r in zip(ROLES,(plan.baseline,plan.treatment,plan.reference)):\n        if name==\"REFERENCE\" and r is None:continue\n        need(type(r) is Role and r.name==name and all(hx(v) for v in (r.model_sha256,r.profile_sha256,r.method_sha256)))\n        roles[name]=r\n    need(plan.baseline.model_sha256==plan.treatment.model_sha256 and plan.baseline.method_sha256!=plan.treatment.method_sha256)\n    if plan.reference is not None:\n        need(plan.reference.model_sha256!=plan.baseline.model_sha256)\n    need(type(observations) is tuple and len(observations)<=len(cases)*len(roles))\n    by_key={}\n    for o in observations:\n        need(type(o) is Observation and ident(o.case_id) and o.case_id in cases and type(o.role) is str and o.role in roles and\n             (o.case_id,o.role) not in by_key and type(o.quality) is str and o.quality in QUALITIES and hx(o.outcome_source_sha256) and\n             o.observation_scope==plan.scope)\n        c=cases[o.case_id];r=roles[o.role]\n        need((o.task_sha256,o.checker_sha256,o.model_sha256,o.profile_sha256,o.method_sha256)==\n             (c.task_sha256,c.checker_sha256,r.model_sha256,r.profile_sha256,r.method_sha256))\n        for name in METRICS:\n            m=getattr(o,name)\n            if m is None:continue\n            need(type(m) is Metric and type(m.value) is int and 0<=m.value<=MAX_VALUE and\n                 hx(m.source_sha256) and ident(m.accounting_scope) and\n                 (currency(m.currency) if name==\"billed_micro\" else m.currency is None))\n        a,b=o.input_tokens,o.cached_input_tokens\n        if a is not None and b is not None:\n            # Cannot establish a coherent subset count across scopes.\n            need(a.accounting_scope==b.accounting_scope and b.value<=a.value)\n        by_key[(o.case_id,o.role)]=o\n    return cases,roles,by_key\n\ndef m_record(m):\n    return None if m is None else dict(value=m.value,source_sha256=m.source_sha256,\n                                       accounting_scope=m.accounting_scope,currency=m.currency)\ndef quality(o):\n    return \"MISSING\" if o is None else o.quality\n\ndef pair(cases,table,left,right,kind):\n    counts=dict(wins=0,ties=0,losses=0,unknown_pairs=0,missing_pairs=0,known_quality_pairs=0,both_observed_pairs=0)\n    metrics={k:dict(planned_cases=len(cases),paired_count=0,missing_metric_or_observation=0,scope_mismatch=0,currency_mismatch=0,\n                    right_minus_left_sum=None) for k in METRICS}\n    rows=[]\n    for cid in cases:\n        a,b=table.get((cid,left)),table.get((cid,right))\n        qa,qb=quality(a),quality(b)\n        if a is None or b is None:\n            relation=\"MISSING_PAIR\";counts[\"missing_pairs\"]+=1\n        else:\n            counts[\"both_observed_pairs\"]+=1\n            if \"UNKNOWN\" in (qa,qb):\n                relation=\"UNKNOWN_PAIR\";counts[\"unknown_pairs\"]+=1\n            else:\n                counts[\"known_quality_pairs\"]+=1\n                relation=\"TIE\" if qa==qb else \"WIN\" if qb==\"PASS\" else \"LOSS\"\n                counts[dict(TIE=\"ties\",WIN=\"wins\",LOSS=\"losses\")[relation]]+=1\n        metric_rows={}\n        for name in METRICS:\n            x=None if a is None else getattr(a,name); y=None if b is None else getattr(b,name)\n            count=metrics[name]\n            row=dict(left=m_record(x),right=m_record(y),delta_right_minus_left=None,status=\"MISSING_METRIC_OR_OBSERVATION\")\n            if x is None or y is None: count[\"missing_metric_or_observation\"]+=1\n            elif x.accounting_scope!=y.accounting_scope:\n                row[\"status\"]=\"SCOPE_MISMATCH\";count[\"scope_mismatch\"]+=1\n            elif x.currency!=y.currency:\n                row[\"status\"]=\"CURRENCY_MISMATCH\";count[\"currency_mismatch\"]+=1\n            else:\n                d=y.value-x.value\n                row.update(status=\"PAIRED_OBSERVED\",delta_right_minus_left=d)\n                count[\"paired_count\"]+=1\n                # Aggregating across different eligible scopes/currencies is also prohibited.\n            metric_rows[name]=row\n        rows.append(dict(case_id=cid,left_quality=qa,right_quality=qb,quality_relation=relation,\n                         left_outcome_source_sha256=None if a is None else a.outcome_source_sha256,\n                         right_outcome_source_sha256=None if b is None else b.outcome_source_sha256,\n                         metrics=metric_rows))\n    # Only aggregate within identical accounting units. No across-scope/currency sums.\n    for name,m in metrics.items():\n        buckets={}\n        for row in rows:\n            r=row[\"metrics\"][name]\n            if r[\"status\"]!=\"PAIRED_OBSERVED\":continue\n            key=(r[\"left\"][\"accounting_scope\"],r[\"left\"][\"currency\"])\n            if key not in buckets:\n                buckets[key]=dict(accounting_scope=key[0],currency=key[1],paired_count=0,right_minus_left_sum=0)\n            q=buckets[key];q[\"paired_count\"]+=1;q[\"right_minus_left_sum\"]+=r[\"delta_right_minus_left\"]\n        m[\"by_accounting_unit\"]=list(buckets.values())\n        if len(buckets)==1:m[\"right_minus_left_sum\"]=next(iter(buckets.values()))[\"right_minus_left_sum\"]\n        need(sum(m[k] for k in (\"paired_count\",\"missing_metric_or_observation\",\"scope_mismatch\",\"currency_mismatch\"))==len(cases))\n    need(counts[\"wins\"]+counts[\"ties\"]+counts[\"losses\"]+counts[\"unknown_pairs\"]+counts[\"missing_pairs\"]==len(cases))\n    return dict(kind=kind,left_role=left,right_role=right,quality_win_means=\"RIGHT_PASS_LEFT_FAIL\",\n                planned_cases=len(cases),quality=counts,quality_coverage=dict(known_pairs=counts[\"known_quality_pairs\"],planned_pairs=len(cases)),\n                metric_summary=metrics,case_rows=rows,\n                causal_effect_established=False,statistical_superiority_established=False)\n\ndef account(*,plan,observations):\n    cases,roles,table=validate(plan,observations)\n    pairs=[pair(cases,table,\"BASELINE\",\"TREATMENT\",\"SAME_MODEL_DIFFERENT_METHOD_ASSOCIATION_ONLY\")]\n    if \"REFERENCE\" in roles:\n        pairs.append(pair(cases,table,\"REFERENCE\",\"TREATMENT\",\"OTHER_MODEL_REFERENCE_COMPARISON_ONLY\"))\n    return dict(schema=\"DF-V15-PAIRED-RESULT-ACCOUNTING/1\",scope=plan.scope,planned_cases=len(cases),\n        planned_observations=len(cases)*len(roles),supplied_observations=len(table),\n        missing_observations=len(cases)*len(roles)-len(table),\n        cases=[dict(id=c.id,task_sha256=c.task_sha256,checker_sha256=c.checker_sha256) for c in cases.values()],\n        roles=[dict(name=r.name,model_sha256=r.model_sha256,profile_sha256=r.profile_sha256,method_sha256=r.method_sha256) for r in roles.values()],\n        comparisons=pairs,source_measurements_independently_verified=False,causal_effect_established=False,\n        statistical_superiority_established=False,missing_imputed=False,cache_or_cost_estimated=False,\n        execution_authorized=False,benchmark_executed=False)\n"
+    },
+    {
+      "path": "test_paired_accounting.py",
+      "sha256": "851039803ab378204cecaf25cbeaa36aaa99c3ac35dea19fa75acec657bbea95",
+      "utf8": "import dataclasses\nimport unittest\nfrom paired_accounting import *\n\ndef pin(c):return c*64\ndef fixture():\n    cases=tuple(Case(\"C\"+str(i),pin(str(i)),pin(\"a\")) for i in range(1,7))\n    b=Role(\"BASELINE\",pin(\"b\"),pin(\"c\"),pin(\"d\"))\n    t=Role(\"TREATMENT\",pin(\"b\"),pin(\"e\"),pin(\"f\"))\n    r=Role(\"REFERENCE\",pin(\"0\"),pin(\"1\"),pin(\"2\"))\n    return Plan(\"SYNTHETIC_TEST_ONLY\",cases,b,t,r)\ndef m(v,scope=\"ProviderRequest\",curr=None):return Metric(v,pin(\"9\"),scope,curr)\ndef obs(plan,cid,role,quality,**metrics):\n    case=next(c for c in plan.cases if c.id==cid)\n    r=dict(BASELINE=plan.baseline,TREATMENT=plan.treatment,REFERENCE=plan.reference)[role]\n    return Observation(cid,role,case.task_sha256,case.checker_sha256,r.model_sha256,r.profile_sha256,\n                       r.method_sha256,quality,pin(\"8\"),plan.scope,**metrics)\ndef mixed(plan):\n    return (\n        obs(plan,\"C1\",\"BASELINE\",\"FAIL\",input_tokens=m(10),cached_input_tokens=m(0),output_tokens=m(5),\n            elapsed_ms=m(100,\"Wall\"),billed_micro=m(100,\"Billed\",\"USD\")),\n        obs(plan,\"C1\",\"TREATMENT\",\"PASS\",input_tokens=m(6),cached_input_tokens=m(2),output_tokens=m(4),\n            elapsed_ms=m(90,\"Wall\"),billed_micro=m(90,\"Billed\",\"USD\")),\n        obs(plan,\"C1\",\"REFERENCE\",\"PASS\",input_tokens=m(8),elapsed_ms=m(80,\"Wall\")),\n        obs(plan,\"C2\",\"BASELINE\",\"PASS\",input_tokens=m(2,\"Original\"),elapsed_ms=m(0,\"Wall\"),\n            billed_micro=m(20,\"Billed\",\"USD\")),\n        obs(plan,\"C2\",\"TREATMENT\",\"FAIL\",input_tokens=m(1,\"Different\"),elapsed_ms=m(1,\"Wall\"),\n            billed_micro=m(10,\"Billed\",\"EUR\")),\n        obs(plan,\"C3\",\"BASELINE\",\"PASS\",input_tokens=m(0),cached_input_tokens=m(0)),\n        obs(plan,\"C3\",\"TREATMENT\",\"PASS\",input_tokens=m(0),cached_input_tokens=m(0)),\n        obs(plan,\"C3\",\"REFERENCE\",\"FAIL\"),\n        obs(plan,\"C4\",\"BASELINE\",\"UNKNOWN\",elapsed_ms=m(30,\"Wall\")),\n        obs(plan,\"C4\",\"TREATMENT\",\"PASS\",elapsed_ms=m(20,\"Wall\")),\n        obs(plan,\"C4\",\"REFERENCE\",\"UNKNOWN\"),\n        obs(plan,\"C5\",\"TREATMENT\",\"PASS\",output_tokens=m(4)),\n        obs(plan,\"C5\",\"REFERENCE\",\"PASS\"),\n    )\n\nclass Tests(unittest.TestCase):\n    def test_mixed_quality_denominator(self):\n        p=fixture();r=account(plan=p,observations=mixed(p))\n        self.assertEqual(r[\"planned_observations\"],18)\n        self.assertEqual(r[\"supplied_observations\"],13)\n        self.assertEqual(r[\"missing_observations\"],5)\n        x,y=r[\"comparisons\"]\n        self.assertEqual(x[\"quality\"],dict(wins=1,ties=1,losses=1,unknown_pairs=1,missing_pairs=2,\n                                           known_quality_pairs=3,both_observed_pairs=4))\n        self.assertEqual(y[\"quality\"],dict(wins=1,ties=2,losses=0,unknown_pairs=1,missing_pairs=2,\n                                           known_quality_pairs=3,both_observed_pairs=4))\n        self.assertEqual(x[\"quality_coverage\"],dict(known_pairs=3,planned_pairs=6))\n        self.assertEqual(x[\"kind\"],\"SAME_MODEL_DIFFERENT_METHOD_ASSOCIATION_ONLY\")\n        self.assertEqual(y[\"kind\"],\"OTHER_MODEL_REFERENCE_COMPARISON_ONLY\")\n        self.assertFalse(r[\"causal_effect_established\"])\n    def test_mixed_metrics(self):\n        p=fixture();x=account(plan=p,observations=mixed(p))[\"comparisons\"][0]\n        s=x[\"metric_summary\"]\n        self.assertEqual((s[\"input_tokens\"][\"paired_count\"],s[\"input_tokens\"][\"scope_mismatch\"],s[\"input_tokens\"][\"right_minus_left_sum\"]),(2,1,-4))\n        self.assertEqual((s[\"cached_input_tokens\"][\"paired_count\"],s[\"cached_input_tokens\"][\"right_minus_left_sum\"]),(2,2))\n        self.assertEqual((s[\"elapsed_ms\"][\"paired_count\"],s[\"elapsed_ms\"][\"right_minus_left_sum\"]),(3,-19))\n        self.assertEqual((s[\"billed_micro\"][\"paired_count\"],s[\"billed_micro\"][\"currency_mismatch\"],s[\"billed_micro\"][\"right_minus_left_sum\"]),(1,1,-10))\n        self.assertEqual(x[\"case_rows\"][2][\"metrics\"][\"input_tokens\"][\"left\"][\"value\"],0)\n        self.assertEqual(x[\"case_rows\"][2][\"metrics\"][\"input_tokens\"][\"delta_right_minus_left\"],0)\n        self.assertIsNone(x[\"case_rows\"][2][\"metrics\"][\"billed_micro\"][\"left\"])\n    def test_all_missing(self):\n        p=fixture();x=account(plan=p,observations=())[\"comparisons\"][0]\n        self.assertEqual(x[\"quality\"][\"missing_pairs\"],6)\n        self.assertEqual(x[\"quality\"][\"known_quality_pairs\"],0)\n        for m in x[\"metric_summary\"].values():\n            self.assertEqual(m[\"paired_count\"],0)\n            self.assertEqual(m[\"missing_metric_or_observation\"],6)\n            self.assertIsNone(m[\"right_minus_left_sum\"])\n    def test_optional_reference(self):\n        p=dataclasses.replace(fixture(),reference=None)\n        x=account(plan=p,observations=())\n        self.assertEqual(len(x[\"comparisons\"]),1)\n        self.assertEqual(x[\"planned_observations\"],12)\n    def test_different_units_no_aggregate(self):\n        p=fixture();o=(obs(p,\"C1\",\"BASELINE\",\"PASS\",billed_micro=m(10,\"Billing\",\"USD\")),\n            obs(p,\"C1\",\"TREATMENT\",\"PASS\",billed_micro=m(5,\"Billing\",\"USD\")),\n            obs(p,\"C2\",\"BASELINE\",\"PASS\",billed_micro=m(20,\"Billing\",\"EUR\")),\n            obs(p,\"C2\",\"TREATMENT\",\"PASS\",billed_micro=m(15,\"Billing\",\"EUR\")))\n        x=account(plan=p,observations=o)[\"comparisons\"][0][\"metric_summary\"][\"billed_micro\"]\n        self.assertEqual(x[\"paired_count\"],2)\n        self.assertIsNone(x[\"right_minus_left_sum\"])\n        self.assertEqual([b[\"currency\"] for b in x[\"by_accounting_unit\"]],[\"USD\",\"EUR\"])\n    def test_different_scopes_no_aggregate(self):\n        p=fixture();o=(obs(p,\"C1\",\"BASELINE\",\"PASS\",elapsed_ms=m(10,\"Wall\")),\n            obs(p,\"C1\",\"TREATMENT\",\"PASS\",elapsed_ms=m(5,\"Wall\")),\n            obs(p,\"C2\",\"BASELINE\",\"PASS\",elapsed_ms=m(20,\"Compute\")),\n            obs(p,\"C2\",\"TREATMENT\",\"PASS\",elapsed_ms=m(15,\"Compute\")))\n        x=account(plan=p,observations=o)[\"comparisons\"][0][\"metric_summary\"][\"elapsed_ms\"]\n        self.assertEqual(x[\"paired_count\"],2)\n        self.assertIsNone(x[\"right_minus_left_sum\"])\n    def test_bad_observation_pins_hold(self):\n        p=fixture();o=mixed(p)[0]\n        for k,v in [(\"task_sha256\",pin(\"0\")),(\"checker_sha256\",pin(\"0\")),(\"model_sha256\",pin(\"0\")),\n                    (\"profile_sha256\",pin(\"0\")),(\"method_sha256\",pin(\"0\")),(\"case_id\",\"C99\"),\n                    (\"role\",\"TREATMENT\"),(\"role\",[]),(\"quality\",\"MISSING\"),(\"observation_scope\",\"ACTUAL_OBSERVATION_ACCOUNTING\"),\n                    (\"outcome_source_sha256\",\"bad\")]:\n            with self.subTest(k=k,v=v),self.assertRaises(Hold):account(plan=p,observations=(dataclasses.replace(o,**{k:v}),))\n    def test_duplicate_role_case_hold(self):\n        p=fixture();o=mixed(p)[0]\n        with self.assertRaises(Hold):account(plan=p,observations=(o,o))\n        with self.assertRaises(Hold):account(plan=dataclasses.replace(p,cases=(p.cases[0],p.cases[0])),observations=())\n    def test_plan_model_method_role_hold(self):\n        p=fixture()\n        for change in [dict(treatment=dataclasses.replace(p.treatment,model_sha256=pin(\"0\"))),\n                       dict(treatment=dataclasses.replace(p.treatment,method_sha256=p.baseline.method_sha256)),\n                       dict(treatment=dataclasses.replace(p.treatment,name=\"BASELINE\")),\n                       dict(reference=dataclasses.replace(p.reference,model_sha256=p.baseline.model_sha256)),\n                       dict(cases=()),dict(scope=\"UNKNOWN\")]:\n            with self.subTest(change=change),self.assertRaises(Hold):account(plan=dataclasses.replace(p,**change),observations=())\n    def test_invalid_metric_hold(self):\n        p=fixture();o=mixed(p)[0]\n        for k,v in [(\"input_tokens\",m(-1)),(\"input_tokens\",m(True)),(\"input_tokens\",m(10**15+1)),\n                    (\"cached_input_tokens\",m(11)),(\"cached_input_tokens\",m(1,\"Other\")),\n                    (\"billed_micro\",m(1,\"Billed\",None)),(\"output_tokens\",m(1,\"Scope\",\"USD\")),\n                    (\"output_tokens\",Metric(1,\"bad\",\"Scope\")),(\"elapsed_ms\",Metric(1,pin(\"9\"),\"bad scope\"))]:\n            with self.subTest(k=k,v=v),self.assertRaises(Hold):account(plan=p,observations=(dataclasses.replace(o,**{k:v}),))\n    def test_no_imputation_or_causal_claim(self):\n        p=fixture();r=account(plan=p,observations=mixed(p))\n        for k in (\"source_measurements_independently_verified\",\"causal_effect_established\",\"statistical_superiority_established\",\n                  \"missing_imputed\",\"cache_or_cost_estimated\",\"execution_authorized\",\"benchmark_executed\"):\n            self.assertIs(r[k],False)\n    def test_deterministic_order(self):\n        p=fixture();o=mixed(p)\n        self.assertEqual(account(plan=p,observations=o),account(plan=p,observations=tuple(reversed(o))))\nif __name__==\"__main__\":unittest.main(verbosity=2)\n"
+    },
+    {
+      "path": "witness.py",
+      "sha256": "af670e9eb7b476e72ac772e8e8967c49e4b578be642d641b8b0c09834310f2ed",
+      "utf8": "\"\"\"Synthetic fixture accounting only; no model/provider/benchmark calls.\"\"\"\nfrom pathlib import Path\nimport json\nfrom paired_accounting import account\nfrom test_paired_accounting import fixture,mixed\ndef main():\n    p=fixture()\n    a=account(plan=p,observations=mixed(p))\n    b=account(plan=p,observations=())\n    assert a[\"scope\"]==b[\"scope\"]==\"SYNTHETIC_TEST_ONLY\"\n    assert a[\"comparisons\"][0][\"quality_coverage\"]==dict(known_pairs=3,planned_pairs=6)\n    assert b[\"comparisons\"][0][\"quality\"][\"missing_pairs\"]==6\n    out=dict(status=\"PASS_SYNTHETIC_PAIRED_ACCOUNTING_ONLY\",synthetic_tests_passed=12,\n        mixed_fixture=a,all_missing_fixture=b,synthetic_metric_values_only=True,\n        actual_provider_calls=0,actual_model_invocations=0,actual_benchmark_executions=0,\n        actual_performance_claim=False,user_data_accessed=False,execution_authorized=False)\n    raw=json.dumps(out,sort_keys=True,separators=(\",\",\":\")).encode()+b\"\\n\"\n    with (Path(__file__).parent/\"observation.json\").open(\"xb\") as f:f.write(raw)\n    print(\"PASS synthetic 6 planned cases, 13/18 observations, 3/6 known same-model quality pairs; all-missing preserved\")\nif __name__==\"__main__\":main()\n"
+    }
+  ],
+  "actual_runtime": {
+    "actual_benchmark_executions": 0,
+    "actual_model_invocations": 0,
+    "actual_performance_claim": false,
+    "actual_provider_calls": 0,
+    "all_missing_fixture": {
+      "benchmark_executed": false,
+      "cache_or_cost_estimated": false,
+      "cases": [
+        {
+          "checker_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "C1",
+          "task_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        {
+          "checker_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "C2",
+          "task_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        {
+          "checker_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "C3",
+          "task_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+        },
+        {
+          "checker_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "C4",
+          "task_sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+        },
+        {
+          "checker_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "C5",
+          "task_sha256": "5555555555555555555555555555555555555555555555555555555555555555"
+        },
+        {
+          "checker_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "C6",
+          "task_sha256": "6666666666666666666666666666666666666666666666666666666666666666"
+        }
+      ],
+      "causal_effect_established": false,
+      "comparisons": [
+        {
+          "case_rows": [
+            {
+              "case_id": "C1",
+              "left_outcome_source_sha256": null,
+              "left_quality": "MISSING",
+              "metrics": {
+                "billed_micro": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "cached_input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "elapsed_ms": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "output_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                }
+              },
+              "quality_relation": "MISSING_PAIR",
+              "right_outcome_source_sha256": null,
+              "right_quality": "MISSING"
+            },
+            {
+              "case_id": "C2",
+              "left_outcome_source_sha256": null,
+              "left_quality": "MISSING",
+              "metrics": {
+                "billed_micro": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "cached_input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "elapsed_ms": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "output_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                }
+              },
+              "quality_relation": "MISSING_PAIR",
+              "right_outcome_source_sha256": null,
+              "right_quality": "MISSING"
+            },
+            {
+              "case_id": "C3",
+              "left_outcome_source_sha256": null,
+              "left_quality": "MISSING",
+              "metrics": {
+                "billed_micro": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "cached_input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "elapsed_ms": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "output_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                }
+              },
+              "quality_relation": "MISSING_PAIR",
+              "right_outcome_source_sha256": null,
+              "right_quality": "MISSING"
+            },
+            {
+              "case_id": "C4",
+              "left_outcome_source_sha256": null,
+              "left_quality": "MISSING",
+              "metrics": {
+                "billed_micro": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "cached_input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "elapsed_ms": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "output_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                }
+              },
+              "quality_relation": "MISSING_PAIR",
+              "right_outcome_source_sha256": null,
+              "right_quality": "MISSING"
+            },
+            {
+              "case_id": "C5",
+              "left_outcome_source_sha256": null,
+              "left_quality": "MISSING",
+              "metrics": {
+                "billed_micro": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "cached_input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "elapsed_ms": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "output_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                }
+              },
+              "quality_relation": "MISSING_PAIR",
+              "right_outcome_source_sha256": null,
+              "right_quality": "MISSING"
+            },
+            {
+              "case_id": "C6",
+              "left_outcome_source_sha256": null,
+              "left_quality": "MISSING",
+              "metrics": {
+                "billed_micro": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "cached_input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "elapsed_ms": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "output_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                }
+              },
+              "quality_relation": "MISSING_PAIR",
+              "right_outcome_source_sha256": null,
+              "right_quality": "MISSING"
+            }
+          ],
+          "causal_effect_established": false,
+          "kind": "SAME_MODEL_DIFFERENT_METHOD_ASSOCIATION_ONLY",
+          "left_role": "BASELINE",
+          "metric_summary": {
+            "billed_micro": {
+              "by_accounting_unit": [],
+              "currency_mismatch": 0,
+              "missing_metric_or_observation": 6,
+              "paired_count": 0,
+              "planned_cases": 6,
+              "right_minus_left_sum": null,
+              "scope_mismatch": 0
+            },
+            "cached_input_tokens": {
+              "by_accounting_unit": [],
+              "currency_mismatch": 0,
+              "missing_metric_or_observation": 6,
+              "paired_count": 0,
+              "planned_cases": 6,
+              "right_minus_left_sum": null,
+              "scope_mismatch": 0
+            },
+            "elapsed_ms": {
+              "by_accounting_unit": [],
+              "currency_mismatch": 0,
+              "missing_metric_or_observation": 6,
+              "paired_count": 0,
+              "planned_cases": 6,
+              "right_minus_left_sum": null,
+              "scope_mismatch": 0
+            },
+            "input_tokens": {
+              "by_accounting_unit": [],
+              "currency_mismatch": 0,
+              "missing_metric_or_observation": 6,
+              "paired_count": 0,
+              "planned_cases": 6,
+              "right_minus_left_sum": null,
+              "scope_mismatch": 0
+            },
+            "output_tokens": {
+              "by_accounting_unit": [],
+              "currency_mismatch": 0,
+              "missing_metric_or_observation": 6,
+              "paired_count": 0,
+              "planned_cases": 6,
+              "right_minus_left_sum": null,
+              "scope_mismatch": 0
+            }
+          },
+          "planned_cases": 6,
+          "quality": {
+            "both_observed_pairs": 0,
+            "known_quality_pairs": 0,
+            "losses": 0,
+            "missing_pairs": 6,
+            "ties": 0,
+            "unknown_pairs": 0,
+            "wins": 0
+          },
+          "quality_coverage": {
+            "known_pairs": 0,
+            "planned_pairs": 6
+          },
+          "quality_win_means": "RIGHT_PASS_LEFT_FAIL",
+          "right_role": "TREATMENT",
+          "statistical_superiority_established": false
+        },
+        {
+          "case_rows": [
+            {
+              "case_id": "C1",
+              "left_outcome_source_sha256": null,
+              "left_quality": "MISSING",
+              "metrics": {
+                "billed_micro": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "cached_input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "elapsed_ms": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "output_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                }
+              },
+              "quality_relation": "MISSING_PAIR",
+              "right_outcome_source_sha256": null,
+              "right_quality": "MISSING"
+            },
+            {
+              "case_id": "C2",
+              "left_outcome_source_sha256": null,
+              "left_quality": "MISSING",
+              "metrics": {
+                "billed_micro": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "cached_input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "elapsed_ms": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "output_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                }
+              },
+              "quality_relation": "MISSING_PAIR",
+              "right_outcome_source_sha256": null,
+              "right_quality": "MISSING"
+            },
+            {
+              "case_id": "C3",
+              "left_outcome_source_sha256": null,
+              "left_quality": "MISSING",
+              "metrics": {
+                "billed_micro": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "cached_input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "elapsed_ms": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "output_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                }
+              },
+              "quality_relation": "MISSING_PAIR",
+              "right_outcome_source_sha256": null,
+              "right_quality": "MISSING"
+            },
+            {
+              "case_id": "C4",
+              "left_outcome_source_sha256": null,
+              "left_quality": "MISSING",
+              "metrics": {
+                "billed_micro": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "cached_input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "elapsed_ms": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "output_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                }
+              },
+              "quality_relation": "MISSING_PAIR",
+              "right_outcome_source_sha256": null,
+              "right_quality": "MISSING"
+            },
+            {
+              "case_id": "C5",
+              "left_outcome_source_sha256": null,
+              "left_quality": "MISSING",
+              "metrics": {
+                "billed_micro": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "cached_input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "elapsed_ms": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "output_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                }
+              },
+              "quality_relation": "MISSING_PAIR",
+              "right_outcome_source_sha256": null,
+              "right_quality": "MISSING"
+            },
+            {
+              "case_id": "C6",
+              "left_outcome_source_sha256": null,
+              "left_quality": "MISSING",
+              "metrics": {
+                "billed_micro": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "cached_input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "elapsed_ms": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "output_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                }
+              },
+              "quality_relation": "MISSING_PAIR",
+              "right_outcome_source_sha256": null,
+              "right_quality": "MISSING"
+            }
+          ],
+          "causal_effect_established": false,
+          "kind": "OTHER_MODEL_REFERENCE_COMPARISON_ONLY",
+          "left_role": "REFERENCE",
+          "metric_summary": {
+            "billed_micro": {
+              "by_accounting_unit": [],
+              "currency_mismatch": 0,
+              "missing_metric_or_observation": 6,
+              "paired_count": 0,
+              "planned_cases": 6,
+              "right_minus_left_sum": null,
+              "scope_mismatch": 0
+            },
+            "cached_input_tokens": {
+              "by_accounting_unit": [],
+              "currency_mismatch": 0,
+              "missing_metric_or_observation": 6,
+              "paired_count": 0,
+              "planned_cases": 6,
+              "right_minus_left_sum": null,
+              "scope_mismatch": 0
+            },
+            "elapsed_ms": {
+              "by_accounting_unit": [],
+              "currency_mismatch": 0,
+              "missing_metric_or_observation": 6,
+              "paired_count": 0,
+              "planned_cases": 6,
+              "right_minus_left_sum": null,
+              "scope_mismatch": 0
+            },
+            "input_tokens": {
+              "by_accounting_unit": [],
+              "currency_mismatch": 0,
+              "missing_metric_or_observation": 6,
+              "paired_count": 0,
+              "planned_cases": 6,
+              "right_minus_left_sum": null,
+              "scope_mismatch": 0
+            },
+            "output_tokens": {
+              "by_accounting_unit": [],
+              "currency_mismatch": 0,
+              "missing_metric_or_observation": 6,
+              "paired_count": 0,
+              "planned_cases": 6,
+              "right_minus_left_sum": null,
+              "scope_mismatch": 0
+            }
+          },
+          "planned_cases": 6,
+          "quality": {
+            "both_observed_pairs": 0,
+            "known_quality_pairs": 0,
+            "losses": 0,
+            "missing_pairs": 6,
+            "ties": 0,
+            "unknown_pairs": 0,
+            "wins": 0
+          },
+          "quality_coverage": {
+            "known_pairs": 0,
+            "planned_pairs": 6
+          },
+          "quality_win_means": "RIGHT_PASS_LEFT_FAIL",
+          "right_role": "TREATMENT",
+          "statistical_superiority_established": false
+        }
+      ],
+      "execution_authorized": false,
+      "missing_imputed": false,
+      "missing_observations": 18,
+      "planned_cases": 6,
+      "planned_observations": 18,
+      "roles": [
+        {
+          "method_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "model_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "name": "BASELINE",
+          "profile_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        {
+          "method_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "model_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "name": "TREATMENT",
+          "profile_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        },
+        {
+          "method_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "model_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "name": "REFERENCE",
+          "profile_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+        }
+      ],
+      "schema": "DF-V15-PAIRED-RESULT-ACCOUNTING/1",
+      "scope": "SYNTHETIC_TEST_ONLY",
+      "source_measurements_independently_verified": false,
+      "statistical_superiority_established": false,
+      "supplied_observations": 0
+    },
+    "execution_authorized": false,
+    "mixed_fixture": {
+      "benchmark_executed": false,
+      "cache_or_cost_estimated": false,
+      "cases": [
+        {
+          "checker_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "C1",
+          "task_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        {
+          "checker_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "C2",
+          "task_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        {
+          "checker_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "C3",
+          "task_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+        },
+        {
+          "checker_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "C4",
+          "task_sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+        },
+        {
+          "checker_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "C5",
+          "task_sha256": "5555555555555555555555555555555555555555555555555555555555555555"
+        },
+        {
+          "checker_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "C6",
+          "task_sha256": "6666666666666666666666666666666666666666666666666666666666666666"
+        }
+      ],
+      "causal_effect_established": false,
+      "comparisons": [
+        {
+          "case_rows": [
+            {
+              "case_id": "C1",
+              "left_outcome_source_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+              "left_quality": "FAIL",
+              "metrics": {
+                "billed_micro": {
+                  "delta_right_minus_left": -10,
+                  "left": {
+                    "accounting_scope": "Billed",
+                    "currency": "USD",
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 100
+                  },
+                  "right": {
+                    "accounting_scope": "Billed",
+                    "currency": "USD",
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 90
+                  },
+                  "status": "PAIRED_OBSERVED"
+                },
+                "cached_input_tokens": {
+                  "delta_right_minus_left": 2,
+                  "left": {
+                    "accounting_scope": "ProviderRequest",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 0
+                  },
+                  "right": {
+                    "accounting_scope": "ProviderRequest",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 2
+                  },
+                  "status": "PAIRED_OBSERVED"
+                },
+                "elapsed_ms": {
+                  "delta_right_minus_left": -10,
+                  "left": {
+                    "accounting_scope": "Wall",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 100
+                  },
+                  "right": {
+                    "accounting_scope": "Wall",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 90
+                  },
+                  "status": "PAIRED_OBSERVED"
+                },
+                "input_tokens": {
+                  "delta_right_minus_left": -4,
+                  "left": {
+                    "accounting_scope": "ProviderRequest",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 10
+                  },
+                  "right": {
+                    "accounting_scope": "ProviderRequest",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 6
+                  },
+                  "status": "PAIRED_OBSERVED"
+                },
+                "output_tokens": {
+                  "delta_right_minus_left": -1,
+                  "left": {
+                    "accounting_scope": "ProviderRequest",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 5
+                  },
+                  "right": {
+                    "accounting_scope": "ProviderRequest",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 4
+                  },
+                  "status": "PAIRED_OBSERVED"
+                }
+              },
+              "quality_relation": "WIN",
+              "right_outcome_source_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+              "right_quality": "PASS"
+            },
+            {
+              "case_id": "C2",
+              "left_outcome_source_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+              "left_quality": "PASS",
+              "metrics": {
+                "billed_micro": {
+                  "delta_right_minus_left": null,
+                  "left": {
+                    "accounting_scope": "Billed",
+                    "currency": "USD",
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 20
+                  },
+                  "right": {
+                    "accounting_scope": "Billed",
+                    "currency": "EUR",
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 10
+                  },
+                  "status": "CURRENCY_MISMATCH"
+                },
+                "cached_input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "elapsed_ms": {
+                  "delta_right_minus_left": 1,
+                  "left": {
+                    "accounting_scope": "Wall",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 0
+                  },
+                  "right": {
+                    "accounting_scope": "Wall",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 1
+                  },
+                  "status": "PAIRED_OBSERVED"
+                },
+                "input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": {
+                    "accounting_scope": "Original",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 2
+                  },
+                  "right": {
+                    "accounting_scope": "Different",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 1
+                  },
+                  "status": "SCOPE_MISMATCH"
+                },
+                "output_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                }
+              },
+              "quality_relation": "LOSS",
+              "right_outcome_source_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+              "right_quality": "FAIL"
+            },
+            {
+              "case_id": "C3",
+              "left_outcome_source_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+              "left_quality": "PASS",
+              "metrics": {
+                "billed_micro": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "cached_input_tokens": {
+                  "delta_right_minus_left": 0,
+                  "left": {
+                    "accounting_scope": "ProviderRequest",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 0
+                  },
+                  "right": {
+                    "accounting_scope": "ProviderRequest",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 0
+                  },
+                  "status": "PAIRED_OBSERVED"
+                },
+                "elapsed_ms": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "input_tokens": {
+                  "delta_right_minus_left": 0,
+                  "left": {
+                    "accounting_scope": "ProviderRequest",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 0
+                  },
+                  "right": {
+                    "accounting_scope": "ProviderRequest",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 0
+                  },
+                  "status": "PAIRED_OBSERVED"
+                },
+                "output_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                }
+              },
+              "quality_relation": "TIE",
+              "right_outcome_source_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+              "right_quality": "PASS"
+            },
+            {
+              "case_id": "C4",
+              "left_outcome_source_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+              "left_quality": "UNKNOWN",
+              "metrics": {
+                "billed_micro": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "cached_input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "elapsed_ms": {
+                  "delta_right_minus_left": -10,
+                  "left": {
+                    "accounting_scope": "Wall",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 30
+                  },
+                  "right": {
+                    "accounting_scope": "Wall",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 20
+                  },
+                  "status": "PAIRED_OBSERVED"
+                },
+                "input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "output_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                }
+              },
+              "quality_relation": "UNKNOWN_PAIR",
+              "right_outcome_source_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+              "right_quality": "PASS"
+            },
+            {
+              "case_id": "C5",
+              "left_outcome_source_sha256": null,
+              "left_quality": "MISSING",
+              "metrics": {
+                "billed_micro": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "cached_input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "elapsed_ms": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "output_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": {
+                    "accounting_scope": "ProviderRequest",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 4
+                  },
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                }
+              },
+              "quality_relation": "MISSING_PAIR",
+              "right_outcome_source_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+              "right_quality": "PASS"
+            },
+            {
+              "case_id": "C6",
+              "left_outcome_source_sha256": null,
+              "left_quality": "MISSING",
+              "metrics": {
+                "billed_micro": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "cached_input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "elapsed_ms": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "output_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                }
+              },
+              "quality_relation": "MISSING_PAIR",
+              "right_outcome_source_sha256": null,
+              "right_quality": "MISSING"
+            }
+          ],
+          "causal_effect_established": false,
+          "kind": "SAME_MODEL_DIFFERENT_METHOD_ASSOCIATION_ONLY",
+          "left_role": "BASELINE",
+          "metric_summary": {
+            "billed_micro": {
+              "by_accounting_unit": [
+                {
+                  "accounting_scope": "Billed",
+                  "currency": "USD",
+                  "paired_count": 1,
+                  "right_minus_left_sum": -10
+                }
+              ],
+              "currency_mismatch": 1,
+              "missing_metric_or_observation": 4,
+              "paired_count": 1,
+              "planned_cases": 6,
+              "right_minus_left_sum": -10,
+              "scope_mismatch": 0
+            },
+            "cached_input_tokens": {
+              "by_accounting_unit": [
+                {
+                  "accounting_scope": "ProviderRequest",
+                  "currency": null,
+                  "paired_count": 2,
+                  "right_minus_left_sum": 2
+                }
+              ],
+              "currency_mismatch": 0,
+              "missing_metric_or_observation": 4,
+              "paired_count": 2,
+              "planned_cases": 6,
+              "right_minus_left_sum": 2,
+              "scope_mismatch": 0
+            },
+            "elapsed_ms": {
+              "by_accounting_unit": [
+                {
+                  "accounting_scope": "Wall",
+                  "currency": null,
+                  "paired_count": 3,
+                  "right_minus_left_sum": -19
+                }
+              ],
+              "currency_mismatch": 0,
+              "missing_metric_or_observation": 3,
+              "paired_count": 3,
+              "planned_cases": 6,
+              "right_minus_left_sum": -19,
+              "scope_mismatch": 0
+            },
+            "input_tokens": {
+              "by_accounting_unit": [
+                {
+                  "accounting_scope": "ProviderRequest",
+                  "currency": null,
+                  "paired_count": 2,
+                  "right_minus_left_sum": -4
+                }
+              ],
+              "currency_mismatch": 0,
+              "missing_metric_or_observation": 3,
+              "paired_count": 2,
+              "planned_cases": 6,
+              "right_minus_left_sum": -4,
+              "scope_mismatch": 1
+            },
+            "output_tokens": {
+              "by_accounting_unit": [
+                {
+                  "accounting_scope": "ProviderRequest",
+                  "currency": null,
+                  "paired_count": 1,
+                  "right_minus_left_sum": -1
+                }
+              ],
+              "currency_mismatch": 0,
+              "missing_metric_or_observation": 5,
+              "paired_count": 1,
+              "planned_cases": 6,
+              "right_minus_left_sum": -1,
+              "scope_mismatch": 0
+            }
+          },
+          "planned_cases": 6,
+          "quality": {
+            "both_observed_pairs": 4,
+            "known_quality_pairs": 3,
+            "losses": 1,
+            "missing_pairs": 2,
+            "ties": 1,
+            "unknown_pairs": 1,
+            "wins": 1
+          },
+          "quality_coverage": {
+            "known_pairs": 3,
+            "planned_pairs": 6
+          },
+          "quality_win_means": "RIGHT_PASS_LEFT_FAIL",
+          "right_role": "TREATMENT",
+          "statistical_superiority_established": false
+        },
+        {
+          "case_rows": [
+            {
+              "case_id": "C1",
+              "left_outcome_source_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+              "left_quality": "PASS",
+              "metrics": {
+                "billed_micro": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": {
+                    "accounting_scope": "Billed",
+                    "currency": "USD",
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 90
+                  },
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "cached_input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": {
+                    "accounting_scope": "ProviderRequest",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 2
+                  },
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "elapsed_ms": {
+                  "delta_right_minus_left": 10,
+                  "left": {
+                    "accounting_scope": "Wall",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 80
+                  },
+                  "right": {
+                    "accounting_scope": "Wall",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 90
+                  },
+                  "status": "PAIRED_OBSERVED"
+                },
+                "input_tokens": {
+                  "delta_right_minus_left": -2,
+                  "left": {
+                    "accounting_scope": "ProviderRequest",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 8
+                  },
+                  "right": {
+                    "accounting_scope": "ProviderRequest",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 6
+                  },
+                  "status": "PAIRED_OBSERVED"
+                },
+                "output_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": {
+                    "accounting_scope": "ProviderRequest",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 4
+                  },
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                }
+              },
+              "quality_relation": "TIE",
+              "right_outcome_source_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+              "right_quality": "PASS"
+            },
+            {
+              "case_id": "C2",
+              "left_outcome_source_sha256": null,
+              "left_quality": "MISSING",
+              "metrics": {
+                "billed_micro": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": {
+                    "accounting_scope": "Billed",
+                    "currency": "EUR",
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 10
+                  },
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "cached_input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "elapsed_ms": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": {
+                    "accounting_scope": "Wall",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 1
+                  },
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": {
+                    "accounting_scope": "Different",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 1
+                  },
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "output_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                }
+              },
+              "quality_relation": "MISSING_PAIR",
+              "right_outcome_source_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+              "right_quality": "FAIL"
+            },
+            {
+              "case_id": "C3",
+              "left_outcome_source_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+              "left_quality": "FAIL",
+              "metrics": {
+                "billed_micro": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "cached_input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": {
+                    "accounting_scope": "ProviderRequest",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 0
+                  },
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "elapsed_ms": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": {
+                    "accounting_scope": "ProviderRequest",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 0
+                  },
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "output_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                }
+              },
+              "quality_relation": "WIN",
+              "right_outcome_source_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+              "right_quality": "PASS"
+            },
+            {
+              "case_id": "C4",
+              "left_outcome_source_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+              "left_quality": "UNKNOWN",
+              "metrics": {
+                "billed_micro": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "cached_input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "elapsed_ms": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": {
+                    "accounting_scope": "Wall",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 20
+                  },
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "output_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                }
+              },
+              "quality_relation": "UNKNOWN_PAIR",
+              "right_outcome_source_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+              "right_quality": "PASS"
+            },
+            {
+              "case_id": "C5",
+              "left_outcome_source_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+              "left_quality": "PASS",
+              "metrics": {
+                "billed_micro": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "cached_input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "elapsed_ms": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "output_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": {
+                    "accounting_scope": "ProviderRequest",
+                    "currency": null,
+                    "source_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+                    "value": 4
+                  },
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                }
+              },
+              "quality_relation": "TIE",
+              "right_outcome_source_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+              "right_quality": "PASS"
+            },
+            {
+              "case_id": "C6",
+              "left_outcome_source_sha256": null,
+              "left_quality": "MISSING",
+              "metrics": {
+                "billed_micro": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "cached_input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "elapsed_ms": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "input_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                },
+                "output_tokens": {
+                  "delta_right_minus_left": null,
+                  "left": null,
+                  "right": null,
+                  "status": "MISSING_METRIC_OR_OBSERVATION"
+                }
+              },
+              "quality_relation": "MISSING_PAIR",
+              "right_outcome_source_sha256": null,
+              "right_quality": "MISSING"
+            }
+          ],
+          "causal_effect_established": false,
+          "kind": "OTHER_MODEL_REFERENCE_COMPARISON_ONLY",
+          "left_role": "REFERENCE",
+          "metric_summary": {
+            "billed_micro": {
+              "by_accounting_unit": [],
+              "currency_mismatch": 0,
+              "missing_metric_or_observation": 6,
+              "paired_count": 0,
+              "planned_cases": 6,
+              "right_minus_left_sum": null,
+              "scope_mismatch": 0
+            },
+            "cached_input_tokens": {
+              "by_accounting_unit": [],
+              "currency_mismatch": 0,
+              "missing_metric_or_observation": 6,
+              "paired_count": 0,
+              "planned_cases": 6,
+              "right_minus_left_sum": null,
+              "scope_mismatch": 0
+            },
+            "elapsed_ms": {
+              "by_accounting_unit": [
+                {
+                  "accounting_scope": "Wall",
+                  "currency": null,
+                  "paired_count": 1,
+                  "right_minus_left_sum": 10
+                }
+              ],
+              "currency_mismatch": 0,
+              "missing_metric_or_observation": 5,
+              "paired_count": 1,
+              "planned_cases": 6,
+              "right_minus_left_sum": 10,
+              "scope_mismatch": 0
+            },
+            "input_tokens": {
+              "by_accounting_unit": [
+                {
+                  "accounting_scope": "ProviderRequest",
+                  "currency": null,
+                  "paired_count": 1,
+                  "right_minus_left_sum": -2
+                }
+              ],
+              "currency_mismatch": 0,
+              "missing_metric_or_observation": 5,
+              "paired_count": 1,
+              "planned_cases": 6,
+              "right_minus_left_sum": -2,
+              "scope_mismatch": 0
+            },
+            "output_tokens": {
+              "by_accounting_unit": [],
+              "currency_mismatch": 0,
+              "missing_metric_or_observation": 6,
+              "paired_count": 0,
+              "planned_cases": 6,
+              "right_minus_left_sum": null,
+              "scope_mismatch": 0
+            }
+          },
+          "planned_cases": 6,
+          "quality": {
+            "both_observed_pairs": 4,
+            "known_quality_pairs": 3,
+            "losses": 0,
+            "missing_pairs": 2,
+            "ties": 2,
+            "unknown_pairs": 1,
+            "wins": 1
+          },
+          "quality_coverage": {
+            "known_pairs": 3,
+            "planned_pairs": 6
+          },
+          "quality_win_means": "RIGHT_PASS_LEFT_FAIL",
+          "right_role": "TREATMENT",
+          "statistical_superiority_established": false
+        }
+      ],
+      "execution_authorized": false,
+      "missing_imputed": false,
+      "missing_observations": 5,
+      "planned_cases": 6,
+      "planned_observations": 18,
+      "roles": [
+        {
+          "method_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "model_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "name": "BASELINE",
+          "profile_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        {
+          "method_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "model_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "name": "TREATMENT",
+          "profile_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        },
+        {
+          "method_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "model_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "name": "REFERENCE",
+          "profile_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+        }
+      ],
+      "schema": "DF-V15-PAIRED-RESULT-ACCOUNTING/1",
+      "scope": "SYNTHETIC_TEST_ONLY",
+      "source_measurements_independently_verified": false,
+      "statistical_superiority_established": false,
+      "supplied_observations": 13
+    },
+    "status": "PASS_SYNTHETIC_PAIRED_ACCOUNTING_ONLY",
+    "synthetic_metric_values_only": true,
+    "synthetic_tests_passed": 12,
+    "user_data_accessed": false
+  },
+  "test_runtime": {
+    "delegate_pass": 12,
+    "root_pass": 12
+  },
+  "review": "Independent exact static GO. Exact case/task/checker/role/model/profile/method alignment and independent pair scope/currency aggregation; missing versus explicit unknown remain distinct. Same model but profile pins can differ, so matched runtime settings and experimental design still needed for method attribution. Observation and metric digests/scopes trusted claims, not per-occurrence independent measurement. Cost sums are observed-run sums, not cost per success. No causal/statistical or actual improvement proof.",
+  "feedback": "Future evaluation can preserve planned denominator, pair matching, observed quality and per-metric coverage without zero imputation, and distinguish same-model method comparison from other-model reference. Synthetic data only. Do not choose live models, budget or actual benchmark before Owner authorization.",
+  "next": "Use a tiny explicit frozen plan and result-accounting boundary for future approved experiments; avoid running them now. Return focus to V1.5 core: distinguish safe knowledge/method reuse from unverified claims and preserve independent review, version, scope, applicability and unknowns."
+}
