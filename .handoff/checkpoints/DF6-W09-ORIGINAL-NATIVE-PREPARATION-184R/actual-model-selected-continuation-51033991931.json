@@ -1,0 +1,122 @@
+{
+  "schema": "DF6-W09-ACTUAL-SYNTHETIC-MODEL-CONNECTION/1",
+  "status": "PASS_ACTUAL_HOSTED_NATIVE_SELECTED_SYNTHETIC_MODEL_CONTINUATION",
+  "transport_archive": "ef046fffe86599e5b5a89ece7e7d4f1479a2e0dd",
+  "native_source": {
+    "run": 51033991931,
+    "job": 157564966774,
+    "head": "37a0e2ec7313fd8ff115fac3107bfdef9e59bc7b",
+    "original_product": "84546b409bb62dfeacf6783c691311d07be33762",
+    "body_bytes": 237,
+    "body_sha256": "88638755dea0d74dedf6cdbd9feae80dc7d3450328b5d132b91c986b9dcfb67b"
+  },
+  "owner_approval": "2026-12-22T18:30:45+08:00; synthetic model continuation only",
+  "model": {
+    "type": "fresh independent subagent",
+    "conversation_history_inherited": false,
+    "body_not_provided_in_prompt": true,
+    "diagnostic_server_binding": "observed valid subject/principal/session; no authorization before Owner action",
+    "actual_selected_read_calls": 1,
+    "receipt": {
+      "schema": "DF-P105-GRANT-READ/1",
+      "status": "PREPARED_BODY",
+      "body_bytes": 237,
+      "body_sha256": "88638755dea0d74dedf6cdbd9feae80dc7d3450328b5d132b91c986b9dcfb67b",
+      "dialog_only": true,
+      "client_delivery_verified_by_server": false,
+      "model_reported_visible_body": true,
+      "automatic_retry": false
+    }
+  },
+  "owner_gate": {
+    "deployment_source": "52be5bdd0010a099f9a97bd3aca8b02c6cf8d301",
+    "existing_owner_only": true,
+    "environment_revision": 7,
+    "current_public_plan_and_hmac_unchanged": true,
+    "grant_before": [
+      {
+        "kind": "control",
+        "state": "REVOKED",
+        "bodySize": 237,
+        "bodyHashMatch": true,
+        "pinsMatch": true
+      },
+      {
+        "kind": "positive",
+        "state": "ACTIVE",
+        "bodySize": 237,
+        "bodyHashMatch": true,
+        "pinsMatch": true
+      }
+    ],
+    "grant_after": [
+      {
+        "kind": "control",
+        "state": "REVOKED",
+        "bodySize": 237,
+        "bodyHashMatch": true,
+        "pinsMatch": true
+      },
+      {
+        "kind": "positive",
+        "state": "CONSUMED",
+        "bodySize": 237,
+        "bodyHashMatch": true,
+        "pinsMatch": true
+      }
+    ],
+    "old_metadata_unchanged": true,
+    "revocation_control_read_not_attempted": true
+  },
+  "task": {
+    "input_order": [
+      "N1:north",
+      "W1:west",
+      "E1:east",
+      "W1:west",
+      "N2:north",
+      "E1:east"
+    ],
+    "default_rule": "alphabetical stack grouping, stable within-stack order, deduplicate per stack except selected confirmed requirements",
+    "oracle_fixed_before_read": {
+      "ordered_ids": [
+        "E1",
+        "W1",
+        "W1",
+        "N1",
+        "N2"
+      ],
+      "count": 5,
+      "source_state": "REVISION",
+      "source_status": "LOCAL_PREVIEW_ONLY"
+    },
+    "actual_model_answer": {
+      "ordered_ids": [
+        "E1",
+        "W1",
+        "W1",
+        "N1",
+        "N2"
+      ],
+      "count": 5,
+      "source_state": "REVISION",
+      "source_status": "LOCAL_PREVIEW_ONLY"
+    },
+    "match": true
+  },
+  "independent_review": {
+    "verdict": "PASS_FIXED_HOSTED_SYNTHETIC_ACTUAL_MODEL_CONSUMPTION",
+    "correlated_server_log_rows": 1,
+    "nonce_and_payload_sha_match": true,
+    "server_log_does_not_independently_attest_client_delivery": true
+  },
+  "limitations": [
+    "Real actual model consumed native Windows hosted synthetic selected body, not a new provider purchase.",
+    "Separate Date/occurrence from W11 custody; cannot claim combined W09/W11 same occurrence.",
+    "No original-machine actual same-account model connection, real private project, broad access, automatic seamless cross-device transfer, independent administrative custody, or formal release/acceptance demonstrated.",
+    "No paid API, AWS or original-machine action in this W09 occurrence; no repeated grant consumption. Existing owner-only site retained.",
+    "No raw source selected body or grant identifiers/pseudonyms in public archive."
+  ],
+  "formal_acceptance_delta": 0,
+  "next": "Converge V1 personal release candidate and evidence-based Owner acceptance review; do not repeat already successful W09/W11 synthetic paths."
+}
