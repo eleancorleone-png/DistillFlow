@@ -1,0 +1,128 @@
+name: V1.5 P0-004 bounded public synthetic return
+on:
+  push:
+    branches: [work/v15-cloud-installed-return-004]
+    paths:
+      - .github/workflows/v15-cloud-installed-return-004.yml
+      - tools/run_windows_ordinary_companion_origin_152.ps1
+      - tools/check_windows_installed_resume_status_158.py
+      - tools/check_windows_installed_guided_keep_161.py
+      - tools/check_windows_installed_two_decision_revision_result_171.py
+permissions:
+  contents: read
+jobs:
+  ordinary-installed-resume:
+    if: >-
+      github.run_attempt == 1 && github.repository == 'eleancorleone-png/DistillFlow' &&
+      github.event.before == 'c7fa00c7f12dab361fc91b3e505c011830801324' &&
+      !github.event.created && !github.event.deleted
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - name: Provision new private checkout before creating any source files
+        id: private-source
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          if ($env:RUNNER_ENVIRONMENT -cne 'github-hosted') { throw 'DFV15_HOST' }
+          $workspace=Get-Item -LiteralPath $env:GITHUB_WORKSPACE
+          if (!$workspace.PSIsContainer -or ($workspace.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'DFV15_SHARED_ROOT' }
+          $sections=[Security.AccessControl.AccessControlSections]'Access,Owner,Group'
+          $initial=(Get-Acl -LiteralPath $workspace.FullName).GetSecurityDescriptorSddlForm($sections)
+          $sha=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($initial)))
+          Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value "workspace_acl_sha=$sha"
+          $leaf="dfv15-source-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          $owned=Join-Path $workspace.FullName $leaf
+          if (Test-Path -LiteralPath $owned) { throw 'DFV15_PREEXISTING_SOURCE' }
+          $null=New-Item -Path $owned -ItemType Directory
+          Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value "name=$leaf"
+          $identity=[Security.Principal.WindowsIdentity]::GetCurrent()
+          try {
+            $acl=[Security.AccessControl.DirectorySecurity]::new()
+            $acl.SetOwner($identity.User)
+            $acl.SetAccessRuleProtection($true,$false)
+            $admins=[Security.Principal.SecurityIdentifier]::new('S-1-5-32-544')
+            $system=[Security.Principal.SecurityIdentifier]::new('S-1-5-18')
+            foreach ($sid in @($identity.User,$admins,$system)) {
+              $acl.SetAccessRule([Security.AccessControl.FileSystemAccessRule]::new($sid,'FullControl','ContainerInherit, ObjectInherit','None','Allow'))
+            }
+            Set-Acl -LiteralPath $owned -AclObject $acl
+            $current=Get-Acl -LiteralPath $owned
+            if (!$current.AreAccessRulesProtected -or $current.GetOwner([Security.Principal.SecurityIdentifier]).Value -cne $identity.User.Value) {
+              throw 'DFV15_PRIVATE_SOURCE_UNVERIFIED'
+            }
+          } finally { $identity.Dispose() }
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: ${{ steps.private-source.outputs.name }}
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          set-safe-directory: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+          architecture: x64
+      - name: Verify actual installed preview enters V1.5 consumer without a model
+        working-directory: ${{ steps.private-source.outputs.name }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $base='98b5e23a2026cab0dd3030f5fcfd6554865e98d8'
+          $parents=git show -s --format=%P HEAD
+          if ($LASTEXITCODE -ne 0 -or $parents -cne 'c7fa00c7f12dab361fc91b3e505c011830801324') { throw 'DFV15_PARENT' }
+          if ((git rev-parse HEAD) -cne $env:GITHUB_SHA -or $LASTEXITCODE -ne 0) { throw 'DFV15_CHECKOUT' }
+          $pin='69cac0df070350a90902776a33d246fc941648189632a88ba282d51bac1a5d6c'
+          $installer='792a3b7ab82e3d42f7c81b57c2a135f55a38cd9f21c55b578aee0a7122cace32'
+          $py=Join-Path $env:pythonLocation 'python.exe'
+          $archive=Join-Path $env:RUNNER_TEMP ('dfv15-' + [Guid]::NewGuid().ToString('N') + '.zip')
+          $immutableInstaller=Join-Path $env:RUNNER_TEMP ('dfv15-' + [Guid]::NewGuid().ToString('N') + '.py')
+          $wire=$null
+          try {
+            & $py -I -B -S tools/extract_fixed_resume_installer_160.py $immutableInstaller
+            if ($LASTEXITCODE -ne 0) { throw 'DFV15_INSTALLER_BLOB_HOLD' }
+            $line=& $py -B -S tools/build_personal_cloud_bundle.py --candidate-commit $base --output $archive
+            if ($LASTEXITCODE -ne 0) { throw 'DFV15_BUILD' }
+            $row=$line | ConvertFrom-Json -AsHashtable
+            if ($row['candidate_commit'] -cne $base -or $row['candidate_tree'] -cne '8ca0f5a3efeece17e9dad9b6a39730675a3eaccc' -or $row['sha256'] -cne $pin -or
+                $row['package_label'] -cne 'distillflow-personal-cloud@0.91.0' -or
+                $row['size_bytes'] -ne 1316012 -or $row['file_count'] -ne 102) { throw 'DFV15_FIXED_BUILD' }
+            Write-Output "DFV15_EXACT_PACKAGE $pin"
+            ./tools/run_windows_ordinary_companion_origin_152.ps1 -PythonExe $py -PackagePin $pin -InstallerPin $installer -ResumeBundle158 $archive -PinnedInstaller160 $immutableInstaller -TwoDecisions171 -V15ReadHandoff -PublicFixtureB64 ([ref]$wire)
+          } finally {
+            $clean=$true
+            foreach ($file in @($archive,$immutableInstaller)) {
+              try {
+                if (Test-Path -LiteralPath $file) { Remove-Item -LiteralPath $file }
+                if (Test-Path -LiteralPath $file) { $clean=$false }
+              } catch { $clean=$false }
+            }
+            if (!$clean) { throw 'DFV15_TRANSPORT_CLEANUP_HOLD' }
+            Write-Output 'DFV15_TRANSPORT_ABSENT'
+          }
+          if ($null -eq $wire) { throw 'DFV15_PUBLIC_RETURN_MISSING' }
+          Write-Output ('DFV15_P004_WIRE source='+$env:GITHUB_SHA+' run='+$env:GITHUB_RUN_ID+' b64='+$wire)
+      - name: Confirm owned checkout and untouched shared ACL cleanup
+        if: always() && steps.private-source.outputs.name != ''
+        shell: pwsh
+        env:
+          OWNED_NAME: ${{ steps.private-source.outputs.name }}
+          ORIGINAL_SHARED_ACL: ${{ steps.private-source.outputs.workspace_acl_sha }}
+        run: |
+          $ErrorActionPreference='Stop'
+          $leaf="dfv15-source-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          if ($env:OWNED_NAME -cne $leaf) { throw 'DFV15_SOURCE_CLEANUP_SCOPE' }
+          $root=Join-Path $env:GITHUB_WORKSPACE $leaf
+          $owned=Get-Item -LiteralPath $root -Force
+          if ($owned.FullName -ine $root -or $owned.Parent.FullName -ine $env:GITHUB_WORKSPACE -or
+              !$owned.PSIsContainer -or ($owned.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+              @(Get-ChildItem -LiteralPath $root -Force -Recurse | Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint }).Count) {
+            throw 'DFV15_SOURCE_CLEANUP_UNSAFE_OBJECT'
+          }
+          Remove-Item -LiteralPath $root -Force -Recurse
+          if (Test-Path -LiteralPath $root) { throw 'DFV15_SOURCE_CLEANUP_HOLD' }
+          $sections=[Security.AccessControl.AccessControlSections]'Access,Owner,Group'
+          $final=(Get-Acl -LiteralPath $env:GITHUB_WORKSPACE).GetSecurityDescriptorSddlForm($sections)
+          $sha=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($final)))
+          if ($sha -cne $env:ORIGINAL_SHARED_ACL) { throw 'DFV15_SHARED_ACL_DIFFERENT' }
+          Write-Output 'DFV15_SOURCE_CLEANUP source=ABSENT shared_acl=UNCHANGED'

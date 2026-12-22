@@ -10,7 +10,8 @@ param(
     [switch]$RetainedRevision164,
     [switch]$SameSession169,
     [switch]$TwoDecisions171,
-    [switch]$V15ReadHandoff
+    [switch]$V15ReadHandoff,
+    [ref]$PublicFixtureB64
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
@@ -18,14 +19,15 @@ $kitMode=[bool]$FixedKit156
 $resumeMode=[bool]$ResumeBundle158
 $native160=[bool]$PinnedInstaller160
 if ($native160 -and !$resumeMode) { throw 'DF160_MODE' }
-if ($V15ReadHandoff -and !$TwoDecisions171) { throw 'DFV15_MODE' }
+$fixture=$null
+if ($V15ReadHandoff -and (!$TwoDecisions171 -or $null -eq $PublicFixtureB64)) { throw 'DFV15_MODE' }
 if ($TwoDecisions171 -and (!$native160 -or $GuidedKeep161 -or $RetainedRevision164 -or $SameSession169)) { throw 'DF171_MODE' }
 if ($SameSession169 -and (!$native160 -or $GuidedKeep161 -or $RetainedRevision164)) { throw 'DF169_MODE' }
 if ($RetainedRevision164 -and (!$native160 -or $GuidedKeep161)) { throw 'DF164_MODE' }
 if ($GuidedKeep161 -and !$native160) { throw 'DF161_MODE' }
 $resumeTag=if ($V15ReadHandoff) { 'DFV15' } elseif ($TwoDecisions171) { 'DF171' } elseif ($SameSession169) { 'DF169' } elseif ($RetainedRevision164) { 'DF164' } elseif ($GuidedKeep161) { 'DF161' } elseif ($native160) { 'DF160' } else { 'DF158' }
 if ($kitMode -and $resumeMode) { throw 'DF158_CONFLICTING_MODES' }
-$targetRef=if ($V15ReadHandoff) { 'refs/heads/work/v15-installed-read-consumer-001' } elseif ($TwoDecisions171) { 'refs/heads/work/w14-ordinary-windows-two-decision-revision-result-171' } elseif ($SameSession169) { 'refs/heads/work/w14-ordinary-windows-same-session-review-revision-169' } elseif ($RetainedRevision164) { 'refs/heads/work/w14-ordinary-windows-revision-after-retained-original-164' } elseif ($GuidedKeep161) { 'refs/heads/work/w14-ordinary-windows-guided-keep-161' } elseif ($native160) { 'refs/heads/work/w14-fixed-installer-native-resume-proof-160' } elseif ($resumeMode) { 'refs/heads/work/w14-ordinary-windows-installed-resume-status-158' } elseif ($kitMode) { 'refs/heads/work/w14-ordinary-windows-fixed-offline-kit-156' } else {
+$targetRef=if ($V15ReadHandoff) { 'refs/heads/work/v15-cloud-installed-return-004' } elseif ($TwoDecisions171) { 'refs/heads/work/w14-ordinary-windows-two-decision-revision-result-171' } elseif ($SameSession169) { 'refs/heads/work/w14-ordinary-windows-same-session-review-revision-169' } elseif ($RetainedRevision164) { 'refs/heads/work/w14-ordinary-windows-revision-after-retained-original-164' } elseif ($GuidedKeep161) { 'refs/heads/work/w14-ordinary-windows-guided-keep-161' } elseif ($native160) { 'refs/heads/work/w14-fixed-installer-native-resume-proof-160' } elseif ($resumeMode) { 'refs/heads/work/w14-ordinary-windows-installed-resume-status-158' } elseif ($kitMode) { 'refs/heads/work/w14-ordinary-windows-fixed-offline-kit-156' } else {
     'refs/heads/work/w09-windows-ordinary-companion-origin-152'
 }
 if ($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:GITHUB_ACTIONS -cne 'true' -or
@@ -322,6 +324,12 @@ try {
                 $cases['same_originals'] -ne $true -or
                 $cases['first_confirmations'] -ne 1 -or $cases['second_confirmations'] -ne 1 -or
                 $cases['original_keep_confirmations'] -ne 1) { throw 'DFV15_RESULT' }
+            $fixture=$cases['public_fixture_b64']
+            if ($fixture -isnot [string] -or $fixture -cnotmatch '\A[A-Za-z0-9+/]{343}=\z') { throw 'DFV15_PUBLIC_SHAPE' }
+            $bytes=[Convert]::FromBase64String($fixture)
+            if ($bytes.Length -ne 257 -or [Convert]::ToBase64String($bytes) -cne $fixture -or
+                [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)).ToLowerInvariant() -cne '1960d3c101838859f845ba59ecce2bece29da94ac7ff3a169789e729f8f64834') { throw 'DFV15_PUBLIC_PIN' }
+            $null=$cases.Remove('public_fixture_b64')
         } elseif ($TwoDecisions171) {
             $ok=$cases['accepted']; $no=$cases['declined']
             if ($cases['status'] -cne 'PASS_ORDINARY_INSTALLED_TWO_DECISION_REVISION_RESULT' -or
@@ -390,7 +398,7 @@ try {
             $cases['natural_active_zero'] -ne $true -or $cases['worker_exit'] -ne 0 -or
             $cases['wrong_pin_exit'] -ne 2 -or $cases['two_reads_workspace_unchanged'] -ne $true -or
             $cases['package_sha256'] -cne $PackagePin) { throw 'DF158_RESULT' }
-        $report=$out.Trim()
+        $report=if ($V15ReadHandoff) { $resultPrefix+($cases|ConvertTo-Json -Compress -Depth 5) } else { $out.Trim() }
         $passed=$true
     } elseif ($kitMode) {
         if ($proc.ExitCode -ne 0 -or $err.Length -ne 0 -or $out.Trim().Length -gt 4096 -or
@@ -564,3 +572,4 @@ if ($null -ne $report) { Write-Output $report }
 if ($cleanupReceipt.overall -cne 'VERIFIED') { throw 'DF152_CLEANUP_HOLD' }
 if ($structuredHold) { throw 'DF152_NATIVE_JUNCTION_NOT_RUN' }
 if (!$passed) { throw 'DF152_WITNESS_HOLD' }
+if ($V15ReadHandoff) {$PublicFixtureB64.Value=$fixture}

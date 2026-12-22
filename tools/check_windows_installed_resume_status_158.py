@@ -20,7 +20,7 @@ REF161 = "refs/heads/work/w14-ordinary-windows-guided-keep-161"
 REF164 = "refs/heads/work/w14-ordinary-windows-revision-after-retained-original-164"
 REF169 = "refs/heads/work/w14-ordinary-windows-same-session-review-revision-169"
 REF171 = "refs/heads/work/w14-ordinary-windows-two-decision-revision-result-171"
-REF187 = "refs/heads/work/v15-installed-read-consumer-001"
+REF187 = "refs/heads/work/v15-cloud-installed-return-004"
 REF = os.environ.get("GITHUB_REF")
 TAG = {REF160: "DF160", REF161: "DF161", REF164: "DF164", REF169: "DF169", REF171: "DF171", REF187: "DFV15"}.get(REF, "DF158")
 

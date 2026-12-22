@@ -282,6 +282,7 @@ def native_private_custody(launcher, project, identity, grouped, known, phase):
 
 def v15_installed_consumer(launcher, project, identity, grouped, known, phase, *, caller):
     """Use the installed subprocess's actual canonical preview; never send it to a model."""
+    import base64
     import hashlib
     import json
     import v15_installed_preview_context as context
@@ -324,7 +325,9 @@ def v15_installed_consumer(launcher, project, identity, grouped, known, phase, *
     prepared = context.prepare(selected=selected, observed=observed, raw=projected)
     known.need(prepared.project_context_utf8 == projected and prepared.prefix_utf8 == context.FIXED_PREFIX,
                "V15_EXACT_CONSUMED_CONTEXT")
-    return dict(installed_v1_preview=True, consumed_actual_preview_once=True,
+    known.need(len(prepared.project_context_utf8) == 257, "V15_PUBLIC_BOUND")
+    return dict(public_fixture_b64=base64.b64encode(prepared.project_context_utf8).decode("ascii"),
+                installed_v1_preview=True, consumed_actual_preview_once=True,
                 wrong_binding_zero_output=True, private_no_output=True,
                 no_provider=True, no_native_dot=True)
 
