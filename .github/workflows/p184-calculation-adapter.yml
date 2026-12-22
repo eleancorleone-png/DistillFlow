@@ -1,0 +1,29 @@
+name: P184 bounded model-shaped calculation adapter synthetic verification
+on:
+  push:
+    branches: [work/v15-calculation-tool-p184]
+    paths: ['.github/workflows/p184-calculation-adapter.yml','research/v15-local-read-consumer/p0-184-calculation-adapter/**']
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    if: github.run_attempt == 1 && github.event.before == '87e5936dea60521c48a0501261b4169e894c1017' && !github.event.created && !github.event.deleted && !github.event.forced
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify exact inputs and run mock tool protocol only
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$GITHUB_REPOSITORY" = eleancorleone-png/DistillFlow
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git show -s --format=%P HEAD)" = 87e5936dea60521c48a0501261b4169e894c1017
+          test -z "${DEEPSEEK_API_KEY:-}" && test -z "${DF_G2_TRANSPORT_KEY:-}"
+          cd research/v15-local-read-consumer/p0-184-calculation-adapter
+          printf '%s  %s\n' d216d8f1bd7f184267e0224aa88c516266cc5d25390daf2f009ca7280241451c calculate_plan.py cda5fffceab3d6b3fbc77eca6add091f38ec960d5eb67436b114eee89d39f9c4 solve_selected.py 94ea8e86ea7c80cb3e99522473e8586e383cf6648cf2eb194ab3fc5299c95913 oracle.py c4e53cf8a8627224d25a9722a1d9e3d4462d2f71efac494f77da544f775cd51f oracle_input.json | sha256sum -c -
+          python -I -S -B test_adapter.py
