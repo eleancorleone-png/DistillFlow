@@ -1,0 +1,47 @@
+{
+  "schema": "DF-V15-P0-048/1",
+  "status": "PASS_ACTUAL_EQUIVALENT_CONTEXT_WIRE_COMPARISON",
+  "base": "e5e5f14b7c7d79d32d3b53e9b995e6bb8c8346f6",
+  "scope": "Previously generated own sanitized P047 proposal snapshots; compare complete exact local UTF8 wire only. No new user/third-party source, no provider or original machine.",
+  "sources": [
+    {
+      "path": "context_wire.py",
+      "sha256": "21062e2a251070aff37d9327ff0588ef4b8ba04ee605c82c2d24c44c2861641c",
+      "utf8": "\"\"\"Exact byte-level context representation comparison; not tokenizer/cache measurement.\"\"\"\nimport json\nimport intent_projection as i\nCAP=32768\ndef frame(raw):\n    i.need(type(raw) is bytes and 0<len(raw)<=CAP)\n    x=json.loads(raw.decode(\"utf-8\",errors=\"strict\"),object_pairs_hook=i.unique,parse_constant=i.bad)\n    i.need(i.canon(x)==raw);return x\ndef encode(snapshot,stable_ids,project):\n    rows=i.index(snapshot,project);raw=i.canon(snapshot);i.need(len(raw)<=16384)\n    i.need(type(stable_ids) is tuple and all(i.ident(k) for k in stable_ids) and list(stable_ids)==sorted(set(stable_ids)) and set(stable_ids)<=rows.keys())\n    pin=i.sha(raw)\n    full=i.canon(dict(schema=\"DF-V15-CONTEXT-WIRE/1\",kind=\"FULL\",snapshot=snapshot,snapshot_sha256=pin))\n    prefix=i.canon(dict(schema=\"DF-V15-CONTEXT-WIRE/1\",kind=\"STABLE\",project=project,rows=[rows[k] for k in stable_ids]))\n    tail=i.canon(dict(schema=\"DF-V15-CONTEXT-WIRE/1\",kind=\"DYNAMIC\",project=project,stable_sha256=i.sha(prefix),\n        snapshot_sha256=pin,rows=[rows[k] for k in sorted(rows) if k not in stable_ids]))\n    i.need(len(full)<=CAP and len(prefix)+len(tail)<=CAP)\n    return full,prefix+tail,prefix\ndef recover(wire,expected_project,expected_sha):\n    i.need(type(wire) is bytes and 0<len(wire)<=CAP and i.hx(expected_project) and i.hx(expected_sha))\n    lines=wire.splitlines(keepends=True);i.need(len(lines) in (1,2) and all(x.endswith(b\"\\n\") for x in lines))\n    x=frame(lines[0]);i.need(type(x) is dict and x.get(\"schema\")==\"DF-V15-CONTEXT-WIRE/1\")\n    if len(lines)==1:\n        i.need(i.fields(x,(\"schema\",\"kind\",\"snapshot\",\"snapshot_sha256\")) and x[\"kind\"]==\"FULL\" and x[\"snapshot_sha256\"]==expected_sha)\n        snapshot=x[\"snapshot\"]\n    else:\n        y=frame(lines[1]);i.need(i.fields(x,(\"schema\",\"kind\",\"project\",\"rows\")) and x[\"kind\"]==\"STABLE\" and x[\"project\"]==expected_project\n          and i.fields(y,(\"schema\",\"kind\",\"project\",\"stable_sha256\",\"snapshot_sha256\",\"rows\")) and y[\"schema\"]==x[\"schema\"] and y[\"kind\"]==\"DYNAMIC\"\n          and y[\"project\"]==expected_project and y[\"snapshot_sha256\"]==expected_sha and y[\"stable_sha256\"]==i.sha(lines[0])\n          and type(x[\"rows\"]) is list and type(y[\"rows\"]) is list)\n        for a in (x[\"rows\"],y[\"rows\"]):\n            for v in a:i.validate_row(v)\n            ids=[v[\"id\"] for v in a];i.need(ids==sorted(set(ids)))\n        rows=x[\"rows\"]+y[\"rows\"];i.need(len({r[\"id\"] for r in rows})==len(rows))\n        snapshot=dict(schema=\"DF-V15-INTENT-SNAPSHOT/1\",project=expected_project,rows=sorted(rows,key=lambda r:r[\"id\"]))\n    i.index(snapshot,expected_project);raw=i.canon(snapshot)\n    i.need(len(raw)<=16384 and i.sha(raw)==expected_sha);return raw\ndef common(a,b):\n    k=0\n    for x,y in zip(a,b):\n        if x!=y:break\n        k+=1\n    return k\ndef compare(base,new,stable_ids,project):\n    # Stable rows must actually be identical, not assumed from equal IDs.\n    x=i.index(base,project);y=i.index(new,project)\n    i.need(type(stable_ids) is tuple and all(k in x and k in y and x[k]==y[k] for k in stable_ids))\n    oldf,olds,oldp=encode(base,stable_ids,project);nf,ns,np=encode(new,stable_ids,project)\n    i.need(oldp==np)\n    for wire,expected in ((oldf,base),(olds,base),(nf,new),(ns,new)):\n        i.need(recover(wire,project,i.sha(i.canon(expected)))==i.canon(expected))\n    return dict(schema=\"DF-V15-CONTEXT-WIRE-COMPARISON/1\",base_full_bytes=len(oldf),base_split_bytes=len(olds),\n        next_full_bytes=len(nf),next_split_bytes=len(ns),stable_prefix_bytes=len(np),\n        full_common_prefix_bytes=common(oldf,nf),split_common_prefix_bytes=common(olds,ns),\n        default_by_uncached_bytes=\"FULL\" if len(nf)<=len(ns) else \"SPLIT\",verified_equivalent_snapshot=True,\n        cache_benefit=\"UNKNOWN_NO_PROVIDER_OBSERVATION\",token_cost=\"UNKNOWN\",execution_authorized=False)\n"
+    }
+  ],
+  "actual_runtime": {
+    "actual": {
+      "schema": "DF-V15-CONTEXT-WIRE-COMPARISON/1",
+      "base_full_bytes": 916,
+      "base_split_bytes": 1090,
+      "next_full_bytes": 1257,
+      "next_split_bytes": 1431,
+      "stable_prefix_bytes": 502,
+      "full_common_prefix_bytes": 186,
+      "split_common_prefix_bytes": 646,
+      "default_by_uncached_bytes": "FULL",
+      "verified_equivalent_snapshot": true,
+      "cache_benefit": "UNKNOWN_NO_PROVIDER_OBSERVATION",
+      "token_cost": "UNKNOWN",
+      "execution_authorized": false
+    },
+    "controls": {
+      "wrong_project": "HOLD",
+      "wrong_snapshot_sha": "HOLD",
+      "missing_tail": "HOLD",
+      "mismatched_stable_digest": "HOLD",
+      "duplicate_id": "HOLD",
+      "missing_changed_requirement": "HOLD",
+      "noncanonical": "HOLD",
+      "modified_row_falsely_stable": "HOLD"
+    },
+    "source": "P047 previously generated local proposal snapshot",
+    "source_document_reads": 0,
+    "provider_payload_calls": 0,
+    "measured_provider_cache": false
+  },
+  "review": "Independent exact static GO. Both canonical wires require expected project/snapshot hash and exact reconstructed snapshot; split uses exact stable prefix digest and disjoint rows. Both snapshots split overhead174; raw LCP gain460 includes some shared dynamic framing, not necessarily stable in future calls. No actual provider prefix alignment/token/cache/price claim.",
+  "feedback": "Use FULL by default for uncached byte representation: actual current 1257 vs split1431; split raw common prefix646 vs full186 and exact unchanged stable frame502. Choice is not a provider cost conclusion. Preserve candidate split only when comparable natural provider calls and actual accounting can be measured; no additional paid experiments for this round.",
+  "next": "Integrate exact projection and full-default context representation into stable installed model-consumer command, exercise it on actual own current proposed task; keep cache alternative diagnostic, not automatic policy."
+}
