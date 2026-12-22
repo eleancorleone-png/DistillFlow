@@ -1,0 +1,28 @@
+{
+  "schema": "DF6-W11-C03-UNKNOWN-WRITE-RECOVERY/1",
+  "source": "deb9b837417528e3c09a3244444a0e82fc85d137",
+  "owner_approval": "2026-12-22T17:48:10+08:00",
+  "final_helper_sha256": "0d06a0017a035ad7a21fc515dc030478a24c4f87a117b67f9cae616a3cf92bb0",
+  "offline_test_count": 50,
+  "local": {
+    "submission_lock": "2026-12-22T17:50:06.735+08:00",
+    "put_attempt_lock": "2026-12-22T17:50:11.172+08:00",
+    "result_at": "2026-12-22T17:50:11.737+08:00",
+    "status": "HOLD PUT_UNKNOWN",
+    "public_recipient_file_present": false,
+    "pre_put_recipient_binding_present": false,
+    "http_status_or_exception": null
+  },
+  "independent_ui_observation": {
+    "checked_at": "2026-12-22T17:51:50+08:00",
+    "environment": "aws-custody-reader",
+    "secret_name": "DF188_READER_IDENTITY",
+    "exists": true,
+    "updated_display": "17:50",
+    "secret_value_read": false
+  },
+  "temporary_pat_revoked_owner_confirmed": "2026-12-22T17:50:53+08:00",
+  "disposition": "C03 UNKNOWN preserved; observed current Secret exists, not prior key binding or proof of operation identity. No overwrite, retry, deletion, AWS, or usage yet.",
+  "next": "A separately authorized one-time protected Reader bootstrap may derive only the public recipient of the currently configured identity and verify a fresh synthetic encrypt/decrypt challenge at exact run/source scope, without retroactively resolving C03 provenance. If actual identity is unusable or unknown, stop. No additional PAT required for this path.",
+  "formal_acceptance": false
+}
