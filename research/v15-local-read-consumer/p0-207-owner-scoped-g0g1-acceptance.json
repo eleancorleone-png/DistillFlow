@@ -1,0 +1,27 @@
+{
+  "round": "P207",
+  "base": "773b19050a5acd56b70d9795892ede2d12156df1",
+  "scope": "OWNER_FORMAL_G0_G1_ACCEPTANCE_LIMITED_INITIAL_SCOPE",
+  "owner_decision_utc": "2026-12-22T15:09:07Z",
+  "accepted": {
+    "G0": "FORMAL_PASS_SCOPED_OBSERVED_HOSTED_DOT_OWNER_SELECTED_PUBLIC_DISTILLFLOW",
+    "G1": "FORMAL_PASS_SCOPED_NATURAL_PUBLIC_UPDATE_AND_INDEPENDENT_ENGINEERING_JUDGMENT"
+  },
+  "evidence": [
+    "P200 scoped Owner nomination",
+    "P205 actual public-path negative controls with retained evidence limitations",
+    "P206 scoped independent exit review and existing P115/P118 positive/continuation"
+  ],
+  "limitations": [
+    "No expanded private data, other hosts, all FR02 lifecycle cases, independent management domain, hidden transport, general release or production claims.",
+    "Wrong project/version direct observed no-body plus aggregate markers, per-control independent receipt correlation absent; revoked exact independent correlation.",
+    "G1 actual decision but does not imply prospective measurement plan was executed."
+  ],
+  "G2": "NOT_ESTABLISHED",
+  "owner_research_direction": "One to two days additional research time acceptable, no positive-result or deadline requirement. Do not reduce standards: actual complex long-duration engineering tasks related to Dot work, matched conditions, independently frozen evaluation and cost, resource quality prioritized, existing budget and approval boundaries, negative results permitted.",
+  "next": {
+    "round": "P208",
+    "status": "READY_FOR_G2_PREREGISTRATION_FEASIBILITY_DESIGN",
+    "scope": "Design one genuine long-form comparative pilot plus staged expansion if informative. Predefine primary-Dot evidence and honest metered-model supplementary evidence; actual per-task telemetry inaccessible remains UNKNOWN. No actual new provider calls or fees until a concrete separately approved trial."
+  }
+}
