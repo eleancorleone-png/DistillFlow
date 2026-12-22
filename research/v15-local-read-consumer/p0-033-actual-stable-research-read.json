@@ -1,0 +1,64 @@
+{
+  "schema": "DF-V15-P0-033/1",
+  "status": "PASS_ONE_AUTHORIZED_REAL_PUBLIC_RECORD_STABLE_ENTRY_AND_METHOD_USE",
+  "base": "33497b715f162bd53ad2f82c6e4e7e3bfb7374d2",
+  "scope": "Owner explicitly approved one F04 public record read. No project mutation/private data, external paid model call or formal gate approval.",
+  "source": {
+    "repo": "eleancorleone-png/DistillFlow",
+    "commit": "8748f7245187af182f4c28fb4dccbbe8e2aabdda",
+    "path": "vision/research/frontier/F04-COGNITIVE-ASSET-COMPILATION.md",
+    "blob": "5d9e87976caa7465c86895ed76bd864098c3c631",
+    "sha256": "9d8512f51a7159097c8e93f47c8b7c3218974265a1a106f70b4fc36b988ed9a0",
+    "size": 1522,
+    "actual_metadata_calls": 5,
+    "actual_provider_payload_calls": 1,
+    "independent_version_pin": "previous independently restored Git mirror; exact commit/path/blob/size/SHA independently checked against actual connector metadata and admitted bytes"
+  },
+  "actual_receiver": {
+    "status": "PASS_ACTUAL_PUBLIC_RESEARCH_STABLE_ENTRY",
+    "receive": {
+      "schema": "DF-V15-P032-RECEIVE-RESULT/1",
+      "status": "ADMITTED",
+      "occurrence": "c6c21a8cfe652b463d7f1ec120dc94c1",
+      "package_sha256": "d974c9ec5f2bdf60e3cdd22104f27fb2ccd8e3fec866b8dec3669e38a03f0a1a",
+      "source_sha256": "9d8512f51a7159097c8e93f47c8b7c3218974265a1a106f70b4fc36b988ed9a0",
+      "received_bytes": 1522,
+      "received_sha256": "9d8512f51a7159097c8e93f47c8b7c3218974265a1a106f70b4fc36b988ed9a0",
+      "exit_code": 0,
+      "eof": true,
+      "body_usable": true,
+      "no_auto_retry": true,
+      "execution_authorized": false,
+      "evidence_scope": "TRUSTED_LOCAL_RECEIVER_OBSERVATION_NOT_INDEPENDENT_PLATFORM_ATTRIBUTION"
+    },
+    "actual_launch_count": 1,
+    "callbacks": [
+      "metadata_capture",
+      "payload_capture"
+    ],
+    "source_unchanged": true,
+    "keeper_revoked_after": true,
+    "fixture_cleanup": "ABSENT",
+    "external_actions": 0
+  },
+  "host_utf8": "import os,sys,pathlib,tempfile,hashlib,base64,secrets,json,subprocess\nfrom io import BytesIO\nfrom zipfile import ZipFile\nfrom dataclasses import asdict\nroot=pathlib.Path(\"/workspace/shared/df-p032-QnwnlY\");inst=root/\"installed\"\npackage=(root/\"p032.zip\").read_bytes();package_sha=hashlib.sha256(package).hexdigest()\nassert package_sha==\"d974c9ec5f2bdf60e3cdd22104f27fb2ccd8e3fec866b8dec3669e38a03f0a1a\"\nwith ZipFile(BytesIO(package)) as z:\n names=z.namelist();assert len(names)==len(set(names))==21 and all((inst/n).read_bytes()==z.read(n) for n in names)\nsys.path.insert(0,str(inst))\nimport v15_linux_selected_document as d\nimport v15_linux_selected_receipt as r\nimport v15_metadata_acquisition as a\nimport v15_selected_read_entry as e\nimport v15_synthetic_selection_keeper as k\nimport v15_receive_receipt as rr\nassert sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode and os.getuid()==os.geteuid()!=0\npin=d.SourcePin(\"eleancorleone-png/DistillFlow\",\"8748f7245187af182f4c28fb4dccbbe8e2aabdda\",\"vision/research/frontier/F04-COGNITIVE-ASSET-COMPILATION.md\",\"5d9e87976caa7465c86895ed76bd864098c3c631\",\"9d8512f51a7159097c8e93f47c8b7c3218974265a1a106f70b4fc36b988ed9a0\")\nbody=pathlib.Path(sys.argv[1]).read_bytes();meta=json.loads(pathlib.Path(sys.argv[2]).read_bytes())\nassert len(body)==1522 and hashlib.sha256(body).hexdigest()==pin.sha256\ncalls=[]\ndef resolve(repo,commit,path):\n calls.append(\"metadata_capture\");assert (repo,commit,path)==(meta[\"repo\"],meta[\"commit\"],meta[\"path\"])\n return a.Resolved(repo,commit,path,meta[\"blob\"],meta[\"size\"],meta[\"mode\"],True)\ndef fetch(repo,blob):\n calls.append(\"payload_capture\");assert (repo,blob)==(meta[\"repo\"],meta[\"blob\"])\n return a.Blob(repo,blob,len(body),base64.b64encode(body).decode(\"ascii\"))\nac=a.acquire(pin,1522,resolve=resolve,fetch=fetch,still_selected=lambda p:p==pin)\nassert calls==[\"metadata_capture\",\"payload_capture\"]\noccurrence=secrets.token_hex(16);expected=rr.Expected(occurrence,package_sha,pin,1522);launch_count=0\nrelease=hashlib.sha256((inst/\"SOURCE-PROVENANCE.json\").read_bytes()).hexdigest()\nwith tempfile.TemporaryDirectory(prefix=\"df-p033-selected-\",dir=\"/tmp\") as tmp:\n p=pathlib.Path(tmp);proj=p/\"project\";auth=p/\"authority\";proj.mkdir(mode=0o700);auth.mkdir(mode=0o700)\n leaf=proj/r.LEAF\n with leaf.open(\"xb\") as f:f.write(ac.private_receipt)\n leaf.chmod(0o600);before=(r.signature(proj.stat()),r.signature(leaf.stat()))\n sel=r.Selection(ac.project,ac.revision,ac.receipt_sha256,r.object_id(proj.stat()),before[1],1)\n keeper=k.enroll(auth,sel,release=release);handle=secrets.token_hex(16);kd=asdict(keeper);kd[\"root\"]=str(kd[\"root\"])\n cfg=dict(schema=\"DF-V15-P031-TRUSTED-LOCAL-LAUNCH/1\",profile=\"LEGACY_8K\",source=asdict(pin),size=1522,selection=asdict(sel),keeper=kd,handle=handle)\n req=r.canonical(dict(schema=e.SCHEMA,handle=handle))\n fd=os.open(proj,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW);read,write=os.pipe()\n try:\n  wire=r.canonical(cfg);assert len(wire)<=4096 and os.write(write,wire)==len(wire);os.close(write);write=-1\n  args=[sys.executable,\"-I\",\"-S\",\"-B\",str(inst/\"selected_read_cli.py\"),\"selected-read\",\"--project-fd\",str(fd),\"--config-fd\",str(read)]\n  assert launch_count==0;launch_count+=1\n  run=subprocess.run(args,input=req,capture_output=True,pass_fds=(fd,read),timeout=5)\n  obs=rr.Observation(occurrence,package_sha,pin,True,True,run.returncode,False,bool(run.stderr),False,run.stdout)\n  result=rr.classify(expected,obs)\n  assert result[\"status\"]==\"ADMITTED\" and run.stdout==body and run.stderr==b\"\"\n  k.revoke(keeper);assert not k.current(keeper,sel)\n  assert before==(r.signature(proj.stat()),r.signature(leaf.stat())) and leaf.read_bytes()==ac.private_receipt\n finally:\n  os.close(fd);os.close(read)\n  if write>=0:os.close(write)\nassert not p.exists()\nprint(json.dumps(dict(result=dict(status=\"PASS_ACTUAL_PUBLIC_RESEARCH_STABLE_ENTRY\",receive=result,actual_launch_count=launch_count,callbacks=calls,source_unchanged=True,keeper_revoked_after=True,fixture_cleanup=\"ABSENT\",external_actions=0),body=run.stdout.decode(\"utf-8\")),ensure_ascii=False))\n",
+  "model_use": {
+    "actual_root_read": "exact stable installed child response admitted by receiver, not manual transcription or native MCP",
+    "result": {
+      "ranges": 8256,
+      "direct_additions": 357760,
+      "build_additions": 128,
+      "compiled_subtractions": 8256,
+      "mismatches": 0,
+      "stale_mismatches": 4160,
+      "arithmetic_break_even": 4,
+      "validation_included_first_workload_greater": true,
+      "real_model_cost": "UNKNOWN"
+    },
+    "analysis": "Prefix sums telescope and stale range failures count 64*65=4160. Unit arithmetic break-even4, but build/discovery/verification/maintenance and real model cost must be included; stronger baseline prefix sums equals compiled method. Real task selection: compile already repeated trusted-host acquisition/staging/selected-entry/receiver method rather than a new generic reasoning framework."
+  },
+  "g0_boundary": "Actual approved public connector plus installed path same local occurrence, fixed independent source/version pin and full receive result. Actual invoking Dot observed in root context but platform-native caller attribution unavailable; keeper is synthetic local selection, not production grant; same selected entry negative tests were contained synthetic earlier. Personal real G0/actual project/formal acceptance not claimed.",
+  "cleanup": "Provider staged body deleted after exact digest; fixture cleaned; no original body in archive.",
+  "next": "P034 make a reusable narrowly scoped trusted local host orchestration helper instead of custom hold/stage/spawn scripts for each authorized record; host source and authorization externally supplied, no automatic provider fetch or authority expansion. Compare actual host work saved, no token/cache claim.",
+  "independent_review": "Arithmetic independently verified: n(n+1)/2 and n(n+1)(n+2)/6 under one-add-per-element convention; mutation count (63+1)(128−63)=4160; break-even 384/127≈3.024, rounded to 4 only for mean-length/unit arithmetic. Reusable trusted-host helper warranted if it replaces actual repeated glue, no production grant, same occurrence actor attribution and real net benefit remain unknown. Reviewer did not reread target or execute."
+}
