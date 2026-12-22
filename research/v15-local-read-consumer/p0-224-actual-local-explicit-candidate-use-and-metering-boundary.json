@@ -1,0 +1,127 @@
+{
+  "round": "P224",
+  "base": "902d4052d7aa488a19069e076a66919c81defa70",
+  "scope": "PRIMARY_DOT_ACTUAL_LOCAL_EXPLICIT_CANDIDATE_USE_AND_G2_METERING_BOUNDARY",
+  "actual": {
+    "observations": {
+      "prepare": {
+        "start": "2026-12-22T16:10:17.315717+00:00",
+        "end": "2026-12-22T16:10:17.731844+00:00",
+        "elapsed_s": 0.41612629000019297,
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "P223_CURRENT": {
+        "start": "2026-12-22T16:10:17.731922+00:00",
+        "end": "2026-12-22T16:10:17.891984+00:00",
+        "elapsed_s": 0.1600778380002339,
+        "exit": 0,
+        "stdout": "{\"acceptance_evaluated\": false, \"commit\": \"902d4052d7aa488a19069e076a66919c81defa70\", \"execution_authority\": false, \"expected_explicit_blob\": \"2e324cb1a0b67bfd351782753f4bfaab054fcc96\", \"observed_object\": \"2e324cb1a0b67bfd351782753f4bfaab054fcc96\", \"path\": \"research/v15-local-read-consumer/p0-223-local-explicit-selector-candidate-initial-build.json\", \"payload_bytes_read\": false, \"pinned_url\": \"https://github.com/eleancorleone-png/DistillFlow/blob/902d4052d7aa488a19069e076a66919c81defa70/research/v15-local-read-consumer/p0-223-local-explicit-selector-candidate-initial-build.json\", \"preview_sha256\": \"2b3f8419ca3ac4a2f3c28bc8f288f075896a54edab6140d8af012bc7925a15ea\", \"receipt_sha256\": \"163c1eb4b202c875650f43d8fe675297411428e94260f6715e59cc17c493b3b2\", \"remote_current_state_verified\": false, \"scope\": \"explicit_local_public_metadata_selection_only\", \"snapshot\": \"fetched_ref_snapshot\", \"status\": \"matches_explicit_git_blob\"}\n",
+        "stderr": "",
+        "tree": {
+          "start": "2026-12-22T16:10:17.892014+00:00",
+          "end": "2026-12-22T16:10:17.896397+00:00",
+          "elapsed_s": 0.004447311000149057,
+          "exit": 0,
+          "stdout": "100644 blob 2e324cb1a0b67bfd351782753f4bfaab054fcc96\tresearch/v15-local-read-consumer/p0-223-local-explicit-selector-candidate-initial-build.json\n",
+          "stderr": ""
+        }
+      },
+      "P220_CURRENT": {
+        "start": "2026-12-22T16:10:17.896821+00:00",
+        "end": "2026-12-22T16:10:18.059591+00:00",
+        "elapsed_s": 0.16277933900028074,
+        "exit": 0,
+        "stdout": "{\"acceptance_evaluated\": false, \"commit\": \"902d4052d7aa488a19069e076a66919c81defa70\", \"execution_authority\": false, \"expected_explicit_blob\": \"6722e456433404cc2ea358e42d9e8ca22361c346\", \"observed_object\": \"6722e456433404cc2ea358e42d9e8ca22361c346\", \"path\": \"research/v15-local-read-consumer/p0-220-explicit-natural-update-local-selection.json\", \"payload_bytes_read\": false, \"pinned_url\": \"https://github.com/eleancorleone-png/DistillFlow/blob/902d4052d7aa488a19069e076a66919c81defa70/research/v15-local-read-consumer/p0-220-explicit-natural-update-local-selection.json\", \"preview_sha256\": \"2b3f8419ca3ac4a2f3c28bc8f288f075896a54edab6140d8af012bc7925a15ea\", \"receipt_sha256\": \"163c1eb4b202c875650f43d8fe675297411428e94260f6715e59cc17c493b3b2\", \"remote_current_state_verified\": false, \"scope\": \"explicit_local_public_metadata_selection_only\", \"snapshot\": \"fetched_ref_snapshot\", \"status\": \"matches_explicit_git_blob\"}\n",
+        "stderr": "",
+        "tree": {
+          "start": "2026-12-22T16:10:18.059624+00:00",
+          "end": "2026-12-22T16:10:18.062985+00:00",
+          "elapsed_s": 0.0033676819998618157,
+          "exit": 0,
+          "stdout": "100644 blob 6722e456433404cc2ea358e42d9e8ca22361c346\tresearch/v15-local-read-consumer/p0-220-explicit-natural-update-local-selection.json\n",
+          "stderr": ""
+        }
+      },
+      "P223_HISTORICAL": {
+        "start": "2026-12-22T16:10:18.063064+00:00",
+        "end": "2026-12-22T16:10:18.186682+00:00",
+        "elapsed_s": 0.1236315480000485,
+        "exit": 0,
+        "stdout": "{\"acceptance_evaluated\": false, \"commit\": \"950307518ea1a8369c29a18c7fed936ad2acfe1b\", \"execution_authority\": false, \"expected_explicit_blob\": \"2e324cb1a0b67bfd351782753f4bfaab054fcc96\", \"observed_object\": null, \"path\": \"research/v15-local-read-consumer/p0-223-local-explicit-selector-candidate-initial-build.json\", \"payload_bytes_read\": false, \"pinned_url\": null, \"preview_sha256\": \"2b3f8419ca3ac4a2f3c28bc8f288f075896a54edab6140d8af012bc7925a15ea\", \"receipt_sha256\": \"163c1eb4b202c875650f43d8fe675297411428e94260f6715e59cc17c493b3b2\", \"remote_current_state_verified\": false, \"scope\": \"explicit_local_public_metadata_selection_only\", \"snapshot\": \"historical_fixed\", \"status\": \"absent_at_pin\"}\n",
+        "stderr": "",
+        "tree": {
+          "start": "2026-12-22T16:10:18.186709+00:00",
+          "end": "2026-12-22T16:10:18.189951+00:00",
+          "elapsed_s": 0.0032508529998267477,
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      },
+      "P223_WRONG_EXPECTED_BLOB": {
+        "start": "2026-12-22T16:10:18.190010+00:00",
+        "end": "2026-12-22T16:10:18.304725+00:00",
+        "elapsed_s": 0.11495210000020961,
+        "exit": 0,
+        "stdout": "{\"acceptance_evaluated\": false, \"commit\": \"902d4052d7aa488a19069e076a66919c81defa70\", \"execution_authority\": false, \"expected_explicit_blob\": \"1111111111111111111111111111111111111111\", \"observed_object\": \"2e324cb1a0b67bfd351782753f4bfaab054fcc96\", \"path\": \"research/v15-local-read-consumer/p0-223-local-explicit-selector-candidate-initial-build.json\", \"payload_bytes_read\": false, \"pinned_url\": null, \"preview_sha256\": \"2b3f8419ca3ac4a2f3c28bc8f288f075896a54edab6140d8af012bc7925a15ea\", \"receipt_sha256\": \"163c1eb4b202c875650f43d8fe675297411428e94260f6715e59cc17c493b3b2\", \"remote_current_state_verified\": false, \"scope\": \"explicit_local_public_metadata_selection_only\", \"snapshot\": \"fetched_ref_snapshot\", \"status\": \"changed_not_expected\"}\n",
+        "stderr": "",
+        "tree": {
+          "start": "2026-12-22T16:10:18.304977+00:00",
+          "end": "2026-12-22T16:10:18.309919+00:00",
+          "elapsed_s": 0.004949313999986771,
+          "exit": 0,
+          "stdout": "100644 blob 2e324cb1a0b67bfd351782753f4bfaab054fcc96\tresearch/v15-local-read-consumer/p0-223-local-explicit-selector-candidate-initial-build.json\n",
+          "stderr": ""
+        }
+      }
+    },
+    "preview_hashes": {
+      "preparation-receipt.json": "163c1eb4b202c875650f43d8fe675297411428e94260f6715e59cc17c493b3b2",
+      "repository-index.preview.json": "2b3f8419ca3ac4a2f3c28bc8f288f075896a54edab6140d8af012bc7925a15ea",
+      "AEM-INDEX.preview.md": "b290bb53aabab85f3432a4b334cdd1617d4def7b8d51d9597c98ad9c457860ae"
+    },
+    "source_package_unchanged": true,
+    "scope": "source-free local runtime metadata witness only; no installation, rebuild or formal quality"
+  },
+  "review": {
+    "status": "GO_SAME_DOMAIN_LOCAL_RUNTIME_METADATA_ONLY",
+    "original_package_unchanged": true,
+    "exact_10_runtime_members": true,
+    "exact_3_preview_artifacts": true,
+    "actual_p220_p223_positive_tree_identity": true,
+    "historical_p223_absent": true,
+    "wrong_expectation_no_url": true,
+    "independent_rerun": false,
+    "limitations": "Process behavior/time runner-recorded; independent read-only check corroborates artifacts and local metadata, no install, rebuild, provider cost, acceptance or broader quality."
+  },
+  "metering": {
+    "official": [
+      {
+        "url": "https://api-docs.deepseek.com/quick_start/token_usage/",
+        "finding": "API usage returned is actual token usage; offline tokenizer estimate only"
+      },
+      {
+        "url": "https://api-docs.deepseek.com/guides/kv_cache/",
+        "finding": "Provider returns per-request cache hit/miss units, best effort cache"
+      },
+      {
+        "url": "https://api-docs.deepseek.com/api/get-user-balance/",
+        "finding": "Current account balance, not per-request or per-arm itemized charge; grants and topped-up balance distinct"
+      },
+      {
+        "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+        "finding": "Token rate tariff calculation; not independently reconciled invoice"
+      }
+    ],
+    "historical": {
+      "P147": "both incomplete",
+      "P153": "baseline 13 invalid batches, treatment 19; optional nav delivered 0, both incomplete; independent grade HOLD",
+      "P176": "8 all quality fail, invoice null",
+      "P191": "primary Dot telemetry insufficient; supplementary model not substitute"
+    },
+    "decision": "No additional paid trial justified solely by P221 admission HOLD. Actual returned meter units may be measured if separately authorized; tariff arithmetic estimates vs billed cost. Balance aggregate not attribution without exclusive tested billing period and reconciliation. No verified current actual itemized endpoint; do not fabricate. A possible separate 3 blocks ×2×max2 responses text/patch pilot only if real, public, future meaningful tasks and manual controlled local review; no autonomous command system or additional provider calls now."
+  },
+  "decision": "Use the new explicit selector for current archive facts. No additional paid trial solely due native P221 admission hold. Prior P218 is one valid feasibility quartet with no demonstrated material benefit. Actual new product capability observed; cannot equate to G2. Seek distinct real evolving task, qualified common environment and separately approved bounded trial; if real measured cost cannot be attributed, report unknown rather than lower G2 standard."
+}
