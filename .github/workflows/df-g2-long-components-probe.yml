@@ -1,0 +1,31 @@
+name: DF G2 long components integration (no secrets)
+on:
+  push:
+    branches: [experiment/df-g2-long-sandbox-probe]
+    paths:
+      - '.github/df-g2-long-component-probe/trigger.json'
+permissions:
+  contents: read
+concurrency:
+  group: df-g2-long-sandbox-probe
+  cancel-in-progress: false
+jobs:
+  probe:
+    if: github.run_attempt == 1 && github.event_name == 'push' && github.ref == 'refs/heads/experiment/df-g2-long-sandbox-probe'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify fixed source pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          printf '%s\n' '376f492dffcb2be4f22ac195b0bdfb28a3b3b8b97cf98950d0b619e6329cf379  .github/df-g2-long-component-probe/adapter.py' '6423b30fd6997e385a06a187c34adf2f84f29c53ee11082ae091fd0f7d80891d  .github/df-g2-long-component-probe/runner.py' '4a5c150a67f95199c9fdd978c542085d3d85b7d441b8d64619bd3abf1ab2f399  .github/df-g2-long-component-probe/rolling_ledger.py' '1686b2d0dd22b0a9deb9275eebfdef56af0e47adf76943289923344a379432ae  .github/df-g2-long-component-probe/integration_probe.py' 'b90f2fe00077274191f06bd05f4a8caacec3bb304cbc17acb3cf7143e0ff0ef0  .github/df-g2-long-component-probe/trigger.json' | sha256sum -c -
+      - name: Pull exact previously observed official image
+        run: docker pull docker.io/library/python@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2
+      - name: Fixed local dummy adapter and ledger integration
+        run: python3 -I -S -B .github/df-g2-long-component-probe/integration_probe.py
