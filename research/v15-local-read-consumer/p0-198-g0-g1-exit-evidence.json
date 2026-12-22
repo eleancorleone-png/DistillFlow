@@ -1,0 +1,55 @@
+{
+  "round": "P198",
+  "base": "eae2c0927b9c307cf6c217f1addc99cfac328d8b",
+  "scope": "G0_G1_EXIT_EVIDENCE_CONVERGENCE_ONLY",
+  "PRD": {
+    "path": "vision/prd/DF-PRD-V1.5-DRAFT-01.md",
+    "blob": "284a263d357418a63cc3fda3f2c7993a6877a46d"
+  },
+  "sources": [
+    {
+      "path": "research/v15-local-read-consumer/p0-109-actual-hosted-dialog-bound-synthetic-read.json",
+      "ref": "eae2c0927b9c307cf6c217f1addc99cfac328d8b",
+      "blob": "f7c4af476748cd060a0dd350e04fe27ed98142d6"
+    },
+    {
+      "path": "research/v15-local-read-consumer/p0-111-product-selected-body-hosted-dialog.json",
+      "ref": "eae2c0927b9c307cf6c217f1addc99cfac328d8b",
+      "blob": "926fb11431584f997ddc6d2e8a6beb78107de20f"
+    },
+    {
+      "path": "research/v15-local-read-consumer/p0-115-actual-f03-public-read-and-judgment.json",
+      "ref": "eae2c0927b9c307cf6c217f1addc99cfac328d8b",
+      "blob": "6d86729fd284fbad7bfb83dd8a72528fe8b543c5"
+    },
+    {
+      "path": "research/v15-local-read-consumer/p0-118-actual-natural-public-update-and-action.json",
+      "ref": "eae2c0927b9c307cf6c217f1addc99cfac328d8b",
+      "blob": "e1c8240c46f488b1e35d380b909fdeb499ff62a4"
+    }
+  ],
+  "observed": {
+    "g0": {
+      "positive": "P109 real hosted Dot synthetic 64 B with exact nonces/receipts and Owner activation/revocation; P111 source retained product selected exact 1355 B without model transcription; P115 exact actual public F03 1819 B, independent cold-reviewed occurrence; P118 fresh updated public state 3749 B.",
+      "negative": "P109 distinct ordinary Chat, wrong project/version/range, consumed, revoked denied no body; one exact selected positive.",
+      "missing": "Positive public deployment code differs from earlier synthetic negative-control deployment; static/behavioral equivalence not established by these four records. Formally nominated supported host/scope not documented. Server cannot attest model delivery/hidden actor; Dot observed actual model-visible body and independent record matches. No cross-admin requirement added."
+    },
+    "g1": {
+      "positive": "P115 actual cost-method research judgment; P118 new facts not semantically viewed before tool return, single Owner reauthorization, single Dot read and independent low-risk engineering decision KEEP_STANDALONE_P116_NO_REGISTRY_SCOPE_EXPANSION.",
+      "missing": "P118 no installed payload read that round; decision not execution of prospective measurement. Same-dialog/no duplicated Owner-information request not expressly evidenced in these four archives. Full raw DB row not independently read (projection truncated; metadata/hash exact). Whether narrow public real slice and judgment count for G1 requires formal Owner scope decision."
+    }
+  },
+  "boundary": "G0/G1 technical evidence present, formal acceptance not established; G2 UNKNOWN. A formal supported host/project/task scope decision is not itself proof of migrated negative controls. No new requirement for cross-admin or private data. No repeated already-proven control or paid/private run.",
+  "independent_review": "Independent reviewer read fixed PRD and 4 exact record blobs, confirmed scoped facts and minimal missing evidence. If migrated control equivalence/dialogue provenance can be verified statically, no repeat required; only separately authorized missing material control if necessary.",
+  "convergence": {
+    "P196_consumer": "CLOSED_NO_VERIFIED_RUNNING_CONSUMER; optional candidate retained",
+    "G0": "OPEN specific migrated negative/control equivalence and supported host scope",
+    "G1": "OPEN formal narrow project/task scope and dialogue/no repeat evidence",
+    "G2": "OPEN primary Dot qualified net benefit, unknown telemetry"
+  },
+  "next": {
+    "round": "P199",
+    "status": "READY_FOR_STATIC_MIGRATION_AND_DIALOGUE_PROVENANCE_CHECK",
+    "scope": "Use only existing public P112/P114 migration evidence, P109/P115/P118 sources and existing conversation provenance within necessary scope. Determine whether missing exact equivalence and no-repeat evidence can be recovered, not re-run. If not, describe smallest separate bounded test or formal Owner decision, without changing gate or authorizing new access."
+  }
+}
