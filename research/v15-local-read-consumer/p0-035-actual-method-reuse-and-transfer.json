@@ -1,0 +1,86 @@
+{
+  "schema": "DF-V15-P0-035/1",
+  "status": "PASS_ACTUAL_REUSABLE_METHOD_READ_RESEARCH_DISCREPANCY_FOUND",
+  "base": "5ac08bb1803b10edd0820df0a8c536a50c7cffb4",
+  "scope": "One Owner-approved fixed public F05 read; no mutation, paid provider, personal machine, formal gate or novel private data.",
+  "source": {
+    "repo": "eleancorleone-png/DistillFlow",
+    "commit": "8748f7245187af182f4c28fb4dccbbe8e2aabdda",
+    "path": "vision/research/frontier/F05-STRUCTURAL-TRANSFER.md",
+    "blob": "65286e091e3e8085c78b0f677259bcd3532ec11b",
+    "sha256": "311116c2cae318ffe7191862fe1ae38c12fb7be8c12d80b4a5d6120933a92994",
+    "bytes": 1603,
+    "actual_metadata_calls": 5,
+    "actual_payload_calls": 1,
+    "independent_pin": "prior restored public mirror exact blob/size and SHA"
+  },
+  "actual_receiver": {
+    "schema": "DF-V15-P032-RECEIVE-RESULT/1",
+    "status": "ADMITTED",
+    "occurrence": "cbddfcdf4ba6152673bbbada33b930ae",
+    "package_sha256": "fa3263a2cd950e1375f83af53aab34e2a415552999dc33d1bdb97719fd576c7a",
+    "source_sha256": "311116c2cae318ffe7191862fe1ae38c12fb7be8c12d80b4a5d6120933a92994",
+    "received_bytes": 1603,
+    "received_sha256": "311116c2cae318ffe7191862fe1ae38c12fb7be8c12d80b4a5d6120933a92994",
+    "exit_code": 0,
+    "eof": true,
+    "body_usable": true,
+    "no_auto_retry": true,
+    "execution_authorized": false,
+    "evidence_scope": "TRUSTED_LOCAL_RECEIVER_OBSERVATION_NOT_INDEPENDENT_PLATFORM_ATTRIBUTION",
+    "launch_attempts": 1,
+    "scope": "LOCAL_TRUSTED_HOST_NOT_PRODUCTION_GRANT",
+    "fixture_cleanup": "ABSENT"
+  },
+  "actual_callbacks": [
+    "metadata_capture",
+    "payload_capture"
+  ],
+  "host_utf8": "import pathlib,hashlib,json,sys,base64,time,os,stat\nfrom io import BytesIO\nfrom zipfile import ZipFile\nt=time.monotonic();root=pathlib.Path(\"/workspace/shared/df-p034-26TSdR\");inst=root/\"installed\";carrier=root/\"p034.zip\"\npkg=carrier.read_bytes();pkgsha=\"fa3263a2cd950e1375f83af53aab34e2a415552999dc33d1bdb97719fd576c7a\";assert hashlib.sha256(pkg).hexdigest()==pkgsha\nwith ZipFile(BytesIO(pkg)) as z:\n    assert len(z.namelist())==len(set(z.namelist()))==22\n    for n in z.namelist(): assert (inst/n).read_bytes()==z.read(n)\nsys.path.insert(0,str(inst));import v15_trusted_host_attempt as h;import v15_metadata_acquisition as a;import v15_linux_selected_document as d\nmeta=json.loads(sys.argv[1]);raw=json.loads(sys.argv[2]).encode(\"utf-8\")\npin=d.SourcePin(*(meta[k] for k in (\"repo\",\"commit\",\"path\",\"blob\",\"sha256\")));assert len(raw)==meta[\"size\"] and hashlib.sha256(raw).hexdigest()==pin.sha256\ncalls=[]\ndef resolve(repo,commit,path):\n    calls.append(\"metadata_capture\");assert (repo,commit,path)==(pin.repo,pin.commit,pin.path)\n    return a.Resolved(repo,commit,path,pin.blob,meta[\"size\"],meta[\"mode\"],True)\ndef fetch(repo,blob):\n    calls.append(\"payload_capture\");assert (repo,blob)==(pin.repo,pin.blob)\n    return a.Blob(repo,blob,len(raw),base64.b64encode(raw).decode(\"ascii\"))\nattempt=h.Attempt(h.Plan(pin,meta[\"size\"],\"LEGACY_8K\",pkgsha),install=inst,carrier=carrier)\nresult,out=attempt.read(resolve=resolve,fetch=fetch,still_selected=lambda p:p==pin)\nassert result[\"status\"]==\"ADMITTED\" and out==raw and calls==[\"metadata_capture\",\"payload_capture\"] and result[\"launch_attempts\"]==1\nprint(json.dumps(dict(result=result,callbacks=calls,actual_root_host_lines=22,elapsed_local_s=time.monotonic()-t,body=out.decode(\"utf-8\")),ensure_ascii=False))",
+  "observed_use": {
+    "local_elapsed_s": 0.25383689899990713,
+    "p033_specific_host_lines": 56,
+    "p035_glue_lines": 22,
+    "compiled_method_lines": 116,
+    "body_staging_file": "not needed; captured approved bytes supplied directly through safe encoded command argument, temporary selected receipt cleaned",
+    "interpretation": "34 fewer bespoke glue lines for this one different source, not a verified model token, end-to-end cost, or time improvement. Build/review/verification overhead remains."
+  },
+  "actual_research_reproduction": {
+    "domains": {
+      "engineering": {
+        "queries": 528,
+        "admitted": true,
+        "errors": 0,
+        "naive_errors": 0
+      },
+      "inventory": {
+        "queries": 528,
+        "admitted": true,
+        "errors": 0,
+        "naive_errors": 0
+      },
+      "parity": {
+        "queries": 528,
+        "admitted": true,
+        "errors": 0,
+        "naive_errors": 449
+      },
+      "max": {
+        "queries": 528,
+        "admitted": false,
+        "errors": null,
+        "naive_errors": 482
+      }
+    },
+    "archived_max_naive_errors": 511,
+    "observed_max_naive_errors": 482,
+    "delta": -29,
+    "alternative_prefix_max_difference": 524,
+    "noncommutative_correct_errors": 0,
+    "reversed_order_errors": 6,
+    "cost_claim": "NONE"
+  },
+  "independent_review": "Independent deterministic program got 482 for sum/subtract versus direct max, matching root, parity 449. Prefix-max subtraction uses invalid inverse; with formal -infinity empty prefix gives 524, with artificial 0 gives 492; cannot account for 511 from stated definitions. In noncommutative group inverse must multiply on left. Did not reread source. Retain source unchanged, discrepancy unresolved until author oracle clarified.",
+  "g0": "One actual user-authorized stable selected read via P034 with complete occurrence receipt and independent fixed source pin, no model transcription. Synthetic keeper/private project authorization and independently verifiable attribution remain unproven; no formal G0/G1/G2.",
+  "feedback": "Confirmed structural transfer conditions, found one independently reproduced mismatch in source experimental count. Compiled helper demonstrably lowers per-record glue, not proven total cost. Next: transfer to same Git objects carried by private mirror only with verified source identity; don't treat Drive revisions as Git commits or bypass GitHub approval."
+}
