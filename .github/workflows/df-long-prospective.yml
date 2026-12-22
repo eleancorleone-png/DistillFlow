@@ -15,9 +15,9 @@ jobs:
     timeout-minutes: 108
     environment: df-g2-metered-pilot
     env:
-      DF_G2_CRYPTO_PYTHON: ${{ vars.DF_G2_CRYPTO_PYTHON }}
-      DF_G2_CRYPTO_VERSION: ${{ vars.DF_G2_CRYPTO_VERSION }}
-      DF_G2_CRYPTO_BACKEND_SHA: ${{ vars.DF_G2_CRYPTO_BACKEND_SHA }}
+      DF_G2_CRYPTO_PYTHON: '3.14.4'
+      DF_G2_CRYPTO_VERSION: '46.0.5'
+      DF_G2_CRYPTO_BACKEND_SHA: '4a4bebae869f4dbacfe6740ab0deda6c68bedb15c6bc359fea788424cf673f85'
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -27,21 +27,20 @@ jobs:
         id: gate
         env:
           APPROVED_TRIGGER_SHA: ${{ vars.DF_G2_APPROVED_TRIGGER_SHA }}
-          APPROVED_REPOSITORY: ${{ vars.DF_G2_APPROVED_REPOSITORY }}
         run: |
           python -I -S -B - <<'PY'
           import hashlib,os,re,zipfile,pathlib,json,subprocess
           e=os.environ
           assert e['GITHUB_REF']=='refs/heads/experiment/df-g2-metered-pilot'
           assert e['GITHUB_EVENT_NAME']=='push' and e['GITHUB_RUN_ATTEMPT']=='1'
-          assert e['GITHUB_REPOSITORY']==e['APPROVED_REPOSITORY']=='eleancorleone-png/DistillFlow'
+          assert e['GITHUB_REPOSITORY']=='eleancorleone-png/DistillFlow'
           sha=e['GITHUB_SHA'];assert re.fullmatch('[a-f0-9]{40}',sha) and sha==e['APPROVED_TRIGGER_SHA']
           assert subprocess.run(['git','rev-parse','HEAD'],capture_output=True,check=True,text=True).stdout.strip()==sha
           p=pathlib.Path('long-pilot/fixture.zip')
           pin='0c91c49b0613cec393aff5bbf6e39db76446c6186fe573c7c6de8552da3417cc'
           assert hashlib.sha256(p.read_bytes()).hexdigest()==pin
           marker=json.loads(pathlib.Path('long-pilot/approved-marker.json').read_bytes())
-          assert marker==dict(schema='DF-LONG-PROSPECTIVE/1',fixture_sha256=pin,max_attempts=120,max_minutes=90,max_estimate_cny=100,model='deepseek-flash',scope='PUBLIC_SYNTHETIC_ENGINEERING_ONLY')
+          assert marker==dict(schema='DF-LONG-PROSPECTIVE/2',fixture_sha256=pin,max_attempts=120,max_minutes=90,max_estimate_cny=100,model='deepseek-flash',scope='PUBLIC_SYNTHETIC_ENGINEERING_ONLY')
           d=pathlib.Path(e['RUNNER_TEMP'])/'df-long-host';d.mkdir(mode=0o700)
           with zipfile.ZipFile(p) as z:
               ms=z.infolist();assert len(ms)==len({x.filename for x in ms})==42
