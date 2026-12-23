@@ -1,0 +1,12 @@
+{
+  "round": "DF-COMB-042",
+  "status": "GO_SCOPED_STATIC_PROJECTION_UI_HOLD",
+  "coupled": "DF-FR-007",
+  "evidence_commit": "bd193978315ece0dff154fe7e3bc0408f88da224",
+  "evidence_blob": "45f502ef3d0528cd7aa36a1781d9cd420de7dc05",
+  "evidence_path": "research/financial-lab/DF-FR-007-DF-COMB-042-receipt.json",
+  "dogfooding": "DistillFlow fixed-source verification, exact source-bound projection and cold review used to create a real financial laboratory evidence control panel, not synthetic demand. Four fixed actual archived sources, 586 unique metrics, 32 actual synthetic execution cases, no repeated simulation. Independent re-render exact. Browser actual runtime unavailable: local executable missing, official dependency retrieval failed; cloud browser file scheme denied; no bypass. User-visible data/identity/live/control/viewport remain HOLD. Cannot claim direct private remote console or G2.",
+  "independent_cold": 73,
+  "capability_atom_change": 0,
+  "next": "Continue genuine finance needs; complete UI rendering only via permitted actual runtime when available; keep Binance 009/010 new real results separate from frozen previous snapshot."
+}
