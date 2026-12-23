@@ -1,0 +1,205 @@
+{
+  "round": "P263",
+  "record": "OWNER_APPROVED_AEM_INTEGRATION_ACTUAL_NONFORCE_READBACK",
+  "parent_review": "3f76320f20ec2e314ab1bb68c581826be59ae0a3",
+  "scope": "Owner explicitly authorized only AEM repair integration to dev-handoff code and derived output; no STATE/NEXT/AGENTS, permissions, acceptance or product release changes.",
+  "source_commit": "f241cfcc833d069dc40333efc10ab6c1facfb5a9",
+  "expected_parent": "75507a82334933123c64f5c279b02cebdcd6aa89",
+  "final_commit": "4dec7872916dd8e0f78d327b28418a844e80a271",
+  "source_tree": "e6398a7baa2272ba6344b10d32d757b800a04d54",
+  "final_tree": "4006fda39403e79f71c33f24f125247ee1272bf0",
+  "actual": {
+    "source_commit_4_paths": [
+      {
+        "path": ".handoff/model-tools/df-aem-001/r1/aem002.py",
+        "status": "modified",
+        "sha": "960a086fdd55e2adb6e76cb7d7d708d46a6d1b45"
+      },
+      {
+        "path": ".handoff/model-tools/df-aem-001/r1/aem002_delta.py",
+        "status": "modified",
+        "sha": "b38a5d8cca8eb7251bb3ef4c87eb150357dff83c"
+      },
+      {
+        "path": ".handoff/model-tools/df-aem-001/r1/strategy.py",
+        "status": "modified",
+        "sha": "61e56bc4e4d0efed2d98204191ee62b1a0716cee"
+      },
+      {
+        "path": ".handoff/model-tools/df-aem-001/r1/test_historical_preparation_diagnostic.py",
+        "status": "added",
+        "sha": "f386dc14baf213452e96a045b8bcb17ed8c9eaf2"
+      }
+    ],
+    "total_and_generated_paths": {
+      "full": [
+        {
+          "path": ".handoff/governance/prompt-workflow/aem-facts-meta.json",
+          "blob": "44fef2bec0d0b1e40642ee0239c9d5f1f1fa8e5d"
+        },
+        {
+          "path": ".handoff/governance/prompt-workflow/aem-facts.json",
+          "blob": "2c0dfc0a9f9ca91dd3cebea305b8a370f811f519"
+        },
+        {
+          "path": ".handoff/governance/prompt-workflow/aem-facts.md",
+          "blob": "1bb796df75d110f04fce8ed837d5e1473c341e48"
+        },
+        {
+          "path": ".handoff/model-tools/df-aem-001/r1/aem002.py",
+          "blob": "960a086fdd55e2adb6e76cb7d7d708d46a6d1b45"
+        },
+        {
+          "path": ".handoff/model-tools/df-aem-001/r1/aem002_delta.py",
+          "blob": "b38a5d8cca8eb7251bb3ef4c87eb150357dff83c"
+        },
+        {
+          "path": ".handoff/model-tools/df-aem-001/r1/strategy.py",
+          "blob": "61e56bc4e4d0efed2d98204191ee62b1a0716cee"
+        },
+        {
+          "path": ".handoff/model-tools/df-aem-001/r1/test_historical_preparation_diagnostic.py",
+          "blob": "f386dc14baf213452e96a045b8bcb17ed8c9eaf2"
+        }
+      ],
+      "derived": [
+        {
+          "path": ".handoff/governance/prompt-workflow/aem-facts-meta.json",
+          "blob": "44fef2bec0d0b1e40642ee0239c9d5f1f1fa8e5d"
+        },
+        {
+          "path": ".handoff/governance/prompt-workflow/aem-facts.json",
+          "blob": "2c0dfc0a9f9ca91dd3cebea305b8a370f811f519"
+        },
+        {
+          "path": ".handoff/governance/prompt-workflow/aem-facts.md",
+          "blob": "1bb796df75d110f04fce8ed837d5e1473c341e48"
+        }
+      ]
+    },
+    "exact_preupdate_readbacks": [
+      {
+        "path": ".handoff/model-tools/df-aem-001/r1/aem002_delta.py",
+        "blob": "b38a5d8cca8eb7251bb3ef4c87eb150357dff83c",
+        "exact": true
+      },
+      {
+        "path": ".handoff/model-tools/df-aem-001/r1/strategy.py",
+        "blob": "61e56bc4e4d0efed2d98204191ee62b1a0716cee",
+        "exact": true
+      },
+      {
+        "path": ".handoff/model-tools/df-aem-001/r1/aem002.py",
+        "blob": "960a086fdd55e2adb6e76cb7d7d708d46a6d1b45",
+        "exact": true
+      },
+      {
+        "path": ".handoff/model-tools/df-aem-001/r1/test_historical_preparation_diagnostic.py",
+        "blob": "f386dc14baf213452e96a045b8bcb17ed8c9eaf2",
+        "exact": true
+      },
+      {
+        "path": ".handoff/governance/prompt-workflow/aem-facts-meta.json",
+        "blob": "44fef2bec0d0b1e40642ee0239c9d5f1f1fa8e5d",
+        "exact": true
+      },
+      {
+        "path": ".handoff/governance/prompt-workflow/aem-facts.json",
+        "blob": "2c0dfc0a9f9ca91dd3cebea305b8a370f811f519",
+        "exact": true
+      },
+      {
+        "path": ".handoff/governance/prompt-workflow/aem-facts.md",
+        "blob": "1bb796df75d110f04fce8ed837d5e1473c341e48",
+        "exact": true
+      },
+      {
+        "path": ".handoff/STATE.json",
+        "blob": "d261986fa94248d98208acc6487e87d2d7314888",
+        "unchanged": true
+      },
+      {
+        "path": ".handoff/NEXT_TASK.json",
+        "blob": "52389946a2a639c90cff935e2c6780c37baf96e2",
+        "unchanged": true
+      },
+      {
+        "path": ".handoff/AGENTS.md",
+        "blob": "d43f1f4ef275a5cad3037ac6cc1f9ce08a943e77",
+        "unchanged": true
+      }
+    ],
+    "tests": "76/76 original regression + 6/6 new including default exact repo-origin fixture fallback",
+    "legacy_log_sha256": "5acf55bc16a235afee537807d516287875c6bf9551d71bed7585031cb908169b",
+    "new_log_sha256": "50f12fb9c6853f06796c0e15b43e1e817fac8251cd5a63464d236f81067a33f2",
+    "prepare_status": "READY_TO_ARCHIVE",
+    "prepare_exit": 0,
+    "prepare_start_utc": "2026-12-23T04:57:58.843264874Z",
+    "prepare_end_utc": "2026-12-23T04:58:37.446624536Z",
+    "plan_sha256": "dfe32745fbe9c6f2a7f392735cbe90fffbc5456973c0734ad9d7e8ea8a33159b",
+    "metadata_source_and_tool": "f241cfcc833d069dc40333efc10ab6c1facfb5a9",
+    "archive_parent_at_prepare": "75507a82334933123c64f5c279b02cebdcd6aa89",
+    "old_pending_preserved": 20,
+    "pending_count": 23,
+    "reconciled": 0,
+    "old_state_next_agents_unchanged": true,
+    "execution_authorized": false,
+    "formal_acceptance_delta": 0,
+    "preupdate_check_remote": "75507a82334933123c64f5c279b02cebdcd6aa89",
+    "update_ref": {
+      "expected_sha": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "sha": "4dec7872916dd8e0f78d327b28418a844e80a271",
+      "force": false,
+      "success": true
+    },
+    "postupdate": {
+      "head": "4dec7872916dd8e0f78d327b28418a844e80a271",
+      "expected": "4dec7872916dd8e0f78d327b28418a844e80a271",
+      "exact": true,
+      "results": [
+        {
+          "path": ".handoff/governance/prompt-workflow/aem-facts-meta.json",
+          "blob": "44fef2bec0d0b1e40642ee0239c9d5f1f1fa8e5d",
+          "exact": true
+        },
+        {
+          "path": ".handoff/governance/prompt-workflow/aem-facts.json",
+          "blob": "2c0dfc0a9f9ca91dd3cebea305b8a370f811f519",
+          "exact": true
+        },
+        {
+          "path": ".handoff/governance/prompt-workflow/aem-facts.md",
+          "blob": "1bb796df75d110f04fce8ed837d5e1473c341e48",
+          "exact": true
+        },
+        {
+          "path": ".handoff/STATE.json",
+          "blob": "d261986fa94248d98208acc6487e87d2d7314888",
+          "exact": true
+        },
+        {
+          "path": ".handoff/NEXT_TASK.json",
+          "blob": "52389946a2a639c90cff935e2c6780c37baf96e2",
+          "exact": true
+        },
+        {
+          "path": ".handoff/AGENTS.md",
+          "blob": "d43f1f4ef275a5cad3037ac6cc1f9ce08a943e77",
+          "exact": true
+        }
+      ]
+    },
+    "actual_existing_verify_publication": true,
+    "actual_existing_freshness": {
+      "status": "COVERED_EXCEPT_VERIFIED_PUBLICATION",
+      "observed_head": "4dec7872916dd8e0f78d327b28418a844e80a271",
+      "coverage_commit": "f241cfcc833d069dc40333efc10ab6c1facfb5a9",
+      "tool_commit": "f241cfcc833d069dc40333efc10ab6c1facfb5a9",
+      "publication_commit": "4dec7872916dd8e0f78d327b28418a844e80a271",
+      "execution_authorized": false,
+      "log_sha256": "f087469444caa4786e5e27b2440a5ab4b0971c21225c1b0bd58c52f342475cd7"
+    }
+  },
+  "independent_preupdate_review": "GO exact source child + generated child, compare lineage ahead1+1, 7 allowed paths only. Independently old remote same, source bodies match candidate exactly; test fallback only Path and verified local fixture. Metadata readback, pending 20 retained +3, zero reconciled, R191 personal-only delta0, two diagnostic HOLD rows no task/candidate/body/authority, no conflicts/gaps/embedded originals. STATE/NEXT/AGENTS unchanged. No mutation by reviewer.",
+  "decision": "AEM repair actually connected and current managed facts verified by existing nonforce writer readback and freshness helper. P263 ordinary engineering closure; no V1 product release, no formal G2, P262 T03 HOLD unchanged. Proceed to remaining G2 experimental decisions only within existing approved bounds."
+}
