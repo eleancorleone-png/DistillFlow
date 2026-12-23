@@ -1,0 +1,69 @@
+{
+  "round": "DF-FR-029",
+  "status": "HOLD_HOST",
+  "frozen": "7e7d6d486e129450593dd8fdb1fd98d3a1927614",
+  "payload": "4e22977154d0290e028e8f0f1ac7b1d19e184a7c",
+  "payload_sha256": "a8e112da2c4b9f8c7213d848640b049ab02300fe06d1223dbc929e901004d895",
+  "bootstrap": "f7b5b6f51ec6d1c407a2fd4d63cfc752f2569ed1",
+  "bootstrap_sha256": "7ad8569a7ffc158c3960f0e9b28120aaf398debe48289fe2ac70023caccce80f",
+  "authorization": "Owner explicitly approved one original isolated synthetic preparation, original real import separate conditional unused.",
+  "actual": {
+    "original_online": true,
+    "default_readonly_probe": {
+      "windows": true,
+      "ordinary_medium_nonadmin": true,
+      "python": "3.11.9",
+      "python312": "NOT_ESTABLISHED",
+      "writable": "NO_PLATFORM_READ_ONLY"
+    },
+    "scoped_attempt": {
+      "tool_exit": 1,
+      "seconds": 0.934,
+      "receipt": {
+        "body": null,
+        "real_data": false,
+        "real_requests": 0,
+        "stage": "HOST",
+        "status": "HOLD"
+      }
+    },
+    "root_created": false,
+    "code_fetch": false,
+    "synthetic_write": false,
+    "real_requests": 0,
+    "real_data": false
+  },
+  "independent_cold": {
+    "score": 67,
+    "dimensions": [
+      10,
+      9,
+      7,
+      8,
+      5,
+      10,
+      10,
+      8
+    ],
+    "result": "Exact pinned bootstrap and 19 file payload verified. HOST gate precedes parent, code download, root creation; failure predicate unknown; default read-only evidence not transportable to escalated execution. Outer exit1 not necessarily actual bootstrap exit2."
+  },
+  "self_review": [
+    10,
+    9,
+    7,
+    8,
+    5,
+    10,
+    10,
+    8
+  ],
+  "dogfooding": {
+    "what": "Prior actual FR026 safe native handles, FR028 core, explicit HOST boundary and positive qualification; exact 3.11.9 timing adaptation reviewed, not executed.",
+    "friction": "Platform read-only context differed from separately reviewed execution; generic HOST gate is too coarse to identify actual failing predicate; avoid assuming UAC, don't retry.",
+    "next": "A normal explicitly user-controlled ordinary session with independently pinned offline code-only package may be legitimate if newly approved, with exact safe scope and no security bypass. User may choose not to. Do not alter CLM or platform safety. Alternative parallel synthetic arena continues."
+  },
+  "one_use": {
+    "prep": "CONSUMED",
+    "actual_market": "UNUSED; remains LOCKED/HOLD"
+  }
+}
