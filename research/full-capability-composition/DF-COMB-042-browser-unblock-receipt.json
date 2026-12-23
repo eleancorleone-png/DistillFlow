@@ -1,0 +1,24 @@
+{
+  "round": "DF-COMB-042",
+  "status": "PASS_SCOPED_PUBLIC_STATIC_BROWSER_DISPLAY",
+  "original_static_receipt": "a3b5cc9c7cdbe3d26b463bc183a39a9b42e001b0",
+  "FR007_A": {
+    "commit": "ae111f11ee3869e8259b700dd84fab41eb775a7f",
+    "status": "HOLD_CHROMIUM_SANDBOX"
+  },
+  "FR007_B": {
+    "commit": "79a0a9bc52e3556004d449ac063fc3f36bfad133",
+    "blob": "1f343a02ee3802a4346dfff6a7078190135ec91b",
+    "run": 51395836323,
+    "job": 158802063182,
+    "scope": "Desktop and mobile simulation fixed historical console, cold73/80, verified screenshots"
+  },
+  "distinct_new_capability": "Actual native browser static display and interaction; not private cross-host or real device",
+  "remaining": [
+    "M11 overall",
+    "live application data",
+    "Owner access and task controls",
+    "G2"
+  ],
+  "new_atom": false
+}
