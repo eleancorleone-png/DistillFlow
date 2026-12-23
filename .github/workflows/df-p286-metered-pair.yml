@@ -1,0 +1,107 @@
+name: DF P286 approved real Pro max 0 A pair
+on:
+  push:
+    branches: [experiment/df-g2-metered-pilot]
+    paths: ['p286-public-pair/approved-marker.json']
+permissions:
+  contents: read
+concurrency:
+  group: df-p286-approved-pro-max-pair-one-occurrence
+  cancel-in-progress: false
+jobs:
+  pair:
+    if: github.run_attempt == 1 && github.ref == 'refs/heads/experiment/df-g2-metered-pilot' && github.event_name == 'push' && github.event.before == 'd073744e0487fc79a5584f3414a1939eca270a0a' && !github.event.forced && !github.event.created && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    environment: df-g2-metered-pilot
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Exact Owner gate and materialize pinned public source
+        id: gate
+        env:
+          DF_G2_APPROVED_TRIGGER_SHA: ${{ vars.DF_G2_APPROVED_TRIGGER_SHA }}
+        run: |
+          python -I -S -B - <<'PY_GATE'
+          import hashlib,json,os,pathlib,re,subprocess
+          e=os.environ
+          assert e['RUNNER_ENVIRONMENT']=='github-hosted' and e['GITHUB_REPOSITORY']=='eleancorleone-png/DistillFlow' and e['GITHUB_REF']=='refs/heads/experiment/df-g2-metered-pilot' and e['GITHUB_EVENT_NAME']=='push' and e['GITHUB_RUN_ATTEMPT']=='1'
+          assert 'DEEPSEEK_API_KEY' not in e
+          sha=e['GITHUB_SHA'];assert re.fullmatch('[a-f0-9]{40}',sha) and sha==e['DF_G2_APPROVED_TRIGGER_SHA']
+          assert subprocess.run(['git','rev-parse','HEAD'],capture_output=True,check=True,text=True).stdout.strip()==sha
+          assert subprocess.run(['git','show','-s','--format=%P','HEAD'],capture_output=True,check=True,text=True).stdout.strip()=='d073744e0487fc79a5584f3414a1939eca270a0a'
+          assert set(subprocess.run(['git','diff','--name-only','HEAD^','HEAD'],capture_output=True,check=True,text=True).stdout.splitlines())=={'.github/workflows/df-p286-metered-pair.yml','p286-public-pair/approved-marker.json','p286-public-pair/bundle.json'}
+          m=pathlib.Path('p286-public-pair/approved-marker.json').read_bytes(); b=pathlib.Path('p286-public-pair/bundle.json').read_bytes()
+          assert hashlib.sha256(m).hexdigest()=='6ff3984ae6f24cb0bf0de7d560f5d0e43f64f65cd95843ab8e44d002392bc891' and hashlib.sha256(b).hexdigest()=='710e031ba955fde6bd25f2f1c6df54d9f1d91bc233c71898b8bd768100797e0f' and len(b)==139362
+          b=json.loads(b); assert b['schema']=='DF-P286-PUBLIC-PAIR-PACKAGE/1' and set(b)=={'schema','files'}
+          assert set(b['files'])=={'public.pem', 'public_candidate_harness.py', 'rolling_ledger.py', 'orchestrator.py', 'frozen_launch.py', 'public_probe.py', 'requirements.lock', 'provider.py', 'run_entry.py', 'task.txt', 'qualify_host.py', 'workspace_adapter.py', 'matched_pair_stage1.py', 'ast_navigation.py', 'Dockerfile', 'qualified_ast_navigation.py', 'qualification.py', 'freeze_slots.py', 'qualified_candidate_runner.py'}
+          p=pathlib.Path(e['RUNNER_TEMP'])/'df-p286-host';p.mkdir(mode=0o700,exist_ok=False)
+          for n,v in b['files'].items():
+              assert set(v)=={'sha256','source'} and isinstance(v['source'],str)
+              raw=v['source'].encode();assert hashlib.sha256(raw).hexdigest()==v['sha256']
+              fd=os.open(p/n,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+              with os.fdopen(fd,'wb') as f:assert f.write(raw)==len(raw)
+          with (p/'marker.json').open('xb') as f:assert f.write(m)==len(m)
+          print('DF_P286_EXACT_OWNER_GATE_PASS')
+          PY_GATE
+      - name: Qualify unchanged sandbox in the same job without model key
+        id: qualify
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "${DEEPSEEK_API_KEY:-}"
+          cd "$RUNNER_TEMP/df-p286-host"
+          docker build --pull --no-cache --tag df-p286-local:qualification .
+          image="$(docker image inspect --format '{{.Id}}' df-p286-local:qualification)"
+          echo "DF_P286_IMAGE_ID=$image"
+          source_id="$(docker create --pull never "$image" /bin/true)"
+          cleanup() { if test -n "$source_id"; then docker rm -f "$source_id" >/dev/null 2>&1 || true; fi; }
+          trap cleanup EXIT
+          mkdir -p deps/jsonschema/tests deps/referencing/tests
+          for path in jsonschema/_keywords.py jsonschema/validators.py referencing/_core.py referencing/jsonschema.py jsonschema/tests/test_validators.py referencing/tests/test_core.py referencing/tests/test_jsonschema.py; do
+              docker cp "$source_id:/opt/df/deps/$path" "deps/$path"
+          done
+          docker rm "$source_id" >/dev/null
+          source_id=''
+          python -I -S -B - "$image" <<'PY_HOST'
+          import sys,runpy,pathlib
+          root=pathlib.Path.cwd();sys.path.insert(0,str(root))
+          runpy.run_path(str(root/'qualify_host.py'),run_name='__main__')
+          PY_HOST
+          python -I -S -B - <<'PY_FREEZE'
+          import sys,pathlib,json
+          root=pathlib.Path.cwd();sys.path.insert(0,str(root))
+          import frozen_launch as F
+          F.verify(root,root/'deps',json.loads((root/'marker.json').read_text()))
+          print('DF_P286_FREEZE_AND_ACTUAL_A_TOOL_PASS')
+          PY_FREEZE
+          echo "DF_P286_QUALIFIED_IMAGE=$image" >> "$GITHUB_ENV"
+          echo DF_P286_HOST_READY=1 >> "$GITHUB_ENV"
+      - name: Run one approved paid pair (no retry)
+        id: paid
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DF_G2_DEEPSEEK_API_KEY }}
+          DF_G2_APPROVED_TRIGGER_SHA: ${{ vars.DF_G2_APPROVED_TRIGGER_SHA }}
+          DF_P286_BUNDLE_PIN: 710e031ba955fde6bd25f2f1c6df54d9f1d91bc233c71898b8bd768100797e0f
+          DF_P286_MARKER_PIN: 6ff3984ae6f24cb0bf0de7d560f5d0e43f64f65cd95843ab8e44d002392bc891
+        run: |
+          python -I -S -B - <<'PY_PAID'
+          import hashlib,json,os,pathlib,runpy,sys
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'df-p286-host'
+          bundle_raw=pathlib.Path('p286-public-pair/bundle.json').read_bytes(); marker_raw=pathlib.Path('p286-public-pair/approved-marker.json').read_bytes()
+          assert hashlib.sha256(bundle_raw).hexdigest()==os.environ['DF_P286_BUNDLE_PIN'] and hashlib.sha256(marker_raw).hexdigest()==os.environ['DF_P286_MARKER_PIN']
+          assert (p/'marker.json').read_bytes()==marker_raw
+          b=json.loads(bundle_raw)
+          for n,x in b['files'].items():assert hashlib.sha256((p/n).read_bytes()).hexdigest()==x['sha256']
+          sys.path.insert(0,str(p));runpy.run_path(str(p/'run_entry.py'),run_name='__main__')
+          PY_PAID
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.gate.outcome == 'success' && steps.paid.outcome != 'skipped'
+        with:
+          name: df-p286-encrypted-pair-receipt
+          path: ${{ runner.temp }}/df-p286-public/
+          retention-days: 7
+          if-no-files-found: error
