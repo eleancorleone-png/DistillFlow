@@ -1,0 +1,13 @@
+{
+  "round": "DF-FR-029",
+  "objective": "One Owner-approved original-machine isolated preparation and synthetic physical write/read qualification with existing CPython3.11.9, no market data.",
+  "authorization": "User selected 批准一次原机隔离准备（推荐） Sentinel_e2263c0d0b788191b34626f5204011d7; older real import remains unused.",
+  "draft": "Original read-only witness: new verified original PC connected, ordinary medium nonadmin, Python3.11.9, no 3.12 established, platform read-only, per-command approval available. Minimal new owned non-sync directory and synthetic write/read only; no install/global environment or token elevation.",
+  "revision": "Independent acceptance: strict CPython3.11.9 creation-time stat/fstat domains plus separate native ChangeTime/identity/size/links/ACL/no-reparse/no-write-sharing checks. Exact native metadata stable on held/reopened handle, no relaxed guard. Scoped platform approval not Windows UAC; verify same ordinary identity before operation; deny if unsupported, no alternate. Use existing core and private synthetic fixture to validate real local physical exclusive transaction and fresh-process readback; no Binance or real data.",
+  "refs": [
+    "https://github.com/python/cpython/blob/v3.11.9/Python/fileutils.c#L1002-L1028",
+    "https://github.com/python/cpython/blob/v3.11.9/Python/fileutils.c#L1042-L1085"
+  ],
+  "scope": "One exact new original local non-sync directory, code-only package transfer from official repository pinned exact bytes, synthetic material only; no original private file reads unrelated, no admin permission, global settings, PowerShell language mode bypass, raw market data, account/keys/fees. Platform approval if required, stop on denial. Test failure preserves only owned synthetic scope and no retry. Child verifies original env ID ccarenv_b64_Y2NhcmVudl82YjJjMDJlN2FkOTg4MTkxYWQzMjk5MTJlYjNkZTg5Ng.",
+  "acceptance": "Ordinary same token, private local root identity and ACL, strict 3.11.9 time domain/native stable, pinned synthetic input byte match and checksum, local physical exact commit/report readback, fresh process RO exact, no original data or real request. Actual original binding and once reservation for real data remains separate later conditional action."
+}
