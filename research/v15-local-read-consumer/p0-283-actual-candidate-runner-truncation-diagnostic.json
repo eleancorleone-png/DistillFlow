@@ -1,0 +1,50 @@
+{
+  "round": "P283",
+  "parent": "441bea5dfdd211a17b72aedd3b7f846fcfa89541",
+  "scope": "ACTUAL_NO_MODEL_DIAGNOSTIC_SEALED_PUBLIC_TEST_CANDIDATE",
+  "status": "PASS_REPRODUCED_TRUNCATION_MECHANISM_AND_BOUNDED_KNOWN_TEST_FAILURE",
+  "P282_original": "PUBLIC_RUNNER_UNKNOWN after 13th provider response, no raw final tool receipt; original remains UNKNOWN, no retroactive attribution",
+  "candidate_static": "four original byte-exact source files, new test only SHA531bc5bd27dc6a3197a6d9121c7c555431744ce1633058ad5ec70657f2846842",
+  "actual_host": {
+    "branch": "experiment/df-g2-metered-pilot",
+    "commit": "bff76d53029b486a478f9166ff2d5ffee68428c8",
+    "workflow": ".github/workflows/df-p283-candidate-diagnostic.yml",
+    "workflow_sha256": "deec6dada6d08be76fa271c654010fc63e74001d053f81eac4fa0654a30c09ef",
+    "run": 51273069070,
+    "job": 158382300744,
+    "outer_status": "success",
+    "image": "sha256:2097a5f7cd354a4d9fd826c270f756147da8e9b5228c45abac85cbc63c05dc07",
+    "same_candidate_and_runner_caps": true
+  },
+  "exact_replay": {
+    "status": "INFRA_ERROR",
+    "exit_code": 1,
+    "cleanup_verified": true,
+    "truncated": true,
+    "diagnostic_stage": "ATTACH_TRUNCATED",
+    "stdout_bytes": 8192,
+    "stdout_sha256": "98cb84de0efb7ee15e6593ef2fa84baf3dfe27e5c5a1c2be30a77bf2606a47f7",
+    "stderr_bytes": 0,
+    "public_470_marker": true,
+    "final_candidate_failure_marker": false,
+    "reference_error_marker": false
+  },
+  "conditional_presentation_only": {
+    "change": "pytest --tb=short only; same tests, source, sandbox, limits",
+    "status": "FAIL",
+    "exit_code": 1,
+    "cleanup_verified": true,
+    "truncated": false,
+    "diagnostic_stage": "COMPLETE",
+    "stdout_bytes": 4375,
+    "stdout_sha256": "5f5c4c78d838d1ee458a6c11bbe316e9b3ae981d269247cd1da90415fdbfe717",
+    "stderr_bytes": 0,
+    "public_470_marker": true,
+    "candidate_failure_marker": true,
+    "reference_error_marker": true
+  },
+  "interpretation": "Same sealed test reproduces exact output cap truncation; short traceback makes expected regression failure usable. Original P282 receipt missing, cannot prove original same cause, so keep original UNKNOWN and no comparison. New diagnostic not provider replay, no candidate fix, no A/B/AB result.",
+  "next": "P284 ordinary repair public test presentation short traceback and exact bounded runner receipt sealed privately before adapter/wrapper validation. Keep truncated/cleanup unknown fail-closed; no automatic replay/paid calls. Actual no-model regression required.",
+  "new_fees": 0,
+  "formal_G2": false
+}
