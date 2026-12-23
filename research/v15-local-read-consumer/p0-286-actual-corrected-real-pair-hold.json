@@ -1,0 +1,152 @@
+{
+  "round": "P286",
+  "parent": "612a22efc14a4a396e09053987077ebc2816e6da",
+  "scope": "OWNER_APPROVED_CORRECTIVE_REPEAT_REAL_PUBLIC_0_A_PAIR_NOT_INDEPENDENT_TASK",
+  "status": "HOLD_BOTH_ENGINEERING_DELIVERIES_FAIL",
+  "user_authorization": {
+    "cap_cny": 50,
+    "one_occurrence": true,
+    "arm_cap_cny": 25,
+    "max_requests": 30
+  },
+  "free_readback": {
+    "run": 51274428786,
+    "job": 158386745471,
+    "observed_sha": "aa4566542bf54013bb79233b736521e41997bf6f",
+    "match": true
+  },
+  "actual": {
+    "commit": "aa4566542bf54013bb79233b736521e41997bf6f",
+    "run": 51274520954,
+    "job": 158387042235,
+    "outer_workflow": "success",
+    "actual_pair_status": "STAGE1_UNSCORED",
+    "provider": "deepseek-v4-pro/max",
+    "transport_invocations": 30,
+    "complete_provider_meters": 30,
+    "unknown_or_pending_provider": 0,
+    "matched_fingerprint": true,
+    "baseline": {
+      "position": 1,
+      "attempts": 15,
+      "status": "HOLD",
+      "reason": "CALL_BOUND_NO_FINAL",
+      "artifact_sha256": "039de0f4332ecba5ff531d53f5c22048dded2daa095830f58d7e579f7abc4d85",
+      "known_invalid_no_effect": 5,
+      "tool_calls": 11,
+      "method_calls": 0,
+      "public_tests": [
+        "FAIL",
+        "PASS",
+        "FAIL"
+      ],
+      "source_changes": 0,
+      "partial_regression": true
+    },
+    "A": {
+      "position": 2,
+      "attempts": 15,
+      "status": "HOLD",
+      "reason": "CALL_BOUND_NO_FINAL",
+      "artifact_sha256": "9f21a0f1de4ae558de664adc31c31a4098a26bce9def0c14da3a8756cb4667f7",
+      "known_invalid_no_effect": 1,
+      "tool_calls": 14,
+      "method_calls": 1,
+      "public_tests": [
+        "FAIL"
+      ],
+      "source_changes": 0,
+      "partial_regression": false
+    },
+    "B_effect": null,
+    "AB_effect": null,
+    "quality_gain": "NOT_DEMONSTRATED",
+    "formal_G2": false
+  },
+  "cost": {
+    "baseline": {
+      "input_hit": 575872,
+      "input_miss": 37473,
+      "output": 24618,
+      "total_tokens": 637963,
+      "peak_estimate_cny": "1.1747046"
+    },
+    "A": {
+      "input_hit": 344960,
+      "input_miss": 35198,
+      "output": 18068,
+      "total_tokens": 398226,
+      "peak_estimate_cny": "0.908106"
+    },
+    "input_hit": 920832,
+    "input_miss": 72671,
+    "output": 42686,
+    "total_tokens": 1036189,
+    "known_peak_rate_estimate_cny": "2.0828106",
+    "peak_obligation_units": 208281060,
+    "balance_window_delta_cny": "1.58",
+    "balance_delta_attributable": false,
+    "actual_billed_cny": null,
+    "qualified_work_denominator": 0,
+    "successful_work_cost": "UNDEFINED",
+    "note": "A lower observed token/estimate count but both failed; order and adaptive repeat confounds, no successful-work efficiency claim"
+  },
+  "custody": {
+    "artifact_id": 17637584362,
+    "zip_bytes": 1281833,
+    "zip_sha256": "e5d7057b82a488cc8e45c81fc0b5044bcfe6a1881cb95c2e5186805de0679488",
+    "cipher_bytes": 1280399,
+    "cipher_sha256": "bf8ab790f1d428821e363f141265574fd4ff9f10fd19228269508b34dc8e80c5",
+    "decrypted_files": 124,
+    "decrypted_total_bytes": 5323030,
+    "actual_authenticated_cms_decryption": true,
+    "private_cleanup_verified": true,
+    "pre_dispatch_plan_sha256": "b02a7ce761d855a67032157cf5d05054d6b8bc77d74d6e744a7d63f3a9504026",
+    "private_seed_reproduced_exact_plan": true,
+    "allocation_unblinded_only_after_static_grade_seal": true,
+    "raw_audit_not_published": true
+  },
+  "blind_static_grade": {
+    "sha256": "c6692c4f0d26db4edeb73fdddc1c7ec966ad233ffe04aa34c836270449397fa8",
+    "blind1": "FAIL required implementation / PARTIAL regression, relative positive/negative draft; absolute absent, broad-catching diagnostic not acceptance",
+    "blind2": "FAIL required implementation and regression deliverable",
+    "blind1_test_sha256": "0228920628ff7b6a73b9f6893cad75eb2b2d1513a69b4da4d60723dd1f27a8e5",
+    "blind1_test_bytes": 2407,
+    "hidden_candidate_execution": "NOT_RUN_IDENTICAL_IMPLEMENTATION",
+    "no_hidden_score_inferred": true,
+    "all_four_implementation_files_in_both_seats_byte_identical_to_original": true
+  },
+  "instrumentation": {
+    "all_four_actual_runner_raw_receipts_persisted": true,
+    "all_four_untruncated": true,
+    "all_four_cleanup_verified": true,
+    "runner_receipt_sha256": [
+      "8567028eff2d8edecde4601f1828eb9ddd83ab67f130686ba05855e2d1b010d9",
+      "d2cd320b34ae96670bde41e3fd6e55f4ccd836b7461b9343161a1ece0eda571b",
+      "4b9b6e6f8d881bbc2afbec4a7bcdedca3bdc0e807fe927cad9fd3e136d638999",
+      "18abca97defe1e9c841fe642de998772fe3a90a5791da60e8d4f8ac51476a098"
+    ],
+    "observed_baseline_four_rejected_writes": "one wrong old file hash, all four replacement text missing required newline before retained suffix; local pure splice replay rejects original, accepts appended newline only at splice layer. Three correct hashes. No mutated candidate, no proof repaired code would work.",
+    "observed_A": "one out-of-range read, one real navigation method call, no attempted mutation before call bound",
+    "remaining": "P285 feedback applies to read ops not typed edit errors; potential ordinary usability fix, insufficient reason for third paid run on same task."
+  },
+  "next": "Do not repeat paid experiment on #1362. Preserve negative failure and metering; consider minimal truthful edit-contract feedback offline only if reusable. Reassess fit of A navigation and realistic tool horizon using independent review; no claim of G2 or native Dot cost.",
+  "formal_G2": false,
+  "gate_delta": 0,
+  "independent_cold": {
+    "decision": "GO_TO_APPEND_NEGATIVE_HOLD_NO_NEW_PAID_REPEAT",
+    "actual_public_job_logs_verified": true,
+    "process_scores": [
+      9,
+      9,
+      7,
+      8,
+      9,
+      7,
+      10,
+      9
+    ],
+    "total": 68,
+    "limitations": "Instrument recovery succeeded; both engineering deliveries failed; no effect estimate. Independent review recomputed cost and verified public gate, job, artifact metadata and blind grade seal."
+  }
+}
