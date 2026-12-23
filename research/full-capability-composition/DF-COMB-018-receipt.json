@@ -1,0 +1,136 @@
+{
+  "round": "DF-COMB-018",
+  "status": "VERIFIED_SCOPED",
+  "parent": {
+    "commit": "5c4534c466836ed2da2ee2cdb9a67ac3aa2661b6",
+    "blob": "44724d21ee74c98d3edac62c1849683a7e20581e",
+    "path": "research/full-capability-composition/DF-COMB-017-receipt.json"
+  },
+  "prompt": {
+    "commit": "4db44c1ce16773caf05287ce1708e9cd089372ca",
+    "blob": "e0b75de6007ca6380ee4d1aa9d58c9c92efa55df",
+    "readback": "EXACT"
+  },
+  "actual_need": "017 clean extraction failed due to modes/runtime path; R1 document-only correction; 015A lacked actual launcher/installer. Deliver fixed safe clean install+actual selected two-tool task, retained operational handoff followed by ordinary CLI downstream export, not broadened task dispatch.",
+  "implementation": {
+    "inheritance": "unchanged 017R1 exact nested 609976B sha88edaa78c93a28b44bfe5a145f7f11f00e0b6c2ce87716ae9db64fe4c25362ff; official MCP and unchanged selected memory CLI. New standard-library wrapper, no new distributions or downloads; existing qualified Python3.12.16 Linux same-host runtime prerequisite. No unnecessary LangGraph/Inspect activation.",
+    "candidate": {
+      "bytes": 603315,
+      "sha256": "0e73038de330c15c52b2ac098405e025af439d972e092c2274b895d131f2f0e3",
+      "members": 6,
+      "manifest_entries": 5,
+      "wrapper_bytes": 7226,
+      "wrapper_sha256": "674285dee2264584618575a60b4f1f5a2edf30e480bd52c706a34e301af6f6e6",
+      "test_bytes": 3164,
+      "test_sha256": "3baf165e544d3c88c50cd9401db6ccd555d42ba77f5d900dbac08c92a8de8a6e"
+    },
+    "root_proof": {
+      "bytes": 618435,
+      "sha256": "d327ad6cd087f4d182a651c3252c29bc3d69c3cee2f562d4f570a5c95ddb87e9"
+    }
+  },
+  "actual": {
+    "engine": "fresh install/run/reopen/use and 7 test groups passed in 12.25s",
+    "primary": "outer manifest matches all five, exact 159 installed files and private 0700/0600 after execution, install creates new directory; full extracted tree verified on run/use. Actual selected_original comb-015-a and effective_capability C02C/C19C scoped through015; fixed core supported choice; task result and externally held pin nonoverwrite; distinct reopen process verified result; downstream ordinary core CLI exported exact original; root 7/7 tests 11.288s.",
+    "result": {
+      "bytes": 11381,
+      "sha256": "633086e2e1f2abf49d2858c6a3d440eb98c88e9b98555c43f0cae47f9793d7c5"
+    },
+    "downstream": {
+      "bytes": 7189,
+      "sha256": "56e4f9b66b20b8eab169c673a51ae8d8ee9daec5d93a936212a603710d203ca3",
+      "original_commit": "8a992a038b68bbf7b8509bbf7d482d8024efc135",
+      "blob": "31fe67b1e3e9a2e01d0b857971b6ec35599c3b97"
+    },
+    "test_groups": "wrong task/scope/version/pin/extra/unselected tools; unsafe mode; symlink; extracted source/ZIP tamper; wrong pin/result tamper; install/run/use nonoverwrite; positive",
+    "independent_consumer": {
+      "new_history_free": true,
+      "actual": "separate fresh installation 159, run+external caller pin, exit, fresh reopen and use; ordinary direct CLI separate exact bytes, wrong pin/duplicate use denied body null and prior unchanged",
+      "elapsed_seconds": {
+        "install": 1.548,
+        "run": 4.417,
+        "reopen": 0.087,
+        "use": 0.227,
+        "direct_fallback": 0.232
+      },
+      "decision_artifact": {
+        "bytes": 3202,
+        "sha256": "cb033ad56a72b3f708e31f33207404cfde0bd28bc44b68a236e2026576dcf026"
+      },
+      "decision": "Default ordinary minimal core/direct CLI for simple fixed public reads; optional workbench for genuine persisted handoff; evaluation only real need. Do not add more fixed-task wrappers; new-task support or actual portability separate.",
+      "failure": "First shell time binary unavailable before candidate invoked; shell timing used, no uncertain candidate retry."
+    },
+    "independent_cold": {
+      "fresh_install": "159 exact; same task result and downstream hashes; direct independent fallback exact",
+      "tests": "7/7 groups 10.702s; six additional refusals repeat use, result hardlink, request tamper, symlink task dir, duplicate JSON key, unknown command, all body null no retry; prior unchanged",
+      "recommendations": "nonblocking: README command examples should show verified absolute interpreter variable; full extracted tree check occurs run/use not install return; mode and compatibility boundaries already explicit."
+    },
+    "limitations": "one fixed task, selected hardcoded core; export is historical original not new substantive source knowledge. New contribution executable preparation and operational handoff, not arbitrary dynamic selection or new native host, cross-host, independent custody, OS sandbox, hostile concurrency or interrupted durable workflow. User-owned pin not independent service. Existing runtime transitive supply chain unresolved. Different operation timings no causal comparison."
+  },
+  "review": {
+    "dimensions": [
+      "instruction",
+      "inheritance",
+      "efficiency",
+      "autonomy",
+      "subagents",
+      "fix/source",
+      "evidence honesty",
+      "continuity"
+    ],
+    "self": {
+      "scores": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        10,
+        9
+      ],
+      "total": 73,
+      "reason": "actual runnable new install/handoff, no forced profiles; fixed selected context, no gain claim. Subsequent global dispatch still required."
+    },
+    "cold": {
+      "verdict": "GO_SCOPED_C02_LEAF_ONLY",
+      "scores": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        10,
+        9
+      ],
+      "total": 73,
+      "reason": "actual independent clean installation and downstream exact export, controlled rejects; narrow new product contribution, no blocking correction."
+    }
+  },
+  "prd_delta": {
+    "add": [
+      {
+        "id": "C02D",
+        "parent": "C02",
+        "name": "严格私有模式自动清洁安装与固定公开工程任务可执行工作台：联合两工具实际留存、跨进程重开和普通入口后续消费",
+        "state": "VERIFIED_SCOPED",
+        "remaining": "single fixed same Linux host task through015; existing compatible runtime required; no dynamic caller-supplied task/portable launcher, cross-host, native or full candidate qualification"
+      }
+    ],
+    "counts_after_overlay": {
+      "atomic_rows": 55,
+      "scoped_checked": 31,
+      "source_ideas": 56
+    }
+  },
+  "formal_G2": "NOT_ESTABLISHED/HOLD",
+  "formal_acceptance_change": 0,
+  "release": false,
+  "cost": {
+    "provider_calls": 0,
+    "new_paid_model_calls": 0,
+    "native_actual_cost": "UNKNOWN",
+    "gain": "NOT_ESTABLISHED"
+  }
+}
