@@ -1,0 +1,97 @@
+{
+  "round": "DF-COMB-036",
+  "status": "GO_SCOPED_NO_NEW_ATOM",
+  "parent": {
+    "commit": "e9bb86bfcede83bc55fe27ba03d9d55cb932bfe6",
+    "blob": "e8f25f185d29731d349bd3a8f20c7339d6acfdfc"
+  },
+  "prompt": {
+    "commit": "b62aa7f606a44149bc29e27c310fc44f1039aba3",
+    "blob": "2d0149ad20519d56fc7a41f568303acc1c116c20"
+  },
+  "actual": {
+    "old_disposable_reproduction": {
+      "backup_nested": {
+        "checkpoint_equal": true,
+        "destination_created": true,
+        "source_added_entries": 2
+      },
+      "restore_nested": {
+        "checkpoint_equal": true,
+        "destination_created": true,
+        "source_added_entries": 2
+      },
+      "sibling_control": {
+        "checkpoint_equal": true,
+        "source_unchanged": true
+      },
+      "original_034_unchanged": true
+    },
+    "implementation": "Versioned storage guard before backup reservation and restore checkpoint check, canonical and non-overlap of roots, only embedded storage pin changed in paired memory code. Existing data and old code unchanged.",
+    "root": {
+      "physical_negative_controls": 22,
+      "total_controls": 25,
+      "no_tree_mutation_on_denial": true,
+      "actual_sibling_backup_restore": true,
+      "derived_index_rebuild_and_fresh_get": true,
+      "selected_public_record": "comb-026",
+      "selected_bytes": 5443,
+      "public_blob": "5dfb9f036238f91a4666724f0e75515a73bf538f",
+      "public_raw_sha256": "5083fa9f093b10089db1333296d626d03f85d3b983e30bf703050607bbe92a32",
+      "checkpoint_source_backup_fixture_unchanged": true,
+      "no_source_reintake": true
+    },
+    "independent": {
+      "pre_execution_tree_verified": true,
+      "physical_negative_controls": 22,
+      "total_controls": 25,
+      "actual_sibling_restore_rebuild_fresh_get": true,
+      "selected_bytes": 5443,
+      "exact_public_hash_and_blob": true,
+      "source_backup_fixture_unchanged": true,
+      "no_reintake": true
+    }
+  },
+  "review": {
+    "cold_decision": "GO_SCOPED_NO_NEW_ATOM",
+    "cold_scores": [
+      10,
+      10,
+      9,
+      9,
+      9,
+      10,
+      10,
+      9
+    ],
+    "self_scores": [
+      10,
+      10,
+      9,
+      9,
+      9,
+      10,
+      10,
+      9
+    ]
+  },
+  "prd_delta": {
+    "add": [],
+    "update": [],
+    "counts_after_overlay": {
+      "atomic_rows": 58,
+      "scoped_checked": 34,
+      "source_ideas": 56
+    }
+  },
+  "parent_states": {
+    "C10": "PARTIAL",
+    "C16": "PARTIAL",
+    "C18": "PARTIAL"
+  },
+  "formal_G2": "NOT_ESTABLISHED/HOLD",
+  "formal_acceptance_change": "NONE",
+  "release": false,
+  "boundary": "Actual old nested backup/restore created child store while checkpoint remained equal; this is a source tree integrity gap for the documented disjoint recovery scope, not a claim of data corruption or disclosure. New guard verifies canonical internal roots and rejects relative destination; existing Path source constructor may normalize relative inputs and trivial textual separators. Trusted quiescent local roots only, no general hostile filesystem race, external custody, cross-host or formal acceptance claim. No duplicate capacity atom.",
+  "next": "Stop repeated recovery/guard testing absent genuine new need; select distinct actual PRD capability action using suitable existing tools."
+}
