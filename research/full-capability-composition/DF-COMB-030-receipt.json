@@ -1,0 +1,149 @@
+{
+  "round": "DF-COMB-030",
+  "status": "GO_NO_NEW_ATOM",
+  "parent": {
+    "commit": "4c84fffefb548cf3a3dc097f08707bd1d444c8d4",
+    "blob": "c16c400e243dc020e6b0f8b5866bd73389d04431",
+    "path": "research/full-capability-composition/DF-COMB-029-receipt.json"
+  },
+  "parent_current_redacted_version": {
+    "commit": "d3b11f360cf21a1eae05cb0aefc441f44801120a",
+    "blob": "ca9720108c855050beeee87fbc0bb331ec116d91",
+    "scope": "Owner-approved current file redaction only, no engineering conclusion changed or history rewritten. Do not propagate earlier private details."
+  },
+  "prompt": {
+    "commit": "73f2f37d8603dcbe5b4d23502ed14d2534ae73b7",
+    "blob": "5ccf56c5199beade4f2d12769717e599bc0d3a10"
+  },
+  "actual_need": "Existing 027 validated local two-tool entry required manual JSON/exact path setup; first actual 027 consumer rejected nested directory mode. Fixed 018 was historical, not current selectable scope.",
+  "implementation": "Separate minimal stdlib argparse selection/retain/reopen and versioned recipe. Exact original 027, existing R2 28-dependency runtime, explicit user-selected IDs, candidate/member/mode checks, clean fixed subprocess, canonical response/exclusive result, caller-held SHA, read-only fresh reopen. No new dispatcher or candidate repack. ZIP hash independently verified before extract; CLI checks extracted manifest and members.",
+  "actual": {
+    "artifact": {
+      "bytes": 6411,
+      "sha256": "e46b3c7887011ca8599b01752456bbfccea3d35718d4ef332a69d2e5316cc472",
+      "manifest_sha256": "7e9de9ebbc0e77681ef47586562aa1a6167aec6be2119f1b6f5ab04c9029f031",
+      "code_sha256": "e8f7eac67de26fd459582bb2a0c19ae1ff42c5977fde2a4cff0dd9660e0a0621",
+      "listed_members": 2,
+      "total_members": 3
+    },
+    "root": {
+      "sources": [
+        "comb-023-a",
+        "comb-024"
+      ],
+      "caps": [
+        "C02",
+        "C19C"
+      ],
+      "actual_calls": 3,
+      "no_handwritten_JSON": true,
+      "retained_bytes": 20026,
+      "retained_sha256": "f5988998c17ec0746b6eda7e04d1f579eb517817a6c586c080d06307761bd99b",
+      "fresh_reopen_identical": true,
+      "reopen_invocations": 0,
+      "ordinary_direct_exact": true,
+      "operator_handoff": {
+        "bytes": 1272,
+        "sha256": "d805501f2da82c67eff2bda1acf652bc012cea5e77911e9d0e3f245098e29428",
+        "fresh_process_exact": true,
+        "action": "Concrete safe onboarding/current local selection/reopen/fallback recipe."
+      },
+      "negative_count": 13,
+      "negative_rc2_stdout0_no_client": true,
+      "negative_sha256": "ea7f598c6de963acd6b8c7b5311684c6da5ac3428050729af5ca825f84d072e6"
+    },
+    "new_independent_consumer": {
+      "history_inherited": false,
+      "exact_030_and_027_fresh_extract": true,
+      "preflight_correction": "First separate preflight assertion compared 28 venv distributions with 29-row lock including vendored MCP; no CLI call. Corrected actual 28 external +1 exact vendored MCP; no task retry.",
+      "sources": [
+        "comb-026"
+      ],
+      "caps": [
+        "C04"
+      ],
+      "actual_calls": 2,
+      "no_handwritten_JSON": true,
+      "retained_bytes": 12206,
+      "retained_sha256": "5781a84e008822c1d1ffb7b3631e74ffa5e7afba6397f057ec7b939260b5f158",
+      "fresh_reopen_show_success": true,
+      "reopen_no_client": true,
+      "wrong_digest_rc2_stdout0": true,
+      "ordinary_exact": true,
+      "action": {
+        "name": "C04 safety exception operator handoff",
+        "bytes": 2731,
+        "sha256": "c8f3d309a7088ee1b2573de2aee83188d800ee09f4b42c00fa235c87556948c8",
+        "fresh_process_exact": true,
+        "scope": "Wrong/absent result binding stops; no broaden/recompute/retry; separately authorized ordinary exact read is not restoration or authorization.",
+        "C04": "PARTIAL"
+      }
+    },
+    "cold": {
+      "fresh_actual": true,
+      "sources": [
+        "comb-025",
+        "comb-026"
+      ],
+      "caps": [
+        "C19G",
+        "C07"
+      ],
+      "actual_calls": 3,
+      "retained_sha256": "a7a20d81c4e3a94cd1f806b02940b2abd9b9413ef3a85d9b01c762bd9d35f7fa",
+      "fresh_reopen_identical": true,
+      "wrong_dest_source_horizon_pin_mode_rejected": true,
+      "score": [
+        9,
+        10,
+        9,
+        9,
+        8,
+        10,
+        10,
+        9
+      ],
+      "total": 74
+    },
+    "proof": {
+      "root_bytes": 11039,
+      "root_sha256": "31f2a32f67184ca3cb029c07806e2c2f5bbf465795cb0f50704e287cc3cde9ac",
+      "independent_bytes": 61431,
+      "independent_sha256": "9577daae75d070985172fd29db266c71320edbaf41e038ffa393a1a359ee8fc4"
+    }
+  },
+  "limits": [
+    "Fixed public 027 through026 same UID/local host. External result digest not independent custody or authorization.",
+    "No GUI, no full ordinary user experience, no native host mounted, no fees/model/permission expansion.",
+    "No productivity or token savings claim; actual no handwritten JSON, visible preflight, no repeat invocation on reopen."
+  ],
+  "prd_delta": {
+    "add": [],
+    "update": [],
+    "counts_after_overlay": {
+      "atomic_rows": 57,
+      "scoped_checked": 33,
+      "source_ideas": 56
+    }
+  },
+  "review": {
+    "self": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      10,
+      10,
+      9
+    ],
+    "self_total": 75,
+    "cold_total": 74,
+    "cold_decision": "GO_SCOPED_NO_NEW_ATOM"
+  },
+  "formal_G2": "NOT_ESTABLISHED/HOLD",
+  "formal_acceptance_change": "NONE",
+  "release": false,
+  "cost": "No new paid/model; native cost UNKNOWN",
+  "next": "No repeat native setup or ordinary wrapper. Consider actual public evidence minimization defect observed and corrected by Owner, source-bound deterministic public projection with private evidence kept separate, not new mandatory governance. Otherwise decide practical stage from actual delivery gaps."
+}
