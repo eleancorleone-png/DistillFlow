@@ -1,0 +1,13 @@
+{
+  "round": "DF-COMB-021",
+  "parent": {
+    "commit": "3ee6a93e9aed794035b7c283a2790b2aeb8c9571",
+    "blob": "e4ed7b98d861388be5d038ea99c4f910a4e31c09",
+    "readback": "EXACT"
+  },
+  "roles": {
+    "draft": "020 independent cold reviewer",
+    "revision": "different independent prompt reviewer"
+  },
+  "prompt": "DF-COMB-021｜真实候选源码维护与成熟导航再用（C17/C18/C24）\n【依据】Owner D/F建设期全局、F9目标层成熟能力优先，不为轮次或原子数驱动。精确回读020 receipt@3ee6a93e9aed794035b7c283a2790b2aeb8c9571 blob e4ed7b98d861388be5d038ea99c4f910a4e31c09，PRD@91b34755784a109168c2965220ebcf15edd5c789 blob28d62db72983b5274429efc2ec4611d108d73501，55原子/31限定/56灵感；020普通Git/JSON实际非授权提案足够、零新增，不重做评审。P276@36abc7d9a8564eb62110ef225e7ea648d46d1aed research/v15-local-read-consumer/p0-276-qualified-method-navigation.json blob1eb26b631978a31262fecd4dcbe0a517516fdea9，实际 qualified_ast_navigation.py 10156B SHA0b787acc1a45b0eb4551c7a4082cb4e87aab2a6a56547607bb280e4c1d3573dc，test SHA281c4de82923868688b2e607d9a8754b1e3c00abd879551e81c218383449bbb9，旧P070不变、22原测试，实际三个固定源码/测试只读导航，helper/test语法候选、runtime binding/coverage UNKNOWN；继承007 Git回退，不另造索引。019辅助官方runner29wheel下载/hash/offline index/venv/import已过，transfer/full018未通过，独立不门控，019主状态HOLD，不重复失败路线。\n【真实任务门】独立工程席从合法已授权当前候选/项目真实源码、现有测试、实际故障或功能不足选择一个可复现、实际使用有贡献的问题，冻结源/test commit/blob/SHA、旧真实行为、合同、改动边界及判据。优先真实新任务选择/执行、导航可靠、实际可运行路径，不能因测试空白或语言理论可能性立项。P276 local_names只收Name Store/Del/定义/import，match capture/exception as name存AST字符串可能漏保守标识；只是可检验候选，非已证产品故障或完整绑定合同。只有真实当前候选或明确实际维护代码出现相关语法与真实冲突，观察重要误导且影响工程决定，才最小修复；未出现或任务不依赖，不强改，不以合成match fixture造需求。实际018固定任务若阻碍真实已有新工程任务，才最小必要支持；普通Git/文件/core足够就不延长壳。可选更重要真实问题并解释、不能强制修导航器，无真实价值则HOLD/NO_NEW_ATOM再选全局。\n【F9实做】成熟本地可用IDE/LSP/linter/静态分析、Git grep/读取、Python标准AST/symtable（静态scope不执行目标）、P276现有端点优先比较。充分则直接使用不重建工具，不声称完整解析；P276 candidate/unknown边界。旧真实失败或实需且现成不足才最小修复。捕获场景保守标识，考虑global/nonlocal/nested/lambda/comprehension/except清除及match局部模块，不能单语法推运行时，不引入任意执行/动态导入。其他真实源码维护实际定位目标及测试、固定原件、执行合法局部工作，产物新实质不只是导航报告。MCP/LangGraph/Inspect/solver仅自然需要、不下载019缺包。真实成熟复用允许零新增，但实际完成冻结工单。\n【实证】旧真实失败/未满足需求起点，旧失败→修复过、全部约定旧回归及新增定向测试；新功能保持旧合法行为并实新增用例，不编造红测。合法独立副本、原源码依赖精确核验、实际Git diff/check/apply、限范围及007实际逆向恢复原件；无变更普通路径独立复验产物。承诺错scope/pin/非法/不支持语法/注入源拒绝无正文、原件旧路径保留。静态候选不等于覆盖/绑定/执行权；实际测试仅已授权审查的隔离可执行代码，导航不import/execute目标。产物源码/测试/pin与实际结果留存；新无历史消费席实际用已选成熟/修复能力在另一个真实相关维护或实际后续工程步骤交付有价值产物，不只复述/无关回放；主控实跑、独立冷评核实旧/新、必要性、工具选择、正负/全回归、原件/rollback、实际消费。真实量时费/未知/失败，不推因果。零新增可GO；仅已验新实质最小叶，不抬父C17/C18/C24、初号机或G2。\n【全局流程】C02/C19可工作台确实重要但不重做015–018旧固定任务，C11/C14/C26真需求才用成熟能力，C33非首门。独立真实第二需求才并行，NO_DISPATCH非全局停。C13定稿精确回读→独立冻结/工程→主控实跑→独立消费→八维自评/新冷评→脱敏追加vision-archive精确回读→最小更新→全局起草另一席修订真实开工。无新增费用/模型API、私有数据、原机/跨宿主、权限/全局设置/发布/迁移/外部副作用，不替代平台要求。G2/C22/009 C08B HOLD、native cost UNKNOWN、正式验收及初号机退出合同不变。"
+}
