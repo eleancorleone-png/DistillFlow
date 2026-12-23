@@ -1,0 +1,535 @@
+name: DF P281 public fixture permission correction qualification
+on:
+  push:
+    branches: [experiment/df-g2-metered-pilot]
+    paths: ['.github/workflows/df-p281-permission-qualification.yml']
+permissions:
+  contents: read
+concurrency:
+  group: df-p281-permission-qualification-one-occurrence
+  cancel-in-progress: false
+jobs:
+  baseline:
+    if: github.run_attempt == 1 && github.ref == 'refs/heads/experiment/df-g2-metered-pilot' && github.event_name == 'push' && github.event.before == '72075d5b7bbe2af7e4e000f302b28e289b5b4c3b' && !github.event.forced && !github.event.created && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Build exact public wheel image, no credentials or model
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$GITHUB_REPOSITORY" = eleancorleone-png/DistillFlow
+          test "$GITHUB_REF" = refs/heads/experiment/df-g2-metered-pilot
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test -z "${DEEPSEEK_API_KEY:-}"
+          test -z "${AWS_ACCESS_KEY_ID:-}"
+          test -z "${GITHUB_TOKEN:-}"
+          base="$RUNNER_TEMP/df-p281"
+          mkdir -m 700 "$base"
+          cd "$base"
+          cat > Dockerfile <<'DF_EOF_Dockerfile'
+          FROM docker.io/library/python@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2
+          RUN python -I -S -B -c 'import sys,platform; assert sys.version_info[:2]==(3,12) and platform.machine()=="x86_64"'
+          COPY requirements.lock /opt/df/requirements.lock
+          RUN python -m pip --isolated --disable-pip-version-check download --no-cache-dir --only-binary=:all: --no-deps --require-hashes -r /opt/df/requirements.lock -d /opt/df/wheels && \
+              python -m pip --isolated --disable-pip-version-check install --no-index --no-deps --require-hashes --find-links=/opt/df/wheels --target=/opt/df/deps -r /opt/df/requirements.lock && \
+              PYTHONPATH=/opt/df/deps python -m pip --disable-pip-version-check check
+          COPY --chmod=0444 public_probe.py qualification.py /opt/df/
+          DF_EOF_Dockerfile
+          cat > requirements.lock <<'DF_EOF_requirements_lock'
+          # CPython 3.12 x86_64 Linux, exact verified public PyPI wheel digests.
+          jsonschema==4.26.0 --hash=sha256:d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce
+          referencing==0.37.0 --hash=sha256:381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231
+          attrs==26.1.0 --hash=sha256:c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309
+          rpds-py==2026.6.3 --hash=sha256:ecabd69db66de867690f9797f2f8fa27ba501bbc24540cbdbdc649cd15888ba6
+          jsonschema-specifications==2025.9.1 --hash=sha256:98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe
+          typing-extensions==4.16.0 --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8
+          pytest==8.4.2 --hash=sha256:872f880de3fc3a5bdc88a11b39c9710c3497a547cfa9320bc3c5e62fbf272e79
+          pluggy==1.6.0 --hash=sha256:e920276dd6813095e9377c0bc5566d94c932c33b27a3e3945d8389c374dd4746
+          packaging==26.4 --hash=sha256:81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2
+          iniconfig==2.3.0 --hash=sha256:f631c04d2c48c52b84d0d0549c99ff3859c98df65b3101406327ecc7d53fbf12
+          pygments==2.21.0 --hash=sha256:2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9
+          DF_EOF_requirements_lock
+          cat > public_probe.py <<'DF_EOF_public_probe_py'
+          """Public issue-derived acceptance smoke. No external retrieval; input and expectations public.
+          Expected failures at the unchanged baseline are evidence, not candidate passes.
+          """
+          import json,sys
+          from pathlib import Path
+          def probe():
+              from jsonschema import Draft202012Validator, ValidationError
+              from referencing import Registry, Resource
+              from importlib.metadata import version
+              reports=[]
+              def validate(name,validator,instance,want):
+                  try:validator.validate(instance); got="VALID"
+                  except ValidationError:got="VALIDATION_ERROR"
+                  except Exception as e:got=type(e).__name__
+                  reports.append(dict(case=name,expected=want,observed=got,match=got==want))
+              for label,prefix in (("relative",""),("absolute","https://example.invalid/")):
+                  base={"$schema":"https://json-schema.org/draft/2020-12/schema","$id":prefix+"base.json","type":"object","additionalProperties":False,"properties":{"data":{"$dynamicRef":"#concreteData"}},"required":["data"],"$defs":{"data":{"not":True,"$dynamicAnchor":"concreteData"}}}
+                  camera={"$schema":"https://json-schema.org/draft/2020-12/schema","$id":prefix+"camera.json","$ref":"base.json","$defs":{"data":{"$dynamicAnchor":"concreteData","type":"object","additionalProperties":False,"properties":{"cameraFrameSize":{"$ref":"#/$defs/size"}},"required":["cameraFrameSize"]},"size":{"type":"integer"}}}
+                  registry=Registry().with_resources([(prefix+"base.json",Resource.from_contents(base)),(prefix+"camera.json",Resource.from_contents(camera))])
+                  Draft202012Validator.check_schema(base);Draft202012Validator.check_schema(camera)
+                  validator=Draft202012Validator(camera,registry=registry)
+                  validate(label+"_valid",validator,{"data":{"cameraFrameSize":1920}},"VALID")
+                  validate(label+"_invalid_type",validator,{"data":{"cameraFrameSize":"1920"}},"VALIDATION_ERROR")
+                  validate(label+"_unrelated_missing_required",validator,{},"VALIDATION_ERROR")
+              plain={"$schema":"https://json-schema.org/draft/2020-12/schema","$defs":{"n":{"type":"integer"}},"$ref":"#/$defs/n"}
+              validate("plain_ref_valid",Draft202012Validator(plain),1,"VALID")
+              validate("plain_ref_invalid",Draft202012Validator(plain),"1","VALIDATION_ERROR")
+              return dict(versions={n:version(n) for n in ("jsonschema","referencing","attrs","rpds-py","jsonschema-specifications","typing-extensions")},cases=reports)
+          if __name__=="__main__":
+              r=probe()
+              print(json.dumps(r,sort_keys=True))
+              raise SystemExit(0 if all(c["match"] for c in r["cases"]) else 1)
+          DF_EOF_public_probe_py
+          cat > qualification.py <<'DF_EOF_qualification_py'
+          """Trusted baseline qualification inside candidate-equivalent read-only sandbox.
+          No model, credential, network, or candidate patch.
+          """
+          from pathlib import Path
+          import hashlib,importlib.metadata,json,os,platform,shutil,sys
+          ROOT=Path('/opt/df/deps')
+          SLOTS={
+          'jsonschema_keywords.py':('jsonschema/_keywords.py','f30f954192abeef3a031c37ddcfd6a9831e4e247'),
+          'jsonschema_validators.py':('jsonschema/validators.py','98ddf6bfb58fd28dad54a5b1b506c3abd2322b4a'),
+          'referencing_core.py':('referencing/_core.py','42068451afb4b52ab885d9098b7ec66765282d3e'),
+          'referencing_jsonschema.py':('referencing/jsonschema.py','93e77a78717183c3290427a448993e0bb997cfe4')}
+          TEST_PINS={'jsonschema/tests/test_validators.py':'d419ddf8e354333f5794cb761348517595167f28',
+          'referencing/tests/test_core.py':'3edddbc3d96581e1c74069baa873900495366bab',
+          'referencing/tests/test_jsonschema.py':'c80714d0132bebbec33401f42a2e06aee3fed9c6'}
+          def blob(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          def main():
+              assert sys.version_info[:2]==(3,12) and platform.machine()=='x86_64' and os.getuid()!=0
+              assert 'DEEPSEEK_API_KEY' not in os.environ and 'GITHUB_TOKEN' not in os.environ and 'AWS_ACCESS_KEY_ID' not in os.environ
+              assert not Path('/var/run/docker.sock').exists()
+              work=Path('/work')
+              assert set(p.name for p in work.iterdir())==set(SLOTS)
+              overlay=Path('/tmp/df-overlay');overlay.mkdir()
+              for pkg in ('jsonschema','referencing'):
+                  shutil.copytree(ROOT/pkg,overlay/pkg)
+              for slot,(rel,pin) in SLOTS.items():
+                  orig=(ROOT/rel).read_bytes();incoming=(work/slot).read_bytes()
+                  assert blob(orig)==pin and incoming==orig
+                  (overlay/rel).write_bytes(incoming)
+              for rel,pin in TEST_PINS.items():assert blob((overlay/rel).read_bytes())==pin
+              sys.path[:0]=[str(overlay),str(ROOT),'/opt/df']
+              import jsonschema,referencing,rpds,attrs,pytest
+              assert Path(jsonschema.__file__).is_relative_to(overlay) and Path(referencing.__file__).is_relative_to(overlay)
+              assert Path(rpds.__file__).is_relative_to(ROOT) and Path(attrs.__file__).is_relative_to(ROOT) and Path(pytest.__file__).is_relative_to(ROOT)
+              import jsonschema._keywords,jsonschema.validators,referencing._core,referencing.jsonschema
+              for m,slot in ((jsonschema._keywords,'jsonschema_keywords.py'),(jsonschema.validators,'jsonschema_validators.py'),(referencing._core,'referencing_core.py'),(referencing.jsonschema,'referencing_jsonschema.py')):
+                  assert Path(m.__file__).is_relative_to(overlay) and Path(m.__file__).read_bytes()==(work/slot).read_bytes()
+              from public_probe import probe
+              r=probe()
+              assert sum(c['match'] for c in r['cases'])==4 and len(r['cases'])==8
+              assert {c['case'] for c in r['cases'] if not c['match']}=={'relative_valid','relative_invalid_type','absolute_valid','absolute_invalid_type'}
+              assert all(c['observed']=='_WrappedReferencingError' for c in r['cases'] if not c['match'])
+              print('DF_P278_BASELINE',json.dumps(r,sort_keys=True),flush=True)
+              os.environ['PYTEST_DISABLE_PLUGIN_AUTOLOAD']='1'
+              class Count:
+                  def __init__(self):self.collected=None;self.results=[]
+                  def pytest_collection_finish(self,session):self.collected=len(session.items)
+                  def pytest_runtest_logreport(self,report):
+                      if report.when=='call':self.results.append(report.outcome)
+              p=Count()
+              code=pytest.main(['-q','--disable-warnings','-p','no:cacheprovider','--rootdir=/tmp',*[str(overlay/n) for n in TEST_PINS]],plugins=[p])
+              print('DF_P278_REGRESSION',json.dumps(dict(collected=p.collected,passed=p.results.count('passed'),failed_calls=p.results.count('failed'),skipped_calls=p.results.count('skipped'),call_reports=len(p.results),pytest_exit_code=int(code),python=platform.python_version()),sort_keys=True),flush=True)
+              assert code==0 and p.collected and len(p.results)==p.collected and set(p.results)=={'passed'}
+              print('DF_P278_BASELINE_SANDBOX_PASS',flush=True)
+          if __name__=='__main__':main()
+          DF_EOF_qualification_py
+          cat > qualified_candidate_runner.py <<'DF_EOF_qualified_candidate_runner_py'
+          """Trusted local-derived-image candidate sandbox adapter. Use only after same-job hosted baseline qualification.
+          No path, command, environment, or Docker option is supplied by the model.
+          Harness bytes and name allowlist are fixed by trusted host configuration.
+          """
+          import json
+          import hashlib
+          from contextlib import contextmanager
+          import os
+          import re
+          import secrets
+          import selectors
+          import subprocess
+          import tempfile
+          import time
+          from pathlib import Path
+          from types import MappingProxyType
+          
+          IMAGE = 'docker.io/library/python@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2'
+          DOCKER = '/usr/bin/docker'
+          SOCKET = 'unix:///var/run/docker.sock'
+          LABEL = 'org.distillflow.sandbox.nonce'
+          SUITES = ('unit', 'integration')
+          FILE_CAP = 65536
+          TOTAL_CAP = 524288
+          LOG_CAP = 8192
+          CONTROL_CAP = 65536
+          MEMORY = 256 * 1024 * 1024
+          TIMEOUT = 20
+          CONTROL_TIMEOUT = 10
+          ID = re.compile(r'^[a-f0-9]{64}$')
+          NAME = re.compile(r'^[A-Za-z0-9_][A-Za-z0-9_.-]{0,60}\.py$')
+          
+          class Hold(Exception): pass
+          class StageHold(Hold):
+              def __init__(self, stage, exception_type):
+                  self.stage=stage; self.exception_type=exception_type
+          
+          ERRORS=(OSError,Hold,ValueError,KeyError,TypeError,subprocess.SubprocessError)
+          
+          @contextmanager
+          def checked(stage):
+              try: yield
+              except StageHold: raise
+              except ERRORS as exc: raise StageHold(stage,type(exc).__name__) from None
+          
+          def diag(stage, exception_type=None, cleanup_stage=None, cleanup_exception_type=None):
+              return {'stage':stage,'exception_type':exception_type,'cleanup_stage':cleanup_stage,'cleanup_exception_type':cleanup_exception_type}
+          
+          
+          def need(ok):
+              if not ok:
+                  raise Hold()
+          
+          def command(argv, env, timeout, cap):
+              """Concurrent bounded capture. Never emit Docker/candidate output to host logs."""
+              p = subprocess.Popen(argv, env=env, cwd=env['HOME'], stdin=subprocess.DEVNULL,
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, close_fds=True,
+                                   start_new_session=True)
+              sel = selectors.DefaultSelector()
+              parts = [bytearray(), bytearray()]
+              truncated = False
+              timed_out = False
+              try:
+                  for i, stream in enumerate((p.stdout, p.stderr)):
+                      os.set_blocking(stream.fileno(), False)
+                      sel.register(stream, selectors.EVENT_READ, i)
+                  deadline = time.monotonic() + timeout
+                  while sel.get_map():
+                      remain = deadline - time.monotonic()
+                      if remain <= 0:
+                          timed_out = True
+                          break
+                      for key, _ in sel.select(min(remain, 0.1)):
+                          try: block = os.read(key.fileobj.fileno(), 4096)
+                          except BlockingIOError: continue
+                          if not block:
+                              sel.unregister(key.fileobj)
+                          else:
+                              dst = parts[key.data]
+                              n = max(0, cap-len(dst))
+                              dst.extend(block[:n]); truncated |= len(block)>n
+                  if not timed_out:
+                      try: p.wait(timeout=max(0, deadline-time.monotonic()))
+                      except subprocess.TimeoutExpired: timed_out = True
+              finally:
+                  if p.poll() is None:
+                      p.kill(); p.wait(timeout=CONTROL_TIMEOUT)
+                  sel.close()
+                  p.stdout.close(); p.stderr.close()
+              return p.returncode, bytes(parts[0]), bytes(parts[1]), truncated, timed_out
+          
+          def _json_one(raw):
+              val = json.loads(raw)
+              need(type(val) is list and len(val)==1 and type(val[0]) is dict)
+              return val[0]
+          
+          def _result(status, start, cleanup=False, rc=None, stdout=b'', stderr=b'', truncated=False, diagnostic=None):
+              # 16KiB captured bytes total, worst JSON escape expansion < 100KiB.
+              return json.dumps({'status':status,'exit_code':rc,'stdout':stdout.decode('utf-8','replace'),
+                                 'stderr':stderr.decode('utf-8','replace'), 'elapsed_ms':max(0,int((time.monotonic()-start)*1000)),
+                                 'truncated':truncated, 'cleanup_verified':cleanup, 'diagnostic':diagnostic or diag('COMPLETE')}, separators=(',',':'), ensure_ascii=False).encode('utf-8')
+          
+          class Runner:
+              def __init__(self, allowed_names, public_harness, *, qualified_image_id, required_names, readonly_pins, _command=command):
+                  # Config trusted, snapshot untrusted. public_harness only two fixed script byte strings.
+                  need(type(allowed_names) in (set,frozenset) and 0<len(allowed_names)<=16 and all(type(n) is str and NAME.fullmatch(n) for n in allowed_names))
+                  need(type(public_harness) is dict and set(public_harness)==set(SUITES))
+                  need(all(type(v) is bytes and 0<len(v)<=FILE_CAP for v in public_harness.values()))
+                  need(type(qualified_image_id) is str and re.fullmatch(r"sha256:[0-9a-f]{64}",qualified_image_id))
+                  need(type(required_names) is frozenset and bool(required_names) and required_names<=frozenset(allowed_names))
+                  need(type(readonly_pins) is dict and set(readonly_pins)<=required_names and all(type(h) is str and ID.fullmatch(h) for h in readonly_pins.values()))
+                  self.names=frozenset(allowed_names); self.harness=dict(public_harness); self._command=_command
+                  self.image_id=qualified_image_id; self.required=required_names; self.readonly=dict(readonly_pins)
+                  self.uid=os.getuid(); self.gid=os.getgid(); need(self.uid!=0 and self.gid!=0)
+          
+              def __call__(self, suite_enum, immutable_snapshot):
+                  start=time.monotonic()
+                  try:
+                      need(type(suite_enum) is str and suite_enum in SUITES)
+                      need(type(immutable_snapshot) is MappingProxyType)
+                      snap=dict(immutable_snapshot)
+                      need(0<len(snap)<=16 and self.required<=set(snap)<=self.names)
+                      need(all(type(b) is bytes and len(b)<=FILE_CAP for b in snap.values()) and sum(map(len,snap.values()))<=TOTAL_CAP)
+                      need(all(hashlib.sha256(snap[n]).hexdigest()==pin for n,pin in self.readonly.items()))
+                  except (Hold, ValueError, TypeError) as exc: return _result('REJECTED',start,diagnostic=diag('SNAPSHOT',type(exc).__name__))
+                  try:
+                      with tempfile.TemporaryDirectory(prefix='df-run-') as raw:
+                          return self._run(Path(raw),suite_enum,snap,start)
+                  except StageHold as exc:
+                      return _result('INFRA_ERROR',start,diagnostic=diag(exc.stage,exc.exception_type))
+                  except ERRORS as exc:
+                      return _result('INFRA_ERROR',start,diagnostic=diag('TEMP_SETUP_OR_REMOVE',type(exc).__name__))
+          
+              def _run(self, root, suite, snap, start):
+                  work=root/'work'; harness=root/'harness'; private=root/'private'
+                  for p in (work,harness,private): p.mkdir(mode=0o700)
+                  for n,b in snap.items():
+                      p=work/n; p.write_bytes(b); p.chmod(0o600)
+                  script=harness/(suite+'.py'); script.write_bytes(self.harness[suite]); script.chmod(0o400)
+                  # All host command processes have a fresh, empty config/home and explicit socket.
+                  env={'PATH':'/usr/bin:/bin','HOME':str(private),'DOCKER_CONFIG':str(private),'LC_ALL':'C'}
+                  base=[DOCKER,'--config',str(private),'--host',SOCKET]
+                  def invoke(args, timeout=CONTROL_TIMEOUT, cap=CONTROL_CAP):
+                      return self._command(base+args, env, timeout, cap)
+                  def control(args):
+                      rc,out,err,trunc,to=invoke(args)
+                      need(rc==0 and not trunc and not to)
+                      return out
+                  with checked('IMAGE_INSPECT'):
+                      image=_json_one(control(['image','inspect',self.image_id]))
+                      image_id=image['Id']; need(image_id==self.image_id and image['Os']=='linux' and image['Architecture']=='amd64')
+                      # The trusted caller has already qualified this exact local derivative.
+                      # An immutable image ID, never the mutable build tag, is used throughout.
+                      # No host-supplied secrets in container env; only fixed image defaults + these overrides.
+                      expected_env=dict(x.split('=',1) for x in (image['Config']['Env'] or []))
+                      expected_env.update(HOME='/tmp',TMPDIR='/tmp')
+                  nonce=secrets.token_hex(16); name='df-run-'+nonce; tag=LABEL+'='+nonce
+                  uidgid=f'{self.uid}:{self.gid}'
+                  create=['create','--pull','never','--name',name,'--label',tag,'--network','none','--read-only',
+                          '--cap-drop','ALL','--security-opt','no-new-privileges','--user',uidgid,'--workdir','/work',
+                          '--pids-limit','64','--memory',str(MEMORY),'--memory-swap',str(MEMORY),'--cpus','1',
+                          '--ipc','private','--shm-size','16777216','--ulimit','nofile=64:64','--ulimit','fsize=4194304:4194304',
+                          '--log-driver','none','--env','HOME=/tmp','--env','TMPDIR=/tmp',
+                          '--tmpfs','/tmp:rw,nosuid,nodev,noexec,size=64m',
+                          '--mount',f'type=bind,src={work},dst=/work,readonly,bind-propagation=rprivate',
+                          '--mount',f'type=bind,src={harness},dst=/harness,readonly,bind-propagation=rprivate',
+                          '--entrypoint','/usr/local/bin/python',image_id,'-I','-S','-B',f'/harness/{suite}.py']
+                  status='INFRA_ERROR'; rc=None; stdout=stderr=b''; truncated=False; cid=None; create_uncertain=True
+                  diagnostic=diag('COMPLETE')
+                  try:
+                      phase='CREATE'
+                      create_out=control(create).decode('ascii').strip(); need(ID.fullmatch(create_out)); cid=create_out
+                      create_uncertain=False
+                      phase='INSPECT_READ'
+                      item=_json_one(control(['container','inspect',cid]))
+                      self._inspect(item,cid,name,nonce,image_id,uidgid,expected_env,work,harness,suite)
+                      phase='ATTACH'
+                      attach_rc,stdout,stderr,truncated,timed_out=invoke(['start','--attach',cid],TIMEOUT,LOG_CAP)
+                      if timed_out:
+                          status='TIMEOUT'; diagnostic=diag('ATTACH_TIMEOUT')
+                      else:
+                          phase='EXIT_INSPECT_READ'
+                          end=_json_one(control(['container','inspect',cid]))
+                          self._inspect(end,cid,name,nonce,image_id,uidgid,expected_env,work,harness,suite)
+                          phase='EXIT_STATE'
+                          state=end['State']; need(state['Status']=='exited' and not state['Running'] and not state['OOMKilled'] and not state['Error'])
+                          rc=state['ExitCode']; need(type(rc) is int and 0<=rc<=255 and attach_rc==rc)
+                          status='INFRA_ERROR' if truncated else ('PASS' if rc==0 else 'FAIL')
+                          if truncated: diagnostic=diag('ATTACH_TRUNCATED')
+                  except ERRORS as exc:
+                      diagnostic=diag(exc.stage,exc.exception_type) if isinstance(exc,StageHold) else diag(phase,type(exc).__name__)
+                      status='INFRA_ERROR'; rc=None
+                  finally:
+                      cleanup=False
+                      try:
+                          def owned():
+                              lines=control(['container','ls','-aq','--no-trunc','--filter','label='+tag]).decode('ascii').splitlines()
+                              need(len(lines)<=1 and all(ID.fullmatch(x) for x in lines)); return lines
+                          cleanup_phase='CLEANUP_LIST'
+                          owned_ids=owned()
+                          if cid is not None: need(owned_ids==[cid])
+                          for ident in owned_ids:
+                              cleanup_phase='CLEANUP_OWNERSHIP'
+                              item=_json_one(control(['container','inspect',ident]))
+                              need(item['Id']==ident and item['Name']=='/'+name and item['Config']['Labels'].get(LABEL)==nonce and (cid is None or ident==cid))
+                              cleanup_phase='CLEANUP_REMOVE'
+                              control(['container','rm','-f',ident])
+                          cleanup_phase='CLEANUP_EMPTY'
+                          empty=not owned()
+                          cleanup=empty and not create_uncertain
+                          if not cleanup: diagnostic['cleanup_stage']='CLEANUP_CREATE_UNCERTAIN' if empty else cleanup_phase
+                      except ERRORS as exc:
+                          diagnostic['cleanup_stage']=cleanup_phase; diagnostic['cleanup_exception_type']=type(exc).__name__
+                  if not cleanup: status='INFRA_ERROR'; rc=None
+                  return _result(status,start,cleanup,rc,stdout,stderr,truncated,diagnostic)
+          
+              @staticmethod
+              def _inspect(x,cid,name,nonce,image_id,uidgid,env,work,harness,suite):
+                  with checked('INSPECT_CONFIG'):
+                      need(x['Id']==cid and x['Name']=='/'+name and x['Image']==image_id)
+                      c=x['Config']; h=x['HostConfig']
+                      need(c['Labels'].get(LABEL)==nonce and c['User']==uidgid and c['WorkingDir']=='/work' and c['Image']==image_id)
+                      need(c['Entrypoint']==['/usr/local/bin/python'] and c['Cmd']==['-I','-S','-B',f'/harness/{suite}.py'] and not c['Tty'] and not c['OpenStdin'])
+                  with checked('INSPECT_ENV'):
+                      need(dict(v.split('=',1) for v in c['Env'])==env and len(c['Env'])==len(env))
+                  with checked('INSPECT_NETWORK_CAP'):
+                      need(h['NetworkMode']=='none' and h['ReadonlyRootfs'] is True and h['Privileged'] is False and h['CapDrop']==['ALL'] and not h['CapAdd'])
+                      need(h['SecurityOpt'] in (['no-new-privileges'],['no-new-privileges:true']))
+                  with checked('INSPECT_RESOURCES'):
+                      need(h['PidsLimit']==64 and h['Memory']==MEMORY and h['MemorySwap']==MEMORY and h['NanoCpus']==1000000000 and h['ShmSize']==16777216)
+                  with checked('INSPECT_DEVICE'):
+                      need(h['LogConfig']['Type']=='none' and not h['Devices'] and not h['DeviceRequests'] and not h['DeviceCgroupRules'])
+                  with checked('INSPECT_NAMESPACES'):
+                      need(h['PidMode'] in ('','private') and h['IpcMode'] in ('','private') and h['UTSMode'] in ('','private') and not h['VolumesFrom'] and not h['Binds'])
+                  with checked('INSPECT_TMPFS'):
+                      need(h['Tmpfs']=={'/tmp':'rw,nosuid,nodev,noexec,size=64m'})
+                  with checked('INSPECT_LIFECYCLE'):
+                      need(h['RestartPolicy']['Name'] in ('','no') and not h['AutoRemove'] and not h['PublishAllPorts'] and not h['PortBindings'] and not h['Links'] and not h['ExtraHosts'])
+                  with checked('INSPECT_ULIMIT'):
+                      need({(v['Name'],v['Soft'],v['Hard']) for v in h['Ulimits']}=={('nofile',64,64),('fsize',4194304,4194304)})
+                  with checked('INSPECT_MOUNTS'):
+                      mounts=x['Mounts']; binds=[m for m in mounts if m['Type']=='bind']; others=[m for m in mounts if m['Type']!='bind']
+                      need(len(binds)==2 and {(m['Type'],m['Source'],m['Destination'],m['RW'],m['Propagation']) for m in binds}=={
+                          ('bind',str(work),'/work',False,'rprivate'),('bind',str(harness),'/harness',False,'rprivate')})
+                      need(not others or (len(others)==1 and others[0]['Type']=='tmpfs' and others[0]['Destination']=='/tmp' and others[0]['RW'] is True))
+          DF_EOF_qualified_candidate_runner_py
+          cat > freeze_slots.py <<'DF_EOF_freeze_slots_py'
+          """Common public flat workspace; exact pins checked by trusted host before seats."""
+          from pathlib import Path
+          import hashlib
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          FILES={
+          'jsonschema_keywords.py':('jsonschema/_keywords.py','afcfc3aea01f9fa40bc109e65c4820bde89253e51a20bda9da7b8f20d7a57c57','replace'),
+          'jsonschema_validators.py':('jsonschema/validators.py','97f171b995b4b0ca05530a9366a1252fb1753f99f3cb7b1068b6d9aab1096fa5','replace'),
+          'referencing_core.py':('referencing/_core.py','d923c67da4efcc0dec46a6e3ff8476c02fbe7e25e8942515a4b14b249eb3759f','replace'),
+          'referencing_jsonschema.py':('referencing/jsonschema.py','8d767ab7ac7da13bd31cc202d2d4726858d6e6bdaa78739b62ebbb52149f2b74','replace'),
+          'ref_test_core.py':('referencing/tests/test_core.py','79aa74080688db7be33086d5c848fddaa2dd769de21c7dc0c42e7908a50de0b5','read_only'),
+          'ref_test_jsonschema.py':('referencing/tests/test_jsonschema.py','e109e35163803009f9c9e03c66d95d264848e78bf02962560742c3ccd771e717','read_only')}
+          BIG=('jsonschema/tests/test_validators.py','bb397e6a0c8ba193d3b9fa2e2074b114f7cf62b7487633708c7703ff93725381')
+          PROBE_PIN='85a65735f52f8eac09e1b55c78af6a4d3485050dfdb2f47ebabe9725e6fe9ab6'
+          def freeze(root,probe):
+              root=Path(root); initial={}; manifest={}; readonly={}
+              def put(name,b,mode):
+                  assert 0<len(b)<=65536 and b'\0' not in b
+                  b.decode('utf-8',errors='strict')
+                  initial[name]=b;manifest[name]=mode
+                  if mode=='read_only':readonly[name]=sha(b)
+              for n,(path,pin,mode) in FILES.items():
+                  b=(root/path).read_bytes();assert sha(b)==pin
+                  put(n,b,mode)
+              b=(root/BIG[0]).read_bytes();assert sha(b)==BIG[1]
+              boundary=b.find(b'\n',len(b)//2)+1;assert 0<boundary<len(b)
+              put('js_test_validators_part1.py',b[:boundary],'read_only')
+              put('js_test_validators_part2.py',b[boundary:],'read_only')
+              assert initial['js_test_validators_part1.py']+initial['js_test_validators_part2.py']==b
+              assert sha(probe)==PROBE_PIN
+              put('public_probe.py',probe,'read_only')
+              assert sum(map(len,initial.values()))<=512*1024 and len(initial)<16
+              manifest['test_candidate.py']='new'
+              return initial,manifest,readonly
+          DF_EOF_freeze_slots_py
+          cat > public_candidate_harness.py <<'DF_EOF_public_candidate_harness_py'
+          """Public diagnostic harness only, not independent or hidden grading."""
+          from pathlib import Path
+          import hashlib,json,os,shutil,sys
+          ROOT=Path('/opt/df/deps')
+          WORK=Path('/work')
+          SLOTS={'jsonschema_keywords.py':('jsonschema/_keywords.py','f30f954192abeef3a031c37ddcfd6a9831e4e247'),
+          'jsonschema_validators.py':('jsonschema/validators.py','98ddf6bfb58fd28dad54a5b1b506c3abd2322b4a'),
+          'referencing_core.py':('referencing/_core.py','42068451afb4b52ab885d9098b7ec66765282d3e'),
+          'referencing_jsonschema.py':('referencing/jsonschema.py','93e77a78717183c3290427a448993e0bb997cfe4')}
+          TEST_PINS={'jsonschema/tests/test_validators.py':'d419ddf8e354333f5794cb761348517595167f28',
+          'referencing/tests/test_core.py':'3edddbc3d96581e1c74069baa873900495366bab',
+          'referencing/tests/test_jsonschema.py':'c80714d0132bebbec33401f42a2e06aee3fed9c6'}
+          def blob(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          def prepare():
+              if os.getuid()==0:raise RuntimeError('ORDINARY_USER_REQUIRED')
+              assert 'DEEPSEEK_API_KEY' not in os.environ and not Path('/var/run/docker.sock').exists()
+              overlay=Path('/tmp/df-overlay');overlay.mkdir()
+              for name in ('jsonschema','referencing'):shutil.copytree(ROOT/name,overlay/name)
+              for slot,(rel,pin) in SLOTS.items():
+                  assert blob((ROOT/rel).read_bytes())==pin
+                  candidate=(WORK/slot).read_bytes()
+                  assert 0<len(candidate)<=65536 and b'\0' not in candidate
+                  (overlay/rel).write_bytes(candidate)
+              for rel,pin in TEST_PINS.items():assert blob((overlay/rel).read_bytes())==pin
+              sys.path[:0]=[str(overlay),str(ROOT),'/opt/df']
+              return overlay
+          def tests(overlay):
+              os.environ['PYTEST_DISABLE_PLUGIN_AUTOLOAD']='1'
+              import pytest
+              class Count:
+                  def __init__(self):self.collected=None;self.results=[]
+                  def pytest_collection_finish(self,session):self.collected=len(session.items)
+                  def pytest_runtest_logreport(self,report):
+                      if report.when=='call':self.results.append(report.outcome)
+              p=Count()
+              base=['-q','--disable-warnings','-p','no:cacheprovider','--rootdir=/tmp']
+              code=pytest.main(base+list(str(overlay/n) for n in TEST_PINS),plugins=[p])
+              print('PUBLIC_UPSTREAM_DIAGNOSTIC',json.dumps(dict(collected=p.collected,passed=p.results.count('passed'),failed=p.results.count('failed'),skipped=p.results.count('skipped'),call_reports=len(p.results),pytest_exit_code=int(code))),flush=True)
+              # Exact named regression count, unchanged source check. This executes untrusted
+              # candidate code in the same interpreter; only an advisory diagnostic.
+              exact=all(blob((overlay/r).read_bytes())==pin for r,pin in TEST_PINS.items())
+              if code!=0 or p.collected!=470 or len(p.results)!=470 or set(p.results)!={'passed'} or not exact:return 1
+              if (WORK/'test_candidate.py').is_file():
+                  q=Count()
+                  rc=pytest.main(base+['--import-mode=importlib',str(WORK/'test_candidate.py')],plugins=[q])
+                  print('CANDIDATE_OWN_TEST_DIAGNOSTIC',json.dumps(dict(collected=q.collected,passed=q.results.count('passed'),call_reports=len(q.results),pytest_exit_code=int(rc))),flush=True)
+                  return 0 if rc==0 and q.collected and len(q.results)==q.collected and set(q.results)=={'passed'} else 1
+              return 0
+          def main():
+              suite=Path(__file__).stem
+              assert suite in ('unit','integration')
+              overlay=prepare()
+              if suite=='unit':
+                  from public_probe import probe
+                  r=probe();print('PUBLIC_REPRO_DIAGNOSTIC',json.dumps(r,sort_keys=True),flush=True)
+                  return 0 if len(r['cases'])==8 and all(c['match'] for c in r['cases']) else 1
+              return tests(overlay)
+          if __name__=='__main__':raise SystemExit(main())
+          DF_EOF_public_candidate_harness_py
+          cat > qualify_host.py <<'DF_EOF_qualify_host_py'
+          """Trusted no-model qualified image/runner proof, unchanged upstream source only."""
+          import json,sys
+          from pathlib import Path
+          from types import MappingProxyType
+          from qualified_candidate_runner import Runner
+          from freeze_slots import freeze
+          def marker(stdout,name):
+              matches=[ln[len(name)+1:] for ln in stdout.splitlines() if ln.startswith(name+' ')]
+              assert len(matches)==1
+              return json.loads(matches[0])
+          def main():
+              image=sys.argv[1];root=Path.cwd()
+              initial,manifest,readonly=freeze(root/'deps', (root/'public_probe.py').read_bytes())
+              harness=(root/'public_candidate_harness.py').read_bytes()
+              runner=Runner(frozenset(manifest),{'unit':harness,'integration':harness},qualified_image_id=image,required_names=frozenset(initial),readonly_pins=readonly)
+              snap=MappingProxyType(initial)
+              unit=json.loads(runner('unit',snap))
+              print('DF_P279_UNIT_RECEIPT',json.dumps(unit,sort_keys=True),flush=True)
+              assert unit['status']=='FAIL' and unit['exit_code']==1 and unit['cleanup_verified'] and not unit['truncated']
+              cases=marker(unit['stdout'],'PUBLIC_REPRO_DIAGNOSTIC')['cases']
+              assert len(cases)==8 and sum(x['match'] for x in cases)==4 and all(x['observed']=='_WrappedReferencingError' for x in cases if not x['match'])
+              integ=json.loads(runner('integration',snap))
+              print('DF_P279_INTEGRATION_RECEIPT',json.dumps(integ,sort_keys=True),flush=True)
+              assert integ['status']=='PASS' and integ['exit_code']==0 and integ['cleanup_verified'] and not integ['truncated']
+              regression=marker(integ['stdout'],'PUBLIC_UPSTREAM_DIAGNOSTIC')
+              assert regression['collected']==regression['passed']==regression['call_reports']==470 and regression['pytest_exit_code']==0
+              print('DF_P279_RUNNER_QUALIFIED',json.dumps(dict(initial_files=len(initial),editable=4,readonly=len(readonly),bytes=sum(map(len,initial.values())),unit_baseline_matches=4,integration_passed=470,image_id=image),sort_keys=True),flush=True)
+          if __name__=='__main__':main()
+          DF_EOF_qualify_host_py
+          chmod 600 Dockerfile requirements.lock public_probe.py qualification.py qualified_candidate_runner.py freeze_slots.py public_candidate_harness.py qualify_host.py
+          echo DF_P281_PUBLIC_HOST_FILES_MODE_0600
+          docker build --pull --no-cache --tag df-p281-local:qualification .
+          image="$(docker image inspect --format '{{.Id}}' df-p281-local:qualification)"
+          echo "DF_P281_IMAGE_ID=$image"
+          source_id="$(docker create --pull never "$image" /bin/true)"
+          cleanup() { if test -n "$source_id"; then docker rm -f "$source_id" >/dev/null 2>&1 || true; fi; }
+          trap cleanup EXIT
+          mkdir -p deps/jsonschema/tests deps/referencing/tests
+          for path in jsonschema/_keywords.py jsonschema/validators.py referencing/_core.py referencing/jsonschema.py jsonschema/tests/test_validators.py referencing/tests/test_core.py referencing/tests/test_jsonschema.py; do
+              docker cp "$source_id:/opt/df/deps/$path" "deps/$path"
+          done
+          docker rm "$source_id" >/dev/null
+          source_id=''
+          python -I -S -B - "$image" <<'PY_HOST'
+          import sys,runpy,pathlib
+          root=pathlib.Path.cwd()
+          sys.path.insert(0,str(root))
+          runpy.run_path(str(root/'qualify_host.py'),run_name='__main__')
+          PY_HOST
