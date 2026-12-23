@@ -1,0 +1,15 @@
+{
+  "round": "DF-COMB-024",
+  "parent": "3a730a6e2485217f0581c4b2bb5212fb6133103c",
+  "draft": "Independent B cold: repeated actual cache onboarding failure, external runbook not repack, single lane",
+  "revision": "Independent A cold: scope installation readiness only, no manufactured new diagnostic, use existing tools and preserve failure; no new atom",
+  "objective": "Correct repeated real uv cache preflight failure in exact R2 private Linux offline diagnostic onboarding using a small external version-bound operation recipe, not new system.",
+  "constraints": [
+    "R2 8754e0f3b27272413df2009923969fb6bd8381d5ffb11b29c39486a38999da5f; unchanged package",
+    "Use exact profile mcp-diagnostic-2.15.1, verify outer pin before extraction and nested manifests, private disjoint clean dirs, explicitly private cache for all uv commands, no-index/no-config/offline/no-python-downloads/hash locks",
+    "Fresh CPython 3.12.16 venv; verify 28 distributions, PyJWT2.15.1, pip check; no other task unless natural need",
+    "Retain any real failure, stop on UNKNOWN, no automatic retry, no permissions/global changes/network/paid/original/release",
+    "No forced C19 or C02, no new atom; independent fresh consumer real execution using only entry/pin, cold review, eight dimensions. If no genuine further task, present scope/host decision rather than fabricate."
+  ],
+  "acceptance": "Actual clean onboarding successful by root and independent fresh consumer; exact pins and clean lock/readiness; old/unknown profile or wrong pin rejected before execution, affected stage only. No production/host/acceptance/gain claim."
+}
