@@ -1,0 +1,82 @@
+{
+  "schema": "DF-COMB-023-B/delivery-obligations-and-work-order-v1",
+  "scope": "fixed through022 view, no A-R2 qualification presumed, no formal acceptance",
+  "source_plan": {
+    "sources": 40,
+    "sha256": "4959340db42f72140b15f6b4c7bc76b04e30eff334f457e222e0f462d4b3b0c5"
+  },
+  "view": {
+    "bytes": 154165,
+    "sha256": "23a42a8fb4d21e12c269fe461997f33a1a748dcd9dd605991244167290bbab86",
+    "counts": {
+      "atomic_rows": 56,
+      "scoped_checked": 32,
+      "source_ideas": 56
+    },
+    "open": 24
+  },
+  "obligations": [
+    {
+      "id": "C19",
+      "state": "PARTIAL",
+      "clause": "trusted entrance for one actual meaningful task, two capabilities same task necessary not sufficient, exact retain/reopen and ordinary fallback",
+      "witness": "022A selected core and separately run legacy diagnostic, 017 fixed through015 two tools limited",
+      "counterexample": "separate preparation and diagnostic success do not establish two-component same-task or complete first candidate",
+      "remaining": "actual new natural task and trustworthy supported entrance, result/reopen/fallback and negative controls"
+    },
+    {
+      "id": "C02",
+      "state": "PARTIAL",
+      "clause": "actual user-visible task progress/log/approval and file/memory review/correction and clear scope",
+      "witness": "022A independent selected through021 memory read+qualification artifact",
+      "remaining": "actual review, operator-origin correction, retain both and reopen, visibility/status/log not proven"
+    },
+    {
+      "id": "C04",
+      "state": "PARTIAL",
+      "clause": "actual distinct principals/selected project scopes, revocation/least privilege",
+      "witness": "same-UID exact pin local constraints do not establish distinct principals or revocation",
+      "remaining": "real separate subject/host evidence under genuine authorization"
+    },
+    {
+      "id": "C07",
+      "state": "PARTIAL",
+      "clause": "legitimate supported host, identities and tools; current capability boundary",
+      "witness": "official local MCP SDK fixed stdio, no real native host/auth proof",
+      "remaining": "actual supported host in authorized scenario"
+    },
+    {
+      "id": "C33",
+      "state": "CANDIDATE",
+      "clause": "cross-host replaceable architecture",
+      "remaining": "not first candidate hard gate, no false portability claim"
+    },
+    {
+      "id": "C22",
+      "state": "HOLD_UNKNOWN",
+      "clause": "real G2",
+      "remaining": "native cost and comparison remain UNKNOWN; not local engineering blocker"
+    }
+  ],
+  "counterexample": {
+    "fact": "Equal counts through021/022 are not equivalent qualification; 022A legacy PyJWT2.13.0 active diagnostic remains known affected while separate 022B 2.15.1 qualifies only fixed offline diagnostic, old/new pins incompatible. A-R2 must be exact separately verified before treating modernized.",
+    "decision": "Do not label 022A updated or combine evidence silently."
+  },
+  "work_order": {
+    "id": "NEXT-OPERATOR-CORRECTION-022",
+    "status": "PROPOSED_NOT_AUTHORIZED_BY_ARTIFACT",
+    "need": "The actual A-R1 operator corpus was pinned through021; user's candidate state changed by 022. A later operator must retain original deployment decision and see current selected exact 022 evidence plus explicit correction/revision without presenting history as current.",
+    "inputs": [
+      "022 A,B,joined exact Git pins in fixed plan",
+      "old A-R1 selected 021 corpus, exact prior root qualification 1100B SHA4837949ee492d43a1fb04ddce25d3a4fd0d4fc3e4a84805b54e248c7a45f3de0",
+      "current view 23a42a8fb4d21e12c269fe461997f33a1a748dcd9dd605991244167290bbab86",
+      "if subsequently qualified, A-R2 exact distinct evidence; do not presume"
+    ],
+    "mature_first": "ordinary Git raw pin/JSON, existing 014A caller-selected stdlib memory fresh immutable corpus and existing V1 state/log/user correction interface only if genuinely applicable. No authority rotation or new framework unless real need.",
+    "deliverable": "private usable operator workflow/working artifact exposes selected exact current and historical source/qualification, operator-provided correction reason before/after links and append-only correction/status/log; retain and fresh reopen old and new; independent ordinary fallback verifies same. Wrong source/version/stale or unknown deny without overwrite/body. New consumer sees entry+pins only and does actual correction/decision; true user approval or real other-subject only if separately obtained, not simulated.",
+    "stop": "If existing mature tools already suffice, GO_NO_NEW_ATOM with actual artifact. If A-R2 already solves entirely reassess, no duplicate. Do not force 007/MCP/016 into same-task or claim C19."
+  },
+  "prd_delta": "NONE",
+  "authorization": "NONE_FROM_ARTIFACT",
+  "release": false
+}
