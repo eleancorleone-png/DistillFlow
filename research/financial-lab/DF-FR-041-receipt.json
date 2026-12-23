@@ -1,0 +1,66 @@
+{
+  "round": "DF-FR-041",
+  "status": "PASS_SCOPED_CLOUD_SYNTHETIC_PREPARATION__HOLD_FILTERED_AND_ORIGINAL",
+  "frozen": "580d8035e7b1c056a511705a46b21c76e7b4b147",
+  "package": "b794de1072e07d88ebde556ed2b761180d311976",
+  "payload_reference": "ad5938eef69382fe1391abddc7c6cb1a72603e9a",
+  "workflow": "6ebcd80383cf89d553aa2541b5c3da0a4a98976d",
+  "run": 51427097563,
+  "job": 158910151440,
+  "actual_job": "success",
+  "actual_marks": [
+    "2026-12-23T20:09:15.8139161Z FR041_PYTHON_3.11.9\r",
+    "2026-12-23T20:09:16.5710661Z FR041_PACKAGE_PINS_MATCH 5\r",
+    "2026-12-23T20:09:16.7581403Z FR041_PURE_29_PASS\r",
+    "2026-12-23T20:09:16.8652849Z FR041_FIXED_14_PASS\r",
+    "2026-12-23T20:09:20.9634562Z FR041_NATIVE_OBSERVED {\"token\":{\"facts\":{\"admin_deny_only\":false,\"admin_enabled\":true,\"admin_enabled_default\":true,\"admin_membership\":true,\"admin_sid_count\":1,\"app_container\":false,\"elevated\":true,\"elevation_type\":1,\"identity_matches\":true,\"integrity\":12288,\"primary\":true,\"thread_absent\":true,\"ui_access\":false,\"user_sid_shape\":true},\"reason\":\"ELEVATED\",\"status\":\"HOLD\"},\"exit\":2}\r",
+    "2026-12-23T20:09:21.0887781Z FR041_DENIAL_TOKEN {\"facts\":{\"admin_deny_only\":false,\"admin_enabled\":true,\"admin_enabled_default\":true,\"admin_membership\":true,\"admin_sid_count\":1,\"app_container\":false,\"elevated\":true,\"elevation_type\":1,\"identity_matches\":true,\"integrity\":12288,\"primary\":true,\"thread_absent\":true,\"ui_access\":false,\"user_sid_shape\":true},\"reason\":\"ELEVATED\",\"status\":\"HOLD\"}\r",
+    "2026-12-23T20:09:21.0938949Z FR041_PRIVILEGED_REJECT {\"facts\":{\"admin_deny_only\":false,\"admin_enabled\":true,\"admin_enabled_default\":true,\"admin_membership\":true,\"admin_sid_count\":1,\"app_container\":false,\"elevated\":true,\"elevation_type\":1,\"identity_matches\":true,\"integrity\":12288,\"primary\":true,\"thread_absent\":true,\"ui_access\":false,\"user_sid_shape\":true},\"reason\":\"ELEVATED\",\"status\":\"HOLD\"}\r",
+    "2026-12-23T20:09:43.6860152Z FR041_CLEANUP_DONE\r",
+    "2026-12-23T20:09:43.6869028Z FR041_RESULT {\"code_files\":19,\"fresh_readonly\":true,\"private_root_verified\":true,\"python\":\"3.11.9\",\"real_data\":false,\"real_mode\":\"LOCKED\",\"real_requests\":0,\"rows\":1440,\"status\":\"PASS_SCOPED_CLOUD_SYNTHETIC_PREPARATION\",\"token_class\":\"STANDARD_DEFAULT\",\"token_facts\":{\"admin_deny_only\":null,\"admin_enabled\":null,\"admin_enabled_default\":null,\"admin_membership\":false,\"admin_sid_count\":0,\"app_container\":false,\"elevated\":false,\"elevation_type\":1,\"identity_matches\":true,\"integrity\":8192,\"primary\":true,\"thread_absent\":true,\"ui_access\":false,\"user_sid_shape\":true},\"verified_ordinary\":true,\"actual_filtered\":\"NOT_RUN\",\"admin_denied_before_path\":true}\r"
+  ],
+  "actual": {
+    "pure29": 29,
+    "fixed_fake14": 14,
+    "native_privileged_denial": true,
+    "standard_default": true,
+    "rows": 1440,
+    "private_root": true,
+    "read_only_reopen": true,
+    "cleanup": true,
+    "filtered": "NOT_RUN",
+    "original": false,
+    "real_requests": 0,
+    "real_mode": "LOCKED"
+  },
+  "cold": {
+    "score": 77,
+    "dimensions": [
+      10,
+      10,
+      9,
+      10,
+      10,
+      10,
+      9,
+      9
+    ],
+    "finding": "Independent package pins and exact actual log; original classifier/query-variable etc unchanged; fixed DWORD ABI corrected. Native elevated rejected and standard child passed exact synthetic qualification after cleanup."
+  },
+  "self_review": [
+    10,
+    10,
+    9,
+    10,
+    10,
+    10,
+    9,
+    9
+  ],
+  "dogfood": {
+    "reuse": "FR036 exact existing 305860-byte payload by reference; new 43235-byte code package, no duplicate payload; FR039 verified binary transfer. Fixed API failure observations now logged before acceptance.",
+    "feedback": "First choose correct native ABI and observable gate; avoid account/package creation before diagnosis. Evidence strong enough for actual scoped cloud standard user, not filtered."
+  },
+  "limits": "No real data, no original, no filtered B proof, no historical FR029/036 cause established. Owner one conditional real import authorization not consumed.",
+  "next": "Only upon separate Owner approval one original-machine read-only exact native token observation in specified process, no directory/file/network/data/write. No password/admin. Actual ordinary A may support separately scoped synthetic qualification; B requires separately scoped actual qualification. HOLD if unknown."
+}
