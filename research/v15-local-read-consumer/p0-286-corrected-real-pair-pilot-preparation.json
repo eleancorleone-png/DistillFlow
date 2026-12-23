@@ -1,0 +1,27 @@
+{
+  "round": "P286",
+  "parent": "fbe16cd550eaeaafe5cd22b79c11c85146db42fa",
+  "scope": "CORRECTED_REAL_0_A_REPEAT_PILOT_PREPARED_NOT_ACTIVATED",
+  "status": "HOLD_SEPARATE_OWNER_APPROVAL",
+  "why": "P282 completed only one attempted seat and no comparison; source unchanged, actual no-model diagnostic reproduced truncation mechanism, P284 receipt persistence and short traceback repaired, P285 typed feedback corrected observed eight invalid tool calls. New pair is adaptive same-task pilot, not independent fresh confirmatory task; original P282 failure and spend retained.",
+  "prior_paid_root": "441bea5dfdd211a17b72aedd3b7f846fcfa89541",
+  "old_branch_head": "bff76d53029b486a478f9166ff2d5ffee68428c8",
+  "free_readback_commit": "d073744e0487fc79a5584f3414a1939eca270a0a",
+  "readback_path": ".github/workflows/df-p286-owner-readback.yml",
+  "paid_prepared_commit": "aa4566542bf54013bb79233b736521e41997bf6f",
+  "paid_parent": "d073744e0487fc79a5584f3414a1939eca270a0a",
+  "changed_paths": [
+    ".github/workflows/df-p286-metered-pair.yml",
+    "p286-public-pair/approved-marker.json",
+    "p286-public-pair/bundle.json"
+  ],
+  "bundle_sha256": "710e031ba955fde6bd25f2f1c6df54d9f1d91bc233c71898b8bd768100797e0f",
+  "marker_sha256": "6ff3984ae6f24cb0bf0de7d560f5d0e43f64f65cd95843ab8e44d002392bc891",
+  "workflow_sha256": "7daec66d70a7b9ff39b81a0af12b1377486572b9c08198cf6a765578664f6a8a",
+  "spec_sha256": "98a6481e4388030f7e078746e057841fe7ed5475666c8aa4b682d257816121cd",
+  "scope_bounds": "same public task/source/hidden oracle commitments, same actual A output14623B pin, Pro/max, two fresh seats 0/A 15 requests each and total 50 CNY upper, fresh random private seed before first request, no retry. A description truthfully names navigation vs obsolete compatibility check. Corrections equal ordinary tools in both arms. No B/AB, no generalization.",
+  "cold_review": "GO request separate bounded authorization, verifies exact bundle/marker/workflow and 19 source pinned. Only controller, harness and entry labels changed from P282. No hidden/seed/raw audit included. P initially unreferenced, free readback only before paid CAS.",
+  "new_fees": 0,
+  "formal_G2": false,
+  "next": "If Owner separately approves and sets existing variable to paid exact SHA, push V only, verify actual log matches P, then push P exact CAS, no repeat. If no match or other unknown stop; no forced success."
+}
