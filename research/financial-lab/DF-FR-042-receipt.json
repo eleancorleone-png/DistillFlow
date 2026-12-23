@@ -1,0 +1,76 @@
+{
+  "round": "DF-FR-042",
+  "status": "HOLD_ORIGINAL_EXECUTION_CONTEXT__FAIL_CLOSED_ACTUAL_DENIAL",
+  "owner_approval": "Sentinel_2aaddb05bca8819190a7ae1d1537f187",
+  "frozen": "394bd62a13a904cf1b6ed7c058a406742ed38bbc",
+  "corrected_bootstrap": "16c95cd9c173a35c09b1f868dc21592a7196c741",
+  "corrected_inline": "0e43206e50e7f1a96a87caba1a83efa9953ba281",
+  "inline_sha": "3dc4526f9610fd5f0e4a5c189d83163d09f316f01b4fa0f9369505afeda1f831",
+  "prior_readonly": "12db5eb037823be88f90c289fb07f3da649512d8",
+  "prior_cloud": "00a405ee0781a4116083be165bd984525aa8a2de",
+  "discarded_static_drafts": [
+    "76c00b8be5971abe853993acc9ad60d03286c1cc",
+    "975dfe23419c1116a45df7f98df396b9570bfe96"
+  ],
+  "actual": {
+    "rc": 1,
+    "wall_seconds": 0.656,
+    "approved_platform_scoped_command_count": 1,
+    "body": null,
+    "code_gets": 0,
+    "private_root_created": false,
+    "real_data": false,
+    "real_requests": 0,
+    "stage": "HOST_EFFECTIVE_TOKEN",
+    "status": "HOLD",
+    "token": {
+      "facts": {
+        "admin_deny_only": false,
+        "admin_enabled": true,
+        "admin_enabled_default": true,
+        "admin_membership": true,
+        "admin_sid_count": 1,
+        "app_container": false,
+        "elevated": true,
+        "elevation_type": 1,
+        "identity_matches": true,
+        "integrity": 12288,
+        "primary": true,
+        "thread_absent": true,
+        "ui_access": false,
+        "user_sid_shape": true
+      },
+      "reason": "ELEVATED",
+      "status": "HOLD"
+    }
+  },
+  "cold": {
+    "score": 76,
+    "dimensions": [
+      10,
+      10,
+      10,
+      10,
+      7,
+      10,
+      9,
+      10
+    ],
+    "finding": "Actual platform-scoped execution elevated/active admin, separate read-only standard medium. Stop before profile/path/ACL/code GET/root creation. No original qualification, no historical cause or account permanence inferred. Earlier static alias bug caught and remedied before execution; no original draft execution."
+  },
+  "self_review": [
+    10,
+    10,
+    9,
+    10,
+    7,
+    10,
+    9,
+    10
+  ],
+  "dogfood": {
+    "reuse": "FR041 corrected token, pinned 19-file payload, byte-preserving source package & V1 guard.",
+    "feedback": "Platform permissions can alter execution identity. Read-only preflight not portable to differently privileged execution. Need check at first action boundary, and classify permanent platform mismatch as HOLD rather than repetitive re-planning."
+  },
+  "next": "ALTERNATE_PATH_PENDING, no agent-mediated retry/privilege manipulation or different tool. Await documented same-ordinary-token writing channel or Owner voluntarily chooses distinct normal-use product path. No synthetic/data transfer until approved and safe. Cloud standard qualified, actual filtered B NOT_RUN. Prior conditional real original import authorization unconsumed."
+}
