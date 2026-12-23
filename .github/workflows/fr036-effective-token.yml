@@ -1,0 +1,59 @@
+name: FR036 effective-token cloud synthetic qualification
+on:
+  push:
+    branches: [experiment/fr023b-windows-ordinary-import]
+    paths: ['.github/workflows/fr036-effective-token.yml']
+permissions:
+  contents: read
+jobs:
+  ordinary:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ad5938eef69382fe1391abddc7c6cb1a72603e9a
+          persist-credentials: false
+          sparse-checkout: research/financial-lab/FR036-cloud-token-package-*.part
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+          architecture: 'x64'
+      - name: Verify package and effective token
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $py=Join-Path $env:pythonLocation 'python.exe'
+          & $py -I -B -S -c "import sys;assert sys.version_info[:3]==(3,11,9);print('FR036_PYTHON_3.11.9')"
+          if($LASTEXITCODE -ne 0){throw 'PYTHON_PIN'}
+          $stage=Join-Path $env:RUNNER_TEMP 'fr036-pinned-package'
+          $decoder=Join-Path $env:RUNNER_TEMP 'fr036-decode.py'
+          @'
+          import base64,hashlib,json,pathlib,sys,gzip
+          S=lambda b:hashlib.sha256(b).hexdigest()
+          repo=pathlib.Path(sys.argv[1])/'research'/'financial-lab'
+          raw=b''.join((repo/f'FR036-cloud-token-package-{i}.part').read_bytes() for i in range(1,5))
+          assert len(raw)==213424 and S(raw)=='8f81d3b2c8e7f6e96cf613cb74c5c3f09bfbb11f57e1678ba658c071bf37ef67'
+          pack=json.loads(raw);data=gzip.decompress(base64.b64decode(pack['data'],validate=True));assert S(data)==pack['raw_sha256']=='7934963556dd7ab99363413edf8ef8948c4bbb7dfeb8f069de9cc9848cc33643'
+          j=json.loads(data);manifest=base64.b64decode(j['manifest'],validate=True);assert S(manifest)=='a28c15030c3a91d3285b2611548e5db34b6be7a28309ca955f024c2959a290e2'
+          pins=json.loads(manifest);assert set(pins)==set(j['files'])=={'df-fr-036/Prepare.py','df-fr-036/native_token.py','df-fr-036/payload.json','df-fr-036/test_pure.py'}
+          out=pathlib.Path(sys.argv[2]);out.mkdir()
+          for name,expected in pins.items():
+           b=base64.b64decode(j['files'][name],validate=True);assert S(b)==expected
+           target=out.joinpath(*pathlib.PurePosixPath(name).parts);target.parent.mkdir(parents=True,exist_ok=True)
+           with target.open('xb') as f:f.write(b)
+          h=base64.b64decode(j['harness'],validate=True);assert S(h)=='dd4613ece70a6ecf2125860e00cb2fba5affcf2e0ec2a5ccf42253c2528b947f'
+          (out/'manifest.json').write_bytes(manifest);(out/'run.ps1').write_bytes(h)
+          print('FR036_PACKAGE_PINS_MATCH',len(pins))
+          '@ | Set-Content -LiteralPath $decoder -Encoding utf8NoBOM
+          & $py -I -B -S $decoder $env:GITHUB_WORKSPACE $stage
+          if($LASTEXITCODE -ne 0){throw 'DECODE_PIN'}
+          $pure=& $py -I -B -S (Join-Path $stage 'df-fr-036/test_pure.py')
+          if($LASTEXITCODE -ne 0){throw 'PURE_CONTROL'}
+          $p=$pure|ConvertFrom-Json -AsHashtable
+          if($p.status -cne 'PASS_PURE_CLASSIFIER_ONLY' -or $p.count -ne 29 -or $p.real_requests -ne 0){throw 'PURE_RECEIPT'}
+          Write-Output 'FR036_PURE_29_PASS'
+          & (Join-Path $stage 'run.ps1') -PythonExe $py -PackageRoot $stage -ManifestPath (Join-Path $stage 'manifest.json') -ManifestSha 'a28c15030c3a91d3285b2611548e5db34b6be7a28309ca955f024c2959a290e2'
+          if($LASTEXITCODE -ne 0){throw 'TERMINAL_HOLD'}
+          exit 0
