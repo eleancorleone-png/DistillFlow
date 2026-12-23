@@ -1,0 +1,40 @@
+diff --git a/original/README.md b/edited/README.md
+index 417f757..8450306 100644
+--- a/original/README.md
++++ b/edited/README.md
+@@ -3,17 +3,29 @@ Linux only; same-host currently qualified Python 3.12.16 and existing compatible
+ Verify outer candidate SHA-256 from external trusted record before extraction. Extract wrapper files into a new owner-controlled directory. Verify 017-R1 ZIP pinned SHA-256 88edaa78c93a28b44bfe5a145f7f11f00e0b6c2ce87716ae9db64fe4c25362ff (609976 bytes). Do not point at existing install.
+ Using the actual compatible absolute Python runtime, no manual chmod or PATH repair:
+ ```sh
++PYTHON=/absolute/path/to/verified/python
+ E="$(pwd)"
+ W="$(mktemp -d)"
+ A="$E/DF-COMB-017-A-R1-candidate.zip"
+-python -I -B "$E/workbench.py" install "$W" "$A"
+-python -I -B "$E/workbench.py" run "$W" "$A" < "$E/request.json"
++"$PYTHON" -I -B "$E/workbench.py" install "$W" "$A"
++"$PYTHON" -I -B "$E/workbench.py" run "$W" "$A" < "$E/request.json"
+ ```
+ Save the returned **pin object only** outside W in a trusted caller location as pin.json. Then run fresh processes:
+ ```sh
+-python -I -B "$E/workbench.py" reopen "$W" "$A" < pin.json
+-python -I -B "$E/workbench.py" use "$W" "$A" < pin.json
++"$PYTHON" -I -B "$E/workbench.py" reopen "$W" "$A" < pin.json
++"$PYTHON" -I -B "$E/workbench.py" use "$W" "$A" < pin.json
+ ```
+-The install creates its own 0700 directories and 0600 files without changing existing permissions; a full archive manifest readback verifies exact bytes. The selected two-tool MCP request retrieves the fixed original 015A record and scoped C02C/C19C states; both must be checked/VERIFIED_SCOPED for fixed public core-only handoff. Run retains result non-overwrite; use consumes it in a new process and invokes unchanged ordinary memory CLI, independently exporting selected 015A original receipt to W/downstream/selected-core-receipt.json. Direct core CLI is the ordinary fallback; the export is genuinely consumed/created and exact, not a new invention of the historical record. No automatic retry; errors return body:null; if writing a partial path fails, that new scratch path is not reusable without independent review. Reopen does not reread source; use reverifies archive and whole install. External pin is caller-held, not an independent custody service.
++The install creates its own 0700 directories and 0600 files without changing existing permissions; a full archive manifest readback verifies exact bytes. The selected two-tool MCP request retrieves the fixed original 015A record and scoped C02C/C19C states; both must be checked/VERIFIED_SCOPED for fixed public core-only handoff. Run retains result non-overwrite; use consumes it in a new process and invokes unchanged ordinary memory CLI, independently exporting selected 015A original receipt to W/downstream/selected-core-receipt.json. The direct core CLI is the ordinary fallback (see below); the export is genuinely consumed/created and exact, not a new invention of the historical record. No automatic retry; errors return body:null; if writing a partial path fails, that new scratch path is not reusable without independent review. Reopen does not reread source; use reverifies archive and whole install. External pin is caller-held, not an independent custody service.
+ One fixed task, cannot be repurposed to arbitrary inputs, tools, real data, other projects or OSes. No hostile concurrency or OS sandbox guarantee; validates same-UID paths in caller-owned canonical scratch. No durable interrupted workflow claim, no native Chat/independent identity/cross-host/total capability/cost claims. The fixed tool set is not dynamically current. Full qualified runtime environment remains prerequisite.
+-Tests: python -I -B test_workbench.py "$A".
++Tests for the full MCP workbench with its compatible dependencies: `"$PYTHON" -I -B test_workbench.py "$A"`.
++
++### Ordinary direct core read (no MCP imports)
++After the verified, fresh install above, with `W` still the same canonical owner-controlled directory and its installed files unchanged, a simple historical-record read does not require running the fixed MCP task or its SDK. Select one of the three admitted IDs: `comb-015-a`, `comb-015-b`, or `comb-015`. For example, select the historical 015B workflow evidence (not a live workflow launch):
++```sh
++set -o pipefail
++T="$W/installed"
++RECORD=comb-015-b
++"$PYTHON" -I -S -B -c 'import hashlib,json,pathlib,sys; b=pathlib.Path(sys.argv[1]).read_bytes(); assert hashlib.sha256(b).hexdigest()=="702eaa9674e14451b5dafd9c5aae530d6a9f93cf4ac736c91c0db0e9229589cf"; assert sys.argv[2] in ("comb-015-a","comb-015-b","comb-015"); print(json.dumps({"pin":json.loads(b),"slot":"primary","value":sys.argv[2]}))' "$T/caller/source-pin.json" "$RECORD" |
++  "$PYTHON" -I -S -B "$T/core/memory.py" get --data-dir "$T/data" --manifest "$T/caller/sources.json" --manifest-sha256 6c27f3c1c96f7c8f4c85b00c0e0e65096e6c1bfda3ec187f1a4eeb2b9d4ae364
++```
++Accept only `EXACT_HISTORICAL_RECORD` for the requested ID with matching original byte length, SHA-256 and Git blob from the returned source metadata. A denied/UNKNOWN body is not a record, regardless of process exit status. Stop on failure. This direct fallback does not rerun the full-install file verification from workbench run/use, start a persisted workbench task, authorize any workflow, or extend the through-015 scope. Use it only from the verified, unchanged install and the external pinned manifest/caller pin; direct reads remain fixed historical evidence.
