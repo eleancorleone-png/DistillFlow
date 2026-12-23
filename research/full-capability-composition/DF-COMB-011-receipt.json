@@ -1,0 +1,68 @@
+{
+  "round": "DF-COMB-011",
+  "status": "PARTIAL_PASS_A_SCOPED_B_FRAMEWORK_HOLD",
+  "parent": {
+    "commit": "1c088085a5d84b8cc57dd233e26de6a89ec2a525",
+    "blob": "1bb5b7ca4ed8fc59fd3fce1c7cb847ff5b7ebec6"
+  },
+  "prompt": {
+    "commit": "ac47e47571c8068d71a8d9ca3429125a53f838d6",
+    "blob": "0d789b29ee868f8999fc63c9c1a97a45617a1ff0",
+    "readback": "EXACT"
+  },
+  "parallel": {
+    "distinct_engineering": true,
+    "overlap_observed": true,
+    "distinct_independent_cold": true,
+    "new_no_history_A_consumer": true,
+    "native_cost_and_causal_efficiency": "UNKNOWN"
+  },
+  "lanes": [
+    {
+      "lane": "A",
+      "atom": "C24B",
+      "state": "VERIFIED_SCOPED",
+      "commit": "9aa33f319aa59da4aba5ecc1de38d7d7ad88b7bd",
+      "blob": "caead009344dc58462ce18de3213c58d11b873b9",
+      "score": 72,
+      "summary": "Portable standard asset manually selected/read by new consumer, five actual 008 advisories constrained real C19 decision; primary exact5 and cold13; native discovery absent, C19 remains PARTIAL."
+    },
+    {
+      "lane": "B",
+      "state": "HOLD_FRAMEWORK_FALLBACK_SCOPE_AUDIT_GO",
+      "commit": "95a6b0507eb5ecccef3ec80a4fb11ea380ff7cb5",
+      "blob": "701f7a170df299ef357c314871ba63fda64f96d7",
+      "score": 70,
+      "summary": "Inspect 0.3.298 official metadata; 27/40 direct requirements absent, no qualified closure or framework execution. Actual stdlib scope evaluation 6/6 in three roles, 7 scoped claims, no C21 increment; nested type limitation preserved."
+    }
+  ],
+  "prd_delta": {
+    "add": [],
+    "note": "C24B added only in exact A receipt; do not double count",
+    "counts_after_overlay": {
+      "atomic_rows": 44,
+      "scoped_checked": 20,
+      "source_ideas": 56
+    },
+    "unchanged": [
+      "C19/C21/C24 parents PARTIAL",
+      "C08B 009 HOLD",
+      "G2 NOT_ESTABLISHED / HOLD",
+      "native fee UNKNOWN",
+      "first candidate not formally accepted"
+    ]
+  },
+  "owner_principles": {
+    "phase": "construction/global unfinished capability priority",
+    "F9": "mature complete layer first, reuse validated skills, do not force Inspect for small audit; ordinary fallback and honest HOLD",
+    "dogfooding": "actual old method constrained a current decision; not proof of gain"
+  },
+  "continuation": {
+    "draft": "B independent cold reviewer submitted candidate C19+C16 global proposal, to be revised by different seat and bound to this exact receipt before actual dispatch",
+    "state": "actual next launch not yet established at archival instant"
+  },
+  "cost": {
+    "added_fees": 0,
+    "external_provider_calls": 0
+  }
+}
