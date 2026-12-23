@@ -1,0 +1,36 @@
+{
+  "document": "DF-COMB-LOCAL-CANDIDATE-SCOPE",
+  "date": "2026-12-23",
+  "last_completed_round": {
+    "round": "DF-COMB-036",
+    "commit": "5dbd404806a348deedb66af3954b4bc1785cacd0",
+    "blob": "ff7f890d3d054d6b2719c6a6f84f5227190db106"
+  },
+  "phase_decision": "LIMITED_PRIVATE_LOCAL_USE_HOLD_UNTIL_REAL_TASK",
+  "round_increment": false,
+  "counts": {
+    "atomic_rows": 58,
+    "scoped_checked": 34,
+    "source_ideas": 56,
+    "open": 24
+  },
+  "evidence": {
+    "local_two_tool": "DF-COMB-027 and 030 scoped actual local use, retained/reopen and ordinary fallback; fixed through026",
+    "private_delivery": "DF-COMB-032/033 partial actual acquisition; independent clean unified entry remains HOLD",
+    "recovery": "DF-COMB-034 scoped actual fresh-root recovery; DF-COMB-036 versioned trusted local canonical disjoint guard separately verified",
+    "safe_view": "DF-COMB-035 fixed through034 safe view, exact redaction edge derived not raw equivalence",
+    "native": "DF-COMB-029 HOLD; no retry under current authorization"
+  },
+  "review": "Independent draft and revision both found no distinct new task with sufficient practical contribution within current scope. Existing component reuse and actual use are preferred over artificial wrapper, packaging, snapshot, recovery, precheck, or evaluation iteration.",
+  "resume_conditions": [
+    "A genuine Owner engineering or research task requiring one or more existing verified capabilities.",
+    "A genuine independent writable delivery need and authorized environment; use existing exact entry and mature verification method, not repeated textual edits.",
+    "Actual materially changed supported native-host conditions and separate approval before reconsidering 029 once.",
+    "Owner authorized scope/acceptance decision or original-machine task under existing boundary."
+  ],
+  "formal_first_candidate_exit": "NOT_ESTABLISHED",
+  "formal_G2": "NOT_ESTABLISHED/HOLD",
+  "formal_acceptance_change": "NONE",
+  "release": false,
+  "boundaries": "No new capability atom, no new round, no project abandonment, no native/model/fee/permission changes, no external publication. Known failures and prior assets remain preserved."
+}
