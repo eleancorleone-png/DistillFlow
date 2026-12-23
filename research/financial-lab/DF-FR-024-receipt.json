@@ -1,0 +1,77 @@
+{
+  "round": "DF-FR-024",
+  "status": "HOLD_WINDOWS_SYNTHETIC_IMPORT; GO_STAGED_DIAGNOSIS",
+  "date_utc": "2026-12-23",
+  "frozen_commit": "625c5eef8e8228d05ab2d32643607fc9295b8e0c",
+  "package_commit": "c31f5222ba012209c1b504462819e77ada353ce2",
+  "workflow_commit": "f820a062549c0ae722478f39ad3fe162d3d25bc8",
+  "run_id": 51409405944,
+  "job_id": 158849307712,
+  "actual": {
+    "runner": "windows-2025 github-hosted",
+    "python": "3.12.10",
+    "pins": 18,
+    "worker_exit": 2,
+    "stderr_bytes": 0,
+    "job": "failure",
+    "stage": "ADAPTER",
+    "worker_stage": "COMMIT",
+    "worker_error": "OTHER",
+    "completed_control_markers": [
+      "synthetic_bytes_pin",
+      "empty",
+      "injected_rollback",
+      "empty_after_rollback",
+      "bad_checksum_pin",
+      "bad_zip_pin",
+      "hardlink_denied",
+      "foreign_acl_denied",
+      "junction_denied"
+    ],
+    "cleanup": "HARNESS_CLEANUP_DONE",
+    "commit": "UNKNOWN",
+    "fresh_reopen": "NOT_RUN",
+    "verified_rows": 0,
+    "real_market_data": false,
+    "actual_market_requests": 0
+  },
+  "evidence_boundary": "Nine markers do not establish all nine control causes: broad deny catcher can accept unrelated failures. No exact commit marker, no actual rows or subsequent controls; commit state unknown, not zero. Ordinary token and real refusal reached based on sequential bootstrap. No independent host cleanup scan; no original host operation. Conditional owner authorization remains unused.",
+  "source_hypothesis": {
+    "status": "STATIC_COMPATIBILITY_ISSUE; ACTUAL_CAUSE_UNKNOWN",
+    "description": "Inherited _ReadOnlyTree.read compares lstat/fstat ctime_ns. CPython v3.12.10 win32_xstat preserves creation time whereas fileutils _Py_attribute_data_to_stat uses ChangeTime for the handle path; an otherwise stable file can fail this comparison. _VerifyInstalledHold not in diagnostic allowlist would map to OTHER, but other exceptions also map to OTHER. Positive baseline and precise native predicate not observed.",
+    "sources": [
+      "https://github.com/python/cpython/blob/v3.12.10/Modules/posixmodule.c#L2008-L2018",
+      "https://github.com/python/cpython/blob/v3.12.10/Python/fileutils.c#L1026-L1057",
+      "https://github.com/python/cpython/blob/v3.12.10/Python/fileutils.c#L1182-L1195"
+    ]
+  },
+  "self_review": [
+    10,
+    9,
+    8,
+    9,
+    6,
+    8,
+    10,
+    9
+  ],
+  "independent_cold": {
+    "total": 70,
+    "scores": [
+      10,
+      9,
+      8,
+      9,
+      6,
+      9,
+      10,
+      9
+    ],
+    "result": "Stage and preserved failure verified. Commit unknown; broad denial cannot demonstrate causal rollback/negative safety. Do not repeat and do not weaken guards."
+  },
+  "dogfooding": {
+    "used": "Inherited exact pinned FR020 and V1 native file protection, earlier stage receipt and independent seats",
+    "feedback": "Reusing a mature earlier helper with changed interpreter introduces semantic compatibility risk; preserve semantic contracts and qualify actual native handles. Structured stages helped materially localize failure; more reason-specific tests are necessary. No claimed G2 gain."
+  },
+  "next": "Treat Windows local gate as a separate HOLD; pursue positive baseline and exact negative controls only after verified surgical compatibility correction. Parallel FR025 multi-capital native simulation draft already in review."
+}
