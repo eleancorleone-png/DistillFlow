@@ -1,0 +1,105 @@
+{
+  "round": "P275",
+  "parent": "c157b69c9b7b53497d3834d9e4f724775bbc3e80",
+  "scope": "OWNER_APPROVED_READ_ONLY_EXTERNAL_REAL_TASK_SCREEN",
+  "owner_decision": "2026-12-23T14:19:03+08:00 expanded candidate sources, not outside submission or paid execution",
+  "status": "REAL_DEFECT_REPRODUCED_A_FIT_HOLD",
+  "screened": {
+    "selected_diagnosis": {
+      "issue": "https://github.com/python-jsonschema/jsonschema/issues/1362",
+      "minimized_reproducer": "https://github.com/python-jsonschema/jsonschema/issues/1362#issuecomment-2919870672",
+      "maintainer_scope": "https://github.com/python-jsonschema/jsonschema/issues/1362#issuecomment-2919851168",
+      "state": "OPEN",
+      "current_main": "2ab7295d3b30a1d3d096672800eceef7aaa78306",
+      "referencing_main": "da335d1687ba6e8dbf58e4b76f1a70316b2d495a",
+      "classify": "actual unresolved report, no matching solution PR identified in scoped independent search, not proof no solution",
+      "spec": "https://json-schema.org/draft/2020-12/json-schema-core#section-8.2.3.2",
+      "reproduction": {
+        "python": "3.12.16",
+        "jsonschema": "4.26.0",
+        "referencing": "0.37.0",
+        "registry": "in-memory only; no network",
+        "relative_id": "META_SCHEMA_PASS; _WrappedReferencingError PointerToNowhere",
+        "absolute_id_control": "META_SCHEMA_PASS; _WrappedReferencingError PointerToNowhere",
+        "source_pins": [
+          {
+            "file": "jsonschema/_keywords.py",
+            "ref": "a7277432b0f7bcd0551f6e589d30457017125df4",
+            "blob": "f30f954192abeef3a031c37ddcfd6a9831e4e247"
+          },
+          {
+            "file": "jsonschema/validators.py",
+            "ref": "a7277432b0f7bcd0551f6e589d30457017125df4",
+            "blob": "98ddf6bfb58fd28dad54a5b1b506c3abd2322b4a"
+          },
+          {
+            "file": "referencing/_core.py",
+            "ref": "944ed5a20bc5125f2349156cbdc365daac0e67e6",
+            "blob": "42068451afb4b52ab885d9098b7ec66765282d3e"
+          },
+          {
+            "file": "referencing/jsonschema.py",
+            "ref": "944ed5a20bc5125f2349156cbdc365daac0e67e6",
+            "blob": "93e77a78717183c3290427a448993e0bb997cfe4"
+          }
+        ],
+        "notes": "Installed source bytes actually Git-blob match four tag files, not entire dependency environment. Reproduction is not a candidate implementation, spec adjudication or current-main execution."
+      },
+      "A_fit": "P070 only supports top-level functions and complete file <=32768 B. dynamicRef delegate is two lines; actual relevant Resolver/DynamicAnchor class methods unsupported; installed validators/test files exceed cap. P075 is receipt closure only. Existing method cannot provide substantive A.",
+      "B_fit": "No real material post-Stage1 change yet. No manufactured requirement."
+    },
+    "other": [
+      {
+        "issue": "https://github.com/pydantic/pydantic-ai/issues/18951",
+        "disposition": "real context-index performance with separate follow-up request, class method outside unchanged P070, preexisting comment not prospective",
+        "followup": "https://github.com/pydantic/pydantic-ai/issues/18951#issuecomment-7969433368",
+        "main": "3e4e906a3b4deaa3279ac1b1c56ed9852d428e36"
+      },
+      {
+        "issue": "https://github.com/pytest-dev/pytest/issues/15687",
+        "disposition": "real compatibility issue; relevant test file > P070 cap, historical clarification not actual new stage"
+      },
+      {
+        "issue": "https://github.com/pytest-dev/pytest/issues/15703",
+        "disposition": "public candidate fix and benchmark; no clean independent invention"
+      },
+      {
+        "issue": "https://github.com/pypa/build/issues/1311",
+        "disposition": "existing suggested route; future spec scope uncertain"
+      },
+      {
+        "issue": "https://github.com/python-jsonschema/jsonschema/issues/1218",
+        "disposition": "real secret-safe error feature; proposed shape and naming unresolved, tests exceed P070 cap, no authentic prospective stage delta"
+      },
+      {
+        "issue": "https://github.com/sarugaku/resolvelib/issues/206",
+        "disposition": "real finite dependency correctness, existing P060/P078 do not solve disjunctive dependencies and exactly-one version constraints; adapter would implement core solver"
+      },
+      {
+        "issue": "https://github.com/HypothesisWorks/hypothesis/issues/5051",
+        "disposition": "open issue but comment says corrected in 6.177.0"
+      },
+      {
+        "issue": "https://github.com/pypa/packaging/issues/452",
+        "disposition": "comment verified implementations now support selected extras"
+      },
+      {
+        "issue": "https://github.com/python-jsonschema/jsonschema/issues/1589",
+        "disposition": "public one-line patch and regression test present; excluded"
+      },
+      {
+        "issue": "https://github.com/python-jsonschema/jsonschema/issues/1454",
+        "disposition": "lower-confidence reported base URI/filename mismatch; no task qualification"
+      }
+    ]
+  },
+  "independent_review": [
+    "Three independent scouts examined real issues, comments, known PR/patch contamination, exact source and verified method scope. All independently decline claiming formal prospective AB eligibility.",
+    "P070 exact source SHA e2dc4836f2b83fb0c355fc1a56dea800a345e46c58081edcaad67eaf016ef915, P075 exact SHA ea363fd792130674ba2d3f8d7ddf6cd220508d203daebe640012edf5e5090fa2; checked actual relevant files installed tag and current fixed commits.",
+    "Scope approved external read only; no external publication or contact, no paid invocation; task selection bias toward Python tooling and deterministic verification; no broad claim about public software."
+  ],
+  "next": "P276 ordinary product repair consideration: measured actual navigation limitation across several unrelated real repos, evaluate minimally extending class-qualified navigation/test bounds against already exposed generic fixtures, not solve or tailor to #1362. Independent value over baseline AST must be demonstrated; no G2 claim, no necessity to run paid four-arm until authentic A/B fit and source isolation.",
+  "formal_G2": false,
+  "new_fees": 0,
+  "gate_delta": 0
+}
