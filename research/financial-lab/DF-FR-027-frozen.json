@@ -1,0 +1,8 @@
+{
+  "round": "DF-FR-027",
+  "objective": "Qualify only terminal status contract for Windows hosted pwsh. FR026 actual 25/25+1440 row/RO PASS scoped, historical red remains; no product rerun.",
+  "draft": "Independent acceptance: same standard pwsh expected native nonzero, verified receipt and cleanup vs corrected explicit success; wrong return code, invalid receipt and cleanup false each fail. Five native steps, final raw outcomes and gate markers.",
+  "revision": "Independent review: official GitHub pwsh appends LASTEXITCODE; original outcomes before continue-on-error. Capture native code immediately; markers verify intentional failure not syntax failure; corrected positive only exit0 after exact rc+receipt+cleanup; negative steps check exact isolated cause/marker and non-target gates true; final non-continued validator if always and !cancelled, no skipped or canceled; no global error suppress or historical alteration.",
+  "scope": "One public standard windows-2025 job, harmless fixed tiny child, owned temporary marker cleanup only, no product, local accounts, ACL/credentials/raw data/network/fees or repeat. Not proof previous FR026 exit cause. No actual original machine operation.",
+  "acceptance": "Expected raw outcomes legacy failure, corrected success, wrong rc failure, wrong receipt failure, cleanup failure; exact marker outputs plus final cleanup, final job success only if all verified. Preserve FR026 red and candidate gate distinction."
+}
