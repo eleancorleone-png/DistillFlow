@@ -1,0 +1,65 @@
+{
+  "round": "DF-FR-023-B",
+  "status": "HOLD_WINDOWS_ORDINARY_BOOTSTRAP_UNKNOWN",
+  "frozen": {
+    "commit": "5546d7eb2d97837a1d95d5c0920b4aaaa813e962",
+    "blob": "98d7e9b76ffea480326971a971698894cb5a9b1e",
+    "revision": "d342c23d88ac10519636a53df2243563a21558c6"
+  },
+  "actual": {
+    "workflow_commit": "243e376c36ba59e0dde3fd719d2c4914e7c800c3",
+    "workflow_blob": "81e353afda8314b1799231cb254653040346223a",
+    "run": 51407356981,
+    "job": 158842177530,
+    "conclusion": "failure",
+    "payload_commit": "5de8522987d8fd8c11eb2fca0d8bee471994a617",
+    "payload_blob": "7416b5d73f57b95d14cd3e4d710dd2399c2a4184",
+    "payload_sha256": "8ff0ebb940686241da3fb48f51431a10d3993b2161f6856a7e337f133ea53a60",
+    "manifest_sha256": "4d0a639e3d28e7c3385f2b9d91d12fc40247dca5f2446883fe2036ba6707073a",
+    "pins": 18,
+    "admin_denial_reached": true,
+    "ordinary_worker_exit": 2,
+    "stderr_bytes": 0,
+    "hold": "ORDINARY_BOOTSTRAP_OR_WORKER",
+    "cleanup_marker": "FR023B_CLEANUP_DONE",
+    "verified_windows_import_rows": 0,
+    "exact_failing_stage": "UNKNOWN"
+  },
+  "self_review": {
+    "scores": [
+      9,
+      9,
+      8,
+      8,
+      5,
+      7,
+      10,
+      9
+    ],
+    "total": 65
+  },
+  "cold": {
+    "scores": [
+      9,
+      9,
+      8,
+      8,
+      5,
+      7,
+      10,
+      9
+    ],
+    "total": 65,
+    "actual": "Independent actual job log read, exact fixed program/payload verification; only package pins, worker launched/exit and cleanup marker; no ordinary token result, ACL, archive or DB proof."
+  },
+  "diagnostic_findings": "Actual failure cause UNKNOWN. Read-only inspection found StrictMode accesses missing status before worker_result and swallows diagnostic, bootstrap stage catch generic; next diagnostic stage-coded allowlist needed, not weaken ACL or assume any root cause.",
+  "dogfooding": {
+    "policy_commit": "102bae02c49266a9f2fe2a256a451055d25c9558",
+    "use": "Inherited fixed V1 ordinary native `_first_directory`/`_ReadOnlyTree` and FR020 importer rather than rebuilding Win32 guards; actual payload source verification passed.",
+    "friction": "Actual worker failure generic; lost diagnostic signal. Future narrow stage report or actual owner host when authorized, no same broad retry."
+  },
+  "limits": [
+    "Original Windows device offline, no real mode, no real data/accounts/fees/transaction, no new atom or M6/M12/G2.",
+    "Clean-up marker means harness checks passed, not independent host scan. Actual ordinary admission/import not confirmed."
+  ]
+}
