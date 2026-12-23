@@ -1,0 +1,51 @@
+{
+  "round": "DF-COMB-041",
+  "status": "GO_SCOPED_RESEARCH_KNOWLEDGE_ASSET_ACTUALLY_APPLIED",
+  "purpose": "Support M10 capacity calibration and prevent double counting / false causal claims; not a new market engine.",
+  "sources": [
+    {
+      "title": "Almgren and Chriss, Optimal Execution of Portfolio Transactions (paper), §1.5 eq 7–8",
+      "url": "https://static1.squarespace.com/static/5df018ec4c9d61288094246c/t/5e39db229a16b072d97fce9b/1580849954431/Optimal%2BExecution%2Bof%2BPortfolio%2BTransaction%2B_%2BAlmgren%26Chriss%2B1999.pdf",
+      "finding": "Temporary linear execution cost h(v)=epsilon sign(v)+eta v; q h(q/dt)=epsilon |q|+eta q²/dt. epsilon may include half-spread/fee; never double count. eta units quote*time/base². Full model includes permanent impact and risk; not same as single-period cost."
+    },
+    {
+      "title": "Zarinelli et al., Beyond the Square Root: Evidence for Logarithmic Dependence of Market Impact on Size and Participation Rate",
+      "url": "https://arxiv.org/pdf/1412.2152",
+      "finding": "Empirical US equity parent orders 2007–09; signed start-to-end impact I=±Y sigma_D (Q/V_D)^delta; same quantity units, volatility/result units consistent. Limited square-root approximation; no crypto parameter transfer, no average fill cost or causal attribution."
+    },
+    {
+      "title": "HftBacktest official order fill",
+      "url": "https://hftbacktest.readthedocs.io/en/latest/order_fill.html",
+      "finding": "Historical market replay does not modify observed market; cannot model feedback from own orders merely through replay."
+    }
+  ],
+  "method": {
+    "ledger": "Single fixed side s, q_i>0, pre-order paired mid m_i and contra-best b_i; all quote/base and same currency; arrival reference m0. Σ q_i s(p_i−m0)+fee = Σ q_i s(b_i−m_i)+Σ q_i s(p_i−b_i)+Σ q_i s(m_i−m0)+fee. Use one pre-order book for all levels traversed by an order; improvement can give negative signed departure; observed drift is not causal impact. Fees/rebates separately converted with evidence.",
+    "nonfill": "If declared and observed, signed unfilled opportunity cost q_unfilled*s*(m_H−m0) under frozen target and horizon; otherwise UNKNOWN. Funding/borrowing separate.",
+    "data_requirements": [
+      "Valid complete synchronized L2/continuity+rules support visible depth walk, not impact.",
+      "Trades and direction/volume and nonoverlapping windows may support conditional association; not parent order identification.",
+      "Own-order causal impact requires parent identifiers, decision/execution data and credible identification/counterfactual.",
+      "Real market and legal data processing/retention must be qualified. Capital balance is not order size. Four tiers alone not market capacity."
+    ]
+  },
+  "actual_application": {
+    "fr006b_ref": "424141fde7801134648c1af75849f76ad8aba42b",
+    "fr006b_blob": "d93672629259bb609f708ede4a520f3f74923319",
+    "same_actual_result_sha256": "795cf27eddf0daae9a29b750aebb53961d4e217ca34225db3414fc4e835f4cce",
+    "independent_program_check": {
+      "verified_rows": 32,
+      "total": 32,
+      "drift_by_design": "0",
+      "scope": "fixed pre-order synthetic book; no causal impact, no opportunity cost or funding inference"
+    },
+    "code": "for each of 32 actual ledger rows, calculate signed fill cost relative to 1000 and signed spread relative to pre-order contra-best 1000+s; calculate signed departure from same best per fill. Compare their sum plus actual fees to recorded total_cost, compare spread and depth separately. Drift=0 by frozen scenario.",
+    "qualification": "FR006-A ref 1453156d24cc7a59a06147554c6bf253840c0538; no real L2/coverage/permission. No historical or actual impact claim."
+  },
+  "independent_review": {
+    "decision": "GO_SCOPE",
+    "findings": "Primary AC formula and Zarinelli eq1 independently checked; clarifies fee double counting, synchronized unconsumed book, signed deviation, dimensionality and noncausal drift, dataset limits; official HftBacktest replay scope verified. No underlying market data acquired. No claim of net benefit."
+  },
+  "self_review": "Scoped source-based knowledge card and 32 actual downstream ledger consistency checks; not implementation of true impact model, no new PRD capability closed.",
+  "overall": "C25 remains PARTIAL. G2 HOLD. No paid API, real trading or new access."
+}
