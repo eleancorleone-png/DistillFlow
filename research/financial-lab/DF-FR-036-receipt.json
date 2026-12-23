@@ -1,0 +1,64 @@
+{
+  "round": "DF-FR-036",
+  "status": "HOLD_NATIVE_OBSERVATION_UNKNOWN",
+  "owner_approval": "Sentinel_eb7ed13146588191a83a6c612bae1505",
+  "frozen": "65150447f9a07628493841f0b9ba18a23cdbfb0a",
+  "package_final": "ad5938eef69382fe1391abddc7c6cb1a72603e9a",
+  "workflow": "5301a385b1e77aa95a47b3f818cbf72457bcfc7c",
+  "run": 51422692087,
+  "job": 158895063503,
+  "actual": {
+    "python": "3.11.9",
+    "package_pins": 4,
+    "pure_controls": 29,
+    "pure_pass": true,
+    "cleanup_marker": true,
+    "job_conclusion": "failure",
+    "step_exit": 1,
+    "terminal": "NATURAL_PRIVILEGED_NOT_OBSERVED",
+    "line": 52,
+    "standard_child": "NOT_STARTED",
+    "filtered": "NOT_RUN",
+    "privileged": "UNKNOWN",
+    "real_requests": 0,
+    "original_touched": false
+  },
+  "exact_log_excerpt": [
+    "2026-12-23T19:46:54.9888994Z FR036_PYTHON_3.11.9\r",
+    "2026-12-23T19:46:55.7036978Z FR036_PACKAGE_PINS_MATCH 4\r",
+    "2026-12-23T19:46:55.8670898Z FR036_PURE_29_PASS\r",
+    "2026-12-23T19:46:59.4087070Z FR036_CLEANUP_DONE\r",
+    "2026-12-23T19:46:59.5483867Z   52 |  … $adminRow.Contains('facts')){throw 'NATURAL_PRIVILEGED_NOT_OBSERVED'}\r",
+    "2026-12-23T19:46:59.5486348Z      | NATURAL_PRIVILEGED_NOT_OBSERVED\r",
+    "2026-12-23T19:46:59.6319236Z ##[error]Process completed with exit code 1.\r"
+  ],
+  "cold": {
+    "score": 64,
+    "dimensions": [
+      9,
+      8,
+      7,
+      10,
+      6,
+      9,
+      7,
+      8
+    ],
+    "finding": "Line51 JSON parsed; condition exit!=2/status!=HOLD/no facts conflates current token allow with native observation failure. No facts were recorded. Local admin capability staging not proof of Python process token. No standard child launch. Native B unavailable not established. Cleanup marker actual."
+  },
+  "self_review": [
+    9,
+    8,
+    7,
+    10,
+    6,
+    8,
+    7,
+    8
+  ],
+  "dogfood": {
+    "used": "FR029 existing fixed payload, FR026 scoped standard-user harness, FR027 terminal exit contract",
+    "feedback": "Failure predicate conflates actual observation with absence of expected outcome; next diagnosis should return sanitized observation before any acceptance gate. No repeated qualification."
+  },
+  "decision": "Original HOLD unchanged, revised contract not accepted, no new original package; distinct cloud-only native observer diagnostic candidate, no repeat prior test."
+}
