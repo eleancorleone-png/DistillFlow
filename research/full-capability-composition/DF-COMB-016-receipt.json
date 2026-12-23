@@ -1,0 +1,53 @@
+{
+  "round": "DF-COMB-016",
+  "status": "PASS_ONE_NEW_SCOPE_AND_ACTUAL_REUSE_NO_DUPLICATE_ATOM",
+  "parent": "19fa9afc749c143c606632b964457d5ac22f8d5f:8eec820f8251d4487cdd76e5ba69fd838d7da90a",
+  "prompt": "33c78f4453235896bdd455719db610a9e769606e:b489ba3384ad76f681b855987c53295694a3a641",
+  "actual_parallel": {
+    "distinct_engineers": true,
+    "actual_overlap": true,
+    "distinct_new_consumers": true,
+    "distinct_cold": true,
+    "causal_efficiency": "NOT_ESTABLISHED"
+  },
+  "lanes": [
+    {
+      "lane": "A",
+      "atom": "C18B",
+      "commit": "8c36900ca64c1c06f598b950a0f64937579fe518",
+      "blob": "ec8d3825da8790ddb80d6e1ee3e42d9f4cc4894a",
+      "state": "VERIFIED_SCOPED",
+      "cold": 72,
+      "summary": "Actual inherited fixed source count fails 27 input; actual Git patch/reverse, historical exact and real new ordered caller plan output; independent consumer actual. No generic workflow/automatic source trust."
+    },
+    {
+      "lane": "B",
+      "commit": "faf4d2947add289cf1807ff9d18aacd99bea379c",
+      "blob": "c61d46da6781ed6978402db01fbbd1ef5ea808e0",
+      "state": "ACTUAL_SCOPED_REUSE_GO_NO_NEW_ATOM",
+      "cold": 73,
+      "summary": "new actual current 015/A/B corpus selected, excluded prior 013B UNKNOWN, old historical exact reopen; unchanged 014A already supports task, no added atom."
+    }
+  ],
+  "prd_delta": {
+    "add": [],
+    "counts_after_overlay": {
+      "atomic_rows": 53,
+      "scoped_checked": 29,
+      "source_ideas": 56
+    },
+    "note": "count C18B only from lane A. B no duplicate. This time total actually changed by 1, not number-driving.",
+    "unchanged": [
+      "all parent limitations",
+      "C22 G2 and 009 C08B HOLD",
+      "native cost UNKNOWN",
+      "first candidate overall not accepted"
+    ]
+  },
+  "continuation": "016A cold suggests actual next mature integrated engineering task and only genuine distinct second lane. Global priority revision required; do not repeat views/manifest/current selection or readiness to fill rounds.",
+  "cost": {
+    "additional_fees": 0,
+    "provider_calls": 0,
+    "native": "UNKNOWN"
+  }
+}
