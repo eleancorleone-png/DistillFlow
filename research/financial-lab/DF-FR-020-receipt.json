@@ -1,0 +1,69 @@
+{
+  "round": "DF-FR-020",
+  "status": "PASS_SCOPED_SYNTHETIC_DAILY_ARCHIVE_IMPORT_REAL_LOCKED",
+  "frozen": {
+    "commit": "a28cbdb53b20bf6fdd753ff852b3ce121e99af76",
+    "blob": "21e2827b28fafdd949003c635861e23bccfd0bd6"
+  },
+  "source_sha256": "835fee9745d8eb82abd107f26f101f1f05f2bb451070a35d2b9819f4849c5627",
+  "source": "\"\"\"FR020 local archive readiness, synthetic fixture ONLY; real mode locked before file read.\"\"\"\nimport csv,io,zipfile,hashlib,stat,json,os,runpy,sqlite3,sys,tempfile,subprocess,shutil\nfrom pathlib import Path\nfrom decimal import Decimal\nROOT=Path(__file__).resolve().parents[1]\ndef need(x,s):\n if not x:raise ValueError(s)\ndef sha(b):return hashlib.sha256(b).hexdigest()\ndef fixed(path,h):\n p=ROOT/path;need(sha(p.read_bytes())==h,'DEPENDENCY_PIN');return runpy.run_path(str(p))\nF=fixed('df-fr-009/probe.py','caec1dce386a62527f20166d74fa86a0af5cfc14d5bf9d4e3741b8de3f1bbd87')\nP=fixed('df-fr-010/planner.py','162c138467f1c36840741b02f44b478a7902ccfbac8038c26af5cb2b40fcade3')\nS=fixed('df-fr-012/store.py','999ea1a0e6ffe119ca559a1ba08301991b21ff316a094ba1529276e212fd1160')\nZIP_PIN='ea5799318115cf7a6be315cd5726c79c4089bccb50a277b87c396cab5003324e';CHECK_PIN='cc8b2ea8ff2c3c067aee0284363909778011765dde2a6d8aa59c56a71541fbb0'\nimport csv,io,zipfile,hashlib,stat\nSTART=1735776000000;NAME='BTCUSDT-1m-2025-01-02.zip';CSV=NAME[:-4]+'.csv'\ndef fixture():\n s=io.StringIO(newline='');w=csv.writer(s,lineterminator='\\n')\n for i in range(1440):\n  t=(START+i*60000)*1000;o=1000+(i%120);c=o+(-1 if i%2 else 1)\n  w.writerow([t,str(o),str(max(o,c)+1),str(min(o,c)-1),str(c),'3.125',t+59999999,'300.125',i+1,'1.125','100.125','0'])\n z=io.BytesIO();n=zipfile.ZipInfo(CSV,date_time=(2025,1,2,0,0,0));n.compress_type=zipfile.ZIP_STORED;n.create_system=3;n.external_attr=(stat.S_IFREG|0o600)<<16\n with zipfile.ZipFile(z,'w') as out:out.writestr(n,s.getvalue().encode('ascii'))\n raw=z.getvalue();chk=(hashlib.sha256(raw).hexdigest()+'  '+NAME+'\\n').encode('ascii');return raw,chk\n\nPROFILE={'kind':'SYNTHETIC_NOT_BINANCE_DATA','source':'FR020_FIXED_FIXTURE','schema':'VISION_SPOT_1M_2025_FORMAT_ONLY','symbol':'SYNTH_BTCUSDT','date':'2025-01-02','interval':'1m','timestamp_source':'us','normalized':'ms','ignored_field':11,'availability':'SYNTHETIC_CONVENTION_NOT_EXCHANGE_PUBLICATION'}\ndef read_limited(p,cap):\n S['check_file'](p);fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)\n with os.fdopen(fd,'rb') as f:\n  a=os.fstat(f.fileno());need(stat.S_ISREG(a.st_mode) and a.st_uid==os.getuid() and stat.S_IMODE(a.st_mode)==0o600 and a.st_nlink==1 and a.st_size<=cap,'FILE')\n  b=f.read(cap+1);z=os.fstat(f.fileno());need(len(b)==a.st_size and (a.st_dev,a.st_ino,a.st_size,a.st_ctime_ns,a.st_mtime_ns)==(z.st_dev,z.st_ino,z.st_size,z.st_ctime_ns,z.st_mtime_ns),'READ_RACE');return b\ndef plan():\n p=P['plan_archive']('spot','klines','BTCUSDT','daily','2025-01-02','1m','2026-12-23')\n need(p['zip_url']==F['B'] and p['checksum_url']==F['B']+'.CHECKSUM' and p['filename']==NAME,'PLAN_ONLY')\n return p\ndef make(folder):\n S['check_dir'](folder.parent);need(folder.name=='SYNTHETIC_NOT_BINANCE_DATA' and not os.path.lexists(folder),'SYNTHETIC_DIR')\n folder.mkdir(mode=0o700);z,c=fixture()\n need(sha(z)==ZIP_PIN and sha(c)==CHECK_PIN,'FIXTURE_PIN')\n for n,b in [(NAME,z),(NAME+'.CHECKSUM',c)]:\n  with (folder/n).open('xb') as f:f.write(b)\ndef authorize_mode(mode):\n need(mode=='synthetic','REAL_SCOPE_NOT_AUTHORIZED_ORIGINAL_MACHINE_HOLD')\ndef prepare(mode,folder):\n authorize_mode(mode);S['check_dir'](folder);need(folder.name=='SYNTHETIC_NOT_BINANCE_DATA','SYNTHETIC_DIR')\n z=read_limited(folder/NAME,1048576);c=read_limited(folder/(NAME+'.CHECKSUM'),1024)\n need(sha(z)==ZIP_PIN and sha(c)==CHECK_PIN,'FIXTURE_AUTHORITY')\n h=F['checksum'](c);need(h==ZIP_PIN,'PAIR_CHECKSUM')\n d=F['unpack'](z,h);rows=[]\n for t,fields in d.items():rows.append([t,t*1000+59999999,t+59999,t+60000,*[str(v) if type(v)is Decimal else v for v in fields]])\n need(len(rows)==1440 and all(r[:4]==[START+i*60000,(START+i*60000)*1000+59999999,START+(i+1)*60000-1,START+(i+1)*60000] for i,r in enumerate(rows)),'TIME')\n m={'profile':PROFILE,'official_format_plan':plan(),'raw_origin':'INVENTED_FIXTURE_NOT_DOWNLOADED','zip_sha256':sha(z),'checksum_sha256':sha(c),'count':1440,'rows_sha256':S['digest'](rows)}\n return m,rows\ndef logical(db):\n need(db.execute('PRAGMA integrity_check').fetchall()==[('ok',)],'INTEGRITY')\n m=db.execute('SELECT manifest FROM batch WHERE id=1').fetchall();r=db.execute('SELECT open_ms,data FROM kline ORDER BY open_ms').fetchall();rows=[json.loads(v) for _,v in r]\n need(all(x==v[0] for (x,_),v in zip(r,rows)),'KEY')\n if not m:need(not rows,'ORPHAN');return None,[]\n need(len(m)==1 and len(rows)==1440,'COUNT');meta=json.loads(m[0][0]);need(meta['profile']==PROFILE and meta['count']==1440 and meta['zip_sha256']==ZIP_PIN and meta['checksum_sha256']==CHECK_PIN and meta['rows_sha256']==S['digest'](rows),'MANIFEST')\n need(all(v[:4]==[START+i*60000,(START+i*60000)*1000+59999999,START+(i+1)*60000-1,START+(i+1)*60000] for i,v in enumerate(rows)),'TIME')\n need(S['digest'](meta)=='a5932d6031baec36225e1380929414629527afc9cfd5ab47eb5c7d3c35515a13','FULL_MANIFEST_PIN')\n return meta,rows\ndef ingest(mode,folder,path,fail=None):\n authorize_mode(mode);S['check_file'](path);meta,rows=prepare(mode,folder)\n db=sqlite3.connect(path,isolation_level=None)\n try:\n  db.execute('BEGIN IMMEDIATE');old,prior=logical(db)\n  if old is not None:\n   need(old==meta and prior==rows,'CONFLICT');db.execute('COMMIT');return 'IDEMPOTENT'\n  for i,r in enumerate(rows):\n   db.execute('INSERT INTO kline VALUES (?,?)',(r[0],S['canonical'](r).decode()))\n   if i==fail:raise ValueError('INJECTED')\n  db.execute('INSERT INTO batch VALUES (1,?)',(S['canonical'](meta).decode(),));need(logical(db)==(meta,rows),'POST_WRITE')\n  db.execute('COMMIT');return 'COMMITTED'\n except Exception:\n  if db.in_transaction:db.execute('ROLLBACK')\n  raise\n finally:db.close()\ndef read(path):\n S['check_file'](path);db=sqlite3.connect(path.as_uri()+'?mode=ro',uri=True)\n try:db.execute('PRAGMA query_only=ON');return logical(db)\n finally:db.close()\ndef inspect(path):\n m,r=read(path);need(m is not None,'EMPTY')\n expected=[]\n for i in range(1440):\n  t=START+i*60000;o=1000+i%120;c=o+(-1 if i%2 else 1)\n  expected.append([t,t*1000+59999999,t+59999,t+60000,str(o),str(max(o,c)+1),str(min(o,c)-1),str(c),'3.125','300.125',i+1,'1.125','100.125'])\n need(r==expected and m['rows_sha256']==S['digest'](expected),'EXACT_FIXTURE_REOPEN')\n return {'status':'PASS_SYNTHETIC_DAILY_ARCHIVE_REOPEN','count':len(r),'first_open_ms':r[0][0],'last_open_ms':r[-1][0],'last_available_ms':r[-1][3],'source_timestamp_unit':'us','stored_timestamp_unit':'ms','rows_sha256':m['rows_sha256'],'manifest_sha256':S['digest'](m),'actual_market_data':False,'real_mode':'LOCKED'}\ndef test():\n checks=[]\n def ok(n,x):need(x,n);checks.append(n)\n def deny(n,f):\n  try:f()\n  except (ValueError,F['Hold'],OSError,sqlite3.Error):checks.append(n);return\n  raise ValueError(n)\n with tempfile.TemporaryDirectory(dir=ROOT/'df-fr-020') as td:\n  t=Path(td);t.chmod(0o700);d=t/'SYNTHETIC_NOT_BINANCE_DATA';make(d);db=t/'archive.db';S['init'](db)\n  ok('official_plan_offline',plan()['availability']=='UNKNOWN_NOT_DOWNLOADED')\n  # Unknown/nonexistent path must be rejected before path read, check exact reason.\n  try:ingest('real',t/'does-not-exist',t/'no-db')\n  except ValueError as ex:ok('real_locked_before_path',str(ex)=='REAL_SCOPE_NOT_AUTHORIZED_ORIGINAL_MACHINE_HOLD')\n  else:raise ValueError('REAL_UNLOCKED')\n  deny('injected_rollback',lambda:ingest('synthetic',d,db,fail=700));ok('empty_after_rollback',read(db)==(None,[]))\n  c=d/(NAME+'.CHECKSUM');z=d/NAME;cb=c.read_bytes();zb=z.read_bytes();c.write_bytes(cb+b'x')\n  deny('wrong_checksum_authority',lambda:ingest('synthetic',d,db));c.write_bytes(cb)\n  z.write_bytes(zb+b'x');deny('wrong_archive_authority',lambda:ingest('synthetic',d,db));z.write_bytes(zb)\n  deny('wrong_directory',lambda:prepare('synthetic',t))\n  ok('exact_commit',ingest('synthetic',d,db)=='COMMITTED');prior=read(db)\n  ok('same_fixture_idempotent',ingest('synthetic',d,db)=='IDEMPOTENT' and read(db)==prior)\n  # A paired wrong zip is not permitted even if checksum matches.\n  z.write_bytes(zb+b'other');c.write_bytes((sha(z.read_bytes())+'  '+NAME+'\\n').encode())\n  deny('paired_modified_source',lambda:ingest('synthetic',d,db));ok('prior_unchanged',read(db)==prior);z.write_bytes(zb);c.write_bytes(cb)\n  deny('exclusive_no_overwrite',lambda:S['init'](db))\n  r=subprocess.run([sys.executable,'-I','-B',__file__,'inspect','synthetic',str(db)],capture_output=True,text=True,timeout=20,check=True)\n  rr=json.loads(r.stdout);ok('fresh_read_only_exact',rr==inspect(db))\n  with sqlite3.connect(db) as q:\n   original=q.execute('SELECT manifest FROM batch WHERE id=1').fetchone()[0];changed=json.loads(original);changed['raw_origin']='ALTERED_METADATA_CONTROL';q.execute('UPDATE batch SET manifest=? WHERE id=1',(S['canonical'](changed).decode(),))\n  r=subprocess.run([sys.executable,'-I','-B',__file__,'inspect','synthetic',str(db)],capture_output=True,text=True,timeout=20)\n  ok('metadata_tamper_reopen_reject',r.returncode!=0 and json.loads(r.stdout)['status']=='HOLD')\n  with sqlite3.connect(db) as q:q.execute('UPDATE batch SET manifest=? WHERE id=1',(original,));q.execute('DELETE FROM kline WHERE open_ms=?',(START,))\n  r=subprocess.run([sys.executable,'-I','-B',__file__,'inspect','synthetic',str(db)],capture_output=True,text=True,timeout=20)\n  ok('tamper_reopen_reject',r.returncode!=0 and json.loads(r.stdout)['status']=='HOLD')\n print(json.dumps({'status':'PASS_SCOPED_SYNTHETIC_DAILY_ARCHIVE_IMPORT','count':len(checks),'checks':checks,'fresh_process':rr,'actual_requests':0,'actual_market_data':False,'real_mode':'LOCKED','scope':'DCC_LINUX_NOT_OWNER_WINDOWS'},sort_keys=True))\nif __name__=='__main__':\n os.umask(0o077)\n try:\n  # No actual user-supplied raw import mode exposed until authority and host qualification.\n  if len(sys.argv)==2 and sys.argv[1]=='test':test()\n  elif len(sys.argv)>=3:\n   action,mode=sys.argv[1:3];authorize_mode(mode)\n   if action=='inspect' and len(sys.argv)==4:print(json.dumps(inspect(Path(sys.argv[3])),sort_keys=True))\n   elif action=='make' and len(sys.argv)==4:make(Path(sys.argv[3]));print('{\"status\":\"SYNTHETIC_FIXTURE_CREATED\"}')\n   elif action=='import' and len(sys.argv)==5:\n    folder=Path(sys.argv[3]);target=Path(sys.argv[4]);meta,rows=prepare(mode,folder)\n    if not os.path.lexists(target):S['init'](target)\n    result=ingest(mode,folder,target);print(json.dumps({'status':result,'summary':inspect(target)},sort_keys=True))\n   else:raise ValueError('MODE')\n  else:raise ValueError('MODE')\n except Exception as e:\n  print(json.dumps({'status':'HOLD','reason':'REAL_SCOPE_NOT_AUTHORIZED_ORIGINAL_MACHINE_HOLD' if str(e)=='REAL_SCOPE_NOT_AUTHORIZED_ORIGINAL_MACHINE_HOLD' else 'INPUT_OR_CONTRACT','body':None}));sys.exit(2)\n",
+  "initial": {
+    "source_sha256": "f667274f6813ec6eb0a10995bd8c3f95d2465ee85732004b11303da670532ab1",
+    "cold": 72,
+    "actual_counterexample": "Changing raw_origin in private synthetic SQLite manifest preserved rows and incorrectly returned PASS. Manifest-origin integrity HOLD.",
+    "fix": "Canonical full known manifest pin, explicit physical metadata tamper rejection; preserve prior evidence."
+  },
+  "actual": {
+    "controls": 15,
+    "real_mode": "LOCKED_BEFORE_PATH_READ",
+    "requests": 0,
+    "real_market_data": false,
+    "fixture_zip_sha256": "ea5799318115cf7a6be315cd5726c79c4089bccb50a277b87c396cab5003324e",
+    "checksum_sha256": "cc8b2ea8ff2c3c067aee0284363909778011765dde2a6d8aa59c56a71541fbb0",
+    "rows": 1440,
+    "first_open_ms": 1735776000000,
+    "last_open_ms": 1735862340000,
+    "last_available_ms": 1735862400000,
+    "rows_sha256": "1d21be8f3e8744e1dadb2d1d26ba40b20335112dc6bff317052c8e9714d6c289",
+    "manifest_sha256": "a5932d6031baec36225e1380929414629527afc9cfd5ab47eb5c7d3c35515a13"
+  },
+  "self_review": {
+    "scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      9,
+      10,
+      9
+    ],
+    "total": 74
+  },
+  "cold": {
+    "scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      9,
+      10,
+      9
+    ],
+    "total": 74,
+    "actual": "Fresh independent 15/15 and separately recreated raw_origin mutation now rejected FULL_MANIFEST_PIN. Row and canonical manifest hashes unchanged."
+  },
+  "dogfooding": {
+    "policy_commit": "102bae02c49266a9f2fe2a256a451055d25c9558",
+    "use": "Exact FR009 archive guard, FR010 offline planner, FR012 private init/transaction conventions reused; actual new integration and independent bug found/fixed.",
+    "friction": "Original routines POSIX-only; do not relax Windows ACL. Repeated metadata integrity issue addressed by full fixed manifest pin.",
+    "fallback": "Ordinary Python/SQLite, no causal savings or native model access."
+  },
+  "limitations": [
+    "Invented fixture format, no actual archive downloaded or authenticated/authorized through matching checksum. Real scope locked; owner local Windows ACL/reparse/host and actual permission HOLD.",
+    "Canonical semantic manifest not independent custody or raw representation identity; same-UID hostile race/power-loss not assessed.",
+    "No real data, network, fee, real market/fidelity/M6/M12/G2."
+  ],
+  "new_atom": false
+}
