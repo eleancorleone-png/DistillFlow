@@ -1,0 +1,22 @@
+{
+  "scope": "OWNER_PRIVATE_STATIC_PREVIEW_UPDATE",
+  "source": "FR025 actual root synthetic result SHA 127c0423b0c35ea8f19e7158f34306dd88683f1854efa9846ff05b7a382389d2 and cold independently verified 17 cases",
+  "receipt": "b50b52c53327c3aa4a2761fd10aeaed35111690c",
+  "projection_sha256": "50911c23bea251af97ef1ee53fb0a6e249564661a7d398d15d8c7d08d0045c64",
+  "html_sha256": "6b3df5edc7fb8fcd6295f3ebb2a76edea856a3fcab5030513fb21b230ec0d1d4",
+  "verification": {
+    "actual_groups": 4,
+    "actual_case_rows": 16,
+    "min_control": 50,
+    "html_structure": "PASS",
+    "js_syntax": "PASS",
+    "deployment": "SUCCEEDED",
+    "audience": "OWNER_ONLY",
+    "external_viewers": 0,
+    "groups": 0,
+    "actual_device": "NOT_RUN",
+    "new_real_control": false,
+    "auto_refresh": false
+  },
+  "limitations": "Static, not actual user device/browser rendering verification, no live data or auto-run; private URL/IDs intentionally excluded."
+}
