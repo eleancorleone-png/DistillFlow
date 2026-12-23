@@ -1,0 +1,65 @@
+{
+  "round": "DF-COMB-012",
+  "status": "PASS_TWO_INDEPENDENT_SCOPED_DELIVERY_LANES",
+  "parent": "2ab4a8d99c1b0593ab968934f45e975646be8cfc:dfc33e6fb55f657a7f45376fa13d8874510518b8",
+  "prompt": "7e366de131052f889d45e1f1e580600954ce9b2b:491e7b1c5bc26df7096ee4d84a0ec3bbe0c7505e",
+  "actual_parallel": {
+    "distinct_engineers": true,
+    "actual_overlap": true,
+    "distinct_new_consumers": true,
+    "distinct_cold": true,
+    "primary_actual_fresh": true,
+    "efficiency_gain": "NOT_ESTABLISHED"
+  },
+  "lanes": [
+    {
+      "lane": "A",
+      "atom": "C19D",
+      "commit": "222ba95334a76c80c308b3e3e479d306495ba6b7",
+      "blob": "6368b8f6f964c0a03082c07ad2592685370428a3",
+      "state": "VERIFIED_SCOPED",
+      "cold": 70,
+      "summary": "Current five fixed public sources / real separate receipt; new model derived fresh candidate bootstrap; actual new store gen6 and five exact independent fresh reads. Scope not general C19, selection efficiency or host-native."
+    },
+    {
+      "lane": "B",
+      "atom": "C16A",
+      "commit": "00eaf2a4bd1808bdfd0cdb5fa31608716284682f",
+      "blob": "410d00bbcca2877fa62b2a2a2ae79dd040a785c8",
+      "state": "VERIFIED_SCOPED",
+      "cold": 72,
+      "summary": "Official SPDX2.3 exact doc/schema/PVC and real new independent adoption of older exact 007; not signed provenance, independent identity/custody or complete SBOM."
+    }
+  ],
+  "prd_delta": {
+    "add": [],
+    "note": "count two atom overlays only from lane receipts, do not double count",
+    "counts_after_overlay": {
+      "atomic_rows": 46,
+      "scoped_checked": 22,
+      "source_ideas": 56
+    },
+    "unchanged": [
+      "C19/C16/C10/C21/C24 parent limitations",
+      "009 C08B HOLD",
+      "G2 HOLD",
+      "native cost UNKNOWN",
+      "first combined candidate not accepted"
+    ]
+  },
+  "new_owner_inspect": {
+    "commit": "2821ed6f54b9fc44ea50fba9f28c43933648a6d5",
+    "blob": "a9e42af387a93459f1b4a210b414e909c2673668",
+    "path": "research/full-capability-composition/DF-COMB-owner-inspect-integration-20261223.json",
+    "status": "Independent full-framework line actual started during 012 with new explicit grant; no interruption or retroactive 011 pass. Root actual resolver 80 pinned requirements SHA a6228638433966d890609d20ad20539f7607f20506cc0e380e22e9e2cc71a87d; actual download in progress at archive time; installation/task evidence not yet established."
+  },
+  "continuation": {
+    "provisional_draft": "012A cold reviewer submitted C21 real framework eval and independent C02 reversible candidate delivery; must bind current evidence and other independent reviewer before launch; actual existing resolver must not be restarted.",
+    "status": "No 013 acceptance or dispatch claimed at this archive instant"
+  },
+  "cost": {
+    "additional_fees": 0,
+    "provider_api_calls": 0,
+    "native": "UNKNOWN"
+  }
+}
