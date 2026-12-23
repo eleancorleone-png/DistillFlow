@@ -1,0 +1,1573 @@
+{
+  "round": "DF-FR-018",
+  "status": "PASS_SCOPED_SYNTHETIC_NATIVE_CANDIDATE_CHAIN",
+  "frozen": {
+    "commit": "4d603511a81ff498ba5e4897fe91da8eaf5c493f",
+    "blob": "99ec2f9a8bc6b3ff67a2be248e5363ee7f1407ff"
+  },
+  "source_sha256": "ac6572d118feaf776d984d0b897534cb7c71cfbfa806f2352162bd65aa3a332c",
+  "source": "\"\"\"FR018 actual native Spot cash candidate orders with observed bar prefix and next book.\"\"\"\nimport hashlib,json,subprocess,sys,os\nfrom decimal import Decimal as D\nfrom pathlib import Path\nfrom importlib.metadata import version\nfrom nautilus_trader.backtest import BacktestEngine\nfrom nautilus_trader.config import BacktestEngineConfig,StrategyConfig,LoggerConfig\nfrom nautilus_trader.common import LogLevel\nfrom nautilus_trader.execution import MakerTakerFeeModel,DefaultFillModel\nfrom nautilus_trader.model import AccountType,BookType,Currency,Money,OmsType,Venue,Bar,BarType,OrderBookDepth,BookOrder,Price,Quantity,OrderSide,TimeInForce,RecordFlag\nfrom nautilus_trader.trading import Strategy\nfrom nautilus_trader.testkit.providers import TestInstrumentProvider\nROOT=Path(__file__).resolve().parents[1]\ndef need(x,s):\n if not x:raise ValueError(s)\ndef sha(b):return hashlib.sha256(b).hexdigest()\nW=ROOT/'df-fr-018/risk_worker.py';need(sha(W.read_bytes())=='2d252dedba1d66922e961849df710da68e633b9d98227df948836e9fcf4116f5','WORKER_PIN')\nPY=ROOT/'df-fr-015/.venv/bin/python'\nSTART=1735862400000;CS=[100,101,99,102,100,103,98,99,100,101,99,102]\ndef actual(arm,missing=False):\n need(version('nautilus-trader')=='2.0.0rc11','VERSION')\n ins=TestInstrumentProvider.btcusdt_binance();iid=ins.id;venue=Venue('BINANCE');btc=Currency.from_str('BTC');usdt=Currency.from_str('USDT')\n bt=BarType.from_str(str(iid)+'-1-MINUTE-LAST-EXTERNAL')\n e=BacktestEngine(config=BacktestEngineConfig(logging=LoggerConfig(stdout_level=LogLevel.ERROR)))\n class Seat(Strategy):\n  def __init__(self):super().__init__(StrategyConfig());self.prefix=[];self.decisions=[];self.events=[];self.orders=[];self.fills=[];self.denials=[];self.previous=None;self.seen=set();self.missing=[]\n  def event(self,k,t,**a):self.events.append({'seq':len(self.events)+1,'event':k,'ns':t,**a})\n  def balance(self):\n   a=self.cache.account_for_venue(venue)\n   q=a.balance_total(usdt).as_decimal();b=a.balance_total(btc).as_decimal()\n   need(a.balance_free(usdt).as_decimal()==q and a.balance_free(btc).as_decimal()==b and self.cache.orders_open_count()==0,'NOT_FREE_OR_OPEN')\n   return q,b\n  def on_start(self):self.subscribe_bars(bt);self.subscribe_book_depth(iid,BookType.L2_MBP)\n  def on_bar(self,b):\n   t=b.ts_event;need(str(b.bar_type)==str(bt) and b.ts_init==t==self.clock.timestamp_ns(),'BAR_EVENT')\n   if self.prefix and self.prefix[-1][2] not in self.seen:self.missing.append(self.prefix[-1][2])\n   ms=t//1000000;need(t%1000000==0 and ms==START+(len(self.prefix)+1)*60000,'BAR_TIME')\n   row=[ms-60000,ms-1,ms,*[str(x.as_decimal()) for x in (b.open,b.high,b.low,b.close,b.volume)],'0',0,'0','0']\n   self.prefix.append(row);self.event('BAR',t)\n  def on_book_depth(self,b):\n   ns=b.ts_event;need(b.instrument_id==iid and b.ts_init==ns==self.clock.timestamp_ns(),'SNAPSHOT_EVENT')\n   need(self.prefix and ns%1000000==0,'NO_BAR')\n   t=self.prefix[-1][2];need(ns==(t+1)*1000000 and t not in self.seen,'QUOTE_TIME_DUP')\n   need(len(b.bids)==len(b.asks)==1,'BOOK_LEVELS')\n   bid,ask=b.bids[0],b.asks[0];mark=D(self.prefix[-1][6]);depth=bid.size.as_decimal()\n   need(bid.price.as_decimal()==mark-D('.05') and ask.price.as_decimal()==mark+D('.05') and depth==ask.size.as_decimal()==D(20),'BOOK_VALUES')\n   cash,base=self.balance();self.seen.add(t);self.event('SNAPSHOT',ns)\n   q={'time':ns//1000000,'symbol':'SYNTH_SPOT','bid':str(bid.price.as_decimal()),'ask':str(ask.price.as_decimal()),'depth':str(depth)}\n   req={'arm':arm,'prefix':self.prefix,'quote':q,'cash':str(cash),'base':str(base),'previous':self.previous}\n   ex=subprocess.run([str(PY),'-I','-B',str(W)],input=json.dumps(req),text=True,capture_output=True,timeout=10,check=True)\n   need(not ex.stderr,'WORKER_STDERR');r=json.loads(ex.stdout);self.previous=t\n   self.event('RISK',ns,status=r['status']);d={'t':t,'native_cash_before':str(cash),'native_base_before':str(base),**r};self.decisions.append(d)\n   if r['status']!='OK':return\n   side=r['action']\n   if side not in ('BUY','SELL'):return\n   want=D(r['requested']);px=ask.price if side=='BUY' else bid.price\n   need(want>0,'REQUEST_QTY');o=self.order_factory.limit(iid,OrderSide.BUY if side=='BUY' else OrderSide.SELL,Quantity.from_str(format(want,'.6f')),px,time_in_force=TimeInForce.IOC,post_only=False)\n   self.orders.append((o.client_order_id,t));self.event('SUBMIT',ns,order=str(o.client_order_id),requested=str(want),side=side);self.submit_order(o)\n  def on_order_filled(self,f):\n   self.event('FILL',f.ts_event,order=str(f.client_order_id))\n   self.fills.append({'id':str(f.client_order_id),'side':str(f.order_side),'qty':str(f.last_qty.as_decimal()),'price':str(f.last_px.as_decimal()),'commission':str(f.commission),'ns':f.ts_event,'liquidity':str(f.liquidity_side)})\n  def on_order_denied(self,f):self.denials.append(str(f.reason))\n  def on_order_rejected(self,f):self.denials.append(str(f.reason))\n  def on_order_canceled(self,f):self.event('CANCEL',f.ts_event,order=str(f.client_order_id))\n try:\n  e.add_venue(venue=venue,oms_type=OmsType.NETTING,account_type=AccountType.CASH,book_type=BookType.L2_MBP,starting_balances=[Money(10000,usdt),Money(0,btc)],fee_model=MakerTakerFeeModel(maker_rate=D(0),taker_rate=D('.001')),fill_model=DefaultFillModel(prob_fill_on_limit=1.,prob_slippage=0.,random_seed=123),trade_execution=False,bar_execution=False,liquidity_consumption=True)\n  e.add_instrument(ins);data=[]\n  for i,c in enumerate(CS):\n   o=CS[max(i-1,0)];t=(START+(i+1)*60000)*1000000\n   def px(x):return Price.from_str(format(D(x),'.2f'))\n   data.append(Bar(bt,px(o),px(max(o,c)+1),px(min(o,c)-1),px(c),Quantity.from_str('1000.000000'),t,t))\n   if missing and i==5:continue\n   tt=t+1000000\n   data.append(OrderBookDepth(iid,[BookOrder(OrderSide.BUY,px(D(c)-D('.05')),Quantity.from_str('20.000000'),1)],[BookOrder(OrderSide.SELL,px(D(c)+D('.05')),Quantity.from_str('20.000000'),2)],[1],[1],RecordFlag.F_SNAPSHOT.value|RecordFlag.F_LAST.value,i+1,tt,tt))\n  e.add_data(data);a=Seat();e.add_strategy(a);e.run()\n  if a.prefix and a.prefix[-1][2] not in a.seen:a.missing.append(a.prefix[-1][2])\n  cash,base=a.balance();orders=[]\n  for oid,t in a.orders:\n   o=e.cache.order(oid);orders.append({'id':str(oid),'t':t,'status':str(o.status),'filled':str(o.filled_qty.as_decimal()),'leaves':str(o.leaves_qty.as_decimal())})\n  need(len(a.prefix)==12,'BAR_CALLBACK_COUNT')\n  return {'arm':arm,'missing':missing,'decision_count':len(a.decisions),'bar_count':len(a.prefix),'missing_t':a.missing,'decisions':a.decisions,'events':a.events,'orders':orders,'fills':a.fills,'denials':a.denials,'cash':str(cash),'base':str(base),'open_orders':e.cache.orders_open_count()}\n finally:e.dispose()\ndef compare(a,expected):\n need(a['decision_count']==12 and not a['missing_t'] and not a['denials'] and a['open_orders']==0,'FULL_DECISION')\n w=expected['ledger'];fills=a['fills'];orders=a['orders'];idx=0\n for d,x in zip(a['decisions'],w):\n  need(d['t']==x['decision_ms'] and d['signal']==x['signal'] and d['action']==x['action'] and D(d['requested'])==D(x['requested']),'DECISION_MISMATCH')\n  need(D(d['native_cash_before'])==D(x['cash_before']) and D(d['native_base_before'])==D(x['base_before']),'NATIVE_PRE_BALANCE')\n  if x['action'] in ('BUY','SELL'):\n   o=orders[idx];f=fills[idx];cost,ccy=f['commission'].split()\n   need(o['id']==f['id'] and o['t']==d['t'] and o['status']=='FILLED' and D(o['filled'])==D(x['filled']) and D(o['leaves'])==0 and f['side']==x['action'] and D(f['qty'])==D(x['filled']) and D(f['price'])==D(x['price']) and D(cost)==D(x['fee_quote']) and ccy=='USDT' and f['ns']==x['execution_ms']*1000000 and f['liquidity']=='TAKER','FILL_MISMATCH')\n   ev=[z for z in a['events'] if z['ns']==f['ns']]\n   need([z['event'] for z in ev]==['SNAPSHOT','RISK','SUBMIT','FILL'],'ORDER_EVENT_SEQUENCE')\n   idx+=1\n need(idx==len(fills)==len(orders) and D(a['cash'])==D(expected['audit']['cash']) and D(a['base'])==D(expected['audit']['base']),'END_BALANCE')\nif __name__=='__main__':\n os.umask(0o077)\n all_results={};errs=[]\n try:\n  # Expected evidence loaded for comparison only AFTER all actual runs.\n  for k in ['constant','dynamic','empty']:all_results[k]=actual(k)\n  all_results['missing_control']=actual('constant',missing=True)\n  src=ROOT/'df-fr-017/actual.json';raw=src.read_bytes();need(sha(raw)=='1fb4f8f31cb033a336d7955d8fa970174bac9e46604565a41bc38b352bc089f0','ORACLE_PIN')\n  oracle=json.loads(raw)\n  for k in ['constant','dynamic','empty']:\n   try:compare(all_results[k],oracle['arms'][k])\n   except Exception as ex:errs.append(k+':'+str(ex))\n  m=all_results['missing_control'];t=START+6*60000\n  try:need(m['missing_t']==[t] and all(o['t']!=t for o in m['orders']) and m['open_orders']==0 and m['decision_count']==11,'MISSING_NATIVE_CONTROL')\n  except Exception as ex:errs.append(str(ex))\n  print(json.dumps({'status':'PASS_SCOPED_SYNTHETIC_NATIVE_CANDIDATE_CHAIN' if not errs else 'NATIVE_CANDIDATE_FILL_HOLD','results':all_results,'mismatches':errs,'actual_market_data':False,'pnl_ranking':'NOT_RUN'},sort_keys=True))\n except Exception as ex:\n  print(json.dumps({'status':'NATIVE_CANDIDATE_FILL_HOLD','results':all_results,'error':type(ex).__name__+':'+str(ex)[:250]},sort_keys=True));sys.exit(2)\n",
+  "worker_sha256": "2d252dedba1d66922e961849df710da68e633b9d98227df948836e9fcf4116f5",
+  "worker_source": "\"\"\"Frozen FR017 risk worker, consumes only actual observed prefix + current quote/balances.\"\"\"\nimport os,sys,runpy,json,hashlib\nfrom pathlib import Path\nfrom decimal import Decimal as D\nROOT=Path(__file__).resolve().parents[1]\np=ROOT/'df-fr-017/intent.py'\nassert hashlib.sha256(p.read_bytes()).hexdigest()=='51fa9dd519fa0a11290e04b374c86b8ea8c365c01717e1e498f99450fe847181'\nG=runpy.run_path(str(p))\ntry:\n r=json.load(sys.stdin);a=r['arm'];rows=r['prefix'];assert a in G['ids'] and 1<=len(rows)<=12\n expected=G['fixed_bars']()[:len(rows)]\n for x,y in zip(rows,expected):\n  assert x[:3]==y[:3] and [D(v) for v in x[3:8]]==[D(v) for v in y[3:8]]\n f,_=G['G']['features'](rows)\n ast=None if a=='empty' else G['L'][G['ids'][a]]['ast']\n s=(False if f[-1] is not None else None) if ast is None else G['G']['signals'](ast,f)[-1]\n q=r['quote'];q={**q,'bid':D(q['bid']),'ask':D(q['ask']),'depth':D(q['depth'])}\n side,want,fill=G['gate'](s,rows[-1],q,D(r['cash']),D(r['base']),r['previous'])\n print(json.dumps({'status':'OK','signal':'UNKNOWN_WARMUP' if s is None else 'LONG' if s else 'FLAT','action':side,'requested':str(want),'expected_bound_fill':str(fill)}))\nexcept Exception as e:\n print(json.dumps({'status':'DENIED','reason':type(e).__name__+':'+str(e)[:80]}))\n",
+  "actual_output_sha256": "a5792861e322f9fc75706685abd1cf23d198d7a8328fea84b10a4569b54cec2d",
+  "actual": {
+    "actual_market_data": false,
+    "mismatches": [],
+    "pnl_ranking": "NOT_RUN",
+    "results": {
+      "constant": {
+        "arm": "constant",
+        "bar_count": 12,
+        "base": "9.70800000",
+        "cash": "8998.59019060",
+        "decision_count": 12,
+        "decisions": [
+          {
+            "action": "WARMUP",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "0",
+            "signal": "UNKNOWN_WARMUP",
+            "status": "OK",
+            "t": 1735862460000
+          },
+          {
+            "action": "WARMUP",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "0",
+            "signal": "UNKNOWN_WARMUP",
+            "status": "OK",
+            "t": 1735862520000
+          },
+          {
+            "action": "WARMUP",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "0",
+            "signal": "UNKNOWN_WARMUP",
+            "status": "OK",
+            "t": 1735862580000
+          },
+          {
+            "action": "WARMUP",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "0",
+            "signal": "UNKNOWN_WARMUP",
+            "status": "OK",
+            "t": 1735862640000
+          },
+          {
+            "action": "WARMUP",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "0",
+            "signal": "UNKNOWN_WARMUP",
+            "status": "OK",
+            "t": 1735862700000
+          },
+          {
+            "action": "BUY",
+            "expected_bound_fill": "9.708",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "9.708",
+            "signal": "LONG",
+            "status": "OK",
+            "t": 1735862760000
+          },
+          {
+            "action": "HOLD_POSITION",
+            "expected_bound_fill": "0",
+            "native_base_before": "9.70800000",
+            "native_cash_before": "8998.59019060",
+            "requested": "0",
+            "signal": "LONG",
+            "status": "OK",
+            "t": 1735862820000
+          },
+          {
+            "action": "HOLD_POSITION",
+            "expected_bound_fill": "0",
+            "native_base_before": "9.70800000",
+            "native_cash_before": "8998.59019060",
+            "requested": "0",
+            "signal": "LONG",
+            "status": "OK",
+            "t": 1735862880000
+          },
+          {
+            "action": "HOLD_POSITION",
+            "expected_bound_fill": "0",
+            "native_base_before": "9.70800000",
+            "native_cash_before": "8998.59019060",
+            "requested": "0",
+            "signal": "LONG",
+            "status": "OK",
+            "t": 1735862940000
+          },
+          {
+            "action": "HOLD_POSITION",
+            "expected_bound_fill": "0",
+            "native_base_before": "9.70800000",
+            "native_cash_before": "8998.59019060",
+            "requested": "0",
+            "signal": "LONG",
+            "status": "OK",
+            "t": 1735863000000
+          },
+          {
+            "action": "HOLD_POSITION",
+            "expected_bound_fill": "0",
+            "native_base_before": "9.70800000",
+            "native_cash_before": "8998.59019060",
+            "requested": "0",
+            "signal": "LONG",
+            "status": "OK",
+            "t": 1735863060000
+          },
+          {
+            "action": "HOLD_POSITION",
+            "expected_bound_fill": "0",
+            "native_base_before": "9.70800000",
+            "native_cash_before": "8998.59019060",
+            "requested": "0",
+            "signal": "LONG",
+            "status": "OK",
+            "t": 1735863120000
+          }
+        ],
+        "denials": [],
+        "events": [
+          {
+            "event": "BAR",
+            "ns": 1735862460000000000,
+            "seq": 1
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862460001000000,
+            "seq": 2
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862460001000000,
+            "seq": 3,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862520000000000,
+            "seq": 4
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862520001000000,
+            "seq": 5
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862520001000000,
+            "seq": 6,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862580000000000,
+            "seq": 7
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862580001000000,
+            "seq": 8
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862580001000000,
+            "seq": 9,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862640000000000,
+            "seq": 10
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862640001000000,
+            "seq": 11
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862640001000000,
+            "seq": 12,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862700000000000,
+            "seq": 13
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862700001000000,
+            "seq": 14
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862700001000000,
+            "seq": 15,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862760000000000,
+            "seq": 16
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862760001000000,
+            "seq": 17
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862760001000000,
+            "seq": 18,
+            "status": "OK"
+          },
+          {
+            "event": "SUBMIT",
+            "ns": 1735862760001000000,
+            "order": "O-20250103-000600-001-000-1",
+            "requested": "9.708",
+            "seq": 19,
+            "side": "BUY"
+          },
+          {
+            "event": "FILL",
+            "ns": 1735862760001000000,
+            "order": "O-20250103-000600-001-000-1",
+            "seq": 20
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862820000000000,
+            "seq": 21
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862820001000000,
+            "seq": 22
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862820001000000,
+            "seq": 23,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862880000000000,
+            "seq": 24
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862880001000000,
+            "seq": 25
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862880001000000,
+            "seq": 26,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862940000000000,
+            "seq": 27
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862940001000000,
+            "seq": 28
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862940001000000,
+            "seq": 29,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735863000000000000,
+            "seq": 30
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735863000001000000,
+            "seq": 31
+          },
+          {
+            "event": "RISK",
+            "ns": 1735863000001000000,
+            "seq": 32,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735863060000000000,
+            "seq": 33
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735863060001000000,
+            "seq": 34
+          },
+          {
+            "event": "RISK",
+            "ns": 1735863060001000000,
+            "seq": 35,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735863120000000000,
+            "seq": 36
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735863120001000000,
+            "seq": 37
+          },
+          {
+            "event": "RISK",
+            "ns": 1735863120001000000,
+            "seq": 38,
+            "status": "OK"
+          }
+        ],
+        "fills": [
+          {
+            "commission": "1.00040940 USDT",
+            "id": "O-20250103-000600-001-000-1",
+            "liquidity": "TAKER",
+            "ns": 1735862760001000000,
+            "price": "103.05",
+            "qty": "9.708000",
+            "side": "BUY"
+          }
+        ],
+        "missing": false,
+        "missing_t": [],
+        "open_orders": 0,
+        "orders": [
+          {
+            "filled": "9.708000",
+            "id": "O-20250103-000600-001-000-1",
+            "leaves": "0.000000",
+            "status": "FILLED",
+            "t": 1735862760000
+          }
+        ]
+      },
+      "dynamic": {
+        "arm": "dynamic",
+        "bar_count": 12,
+        "base": "9.73100000",
+        "cash": "8931.84129345",
+        "decision_count": 12,
+        "decisions": [
+          {
+            "action": "WARMUP",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "0",
+            "signal": "UNKNOWN_WARMUP",
+            "status": "OK",
+            "t": 1735862460000
+          },
+          {
+            "action": "WARMUP",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "0",
+            "signal": "UNKNOWN_WARMUP",
+            "status": "OK",
+            "t": 1735862520000
+          },
+          {
+            "action": "WARMUP",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "0",
+            "signal": "UNKNOWN_WARMUP",
+            "status": "OK",
+            "t": 1735862580000
+          },
+          {
+            "action": "WARMUP",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "0",
+            "signal": "UNKNOWN_WARMUP",
+            "status": "OK",
+            "t": 1735862640000
+          },
+          {
+            "action": "WARMUP",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "0",
+            "signal": "UNKNOWN_WARMUP",
+            "status": "OK",
+            "t": 1735862700000
+          },
+          {
+            "action": "BUY",
+            "expected_bound_fill": "9.708",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "9.708",
+            "signal": "LONG",
+            "status": "OK",
+            "t": 1735862760000
+          },
+          {
+            "action": "SELL",
+            "expected_bound_fill": "9.70800000",
+            "native_base_before": "9.70800000",
+            "native_cash_before": "8998.59019060",
+            "requested": "9.70800000",
+            "signal": "FLAT",
+            "status": "OK",
+            "t": 1735862820000
+          },
+          {
+            "action": "FLAT",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "9948.53789200",
+            "requested": "0",
+            "signal": "FLAT",
+            "status": "OK",
+            "t": 1735862880000
+          },
+          {
+            "action": "FLAT",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "9948.53789200",
+            "requested": "0",
+            "signal": "FLAT",
+            "status": "OK",
+            "t": 1735862940000
+          },
+          {
+            "action": "BUY",
+            "expected_bound_fill": "9.850",
+            "native_base_before": "0E-8",
+            "native_cash_before": "9948.53789200",
+            "requested": "9.850",
+            "signal": "LONG",
+            "status": "OK",
+            "t": 1735863000000
+          },
+          {
+            "action": "SELL",
+            "expected_bound_fill": "9.85000000",
+            "native_base_before": "9.85000000",
+            "native_cash_before": "8952.20004950",
+            "requested": "9.85000000",
+            "signal": "FLAT",
+            "status": "OK",
+            "t": 1735863060000
+          },
+          {
+            "action": "BUY",
+            "expected_bound_fill": "9.731",
+            "native_base_before": "0E-8",
+            "native_cash_before": "9925.88289200",
+            "requested": "9.731",
+            "signal": "LONG",
+            "status": "OK",
+            "t": 1735863120000
+          }
+        ],
+        "denials": [],
+        "events": [
+          {
+            "event": "BAR",
+            "ns": 1735862460000000000,
+            "seq": 1
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862460001000000,
+            "seq": 2
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862460001000000,
+            "seq": 3,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862520000000000,
+            "seq": 4
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862520001000000,
+            "seq": 5
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862520001000000,
+            "seq": 6,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862580000000000,
+            "seq": 7
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862580001000000,
+            "seq": 8
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862580001000000,
+            "seq": 9,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862640000000000,
+            "seq": 10
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862640001000000,
+            "seq": 11
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862640001000000,
+            "seq": 12,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862700000000000,
+            "seq": 13
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862700001000000,
+            "seq": 14
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862700001000000,
+            "seq": 15,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862760000000000,
+            "seq": 16
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862760001000000,
+            "seq": 17
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862760001000000,
+            "seq": 18,
+            "status": "OK"
+          },
+          {
+            "event": "SUBMIT",
+            "ns": 1735862760001000000,
+            "order": "O-20250103-000600-001-000-1",
+            "requested": "9.708",
+            "seq": 19,
+            "side": "BUY"
+          },
+          {
+            "event": "FILL",
+            "ns": 1735862760001000000,
+            "order": "O-20250103-000600-001-000-1",
+            "seq": 20
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862820000000000,
+            "seq": 21
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862820001000000,
+            "seq": 22
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862820001000000,
+            "seq": 23,
+            "status": "OK"
+          },
+          {
+            "event": "SUBMIT",
+            "ns": 1735862820001000000,
+            "order": "O-20250103-000700-001-000-2",
+            "requested": "9.70800000",
+            "seq": 24,
+            "side": "SELL"
+          },
+          {
+            "event": "FILL",
+            "ns": 1735862820001000000,
+            "order": "O-20250103-000700-001-000-2",
+            "seq": 25
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862880000000000,
+            "seq": 26
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862880001000000,
+            "seq": 27
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862880001000000,
+            "seq": 28,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862940000000000,
+            "seq": 29
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862940001000000,
+            "seq": 30
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862940001000000,
+            "seq": 31,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735863000000000000,
+            "seq": 32
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735863000001000000,
+            "seq": 33
+          },
+          {
+            "event": "RISK",
+            "ns": 1735863000001000000,
+            "seq": 34,
+            "status": "OK"
+          },
+          {
+            "event": "SUBMIT",
+            "ns": 1735863000001000000,
+            "order": "O-20250103-001000-001-000-3",
+            "requested": "9.850",
+            "seq": 35,
+            "side": "BUY"
+          },
+          {
+            "event": "FILL",
+            "ns": 1735863000001000000,
+            "order": "O-20250103-001000-001-000-3",
+            "seq": 36
+          },
+          {
+            "event": "BAR",
+            "ns": 1735863060000000000,
+            "seq": 37
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735863060001000000,
+            "seq": 38
+          },
+          {
+            "event": "RISK",
+            "ns": 1735863060001000000,
+            "seq": 39,
+            "status": "OK"
+          },
+          {
+            "event": "SUBMIT",
+            "ns": 1735863060001000000,
+            "order": "O-20250103-001100-001-000-4",
+            "requested": "9.85000000",
+            "seq": 40,
+            "side": "SELL"
+          },
+          {
+            "event": "FILL",
+            "ns": 1735863060001000000,
+            "order": "O-20250103-001100-001-000-4",
+            "seq": 41
+          },
+          {
+            "event": "BAR",
+            "ns": 1735863120000000000,
+            "seq": 42
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735863120001000000,
+            "seq": 43
+          },
+          {
+            "event": "RISK",
+            "ns": 1735863120001000000,
+            "seq": 44,
+            "status": "OK"
+          },
+          {
+            "event": "SUBMIT",
+            "ns": 1735863120001000000,
+            "order": "O-20250103-001200-001-000-5",
+            "requested": "9.731",
+            "seq": 45,
+            "side": "BUY"
+          },
+          {
+            "event": "FILL",
+            "ns": 1735863120001000000,
+            "order": "O-20250103-001200-001-000-5",
+            "seq": 46
+          }
+        ],
+        "fills": [
+          {
+            "commission": "1.00040940 USDT",
+            "id": "O-20250103-000600-001-000-1",
+            "liquidity": "TAKER",
+            "ns": 1735862760001000000,
+            "price": "103.05",
+            "qty": "9.708000",
+            "side": "BUY"
+          },
+          {
+            "commission": "0.95089860 USDT",
+            "id": "O-20250103-000700-001-000-2",
+            "liquidity": "TAKER",
+            "ns": 1735862820001000000,
+            "price": "97.95",
+            "qty": "9.708000",
+            "side": "SELL"
+          },
+          {
+            "commission": "0.99534250 USDT",
+            "id": "O-20250103-001000-001-000-3",
+            "liquidity": "TAKER",
+            "ns": 1735863000001000000,
+            "price": "101.05",
+            "qty": "9.850000",
+            "side": "BUY"
+          },
+          {
+            "commission": "0.97465750 USDT",
+            "id": "O-20250103-001100-001-000-4",
+            "liquidity": "TAKER",
+            "ns": 1735863060001000000,
+            "price": "98.95",
+            "qty": "9.850000",
+            "side": "SELL"
+          },
+          {
+            "commission": "0.99304855 USDT",
+            "id": "O-20250103-001200-001-000-5",
+            "liquidity": "TAKER",
+            "ns": 1735863120001000000,
+            "price": "102.05",
+            "qty": "9.731000",
+            "side": "BUY"
+          }
+        ],
+        "missing": false,
+        "missing_t": [],
+        "open_orders": 0,
+        "orders": [
+          {
+            "filled": "9.708000",
+            "id": "O-20250103-000600-001-000-1",
+            "leaves": "0.000000",
+            "status": "FILLED",
+            "t": 1735862760000
+          },
+          {
+            "filled": "9.708000",
+            "id": "O-20250103-000700-001-000-2",
+            "leaves": "0.000000",
+            "status": "FILLED",
+            "t": 1735862820000
+          },
+          {
+            "filled": "9.850000",
+            "id": "O-20250103-001000-001-000-3",
+            "leaves": "0.000000",
+            "status": "FILLED",
+            "t": 1735863000000
+          },
+          {
+            "filled": "9.850000",
+            "id": "O-20250103-001100-001-000-4",
+            "leaves": "0.000000",
+            "status": "FILLED",
+            "t": 1735863060000
+          },
+          {
+            "filled": "9.731000",
+            "id": "O-20250103-001200-001-000-5",
+            "leaves": "0.000000",
+            "status": "FILLED",
+            "t": 1735863120000
+          }
+        ]
+      },
+      "empty": {
+        "arm": "empty",
+        "bar_count": 12,
+        "base": "0E-8",
+        "cash": "10000.00000000",
+        "decision_count": 12,
+        "decisions": [
+          {
+            "action": "WARMUP",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "0",
+            "signal": "UNKNOWN_WARMUP",
+            "status": "OK",
+            "t": 1735862460000
+          },
+          {
+            "action": "WARMUP",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "0",
+            "signal": "UNKNOWN_WARMUP",
+            "status": "OK",
+            "t": 1735862520000
+          },
+          {
+            "action": "WARMUP",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "0",
+            "signal": "UNKNOWN_WARMUP",
+            "status": "OK",
+            "t": 1735862580000
+          },
+          {
+            "action": "WARMUP",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "0",
+            "signal": "UNKNOWN_WARMUP",
+            "status": "OK",
+            "t": 1735862640000
+          },
+          {
+            "action": "WARMUP",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "0",
+            "signal": "UNKNOWN_WARMUP",
+            "status": "OK",
+            "t": 1735862700000
+          },
+          {
+            "action": "FLAT",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "0",
+            "signal": "FLAT",
+            "status": "OK",
+            "t": 1735862760000
+          },
+          {
+            "action": "FLAT",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "0",
+            "signal": "FLAT",
+            "status": "OK",
+            "t": 1735862820000
+          },
+          {
+            "action": "FLAT",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "0",
+            "signal": "FLAT",
+            "status": "OK",
+            "t": 1735862880000
+          },
+          {
+            "action": "FLAT",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "0",
+            "signal": "FLAT",
+            "status": "OK",
+            "t": 1735862940000
+          },
+          {
+            "action": "FLAT",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "0",
+            "signal": "FLAT",
+            "status": "OK",
+            "t": 1735863000000
+          },
+          {
+            "action": "FLAT",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "0",
+            "signal": "FLAT",
+            "status": "OK",
+            "t": 1735863060000
+          },
+          {
+            "action": "FLAT",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "0",
+            "signal": "FLAT",
+            "status": "OK",
+            "t": 1735863120000
+          }
+        ],
+        "denials": [],
+        "events": [
+          {
+            "event": "BAR",
+            "ns": 1735862460000000000,
+            "seq": 1
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862460001000000,
+            "seq": 2
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862460001000000,
+            "seq": 3,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862520000000000,
+            "seq": 4
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862520001000000,
+            "seq": 5
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862520001000000,
+            "seq": 6,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862580000000000,
+            "seq": 7
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862580001000000,
+            "seq": 8
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862580001000000,
+            "seq": 9,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862640000000000,
+            "seq": 10
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862640001000000,
+            "seq": 11
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862640001000000,
+            "seq": 12,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862700000000000,
+            "seq": 13
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862700001000000,
+            "seq": 14
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862700001000000,
+            "seq": 15,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862760000000000,
+            "seq": 16
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862760001000000,
+            "seq": 17
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862760001000000,
+            "seq": 18,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862820000000000,
+            "seq": 19
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862820001000000,
+            "seq": 20
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862820001000000,
+            "seq": 21,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862880000000000,
+            "seq": 22
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862880001000000,
+            "seq": 23
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862880001000000,
+            "seq": 24,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862940000000000,
+            "seq": 25
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862940001000000,
+            "seq": 26
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862940001000000,
+            "seq": 27,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735863000000000000,
+            "seq": 28
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735863000001000000,
+            "seq": 29
+          },
+          {
+            "event": "RISK",
+            "ns": 1735863000001000000,
+            "seq": 30,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735863060000000000,
+            "seq": 31
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735863060001000000,
+            "seq": 32
+          },
+          {
+            "event": "RISK",
+            "ns": 1735863060001000000,
+            "seq": 33,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735863120000000000,
+            "seq": 34
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735863120001000000,
+            "seq": 35
+          },
+          {
+            "event": "RISK",
+            "ns": 1735863120001000000,
+            "seq": 36,
+            "status": "OK"
+          }
+        ],
+        "fills": [],
+        "missing": false,
+        "missing_t": [],
+        "open_orders": 0,
+        "orders": []
+      },
+      "missing_control": {
+        "arm": "constant",
+        "bar_count": 12,
+        "base": "10.20400000",
+        "cash": "8998.49729780",
+        "decision_count": 11,
+        "decisions": [
+          {
+            "action": "WARMUP",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "0",
+            "signal": "UNKNOWN_WARMUP",
+            "status": "OK",
+            "t": 1735862460000
+          },
+          {
+            "action": "WARMUP",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "0",
+            "signal": "UNKNOWN_WARMUP",
+            "status": "OK",
+            "t": 1735862520000
+          },
+          {
+            "action": "WARMUP",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "0",
+            "signal": "UNKNOWN_WARMUP",
+            "status": "OK",
+            "t": 1735862580000
+          },
+          {
+            "action": "WARMUP",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "0",
+            "signal": "UNKNOWN_WARMUP",
+            "status": "OK",
+            "t": 1735862640000
+          },
+          {
+            "action": "WARMUP",
+            "expected_bound_fill": "0",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "0",
+            "signal": "UNKNOWN_WARMUP",
+            "status": "OK",
+            "t": 1735862700000
+          },
+          {
+            "action": "BUY",
+            "expected_bound_fill": "10.204",
+            "native_base_before": "0E-8",
+            "native_cash_before": "10000.00000000",
+            "requested": "10.204",
+            "signal": "LONG",
+            "status": "OK",
+            "t": 1735862820000
+          },
+          {
+            "action": "HOLD_POSITION",
+            "expected_bound_fill": "0",
+            "native_base_before": "10.20400000",
+            "native_cash_before": "8998.49729780",
+            "requested": "0",
+            "signal": "LONG",
+            "status": "OK",
+            "t": 1735862880000
+          },
+          {
+            "action": "HOLD_POSITION",
+            "expected_bound_fill": "0",
+            "native_base_before": "10.20400000",
+            "native_cash_before": "8998.49729780",
+            "requested": "0",
+            "signal": "LONG",
+            "status": "OK",
+            "t": 1735862940000
+          },
+          {
+            "action": "HOLD_POSITION",
+            "expected_bound_fill": "0",
+            "native_base_before": "10.20400000",
+            "native_cash_before": "8998.49729780",
+            "requested": "0",
+            "signal": "LONG",
+            "status": "OK",
+            "t": 1735863000000
+          },
+          {
+            "action": "HOLD_POSITION",
+            "expected_bound_fill": "0",
+            "native_base_before": "10.20400000",
+            "native_cash_before": "8998.49729780",
+            "requested": "0",
+            "signal": "LONG",
+            "status": "OK",
+            "t": 1735863060000
+          },
+          {
+            "action": "HOLD_POSITION",
+            "expected_bound_fill": "0",
+            "native_base_before": "10.20400000",
+            "native_cash_before": "8998.49729780",
+            "requested": "0",
+            "signal": "LONG",
+            "status": "OK",
+            "t": 1735863120000
+          }
+        ],
+        "denials": [],
+        "events": [
+          {
+            "event": "BAR",
+            "ns": 1735862460000000000,
+            "seq": 1
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862460001000000,
+            "seq": 2
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862460001000000,
+            "seq": 3,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862520000000000,
+            "seq": 4
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862520001000000,
+            "seq": 5
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862520001000000,
+            "seq": 6,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862580000000000,
+            "seq": 7
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862580001000000,
+            "seq": 8
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862580001000000,
+            "seq": 9,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862640000000000,
+            "seq": 10
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862640001000000,
+            "seq": 11
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862640001000000,
+            "seq": 12,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862700000000000,
+            "seq": 13
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862700001000000,
+            "seq": 14
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862700001000000,
+            "seq": 15,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862760000000000,
+            "seq": 16
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862820000000000,
+            "seq": 17
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862820001000000,
+            "seq": 18
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862820001000000,
+            "seq": 19,
+            "status": "OK"
+          },
+          {
+            "event": "SUBMIT",
+            "ns": 1735862820001000000,
+            "order": "O-20250103-000700-001-000-1",
+            "requested": "10.204",
+            "seq": 20,
+            "side": "BUY"
+          },
+          {
+            "event": "FILL",
+            "ns": 1735862820001000000,
+            "order": "O-20250103-000700-001-000-1",
+            "seq": 21
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862880000000000,
+            "seq": 22
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862880001000000,
+            "seq": 23
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862880001000000,
+            "seq": 24,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735862940000000000,
+            "seq": 25
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735862940001000000,
+            "seq": 26
+          },
+          {
+            "event": "RISK",
+            "ns": 1735862940001000000,
+            "seq": 27,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735863000000000000,
+            "seq": 28
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735863000001000000,
+            "seq": 29
+          },
+          {
+            "event": "RISK",
+            "ns": 1735863000001000000,
+            "seq": 30,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735863060000000000,
+            "seq": 31
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735863060001000000,
+            "seq": 32
+          },
+          {
+            "event": "RISK",
+            "ns": 1735863060001000000,
+            "seq": 33,
+            "status": "OK"
+          },
+          {
+            "event": "BAR",
+            "ns": 1735863120000000000,
+            "seq": 34
+          },
+          {
+            "event": "SNAPSHOT",
+            "ns": 1735863120001000000,
+            "seq": 35
+          },
+          {
+            "event": "RISK",
+            "ns": 1735863120001000000,
+            "seq": 36,
+            "status": "OK"
+          }
+        ],
+        "fills": [
+          {
+            "commission": "1.00050220 USDT",
+            "id": "O-20250103-000700-001-000-1",
+            "liquidity": "TAKER",
+            "ns": 1735862820001000000,
+            "price": "98.05",
+            "qty": "10.204000",
+            "side": "BUY"
+          }
+        ],
+        "missing": true,
+        "missing_t": [
+          1735862760000
+        ],
+        "open_orders": 0,
+        "orders": [
+          {
+            "filled": "10.204000",
+            "id": "O-20250103-000700-001-000-1",
+            "leaves": "0.000000",
+            "status": "FILLED",
+            "t": 1735862820000
+          }
+        ]
+      }
+    },
+    "status": "PASS_SCOPED_SYNTHETIC_NATIVE_CANDIDATE_CHAIN"
+  },
+  "self_review": {
+    "scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      10,
+      10,
+      9
+    ],
+    "total": 75
+  },
+  "cold": {
+    "scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      10,
+      10,
+      9
+    ],
+    "total": 75,
+    "actual": "Independent fresh copy offline actual byte-identical; all prebalances, IOC terminal, TAKER, fee currency, sequence, and missing-book rejection independently verified."
+  },
+  "dogfooding": {
+    "policy_commit": "102bae02c49266a9f2fe2a256a451055d25c9558",
+    "actual_use": "DF044 fixed candidate roles and FR017 exact pinned risk logic interpreted in bounded local worker; existing native rc11 engine. Actual native Spot candidate execution.",
+    "friction": "47 fresh local Python risk subprocesses per fixed run; no measured throughput/cost claim; future batching only after actual bottleneck evidence.",
+    "next": "Wrap existing integrated component for first usable candidate, no repeated isolated layer trials."
+  },
+  "limits": [
+    "Fixed synthetic depth20, all candidate submitted orders complete, no candidate partial proof (FR004 separate). One missing snapshot control only; static spot fixture not actual market.",
+    "47 local worker calls not model calls; no true data/real strategies/fees/slippage/fidelity/ranking/M12/G2.",
+    "No native model/MCP or controlled benefit."
+  ],
+  "new_atom": false
+}
