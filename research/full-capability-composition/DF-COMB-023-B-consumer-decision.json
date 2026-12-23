@@ -1,0 +1,118 @@
+{
+  "adjusted_work_order": {
+    "acceptance": [
+      "old qualification pin unchanged; old/new distinct; actual independent read and data provenance if package available",
+      "current A legacy vs B alternate explicit; no A-R2 assertion, no scope expansion",
+      "fresh process exact readback and ordinary JSON/Git fallback; reject wrong plan pin, 014A wrong version/cross corpus/stale controls if running actual component",
+      "actual user-provided correction/approvals/log UX remains unproven until user actually needs and performs that interaction"
+    ],
+    "id": "NEXT-OPERATOR-CORRECTION-022",
+    "minimal": "Retain this append-only decision record alongside original prior deployment qualification reference, current exact source pins, and explicit before/after scope. If root has actual A-R1 014A product package and selected corpus, use existing unmodified 014A to make a distinct new through022 corpus; retain historical corpus separately, get exact 022A/B/join, and reopen selected evidence from fresh process. Verify old prior raw deployment record if available rather than laundering receipt attestation into new read. No new persistent framework unless actual operator editing requirement is demonstrated.",
+    "priority_after": "If A-R2 is independently qualified, settle exact version guard and docs in private delivery; if not, keep selected stdlib core. Revisit C19 actual new supported engineering task only when natural multi-component work is needed. C04 distinct principal and C07 supported native host evidence need genuine separately authorized conditions, not surrogate same UID tests.",
+    "status": "NARROWED_CONDITIONAL_NOT_AUTHORIZED_BY_ARTIFACT"
+  },
+  "decision": "GO_NO_NEW_ATOM_SCOPED_DECISION; REVISE_WORK_ORDER",
+  "input": {
+    "order": {
+      "blob": "19d1da3c583aca53f1af2d995353c95db8d2b6bb",
+      "commit": "19b5256e2efc5fe9e9450705df70734fd3de28db",
+      "exact_connector_read": true
+    },
+    "plan_sha256": "4959340db42f72140b15f6b4c7bc76b04e30eff334f457e222e0f462d4b3b0c5",
+    "reproduced_byte_exact": true,
+    "source_checks": "all 40 byte count, SHA256, Git blob hash; 022A/B/join exact connector commit/path returning expected blob; two incorrect ref exploratory calls returned 404, corrected against actual plan; no write",
+    "source_count": 40,
+    "view_bytes": 154165,
+    "view_sha256": "23a42a8fb4d21e12c269fe461997f33a1a748dcd9dd605991244167290bbab86",
+    "wrong_prior_plan_pin": "DENIED ValueError plan pin"
+  },
+  "limits": "No actual old corpus mutation or reopen, no actual new user UI or operator authorization, no installation, no A-R2 qualification, no fees or original computer. The retained decision is an engineering artifact, not proof of C02 correction experience or two-component C19 completion.",
+  "revision": {
+    "after": {
+      "challenged_claim": "A later operator genuinely needs current/historical distinction, but this is an evidence-selection update, not proof that an installed deployment needs correction or a new correction application. Current state changed only for optional B. 014A already implements selected separate fresh corpus, old/new exact handoff, reopen, wrong mixed/stale pin denial. 016A already supplies fixed derived view with strict plan pin. Git and an append-only decision record suffice for the concrete downstream decision.",
+      "decision": "RETAIN_PRIOR_CORE_SCOPE; SELECT_CURRENT_022_EVIDENCE_FOR_REVIEW; DO_NOT_MODERNIZE_A_BY_INFERENCE",
+      "operator": "independent engineering consumer recommendation, not Owner authorization or real user correction",
+      "reason": "022 changes qualification of a separate optional diagnostic, not the actual A-R1 core deployment decision. Legacy A PyJWT 2.13.0 remains known affected; B 2.15.1 qualified only fixed local offline stdio no real auth. Same counts retain C02E scoped only. A-R2 unknown/not established from this view."
+    },
+    "before": {
+      "decision": "GO_PRIVATE_SELECTED_STDLIB_CORE_ONLY",
+      "deployment_qualification": {
+        "bytes": 1100,
+        "sha256": "4837949ee492d43a1fb04ddce25d3a4fd0d4fc3e4a84805b54e248c7a45f3de0"
+      },
+      "evidence_kind": "receipt attested, distinct historical original not directly reopened here",
+      "scope": "A-R1 selected through021; actual prior core consumer did not activate optional legacy runtime"
+    }
+  },
+  "schema": "DF-COMB-023-B/independent-downstream-decision-v1",
+  "source_pins": [
+    {
+      "blob": "28d62db72983b5274429efc2ec4611d108d73501",
+      "bytes": 64543,
+      "commit": "91b34755784a109168c2965220ebcf15edd5c789",
+      "path": "vision/prd/DF-PRD-FULL-CAPABILITY-COMPOSITION-001.json",
+      "sha256": "c7c2bac91df9184906907b30894bd48fda5e99d562e0c54392c9bce4a8daefbd"
+    },
+    {
+      "blob": "c4c1bfae9a0048aecb520bc49bff76dc86854942",
+      "bytes": 6811,
+      "commit": "96ca60e3c104e1b87df118a6769095f7af2e145d",
+      "path": "research/full-capability-composition/DF-COMB-014-A-receipt.json",
+      "sha256": "88d2b17318416638b7928fd2633b8fd57f87973ba15a7f069acbcb2ee27e9d2d"
+    },
+    {
+      "blob": "ec8d3825da8790ddb80d6e1ee3e42d9f4cc4894a",
+      "bytes": 5712,
+      "commit": "8c36900ca64c1c06f598b950a0f64937579fe518",
+      "path": "research/full-capability-composition/DF-COMB-016-A-receipt.json",
+      "sha256": "0b4536d6110c5cde0406e125c5cde29ed1cb81c7ffe972c8faff385e3133141b"
+    },
+    {
+      "blob": "44724d21ee74c98d3edac62c1849683a7e20581e",
+      "bytes": 7268,
+      "commit": "5c4534c466836ed2da2ee2cdb9a67ac3aa2661b6",
+      "path": "research/full-capability-composition/DF-COMB-017-receipt.json",
+      "sha256": "8b2899b17159e5ea7e6c41082a3cf7c38cd9d2da1e58e63d1d5b77080dab1771"
+    },
+    {
+      "blob": "7b7192356fa8a4b3637820cdefc513ba1dd02ea4",
+      "bytes": 5734,
+      "commit": "64200522ac49f0554c42ae7b9553a639d5de7ba3",
+      "path": "research/full-capability-composition/DF-COMB-022-A-receipt.json",
+      "sha256": "14e151e37a2f936d231ef9ae1a773bf087a26685aeb4c1ba6de557a39ca48816"
+    },
+    {
+      "blob": "52a7971b63cea4d9bc32b01c30e856ff20ccf0bb",
+      "bytes": 7111,
+      "commit": "9d409a756bd7ac963f0dcb20e0997840fbd28acb",
+      "path": "research/full-capability-composition/DF-COMB-022-B-receipt.json",
+      "sha256": "6750feb5ad3df06149362cb1db012870c71942e5bae05cf5b8f9761a6725ca5a"
+    },
+    {
+      "blob": "3e6b04799996ded2869a6685cfe92dd29b8192da",
+      "bytes": 2648,
+      "commit": "ed31fa75bf9bede4545c79b60c51fd6fbe9b5a42",
+      "path": "research/full-capability-composition/DF-COMB-022-receipt.json",
+      "sha256": "50440c7f6af52a0bd5f997c4da54988bd08e6bcbfa48cf9463c14f7969850a13"
+    }
+  ],
+  "unchanged": {
+    "C02": "PARTIAL",
+    "C02E": "VERIFIED_SCOPED separate qualification only",
+    "C04": "PARTIAL",
+    "C07": "PARTIAL",
+    "C19": "PARTIAL",
+    "C22": "HOLD_UNKNOWN",
+    "authorization": "NONE_FROM_ARTIFACT",
+    "counts": [
+      56,
+      32,
+      56
+    ],
+    "first_candidate": "NOT_ACCEPTED",
+    "formal_acceptance_change": 0,
+    "open": 24,
+    "prd_delta": "NONE",
+    "release": false
+  }
+}
