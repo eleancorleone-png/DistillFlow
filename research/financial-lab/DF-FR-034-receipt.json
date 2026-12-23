@@ -1,0 +1,113 @@
+{
+  "round": "DF-FR-034",
+  "status": "PASS_SCOPED_EVOLUTION_MECHANISM_NEGATIVE_OR_NEUTRAL_HELDOUT",
+  "frozen_task": "e4a316d4c60b560e1729cb3b5f8c96cf66456de7",
+  "heldout_pre": "9cc9077c3cd00912c83ac9ce5625e1d42a785c5a",
+  "manifest_pre_heldout": "c87be66f7aed4ad52431f96abe54b77bcdfb4233",
+  "evidence": "c83aa9492eee2ef80214e2fe9ff9e211a4822638",
+  "manifest_sha256": "e868bec85dcabcfa7cb28952541e4ac53f6c5a39b786fcc2dd92555dd9a3891b",
+  "evaluation_sha256": "910fc657aa58d74e3a58629fa637ba2118d498284466bfe6004983b7026adb50",
+  "actual": {
+    "fixed_initial": 31,
+    "child_attempts": 32,
+    "accepted_children": 25,
+    "duplicate_children": 7,
+    "rejected_children": 0,
+    "pool": [
+      11,
+      16,
+      16
+    ],
+    "replays_byte_equal": 2,
+    "matched_scope_n": 11,
+    "development": {
+      "classes": [
+        11,
+        11
+      ],
+      "dynamic": [
+        9,
+        9
+      ],
+      "hamming_sum": [
+        13344,
+        13120
+      ],
+      "denominator": 25300,
+      "min": [
+        6,
+        58
+      ],
+      "complexity": [
+        38,
+        32
+      ]
+    },
+    "heldout": {
+      "classes": [
+        7,
+        7
+      ],
+      "dynamic": [
+        7,
+        7
+      ],
+      "hamming_sum": [
+        6894,
+        6538
+      ],
+      "denominator": 12650,
+      "min": [
+        0,
+        0
+      ]
+    },
+    "full_final": {
+      "count": 16,
+      "dev_classes": 16,
+      "hold_classes": 8,
+      "dev_dynamic": 14,
+      "hold_dynamic": 10
+    }
+  },
+  "self_assessment": {
+    "dimensions": [
+      9,
+      10,
+      9,
+      10,
+      9,
+      9,
+      10,
+      9
+    ],
+    "total": 75,
+    "meaning": "scope, reliability, fidelity, controls, usefulness, efficiency, safety, evidence; heldout improvement not established"
+  },
+  "independent_cold": {
+    "dimensions": [
+      9,
+      10,
+      9,
+      10,
+      10,
+      9,
+      10,
+      9
+    ],
+    "total": 76,
+    "verdict": "GO scoped",
+    "verified": "All 56 ASTs, 63 attempt lineage records, 7 duplicates, selection pools, 8 summaries recomputed via independent evaluator; exact external pins and controls. No independent fresh GP execution."
+  },
+  "dogfood": {
+    "used": "FR015 grammar, fixed IDs, original lineage and FR016 development scenes, exact content-addressed evidence dedup",
+    "friction": "Inherited top-level pins and read-on-import require controlled runpy environment; candidate input generalization not yet tested."
+  },
+  "limits": [
+    "Synthetic heldout known to authors, logical separation only",
+    "No performance benefit established",
+    "Downstream native arena manifest consumer not yet proven",
+    "No real data, fees, investment rank, M6/M7/M8 or G2"
+  ],
+  "next": "Use manifest in the existing arena only if a source-aware importer supports dynamic cohort and frozen heldout boundary. No repeat FR033 or new arbitrary search. Original data HOLD separate."
+}
