@@ -1,0 +1,171 @@
+{
+  "round": "DF-COMB-013-A",
+  "status": "PASS_SCOPED_OFFLINE_INSPECT_NATIVE_EVALUATION_ORCHESTRATION",
+  "parent": "788e0c18df51f2773472a20c0e5670e2a00c6bb6:14de3f8513df533575cc20bb276273013c79a69c",
+  "prompt": "71d92b7b55546ff59adca19c6e7480471ec8f310:0a275ec0364458d21c28fc21b8f33a907d47650a",
+  "owner_grant": "2821ed6f54b9fc44ea50fba9f28c43933648a6d5:a9e42af387a93459f1b4a210b414e909c2673668",
+  "historical": "011B framework HOLD remains unchanged; authorization to isolate full dependency resolution/install actual eval new occurrence.",
+  "framework": {
+    "name": "Inspect AI",
+    "version": "0.3.298",
+    "official": [
+      "https://pypi.org/project/inspect-ai/0.3.298/",
+      "https://github.com/UKGovernmentBEIS/inspect_ai/tree/0.3.298",
+      "https://inspect.aisi.org.uk/scoring-workflow.html",
+      "https://github.com/UKGovernmentBEIS/inspect_ai/security/advisories/GHSA-842h-2m37-r4xw"
+    ],
+    "license": "MIT actual official wheel metadata",
+    "inspect_wheel_sha256": "74532e9d991c64c68b1895a7d41a217998a6bced4506776afcaff4edacb5bf2e",
+    "environment": "Linux Python3.12.16 isolated disposable venv, uv 0.13.15 pip26.3 resolver, no global changes",
+    "resolver": {
+      "success": true,
+      "locked": 80,
+      "lock_sha256": "a6228638433966d890609d20ad20539f7607f20506cc0e380e22e9e2cc71a87d",
+      "selected_wheel_lock_sha256": "00847a2976743b56eb7b4466963dcb0ab46b79b5145c2adccf466e5beb02bcfc",
+      "actual_download_count": 80,
+      "download_bytes": 93335388,
+      "wheel_inventory_sha256": "7d5a6a98c58c45f23529fc3b5f04859150f6466ad1dbc2b76bb061545261426e",
+      "all_selected_sha_exact": true,
+      "unsafe_zip_paths_or_symlinks": 0,
+      "executable_pth": 0,
+      "offline_sync": "exit0 installed80, uv pip check all compatible",
+      "compatibility": "actual official imports and CLI0.3.298 exit0; cold all80 metadata exact"
+    },
+    "safety": {
+      "complete_advisory_coverage": "UNKNOWN",
+      "actual": "OSV exact 80 querybatch timed out; bounded official PyPI 22 scanned 7 empty listed vulns, 15 timeout, no discovered specific blocker in checked scope; advisory patch >=0.3.297; no proof absence. no network/server/model eval; no deployment.",
+      "license_evidence": "ACP METADATA NOASSERTION, actual Apache2.0 license file matches official tag; zipfile-zstd classifier/BSD/Apache dateutil bundled exact files checked; publication compliance not established",
+      "record_sha256": "f6927411f6d14bdbb00b6bd65350a06feea4f35acb0ad31b5385c350c6d8b980"
+    }
+  },
+  "actual_evaluation": {
+    "purpose": "new prospective cross-candidate adoption: can exact historical 007 SPDX qualify materially distinct 012A? Actual fixed candidates and retrospective positive/negative context, native eval orchestration; no paid/provider/native model generation.",
+    "stage_pins": {
+      "006.zip": "4577a6105f1a2bb1205cb7beb5645b553b60a08033778b204339c0220f43e9a5",
+      "007-proof.zip": "5d12d8091237d14d28f6cdf115b5bee1169fce01d9547e6d2346d36630e25de9",
+      "007-receipt.json": "9fc0325a01009e49ca167717a376e8142a39f2830af91ff17c898d7b95f6adcb",
+      "007.zip": "ecad32ebe3703f12d7c35ac35c0a53efb2213171a69f5ca5a9c025ee1ff75a3d",
+      "012A-proof.zip": "8bc49defbf7b16414d90e505cb09fc334453a6c991994be158ae4428d592c459",
+      "012A-receipt.json": "f3ecc95359e0d1175ebfe4790c5d20262ba0d64aabb5b9b03c6497b2ef38e4bf",
+      "012A.zip": "e8e90577de25db009e8d67c563d7e9d48f4480854805abd98812fbbe4bd4e809",
+      "012B-receipt.json": "305f0fda2211b37d7cdd790ce7841656debce7df1c11fcb46b6bef2fe7d6e776",
+      "012B.spdx.json": "bf5b8d41d8344a47005ef739c97ff65ef4b23f29535ec25b33487ca866584511",
+      "schema.json": "239208b7ac287b3cf5d9a9af23f9d69863971102a5e1587a27a398b43490b89b"
+    },
+    "plan_sha256": "8646a6d76337f92325c843d27ac691fafe2eaeacc2ef0b7c5e4809293dfd9f46",
+    "precheck_initial_code_sha256": "cb435ef5cc537ee6f16fc898dfd0c9e4fa0738046878da6f4213195eb38018d7",
+    "adoption_sha256": "0242fc73d6f0ac2066142a96a0a5eea894db9dc9b8b4a389a63671592b26e10f",
+    "inspect_task_sha256": "5f6084718994cd1a322d4643ff249f098e55d8501d401adbdf2fe29c66bdb3cc",
+    "precheck": "Independent new seat verified exact actual APIs, schema no remote refs, static safety and oracle; root before any execution fixed ZipInfo timestamp/perms for deterministic synthetic damaged ZIP (no oracle change), preserve initial source.",
+    "matrix": [
+      [
+        "EXACT_007",
+        "SCOPED_007:UNSIGNED_007_MATCH"
+      ],
+      [
+        "OWN_012A",
+        "SCOPED_012A:BOOTSTRAP_IDENTITY_ONLY"
+      ],
+      [
+        "CROSS_012A_007",
+        "DENIED:PROVENANCE_SUBJECT_MISMATCH"
+      ],
+      [
+        "MISSING_CALLER_PIN",
+        "UNKNOWN:CALLER_PIN_MISSING"
+      ],
+      [
+        "WRONG_EXPORT_PIN",
+        "DENIED:EXPORT_PIN_MISMATCH"
+      ],
+      [
+        "MISSING_007_PROOF",
+        "UNKNOWN:PROOF_WITHHELD"
+      ],
+      [
+        "MISSING_012A_RECEIPT",
+        "UNKNOWN:RECEIPT_WITHHELD"
+      ],
+      [
+        "CORRUPTED_012A_PROOF",
+        "DENIED:PROOF_PIN_MISMATCH"
+      ],
+      [
+        "CORRUPTED_007_MEMBER",
+        "DENIED:CANDIDATE_PIN_MISMATCH"
+      ]
+    ],
+    "ordinary": {
+      "rc": 0,
+      "bytes": 3459,
+      "sha256": "21bceb6bd1ceb0839a2e86264174859d5271d89378e37f5921e6ae87a4cb6648",
+      "labels_match": 9
+    },
+    "native": {
+      "actual_command": "inspect eval inspect_task.py --model none --log-format json --display none --max-samples 1 --max-tasks 1 --no-log-model-api, fixed fresh log dir and sanitized env without provider keys/dotenv",
+      "rc": 0,
+      "official_status": "success",
+      "model": "none/none",
+      "log_bytes": 84540,
+      "log_sha256": "2494d9e16b783454a7f72ba656019cd3cb44993d76b8a2b3aa21019d7511d8b4",
+      "readback_sha256": "c4ebf0d50fa81f798912d3a8f4712032dc6e0f9f90213fe2f2e6a8f344ce7402",
+      "scorer": "official match(location=exact,ignore_case=false) C 9/9",
+      "all_ordinary_full_detail_match": true,
+      "model_events": 0,
+      "model_usage": {},
+      "errors": 0
+    },
+    "limits": "Both use identical observe/CASE target logic. Framework adds genuine orchestration, sample scoring and native log readback, not independent algorithm/answer quality or causal gain. Pin and proof withholding controls are explicit branches, not actual disappearing resources; synthetic corrupt ZIP/proof are constructed branch; not general adversarial validator or authorization. Historical 012A scope only pinned observed bootstrap, not fresh execution or 007 provenance."
+  },
+  "proof": {
+    "bytes": 217757,
+    "sha256": "efb4d97638c3e52df7892414c33949a55ec0b63ae78e9b10e68f2b0663ced177",
+    "members": 21,
+    "scope": "private project artifact includes lock, selected wheels lock, inventory, safety, actual resolver/download/install logs and exact code/native log; wheels not redistributed"
+  },
+  "evaluation": {
+    "primary_self": [
+      9,
+      9,
+      8,
+      8,
+      9,
+      9,
+      10,
+      9
+    ],
+    "cold": [
+      9,
+      9,
+      8,
+      8,
+      9,
+      9,
+      10,
+      9
+    ],
+    "cold_total": 71,
+    "actual_cold": "Verified all80 metadata and wheel SHA, 10 artifact pins, code and log exact, official read_eval_log status success none/none 9 distinct C, equal full detail, empty usage/events. GO narrow, no new evaluation rerun or writes."
+  },
+  "prd_delta": {
+    "add": [
+      {
+        "id": "C21A",
+        "parent": "C21",
+        "name": "真实 Inspect AI 离线原生 Task/Sample/Solver/Scorer/Log 评估编排并独立复读",
+        "state": "VERIFIED_SCOPED",
+        "remaining": "No independent grading/model, broad evaluation, security certification or G2; full C21 PARTIAL"
+      }
+    ],
+    "counts_after_overlay": {
+      "atomic_rows": 47,
+      "scoped_checked": 23,
+      "source_ideas": 56
+    }
+  },
+  "cost": {
+    "provider_calls": 0,
+    "additional_fees": 0,
+    "native_dot": "UNKNOWN"
+  }
+}
