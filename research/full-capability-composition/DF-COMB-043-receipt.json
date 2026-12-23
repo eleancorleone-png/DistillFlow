@@ -1,0 +1,14 @@
+{
+  "round": "DF-COMB-043",
+  "status": "PASS_SCOPED_FIXED_SNAPSHOT",
+  "FR014": {
+    "commit": "4c00f52bd4eca7449ba5bbd664490c75f78c91f6",
+    "blob": "e1d260d39e4bc80ffa58339e9df7518a4d3ec0f8",
+    "fields": 25,
+    "controls": 42,
+    "cold": 75
+  },
+  "dogfooding": "Uses fixed source verified receipts and FR007 prior renderer, source identities retained; actual new dashboard snapshot",
+  "new_atom": false,
+  "limits": "Static current archive snapshot, no new browser, live data, remote device/access, M11 or G2"
+}
