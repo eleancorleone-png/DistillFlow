@@ -1,0 +1,117 @@
+{
+  "round": "DF-FR-040",
+  "status": "PASS_ONE_BOUNDED_SYNTHETIC_CAPACITY_OBSERVATION",
+  "frozen": "b2d174f8c2b7f440eedeb4bc50aeff9b3222c2d5",
+  "pre_scale": "8e506ebdbd4a9d5194201760e1c8cab4ee06d645",
+  "archive_hash": "48a4096da798d7a68c88c55e18aaa6849d228ea10d85dce75e0d30b5a7bb1710",
+  "archive": [
+    {
+      "i": 1,
+      "sha": "50a211b6c5812a82e78c85ef16f3f67089f8d7d8",
+      "exact": true,
+      "bytes": 55000
+    },
+    {
+      "i": 2,
+      "sha": "650abca5fd96e6946269e0d98c431375f5ae8f35",
+      "exact": true,
+      "bytes": 55000
+    },
+    {
+      "i": 3,
+      "sha": "746e8e66d535e744a95b45289efc3fd8626ca257",
+      "exact": true,
+      "bytes": 55000
+    },
+    {
+      "i": 4,
+      "sha": "88b096c4a3e6fc83685b5940e23bd81490d5bd46",
+      "exact": true,
+      "bytes": 55000
+    },
+    {
+      "i": 5,
+      "sha": "94c2c91ba3cdce38369915ec9446908468e8e366",
+      "exact": true,
+      "bytes": 55000
+    },
+    {
+      "i": 6,
+      "sha": "5cf9d6b0a51621b4d320847e7dd0a6ce195181c9",
+      "exact": true,
+      "bytes": 55000
+    },
+    {
+      "i": 7,
+      "sha": "b0fed527dc13669091bc3a690e5d7daab0d57b52",
+      "exact": true,
+      "bytes": 55000
+    },
+    {
+      "i": 8,
+      "sha": "ea7e6cf919b103227b660a312a5c00e7cf0bed0b",
+      "exact": true,
+      "bytes": 2642
+    }
+  ],
+  "manifest_sha": "1fedd3cb359dce398c2fd5d18ec2ca520668c87731ff50d697ed9ce6876b3e07",
+  "parity_sha": "b2af246762eb183feb6b4aeebd594f2988d49b7f612c65f2a26a422e16ab62be",
+  "result_sha": "39cd5e10d738763df4e1f8d1e6cd1da421c4b479c8dcaabed487cd9c22872761",
+  "receipt_sha": "f25a4d072a5cf2c7c5adb8da682512236fe41fca267550292194dec3c2dadd41",
+  "scale_sha": "8e6b29f881c692cd8dbd148764b319de896b1738a71594518da34f7be2d33a20",
+  "actual": {
+    "cases": 1000,
+    "valid": 100000000,
+    "warmup": 5000,
+    "blocks": 782,
+    "elapsed_ns": 80226398954,
+    "peak_rss_kib": 3551356,
+    "cpu_affinity": 9,
+    "cgroup_limits": "UNKNOWN",
+    "orders": 26126025,
+    "positive_fills": 123907,
+    "zero_fill_cancels": 26002118,
+    "partial_cancels": 62121,
+    "all_cancels": 26064239,
+    "fee8_across_independent_accounts": 24781737350000,
+    "real_data": false,
+    "rank": "NOT_RUN"
+  },
+  "parity": {
+    "native_receipts": 156,
+    "canonical_vector_rows": 18720,
+    "ledger_sha": "3fb20b1b58d897fe547dcca30cfcbbbdfbf95f4e8023dd89c43ac5042cc245d2",
+    "control_count": 6,
+    "native_reruns": 0
+  },
+  "self_review": [
+    10,
+    10,
+    9,
+    10,
+    9,
+    9,
+    10,
+    9
+  ],
+  "independent_cold": {
+    "score": 76,
+    "dimensions": [
+      10,
+      10,
+      9,
+      10,
+      9,
+      9,
+      10,
+      9
+    ],
+    "finding": "Independent integer AST and Decimal risk rederived every 156 retained native case, all 18720 rows and exact canonical ledger SHA. All 1000 IDs, 782 blocks, last checkpoint/result, counts and bounds recomputed structurally. Three deterministic generator families independently rebuilt; PCG64 not independently regenerated. No full-scale raw rerun or full block digest recomputation."
+  },
+  "dogfood": {
+    "reuse": "Uses FR032/035 existing actual ledgers as oracle, FR034 frozen ASTs and NumPy; no native rerun. Machine-safe binary hash blocks instead of 11.2GB complete output.",
+    "feedback": "Output block digests and summaries sufficient for this structural observation but not replay; no restartable consumption state. Avoid claiming M7 from one pass or hashes alone. Eight archive parts demonstrate ordinary artifact transport would reduce overhead."
+  },
+  "limits": "Single bounded synthetic fast-screen lane, constant-size known side/price depth, no fill dynamics beyond scope, no real markets, predictive or investment effectiveness, no full-scale independent raw reexecution, no restart/power-loss guarantees. M7 formal three runs and precision lane absent; M8 unvalidated; G2 HOLD.",
+  "next": "Use measured fast-screen lane only within fixed policy. Next substantive precision/parallel scale decision based on actual PRD and user priorities; no repeated synthetic runs merely for round count."
+}
