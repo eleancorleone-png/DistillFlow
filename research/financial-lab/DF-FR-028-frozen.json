@@ -1,0 +1,21 @@
+{
+  "round": "DF-FR-028",
+  "objective": "Prepare exact original-local one-time data ingestion core without network or raw data while original offline.",
+  "draft": "Independent design: retain locked real CLI; narrow same-date format, guarded local regular nonreparse/single hardlink files, private directory, storage transaction/read-only reopen, program local stats no output data to model. Code only.",
+  "revision": "Independent acceptance correction: Owner authorized either one direct original-local official ZIP plus matching checksum request or one previously lawful Owner-selected exact pair, mutually exclusive. No alternative after attempted failure/no redirects, retries, region/proxy/rate bypass/account/fees. Actual legal access and current terms, original ordinary account and new non-sync private directory required. No fake host binding based on flag; one-shot reservation before first real payload read/request, only actual original host when verified. Candidate test mode synthetic bytes only; actual invocation separately sealed in original context using verified V1/FR026 guards and cloud component evidence.",
+  "scope": {
+    "symbol": "BTCUSDT",
+    "market": "spot",
+    "interval": "1m",
+    "date": "2025-01-02",
+    "zip": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-02.zip",
+    "checksum": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-02.zip.CHECKSUM",
+    "format": "1440 exact UTC rows, microseconds to milliseconds, one regular CSV ZIP entry, fixed checksum filename and bounded size, OHLCV Decimal finite, no silent correction"
+  },
+  "acceptance": "Pure module/runner contract only. Reuse pinned FR009, FR010, FR012 / FR026 guard; no real file/network reads in cloud. Program-only local original raw/derived values, full local report and manifest; stdout no content/path/hash/price. Code test synthetic fixture with changed valid values and strict invalid cases, not repeat prior Windows matrix. Atomic exclusive DB, exact local reopen/receipt binding. Default real entry remains locked regardless of CLI or fake grant until actual original gate verified. Owner one authorization unconsumed. No M6/real market proof.",
+  "legal_refs": [
+    "https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md",
+    "https://github.com/binance/binance-public-data/blob/master/README.md"
+  ],
+  "dogfood": "Reuse original pinned sources and explicit reason tests learned from FR026/027; no universal import framework."
+}
