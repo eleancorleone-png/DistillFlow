@@ -1,0 +1,148 @@
+{
+  "round": "DF-COMB-026",
+  "status": "GO_NO_NEW_ATOM",
+  "parent": {
+    "commit": "382699593f7ae02f7e6c13555b949ac7ceec9484",
+    "blob": "12eb405d18380806cc3ece0691b0d46ffc6ae121",
+    "path": "research/full-capability-composition/DF-COMB-025-receipt.json"
+  },
+  "prompt": {
+    "commit": "bf105483b8f215580995dfbbd32cd613f119f827",
+    "blob": "fac5790fdab10e21a88cd43f351ccbdbbbf07ef5"
+  },
+  "actual_need": "025 actual old 016A assembly through024 KeyError prd_delta prevented inclusion of actual C19G through025; original 024 is a valid observed no-new-atom engineering outcome, not a standard delta receipt.",
+  "repair": "New minimal versioned source-bound adapter uses original exact 016A materialize and assemble, checks exact 024 raw bytes/Git ref/parent/status/strict typed counts and independently reconstructs exact through023 plan/view before deriving in-memory empty overlay. Original unmodified; derived ledger explicitly marked DERIVED_NO_OP_NOT_IN_ORIGINAL. No blanket missing field inference.",
+  "actual": {
+    "artifact": {
+      "bytes": 172245,
+      "sha256": "9a9d6be5e981867b78dda098ab96fd075e278f2bac04d994ffb3cdd626a2b7c6",
+      "manifest_sha256": "7ca65c04ebc75947aa50f94d03cbb413077726d7bd11a29e92e7d0097e879dc0",
+      "adapter_sha256": "494adfe5d2fbca9989af0f4ed4bb7261907bf7102f3686e27e90cab2d2abb858",
+      "original_core_sha256": "08942f291aa5ea71d5d2ca82b170ffe5015a4ae5e85394d196b12fa9ab6b552f",
+      "listed_members": 50,
+      "archive_members": 51
+    },
+    "original024": {
+      "bytes": 4277,
+      "sha256": "efae5b0bc54848cd9623882d0017d6dd87a1cb14dcfeabfe8c80708580d54c8c",
+      "preserved": true,
+      "original_missing_delta": true
+    },
+    "views": {
+      "through023": {
+        "bytes": 158616,
+        "sha256": "95d1dde08e859f03c50cbc096fa3648fe8f2a8a8a8dd5e027ee4ca0c0143308a",
+        "old_exact": true,
+        "counts": [
+          56,
+          32,
+          56
+        ]
+      },
+      "through024": {
+        "bytes": 160793,
+        "sha256": "9193627ca555887d404e2f857e00833b5d35ebe4355be717d386754d83a2e0f9",
+        "counts": [
+          56,
+          32,
+          56
+        ],
+        "derived_no_op": true
+      },
+      "through025": {
+        "bytes": 163900,
+        "sha256": "30dce4025d5ff040af809f4a54c172681c50fbe729723938cd2032505ba599c5",
+        "plan_sha256": "f5c7411ca040611ce8be38f3d2564e36e078b5f73d1bc0d9da2d5da868152642",
+        "source_count": 45,
+        "counts": [
+          57,
+          33,
+          56
+        ],
+        "open": 24,
+        "new_atom_from_025": "C19G",
+        "C19": "PARTIAL",
+        "C22": "HOLD_UNKNOWN"
+      }
+    },
+    "root_controls": {
+      "count": 13,
+      "rc2_stdout0_all": true,
+      "sha256": "486155fe2cac4e3022cf46acfd7d7f0addc7991a85ed9bf75e224eb5828203e8",
+      "cases": [
+        "wrong plan",
+        "original raw tamper",
+        "changed 024 status/count/type/parent/lane/forged explicit delta even rehashed",
+        "unlisted missing 025 delta",
+        "invalid 025 counts/parent/lane",
+        "tampered original core"
+      ]
+    },
+    "new_independent_consumer": {
+      "history_inherited": false,
+      "candidate_all_members_verified": true,
+      "actual_view_025_sha256": "30dce4025d5ff040af809f4a54c172681c50fbe729723938cd2032505ba599c5",
+      "old023_exact": true,
+      "old024_and025_KeyError_observed": true,
+      "wrong_plan_and_mutated_rehashed_024_rc2_stdout0": true,
+      "initial_relative_path_rejected_before_read": true,
+      "absolute_canonical_path_confirmed": true,
+      "decision_bytes": 4792,
+      "decision_sha256": "1d8e027af711f0a5c9d55aef2ba2f096aa14d3c5e6c6536b157b08817470d342",
+      "fresh_readback": true,
+      "decision": "Use already qualified three exact assets with explicit version binding; actual 025 MCP still through023, repaired 026 current direct view not yet consumed by same entry. Prioritize genuine current use, no blind repack, lawful native host/user-facing use remains."
+    },
+    "cold": {
+      "actual_three_cli_outputs_exact": true,
+      "actual_13_negative_directory_reexecution_rc2_stdout0": true,
+      "read_only_host": true,
+      "not_fresh_extraction": true,
+      "score": [
+        9,
+        10,
+        9,
+        9,
+        8,
+        10,
+        10,
+        9
+      ],
+      "total": 74
+    },
+    "proof": {
+      "root_bytes": 137604,
+      "root_sha256": "7a21d15de36e6decfd949df02e34e42548190b1dc9f0396fa5d63bb1f045b420",
+      "consumer_bytes": 99023,
+      "consumer_sha256": "8f09a5ed14e4100da9353342e05fe7f716ac06607bfea9ccd4df1c01b995f0b4"
+    }
+  },
+  "prd_delta": {
+    "add": [],
+    "update": [],
+    "counts_after_overlay": {
+      "atomic_rows": 57,
+      "scoped_checked": 33,
+      "source_ideas": 56
+    }
+  },
+  "review": {
+    "self": [
+      10,
+      10,
+      9,
+      9,
+      9,
+      9,
+      10,
+      9
+    ],
+    "self_total": 75,
+    "cold_total": 74,
+    "cold_decision": "GO_NO_NEW_ATOM"
+  },
+  "formal_G2": "NOT_ESTABLISHED/HOLD",
+  "formal_acceptance_change": "NONE",
+  "release": false,
+  "cost": "No new paid call, native actual cost UNKNOWN",
+  "next": "Actual 027 same trusted 025 local entry needs current repaired 026 evidence view from existing exact components, explicit external version/pins, use existing qualified R2 runtime; no repeated runtime tests/repack if unnecessary. Native lawful host and user-visible controls remain, first candidate not accepted."
+}
