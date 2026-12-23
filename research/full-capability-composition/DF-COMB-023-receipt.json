@@ -1,0 +1,51 @@
+{
+  "round": "DF-COMB-023",
+  "status": "A_GO_SCOPED_NO_NEW_ATOM_B_GO_NO_NEW_ATOM",
+  "parent": {
+    "commit": "ed31fa75bf9bede4545c79b60c51fd6fbe9b5a42",
+    "blob": "3e6b04799996ded2869a6685cfe92dd29b8192da",
+    "path": "research/full-capability-composition/DF-COMB-022-receipt.json"
+  },
+  "prompt": {
+    "commit": "760b8df1c30ebbbfd23095abc0c5fefc1f1853d5",
+    "blob": "e0ced9c28b82dfb3a81548918cb7dc095a39b007",
+    "readback": "EXACT"
+  },
+  "lanes": [
+    {
+      "lane": "A",
+      "commit": "72a06f3fcde23d945ec21644fc209fd515f0d860",
+      "blob": "45fce36897a294823b35478e7c03136f3aa1d028",
+      "status": "GO_SCOPED_NO_NEW_ATOM",
+      "cold": 72,
+      "scope": "actual immutable A-R2 selected private combination, exact active alternate B2.15.1 and default core preserved, old legacy external only, actual new runtime and independent consumer as diagnostic; no silent downgrade or whole candidate."
+    },
+    {
+      "lane": "B",
+      "commit": "4dbf5a2acf2c6a524fd1cdd6ea71c6bbd69e5131",
+      "blob": "147a0155978f1df08a35607b04973f5540f40f17",
+      "status": "GO_NO_NEW_ATOM",
+      "cold": 73,
+      "scope": "40 exact source current view through022 and material obligation counterevidence, independent consumer narrowed conditional work order, no unnecessary correction system."
+    }
+  ],
+  "prd_delta": {
+    "add": [],
+    "update": [],
+    "counts_after_overlay": {
+      "atomic_rows": 56,
+      "scoped_checked": 32,
+      "source_ideas": 56
+    }
+  },
+  "result": "R2 is actual coherent private candidate limited use. 022A old active risk no longer in R2; selected B fixed updated diagnostic. Existing stdlib default unchanged. Distinct historical A and B evidence not overwritten. C19 trusted same meaningful task across required components, C02 actual owner-facing review/control, C04/C07 genuine subject/host remain unclosed; C33 not first hard gate. No new capability atom, no whole-first-candidate acceptance. Real operator workflow only when actual need remains, not force a new correction system.",
+  "formal_G2": "NOT_ESTABLISHED/HOLD",
+  "formal_acceptance_change": 0,
+  "release": false,
+  "cost": {
+    "provider_calls": 0,
+    "new_paid_model_calls": 0,
+    "native_actual_cost": "UNKNOWN",
+    "gain": "NOT_ESTABLISHED"
+  }
+}
