@@ -1,0 +1,107 @@
+{
+  "round": "DF-COMB-035",
+  "status": "GO_NO_NEW_ATOM",
+  "parent": {
+    "commit": "6c2a85ed197a3fa3b8c5682309689128c12b8618",
+    "blob": "3b2805fe9de1ecd7c55ad9ddd07caad93289ac7b"
+  },
+  "prompt": {
+    "commit": "c51612950922fe1b3c16ae153e0268140d22e31f",
+    "blob": "f0a6be9a42c38392d2c44e36f7be700f9731a91e"
+  },
+  "actual": {
+    "source_count": 54,
+    "original_026_latest": {
+      "rc": 2,
+      "stdout_bytes": 0,
+      "reason": "receipt parent"
+    },
+    "root": {
+      "historical_through026_byte_equal": true,
+      "latest_view_bytes": 177172,
+      "counts": {
+        "atomic_rows": 58,
+        "scoped_checked": 34,
+        "source_ideas": 56
+      },
+      "open": 24,
+      "all_controls": 18,
+      "negative_controls": 14,
+      "originals_unchanged": true,
+      "new_decision_reopened": true
+    },
+    "independent": {
+      "pre_execution_private_tree_verified": true,
+      "all_controls": 18,
+      "negative_controls": 14,
+      "latest_view_exact": true,
+      "corrected_public_sources_029_030_031_independently_verified": true,
+      "new_decision_reopened": true
+    },
+    "cold": {
+      "original_failure_reproduced": true,
+      "historical_and_latest_outputs_exact": true
+    }
+  },
+  "provenance": {
+    "classification": "DERIVED_REDACTION_EDGE_NOT_RAW_EQUIVALENCE",
+    "corrected_public_predecessor": {
+      "commit": "d3b11f360cf21a1eae05cb0aefc441f44801120a",
+      "blob": "ca9720108c855050beeee87fbc0bb331ec116d91"
+    },
+    "exact_public_receipt": {
+      "commit": "061d8bcf715783ec994934deba53a6f30ec6646e",
+      "blob": "2ce201616a71a695773da0afaf1c2b3a8f636081"
+    },
+    "public_source_binding": {
+      "commit": "27e3910929ea0dd20f400b812303990a0234f299",
+      "blob": "5e246b95b9beb429df2f1f71a3e7a2bbbbb5555c"
+    },
+    "original_024_compatibility_retained": true,
+    "old_original_read": false,
+    "old_predecessor_pointer_exported": false
+  },
+  "review": {
+    "cold_decision": "GO_NO_NEW_ATOM",
+    "cold_scores": [
+      10,
+      10,
+      9,
+      9,
+      9,
+      10,
+      10,
+      9
+    ],
+    "self_scores": [
+      10,
+      10,
+      9,
+      9,
+      9,
+      10,
+      10,
+      9
+    ]
+  },
+  "prd_delta": {
+    "add": [],
+    "update": [],
+    "counts_after_overlay": {
+      "atomic_rows": 58,
+      "scoped_checked": 34,
+      "source_ideas": 56
+    }
+  },
+  "parent_states": {
+    "C10": "PARTIAL",
+    "C16": "PARTIAL",
+    "C19": "PARTIAL",
+    "C02": "PARTIAL"
+  },
+  "formal_G2": "NOT_ESTABLISHED/HOLD",
+  "formal_acceptance_change": "NONE",
+  "release": false,
+  "boundary": "Exact two fixed plans and one Owner-authorized current-file redaction edge only. Changed-plan controls predominantly exercise fixed plan pin rejection, not a generalized redaction semantic engine. No old raw equality or authority proof, automatic history alias, private source inclusion, live view, or new capability atom. Existing 033 unified delivery and native029 HOLD remain.",
+  "next": "For a genuinely unresolved authorized engineering task, use existing qualified source navigation/regression/diff or other fitting capabilities through current ordinary local entry, not a fabricated task or further packaging/snapshot repeat."
+}
