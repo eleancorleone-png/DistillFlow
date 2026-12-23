@@ -1,0 +1,15 @@
+{
+  "round": "DF-FR-041",
+  "owner_approval": "Sentinel_eb7ed13146588191a83a6c612bae1505 cloud only",
+  "prior": "531774dafbf989116fb5aad75c5f6ac6f19d0de0",
+  "goal": "Correct fixed-length native token info query based on actual kind20 error24. Preserve classification and all security gates.",
+  "scope": "One corrected cloud qualification natural privileged reject and actual legal standard temporary account; FR036 standard never started. No original, filtered admin creation, UAC changes, new account except disposable standard runner only, real requests, fees. Maintain actual B NOT_RUN/HOLD.",
+  "change": "Only native number(kind) five documented 4-byte classes 8/18/20/26/29. Initialize DWORD value and returned length; one GetTokenInformation success and n==4. Never accept error24 or retry/fallback. Unknown/wrong type/length fails closed. Keep variable user/group/integrity query, SID/ACL/path/native handle/private/import/reopen/zero data secondary V1 gates and classifier exactly unchanged. Sanitize diagnostic stage and native numeric error before shell acceptance; no raw IDs/exception text. Log observed native facts or specific fixed query reason even if qualification stops.",
+  "test": "Pure fixed-size fake controls (wrong kind, wrong len, failed API, success) + existing 29 table controls, exact byte transport and fixed source, actual natural high reject before target and actual standard child only if available. Verify real standard token, exact 1440 synthetic, source pins, cleanup, explicit exit0 after conditions; any failure preserve and stop, no auto retry. No qualification pass from mock. No actual original or filtered qualification.",
+  "sources": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ne-winnt-token_information_class",
+    "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-token_elevation",
+    "https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-gettokeninformation"
+  ],
+  "review": "Independent draft+revision GO, ABI correction only; historical cause unknown, no lowering contract."
+}
