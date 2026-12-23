@@ -1,0 +1,17 @@
+{
+  "round": "DF-COMB-031",
+  "parent": {
+    "commit": "061d8bcf715783ec994934deba53a6f30ec6646e",
+    "blob": "2ce201616a71a695773da0afaf1c2b3a8f636081"
+  },
+  "objective": "Repair observed public-archive privacy boundary failure using narrow explicit source-bound public engineering receipt projection. Keep actual private evidence separate and unread. No new atom by default.",
+  "draft": "Independent A: strict explicit public allowlist of typed safe fields and fixed public source refs; avoid generic redaction, raw account fields/private identifiers/digests, no new governance.",
+  "revision": "Independent B: exact anchored public refs not just regex, fixed enum/constant fields, strict nested rejection incl duplicate keys; project actual 031 public outgoing bytes under same existing archival write, preserve standard round/parent/prompt/prd_delta (no changes) and formal HOLD boundaries; no arbitrary passthrough or raw private digest.",
+  "execution": [
+    "Review existing receipt serializer/typed guard if present; use mature existing strict JSON schema/stdlib exact allowlist rather than reimplementing general secret detection. A minimal versioned contract for specific engineering/measurement status receipt can be used if genuine gap. Do not read earlier unredacted or private measurements, only exact current sanitized 029 ref d3b11f360cf21a1eae05cb0aefc441f44801120a/ca9720108c855050beeee87fbc0bb331ec116d91, and 030 public parent. Keep original private evidence private, do not include its digest or Library/message IDs.",
+    "Public input only explicit public fact keys/strict types/enums/bounded test counts with known semantic source. Reject unknown keys all nesting, duplicate/extra JSON keys, mixed private fields and freeform text; fixed round/parent/prompt allowed exact public refs, not merely valid-looking hex; no arbitrary actual/cost/notes/review dictionary passthrough. Fixed standard public prd_delta add/update empty and counts 57/33/56, C04/C16 PARTIAL, G2 NOT_ESTABLISHED/HOLD, release false.",
+    "Validate actual current redacted 029 engineering status/source binding only without reserializing arbitrary raw; output only bounded engineering qualitative fact. Test synthetic account/usage-like fields, private opaque IDs/digests incl valid-looking hex in public ref, nested unknown/private, duplicate JSON keys, wrong types/bool, missing keys, swapped parent/round/counts/prompt/source, fake delta or freeform. Fail-closed no public bytes, no private originals fetched. No guarantee arbitrary input is privacy-safe, only this bounded schema and trusted typed source selection.",
+    "Actual 031 public receipt must be generated from projector output, not raw data or forced reconstructed private metrics; exact serialized bytes reviewed and existing GitHub add-only archival with normal fixed readback; independent root/seat tests and cold review, no extra governance cycle. Public receipt preserves true engineering outcome and no new atom by default; private evidence never exported or fingerprinted."
+  ],
+  "boundaries": "No original unredacted 029 retrieval, no private values or identifiers in public, no general privacy guarantee or historical deletion claims. No paid/model/original/permissions/release. Current 57/33/56; C04/C16 and formal gates unchanged. Owner dynamic phase, C13 D/F/F9 and ordinary archive path only."
+}
