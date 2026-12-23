@@ -1,0 +1,83 @@
+name: DF P267 Pro max single-seat transport qualification
+on:
+  push:
+    branches: [experiment/df-g2-metered-pilot]
+    paths: ['p267-pro-max/approved-marker.json']
+permissions:
+  contents: read
+concurrency:
+  group: df-p267-pro-max-one-occurrence
+  cancel-in-progress: false
+jobs:
+  qualification:
+    if: github.run_attempt == 1 && github.ref == 'refs/heads/experiment/df-g2-metered-pilot' && github.event_name == 'push' && github.event.before == '8aa6141e431f97d2259288050c34dc217420eb10' && !github.event.forced && !github.event.created && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 21
+    environment: df-g2-metered-pilot
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Exact separately approved trigger and bounded fixture
+        id: gate
+        env:
+          DF_G2_APPROVED_TRIGGER_SHA: ${{ vars.DF_G2_APPROVED_TRIGGER_SHA }}
+        run: |
+          python -I -S -B - <<'PY'
+          import hashlib,json,os,pathlib,re,subprocess
+          e=os.environ
+          assert e['RUNNER_ENVIRONMENT']=='github-hosted' and e['GITHUB_REPOSITORY']=='eleancorleone-png/DistillFlow'
+          assert e['GITHUB_REF']=='refs/heads/experiment/df-g2-metered-pilot' and e['GITHUB_EVENT_NAME']=='push' and e['GITHUB_RUN_ATTEMPT']=='1'
+          assert 'DEEPSEEK_API_KEY' not in e
+          sha=e['GITHUB_SHA']; assert re.fullmatch('[a-f0-9]{40}',sha) and sha==e['DF_G2_APPROVED_TRIGGER_SHA']
+          assert subprocess.run(['git','rev-parse','HEAD'],capture_output=True,check=True,text=True).stdout.strip()==sha
+          assert subprocess.run(['git','show','-s','--format=%P','HEAD'],capture_output=True,check=True,text=True).stdout.strip()=='8aa6141e431f97d2259288050c34dc217420eb10'
+          assert set(subprocess.run(['git','diff','--name-only','HEAD^','HEAD'],capture_output=True,check=True,text=True).stdout.splitlines())=={'.github/workflows/df-p267-pro-max.yml','p267-pro-max/approved-marker.json','p267-pro-max/bundle.json'}
+          marker=json.loads(pathlib.Path('p267-pro-max/approved-marker.json').read_bytes())
+          assert marker==json.loads("{\"schema\":\"DF-P267-APPROVED-QUALIFICATION/1\",\"bundle_sha256\":\"c150c315acd0bb8f730eb2868d01a1d4bda291bb6a987de67898c438bacc2072\",\"bundle_bytes\":77161,\"model\":\"deepseek-v4-pro\",\"reasoning_effort\":\"max\",\"max_requests\":3,\"max_output_tokens\":32768,\"max_input_bound\":1048576,\"max_peak_reserve_cny\":\"30.96576\",\"owner_cap_cny\":35,\"total_seconds\":960,\"per_request_seconds\":300,\"scope\":\"PUBLIC_SYNTHETIC_SINGLE_SEAT_NO_CODE_EXECUTION_NOT_AB_NOT_G2\",\"no_retry\":true,\"balance_reads\":\"READ_ONLY_BEFORE_AFTER_ACCOUNT_DELTA_UNATTRIBUTED\",\"archive\":\"SANITIZED_RECEIPT_ONLY_PRIVATE_AUDIT_EPHEMERAL\"}")
+          raw=pathlib.Path('p267-pro-max/bundle.json').read_bytes()
+          assert len(raw)==77161 and hashlib.sha256(raw).hexdigest()=='c150c315acd0bb8f730eb2868d01a1d4bda291bb6a987de67898c438bacc2072'
+          b=json.loads(raw); assert b['schema']=='DF-P267-PACKAGE/1' and set(b)=={'schema','files'}
+          assert set(b['files'])=={'orchestrator.py','rolling_ledger.py','provider.py','workspace_adapter.py','qualify_pro_max.py','test_qualify_pro_max.py','run_entry.py','test_run_entry.py'}
+          root=pathlib.Path(e['RUNNER_TEMP'])/'df-p267-host';root.mkdir(mode=0o700,exist_ok=False)
+          for n,x in b['files'].items():
+              assert set(x)=={'sha256','source'} and isinstance(x['source'],str)
+              data=x['source'].encode('utf-8'); assert hashlib.sha256(data).hexdigest()==x['sha256']
+              fd=os.open(root/n,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+              with os.fdopen(fd,'wb') as f: assert f.write(data)==len(data)
+          print('DF_P267_EXACT_GATE_PASS')
+          PY
+      - name: Re-run fixed synthetic controls without credentials
+        run: |
+          python -I -S -B - <<'PY'
+          import os,sys,unittest
+          assert 'DEEPSEEK_API_KEY' not in os.environ
+          sys.path.insert(0,os.path.join(os.environ['RUNNER_TEMP'],'df-p267-host'))
+          suite=unittest.defaultTestLoader.loadTestsFromNames(['test_qualify_pro_max','test_run_entry'])
+          result=unittest.TextTestRunner(verbosity=1).run(suite)
+          assert result.testsRun==10 and result.wasSuccessful() and not result.skipped
+          PY
+      - name: One approved Pro max occurrence (no retry)
+        id: trial
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DF_G2_DEEPSEEK_API_KEY }}
+          DF_G2_APPROVED_TRIGGER_SHA: ${{ vars.DF_G2_APPROVED_TRIGGER_SHA }}
+        run: |
+          python -I -S -B - <<'PY'
+          import hashlib,json,os,pathlib,runpy,sys
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'df-p267-host'
+          b=json.loads(pathlib.Path('p267-pro-max/bundle.json').read_bytes())
+          assert hashlib.sha256(pathlib.Path('p267-pro-max/bundle.json').read_bytes()).hexdigest()=='c150c315acd0bb8f730eb2868d01a1d4bda291bb6a987de67898c438bacc2072'
+          for n,x in b['files'].items():
+              assert hashlib.sha256((root/n).read_bytes()).hexdigest()==x['sha256']
+          sys.path.insert(0,str(root));runpy.run_path(str(root/'run_entry.py'),run_name='__main__')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.gate.outcome == 'success' && steps.trial.outcome != 'skipped'
+        with:
+          name: df-p267-sanitized-receipt
+          path: ${{ runner.temp }}/df-p267-public/receipt.json
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,18 @@
+{
+  "schema": "DF-P267-APPROVED-QUALIFICATION/1",
+  "bundle_sha256": "c150c315acd0bb8f730eb2868d01a1d4bda291bb6a987de67898c438bacc2072",
+  "bundle_bytes": 77161,
+  "model": "deepseek-v4-pro",
+  "reasoning_effort": "max",
+  "max_requests": 3,
+  "max_output_tokens": 32768,
+  "max_input_bound": 1048576,
+  "max_peak_reserve_cny": "30.96576",
+  "owner_cap_cny": 35,
+  "total_seconds": 960,
+  "per_request_seconds": 300,
+  "scope": "PUBLIC_SYNTHETIC_SINGLE_SEAT_NO_CODE_EXECUTION_NOT_AB_NOT_G2",
+  "no_retry": true,
+  "balance_reads": "READ_ONLY_BEFORE_AFTER_ACCOUNT_DELTA_UNATTRIBUTED",
+  "archive": "SANITIZED_RECEIPT_ONLY_PRIVATE_AUDIT_EPHEMERAL"
+}
