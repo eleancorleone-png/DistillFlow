@@ -1,0 +1,49 @@
+name: FR023B ordinary Windows synthetic archive import
+on:
+  push:
+    branches: [experiment/fr023b-windows-ordinary-import]
+    paths: ['.github/workflows/fr023b-ordinary-windows-import.yml']
+permissions:
+  contents: read
+jobs:
+  ordinary:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 5de8522987d8fd8c11eb2fca0d8bee471994a617
+          persist-credentials: false
+          sparse-checkout: research/financial-lab/FR023B-windows-synthetic-code-payload-v2.json
+          sparse-checkout-cone-mode: false
+      - name: Verify exact payload and ordinary account synthetic import
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $env:PYTHONUTF8='1'
+          $py = (py -3.12 -I -B -c "import sys; print(sys.executable)").Trim()
+          if ($LASTEXITCODE -ne 0 -or $py -notmatch '(?i)^[A-Z]:\\(?:hostedtoolcache|hostedtoolcache\\windows)\\') { throw 'PREINSTALLED_PYTHON_PATH' }
+          $env:pythonLocation=Split-Path -Parent $py
+          $stage=Join-Path $env:RUNNER_TEMP 'fr023b-pinned-package'
+          $decoder=Join-Path $env:RUNNER_TEMP 'fr023b-decode.py'
+          @'
+          import base64,hashlib,json,pathlib,sys,os
+          S=lambda b:hashlib.sha256(b).hexdigest()
+          raw=pathlib.Path(sys.argv[1]).read_bytes();assert len(raw)==306505 and S(raw)=='8ff0ebb940686241da3fb48f51431a10d3993b2161f6856a7e337f133ea53a60'
+          j=json.loads(raw);assert set(j)=={'manifest','files','harness'}
+          manifest=base64.b64decode(j['manifest'],validate=True);assert S(manifest)=='4d0a639e3d28e7c3385f2b9d91d12fc40247dca5f2446883fe2036ba6707073a'
+          pins=json.loads(manifest);assert len(pins)==18 and set(pins)==set(j['files'])
+          out=pathlib.Path(sys.argv[2]);out.mkdir()
+          for name,expected in pins.items():
+           p=pathlib.PurePosixPath(name);assert not p.is_absolute() and '..' not in p.parts and len(p.parts)>=2
+           b=base64.b64decode(j['files'][name],validate=True);assert S(b)==expected
+           target=out.joinpath(*p.parts);target.parent.mkdir(parents=True,exist_ok=True)
+           with target.open('xb') as f:f.write(b)
+          h=base64.b64decode(j['harness'],validate=True);assert S(h)=='8c5648424997184fe15ace9c00fbf2b22ab6a92b8d988e93b79ea38a3a962d3a'
+          (out/'manifest.json').write_bytes(manifest);(out/'run.ps1').write_bytes(h)
+          print('FR023B_PACKAGE_PINS_MATCH',len(pins))
+          '@ | Set-Content -LiteralPath $decoder -Encoding utf8NoBOM
+          & $py -I -B $decoder (Join-Path $env:GITHUB_WORKSPACE 'research\financial-lab\FR023B-windows-synthetic-code-payload-v2.json') $stage
+          if ($LASTEXITCODE -ne 0) { throw 'DECODE_PIN' }
+          & (Join-Path $stage 'run.ps1') -PythonExe $py -PackageRoot $stage -ManifestPath (Join-Path $stage 'manifest.json') -ManifestSha '4d0a639e3d28e7c3385f2b9d91d12fc40247dca5f2446883fe2036ba6707073a'
+          
