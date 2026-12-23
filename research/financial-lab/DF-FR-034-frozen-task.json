@@ -1,0 +1,15 @@
+{
+  "round": "DF-FR-034",
+  "goal": "Reusable typed DEAP evolutionary candidate generator with train/heldout separation, not profitability.",
+  "sources": {
+    "FR015_generate": "d9c2104b7f019dc7cdd070227a2e103eac977d5055764aef58251506eed9913a",
+    "FR015_actual": "0d85bfaa1cda7beb1f2df261b474a83f4b2e3f7ad09c03f8d00008bfdb227f4f",
+    "FR016_diagnostic": "f68fe5aac7e4bf1bc42f03a0a8a769e6e8067c2a109624d6430d8c3281428be7",
+    "FR016_actual": "dd6a6f5a2383cd1f9dd9ee45b6ee252d3d8b694d6603cbb0b782d70acd171f43"
+  },
+  "selection": "Use the 31 fixed FR015 ASTs, FR016 four development scenes only; 16 max pool; two generations exactly 16 proposal attempts each, seed 34015; typed grammar and inherited DEAP crossover and mutation; bucket identical training signatures, choose minimal complexity then ID, survivors via max-min integer Hamming, complexity and ID deterministic order; no return or monotone true-count objective. Compare equal-size initial/final actual selection; keep all proposals, accepted, duplicate/rejected, lineage and selection elimination. No forced diversity gain.",
+  "heldout": "Two new 120-minute positive integer OHLC scenes, frozen before evolution: H1 close=1000+(i%17)-8+ (12 if i>=60 else 0), H2 close=1000+((i*7)%23)-11-(15 if 40<=i<80 else 0); open=previous close, h=max+1,l=min-1, same inherited timestamps/volume 3.125. Freeze source/row canonical hashes before run. Evolve entry only accepts development pack, no heldout reads; after final manifest externally pinned run separate read-only validation with exact heldout hashes; program logic isolation not secret unseen to authors. Do not tune after heldout result.",
+  "acceptance": "Real two same-seed exact structural outputs; fixed manifest consumable as AST; actual heldout evaluation separate, both sets fingerprint counts/dynamic/constant/max-min or pair Hamming, complexity and denominators; prefix test, wrong input, duplicate, forged lineage, type/depth and existing output denial. Independent cold recomputation of every candidate and selection ancestry (and actual replay if possible); preserve zero/negative result. No old FR033 rerun.",
+  "bounds": "synthetic only, no new internet/deps/costs/original/private data; not M6/M7/M8/G2 or strategy gain. Reuse current DEAP pinned 1.4.3 NumPy 2.3.5; inherited evaluator; additive archive.",
+  "review": "Independent draft and revision agreed; revised legacy fitness bias and equal-size comparison, fixed heldout logic."
+}
