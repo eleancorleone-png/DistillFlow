@@ -1,0 +1,80 @@
+{
+  "round": "DF-FR-013",
+  "status": "PASS_SYNTHETIC_STORE_TO_NATIVE_BAR_OBSERVATION_ONLY",
+  "frozen": {
+    "commit": "c4c62ce53130c63f1eb6c7365349d850fea1d564",
+    "blob": "bc80a52cda371f02f5474c79d762af8cb4cec387"
+  },
+  "source_sha256": "d70b7a59ceaf7fb57e90ddb46942c45ea861ca0a72c451a3fa0b4efd966deeda",
+  "source": "\"\"\"FR013 fixed synthetic-only SQLite -> native rc11 bar observation.\"\"\"\nimport os,sys,json,runpy,tempfile,hashlib\nfrom pathlib import Path\nfrom decimal import Decimal as D\nfrom importlib.metadata import version\nfrom nautilus_trader.backtest import BacktestEngine\nfrom nautilus_trader.config import BacktestEngineConfig,StrategyConfig,LoggerConfig\nfrom nautilus_trader.common import LogLevel\nfrom nautilus_trader.model import AccountType,BookType,Currency,Money,OmsType,Venue,Bar,BarType,Price,Quantity\nfrom nautilus_trader.trading import Strategy\nfrom nautilus_trader.execution import MakerTakerFeeModel\nfrom nautilus_trader.testkit.providers import TestInstrumentProvider\nROOT=Path(__file__).resolve().parents[1]\ndef need(x,why):\n    if not x:raise ValueError(why)\ndef sha(x):return hashlib.sha256(x).hexdigest()\ndef digest(x):return sha(json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False).encode())\np=ROOT/'df-fr-012/store.py'\nneed(sha(p.read_bytes())=='999ea1a0e6ffe119ca559a1ba08301991b21ff316a094ba1529276e212fd1160','STORE_PIN')\nS=runpy.run_path(str(p));start=S['START'];stop=S['STOP']\nROW='eaac242b398f9d6c957e2155f1a0bc0bf15a15fc175fc92af35c6510b819f04f'\nMAN='471cee6fb986028bbe7d5c4376e35d9105898212066098451ad373fecf39ce8c'\ndef verified(m,rows):\n    need(type(m)is dict and m.get('profile')==S['PROFILE'] and digest(m)==MAN,'MANIFEST')\n    need(type(rows)is list and len(rows)==1001 and digest(rows)==ROW,'ROWS')\n    need(all(r[:3]==[start+i*60000,start+(i+1)*60000-1,start+(i+1)*60000] for i,r in enumerate(rows)),'TIME')\n    return rows\ndef exact(v,precision,cls):\n    dec=D(v);need(dec.is_finite() and dec>=0,'FINITE_NONNEGATIVE')\n    rendered=format(dec,f'.{precision}f');need(D(rendered)==dec,'PRECISION')\n    x=cls.from_str(rendered);need(x.as_decimal()==dec,'NATIVE_PRECISION');return x\ndef bar(r,bt,ins):\n    need(str(bt)==str(ins.id)+'-1-MINUTE-LAST-EXTERNAL','BAR_TYPE')\n    need(r[1]==r[0]+59999 and r[2]==r[1]+1,'BAR_TIME')\n    o,h,l,c=[exact(x,ins.price_precision,Price) for x in r[3:7]]\n    need(D(r[5])<=min(D(r[3]),D(r[6]))<=max(D(r[3]),D(r[6]))<=D(r[4]),'OHLC')\n    v=exact(r[7],ins.size_precision,Quantity);t=r[2]*1000000\n    return Bar(bt,o,h,l,c,v,t,t)\ndef observation(rows):\n    need(version('nautilus-trader')=='2.0.0rc11','ENGINE_PIN')\n    ins=TestInstrumentProvider.btcusdt_binance();venue=Venue('BINANCE')\n    need(str(ins.id)=='BTCUSDT.BINANCE' and ins.price_precision==2 and ins.size_precision==6,'FIXTURE_PROXY')\n    bt=BarType.from_str(str(ins.id)+'-1-MINUTE-LAST-EXTERNAL')\n    controls=[]\n    def reject(k,f):\n        try:f()\n        except (ValueError,TypeError,ArithmeticError):controls.append(k);return\n        raise AssertionError('ACCEPTED_'+k)\n    m,rr=S['prepare'](S['fixture'](),S['PROFILE'])\n    reject('wrong_source',lambda:verified({**rr,'profile':{**S['PROFILE'],'kind':'REAL'}},rows))\n    reject('wrong_manifest',lambda:verified({**rr,'count':999},rows))\n    reject('missing_row',lambda:verified(rr,rows[:-1]))\n    x=rows.copy();x[1]=x[0];reject('duplicate_row',lambda:verified(rr,x))\n    x=rows.copy();x[0],x[1]=x[1],x[0];reject('reordered_row',lambda:verified(rr,x))\n    x=rows[0].copy();x[2]+=1;reject('availability_off_by_one',lambda:bar(x,bt,ins))\n    x=rows[0].copy();x[7]='3.1250001';reject('unrepresentable_volume',lambda:bar(x,bt,ins))\n    x=rows[0].copy();x[3]='1000.001';reject('unrepresentable_price',lambda:bar(x,bt,ins))\n    x=rows[0].copy();x[7]='NaN';reject('nonfinite',lambda:bar(x,bt,ins))\n    reject('wrong_bar_type',lambda:bar(rows[0],BarType.from_str(str(ins.id)+'-5-MINUTE-LAST-EXTERNAL'),ins))\n    bars=[bar(r,bt,ins) for r in rows]\n    class Observer(Strategy):\n        def __init__(self):super().__init__(StrategyConfig());self.observed=[];self.fill_count=0\n        def on_start(self):self.subscribe_bars(bt)\n        def on_bar(self,b):\n            self.observed.append([str(b.bar_type),b.ts_event,b.ts_init,self.clock.timestamp_ns(),*[str(x.as_decimal()) for x in (b.open,b.high,b.low,b.close,b.volume)]])\n        def on_order_filled(self,event):self.fill_count+=1\n    e=BacktestEngine(config=BacktestEngineConfig(logging=LoggerConfig(stdout_level=LogLevel.ERROR)))\n    try:\n        q=Currency.from_str('USDT');base=Currency.from_str('BTC')\n        e.add_venue(venue=venue,oms_type=OmsType.NETTING,account_type=AccountType.CASH,book_type=BookType.L1_MBP,starting_balances=[Money(10000,q),Money(0,base)],trade_execution=False,bar_execution=False,fee_model=MakerTakerFeeModel(maker_rate=D(0),taker_rate=D(0)))\n        e.add_instrument(ins);e.add_data(bars);obs=Observer();e.add_strategy(obs);e.run()\n        expected=[[str(bt),(start+(i+1)*60000)*1000000,(start+(i+1)*60000)*1000000,(start+(i+1)*60000)*1000000,str(D(1000+i).quantize(D('.00'))),str(D(1002+i).quantize(D('.00'))),str(D(999+i).quantize(D('.00'))),str(D(1001+i).quantize(D('.00'))),'3.125000'] for i in range(1001)]\n        actual=obs.observed\n        # Canonical exact comparison of all values independent of display precision.\n        def norm(x):return x[:4]+[str(D(v).normalize()) for v in x[4:]]\n        need(len(actual)==1001 and [norm(i) for i in actual]==[norm(i) for i in expected],'ACTUAL_CALLBACK_MISMATCH')\n        account=e.cache.account_for_venue(venue)\n        a=account.balance_total(q).as_decimal();b=account.balance_total(base).as_decimal()\n        orders=e.cache.orders();positions=e.cache.positions()\n        need(not orders and not positions and obs.fill_count==0 and a==D(10000) and b==D(0),'UNEXPECTED_ACTIVITY')\n        return {'status':'PASS_SYNTHETIC_STORE_TO_NATIVE_BAR_OBSERVATION_ONLY','engine':version('nautilus-trader'),'controls':controls,'callback_count':len(actual),'callback_hash':digest([norm(r) for r in actual]),'first_ns':actual[0][1],'page_seam_ns':[actual[999][1],actual[1000][1]],'last_ns':actual[-1][1],'clock_exact':True,'ohlcv_exact':True,'orders':len(orders),'positions':len(positions),'fill_callbacks':obs.fill_count,'wallet_usdt':str(a),'wallet_btc':str(b),'actual_market_data':False,'bar_execution':False,'trade_execution':False,'projection_only':True}\n    finally:e.dispose()\nif __name__=='__main__':\n    os.umask(0o077)\n    try:\n        with tempfile.TemporaryDirectory(dir=ROOT/'df-fr-013') as td:\n            root=Path(td);root.chmod(0o700);db=root/'fixed.db';S['init'](db);need(S['ingest'](db,S['fixture']())=='COMMITTED','FIXTURE_COMMIT')\n            m,rows=S['read'](db)\n            print(json.dumps(observation(verified(m,rows)),sort_keys=True))\n    except Exception as exc:\n        print(json.dumps({'status':'HOLD','error_class':type(exc).__name__,'error':str(exc)[:500]},sort_keys=True));sys.exit(2)\n",
+  "initial_failure": {
+    "source_sha256": "bf2326a1da961758636df4d044636998f4d441ed3a7f159f9415ec5512216e1f",
+    "error": "Backtest venue requires an explicit fee_model, including an explicit zero-fee model",
+    "correction": "Explicit zero-fee MakerTakerFeeModel for no-order observer only; unchanged data and oracle."
+  },
+  "actual": {
+    "engine": "2.0.0rc11",
+    "callback_count": 1001,
+    "callback_hash": "e7531c0ce9e64028772055e2f2ed12f51c97c18cec52b29a5433324f4a74c04a",
+    "first_ns": 1735862460000000000,
+    "last_ns": 1735922460000000000,
+    "page_seam_ns": [
+      1735922400000000000,
+      1735922460000000000
+    ],
+    "clock_exact": true,
+    "ohlcv_exact": true,
+    "orders": 0,
+    "positions": 0,
+    "fill_callbacks": 0,
+    "wallet_usdt": "10000.00000000",
+    "wallet_btc": "0E-8",
+    "bar_execution": false,
+    "trade_execution": false,
+    "controls": [
+      "wrong_source",
+      "wrong_manifest",
+      "missing_row",
+      "duplicate_row",
+      "reordered_row",
+      "availability_off_by_one",
+      "unrepresentable_volume",
+      "unrepresentable_price",
+      "nonfinite",
+      "wrong_bar_type"
+    ],
+    "actual_market_data": false
+  },
+  "self_review": {
+    "scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      10,
+      10,
+      9
+    ],
+    "total": 75
+  },
+  "cold": {
+    "scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      10,
+      10,
+      9
+    ],
+    "total": 75,
+    "actual": "Independent fresh copied pinned source, rc11, exact 1001 callbacks, independently rebuilt canonical hash, ten controls, zero activity, rc0 stderr0."
+  },
+  "limitations": [
+    "Synthetic fixed fixture only; close+1ms is synthetic availability convention",
+    "Native Bar OHLCV projection not full record, static package proxy is not actual exchange metadata",
+    "No fee mechanism, order execution, strategy P&L, real-data storage, market validation or G2 claim"
+  ]
+}
