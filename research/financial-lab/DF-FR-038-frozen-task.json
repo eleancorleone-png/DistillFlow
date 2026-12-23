@@ -1,0 +1,10 @@
+{
+  "round": "DF-FR-038",
+  "owner_approval": "Sentinel_eb7ed13146588191a83a6c612bae1505 cloud correction and validation",
+  "prior": "1cde58eade599c895d293c982861ff6297ba28a1",
+  "goal": "Distinguish expected gating vs native observation failure at FR036 line52, not re-run qualification.",
+  "native_source_sha": "1673e1a57f032c4a4c0923593cd0fae1c0285e34391031e0cc763076b7297ce8",
+  "protocol": "One separate existing GitHub-hosted Windows runner with pinned Python3.11.9; read-only observer, no account creation, no Prepare/payload, no target file IO. Preserve classifier and API order. Add allowlisted first stage/kind and numeric Win32 error captured immediately on failure, distinguish expected 122/1008, capture sanitized exception type, no raw text/SIDs/path/identity. Observe direct native_snapshot once, emit fixed schema facts+original classify result or HOLD with first diagnostic; valid diagnostic can exit0 even HOLD; no qualification PASS. Compare ambient PowerShell WindowsPrincipal.IsInRole(Admin) and whoami fixed SID booleans (no raw output) only distinct process context. No elevation, token manipulation, UAC or settings changes, no retries. If no usable facts/diagnostic remain HOLD and stop.",
+  "acceptance": "Exact source+observer pin, schema parsed, actual one observation, stage/enum/number, ambient role facts, no private details. Independent cold verifies terminal status and boundaries; failure may support new hypothesis not original root cause. Neither A nor B actual qualified, no real requests, original HOLD unchanged. Report evidence only.",
+  "review": "Independent draft and revision GO diagnostic-only, do not relax enabled-by-default criterion or other gate on this run."
+}
