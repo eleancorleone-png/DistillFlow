@@ -1,0 +1,22 @@
+{
+  "round": "P281",
+  "parent": "20f5de2a91e30b1882af5bfd9a69130bc07dceec",
+  "scope": "ACTUAL_OWNER_GATE_READBACK_HOLD_ZERO_PROVIDER",
+  "status": "HOLD_OWNER_VARIABLE_MISMATCH",
+  "actual_commit": "cbad14b7a241b8b2a2d2707c2ecfdd3f8c39f3e1",
+  "run": 51270015787,
+  "job": 158372307602,
+  "owner_confirmed_update": "2026-12-23T14:51:30+08:00",
+  "actual_job_conclusion": "failure",
+  "actual_gate": "failure",
+  "expected_exact_sha": "cbad14b7a241b8b2a2d2707c2ecfdd3f8c39f3e1",
+  "actual_environment_readback_sha": "72075d5b7bbe2af7e4e000f302b28e289b5b4c3b",
+  "evidence": "Actual gate env readback line at 06:52:00.3980588Z, assertion at line 5; no speculation whether UI update not saved or propagation delayed.",
+  "qualification": "skipped",
+  "paid_step": "skipped",
+  "artifact_step": "skipped",
+  "model_requests": 0,
+  "api_fees_cny": 0,
+  "decision": "No rerun or bypass of original exact gate. P282 will prepare separate free same-environment readback commit followed by exact paid commit, verify live variable equals paid commit *before* advancing paid branch. User confirmation remains mandatory once for new paid occurrence. Existing independent gate/sandbox unchanged.",
+  "formal_G2": false
+}
