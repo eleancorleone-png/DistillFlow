@@ -1,0 +1,38 @@
+{
+  "round": "DF-COMB-026",
+  "parent": {
+    "commit": "382699593f7ae02f7e6c13555b949ac7ceec9484",
+    "blob": "12eb405d18380806cc3ece0691b0d46ffc6ae121"
+  },
+  "objective": "Repair actual 024 receipt compatibility break preventing authoritative 016A accumulated view reaching 025 C19G. Single lane convergence, no new atom.",
+  "independent_draft": "Exact 024 evidence only, no missing delta default. Preserve original source and 016A historical output.",
+  "independent_revision": "Use minimal versioned source-bound adapter around unchanged 016A materialize/assemble; check prefix actual count then explicitly derived no-op on in-memory copy, annotate ledger provenance; reject altered exact 024 even with self-consistent pins or explicit forged delta. Actual consumer uses current decision.",
+  "inputs": {
+    "024": {
+      "commit": "e78ef7dca39260c61cf1b3127c4ea3bdf34fcaad",
+      "blob": "4a113c6e696e05d48db389575b2460eaa039e735",
+      "sha256": "efae5b0bc54848cd9623882d0017d6dd87a1cb14dcfeabfe8c80708580d54c8c",
+      "bytes": 4277,
+      "prior": "3a730a6e2485217f0581c4b2bb5212fb6133103c:d5c15fa936e345664e6db4ecf4519e398a128a2b"
+    },
+    "through023": {
+      "plan": "2f0869ae88558b0062b2503df0b08b21973ce96badccf0e413315e8961bf9122",
+      "view": "95d1dde08e859f03c50cbc096fa3648fe8f2a8a8a8dd5e027ee4ca0c0143308a",
+      "counts": [
+        56,
+        32,
+        56
+      ]
+    },
+    "025": "fixed actual parent above",
+    "unchanged016A": "08942f291aa5ea71d5d2ca82b170ffe5015a4ae5e85394d196b12fa9ab6b552f"
+  },
+  "execution": [
+    "Use unchanged exact original materialize(plan,source,pin) and assemble. Exact 024 path requires canonical source ref, raw exact bytes/hash/Git pin, exact predecessor, round/status GO_NO_NEW_ATOM, no lanes/explicit prd_delta, strict int count map {atomic:56,verified_scoped:32,idea_sources:56,open:24} matching actual prefix. Reject altered 024 even if plan rehashed.",
+    "Copy 024 doc in memory only after independent prefix assemble verification. Derive empty add/update with correct counts for unchanged assembler; annotate final ledger explicitly derived no-op with compatibility version and exact original/predecessor source refs. Never serialize alternate 024 as original or infer generic missing means zero. Other docs unchanged, strict original checks.",
+    "Through023 old exact byte identity; through024 actual counts unchanged; through025 genuine explicit C19G adds 57/33/56, C19 PARTIAL, C22 HOLD, first candidate unaccepted. Separate versioned entry, original raw archive and historical view remain.",
+    "Negative actual tests: unknown missing delta even rehashed, 024 altered status/count/type/parent/lane or forged explicit delta under rehashed pins; plan mismatch, tampered original, invalid 025 count/parent/lane; all fail closed output no body. Retain original KeyError, no automatic retry.",
+    "Fresh independent consumer uses exact entry/current plan pins through025, ordinary original source/prefix fallback, produces actual next delivery decision using newly visible current C19G qualification (not repeated count report). Cold independently verify, eight dims, archive 026 standard explicit empty delta and next action. No repackage R2/repeat readiness without genuine product need."
+  ],
+  "boundaries": "No new capability atom as this restores existing view. No paid model/api/original device/permission/release, G2 unchanged. D/F/F9 & Owner dynamic phase, no separate stage report or governance."
+}
