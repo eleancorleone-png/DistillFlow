@@ -1,0 +1,111 @@
+{
+  "round": "DF-FR-007 / DF-COMB-042 BROWSER-UNBLOCK-B",
+  "status": "PASS_SCOPED_NATIVE_BROWSER_TWO_SIMULATED_VIEWPORTS",
+  "prior_A": {
+    "status": "HOLD_CHROMIUM_SANDBOX",
+    "archive": "ae111f11ee3869e8259b700dd84fab41eb775a7f",
+    "run": 51394891974
+  },
+  "frozen": {
+    "commit": "7358b8df66ff2c58cab6eb8120fe77043de619fc",
+    "blob": "669c6f1a1d5fb9daeb6d4ff9783a63cf06b61149"
+  },
+  "workflow": {
+    "commit": "f0b00d37496670a79ec99da3011141e6f009b0c8",
+    "blob": "a0aab62828dcf1cdbcb52850591c4ce01d842931",
+    "run": 51395836323,
+    "job": 158802063182,
+    "conclusion": "success",
+    "payload_commit": "689ccf05cfa39fb1b6119c7f4084c801264a6ec6",
+    "payload_blob": "267ac21ed85e4e29cc1c2b42ebbbfdcefe72d7e6"
+  },
+  "actual": {
+    "runner": "windows-2025",
+    "image_version": "20261213.340.1",
+    "existing_admin_token": true,
+    "elevation": false,
+    "chrome_version": "159.0.8154.59",
+    "signed": "Authenticode Valid, Google LLC",
+    "thumbprint": "607A3EDAA64933E94422FC8F0C80388E0590986C",
+    "exe_sha256": "7f26a37051ac798bbe82b870f1eb7743634ae79902c635f30235c96451b203d4",
+    "dll_sha256": "847cb36fb876de2a49d90bb61533eec0d2b98e9f2db82f922a655a6d370035f8",
+    "post_hash_match": true,
+    "playwright": "1.66.0",
+    "sandbox_requested": true,
+    "no_sandbox_disable_flags_in_actual_launch": true,
+    "html_sha256": "a4a1081bfd9a365623c38cfde21ca260c985b26f1a4b620f31267102324424ad",
+    "projection_sha256": "0781ad2542dc2a3ed40e1e3b3105707b58b4c6e6f93c3278dfb7b767e6d16ef3",
+    "results": [
+      {
+        "name": "desktop",
+        "width": 1280,
+        "height": 900,
+        "metrics": 594,
+        "unique": 586,
+        "details_expanded_and_closed": 32,
+        "overflow": false,
+        "app_external_attempts": 0,
+        "errors": 0,
+        "screenshot": {
+          "bytes": 106220,
+          "sha256": "67c1dd78261b7e862a32a930fef6005522733b27a14ef5742de40f835b624d7a",
+          "commit": "410169e05c48f9c2f4164f87b172fc8d8a08e4fb",
+          "blob": "8cee6885478a93d51a81f216fab0eb777d96d2ca",
+          "path": "research/financial-lab/DF-FR-007-browser-desktop.jpg.b64"
+        }
+      },
+      {
+        "name": "mobile_sim",
+        "width": 390,
+        "height": 844,
+        "metrics": 594,
+        "unique": 586,
+        "details_expanded_and_closed": 32,
+        "overflow": false,
+        "app_external_attempts": 0,
+        "errors": 0,
+        "screenshot": {
+          "bytes": 44906,
+          "sha256": "26d33897c411ae168663841d73381a01469b724c6aa2f8dfe0ed1c34bcbdccec",
+          "commit": "dbee9bb43e18119a41dbd7d8fbe6efdb687f73db",
+          "blob": "ba0e4404af40a6fb7195172022756774c28be9c2",
+          "path": "research/financial-lab/DF-FR-007-browser-mobile_sim.jpg.b64"
+        }
+      }
+    ]
+  },
+  "self_review": {
+    "scores": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10,
+      9
+    ],
+    "total": 73
+  },
+  "cold": {
+    "scores": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10,
+      9
+    ],
+    "total": 73,
+    "actual": "Independent actual job logs and both screenshot bytes/sha, visual inspection Chinese legible and no horizontal clipping; long machine status codes occupy mobile area, future UX improvement not blocking."
+  },
+  "limits": [
+    "Chrome rolling runner actual provenance, not preknown immutable binary digest",
+    "Existing standard runner admin token, no privilege elevation; sandbox flags/launch not independent Chrome security audit",
+    "Zero application external attempts; whole browser background network UNKNOWN",
+    "Fixed historical public synthetic snapshot; not true device, private Owner access, live control, M11 or G2",
+    "No paid runner/artifact upload or public deployment; logs and base64 archived"
+  ]
+}
