@@ -1,0 +1,112 @@
+{
+  "round": "DF-COMB-022-A",
+  "status": "GO_NO_NEW_ATOM",
+  "parent": {
+    "commit": "87040bbe08e8111839e1fe4b3a714c7f766480a3",
+    "blob": "3c30d214b4e2a541eb7df6b8283820b2318b635e",
+    "path": "research/full-capability-composition/DF-COMB-021-receipt.json"
+  },
+  "prompt": {
+    "commit": "1363dccca92e8e220cbaed7624db95ac1a004f2e",
+    "blob": "8857b35200dfe8d4508ee737590f90a7c7376a49",
+    "readback": "EXACT"
+  },
+  "actual_need": "Previously separate verified 014A core, 007 workbench, 018/021 fixed diagnostic and 021B wheel closure lacked one coherent private selected candidate delivery root. Actual packaging and new current deployment qualification, not dispatcher or duplicate read capability.",
+  "actual": {
+    "initial_candidate": {
+      "bytes": 9979372,
+      "sha256": "230fcd810a7349b2a5cf8404e8fd37961580b4dceda30f2871f75f5bd54dfca3",
+      "preserved": true,
+      "correction": "explicit separate 28 dependency lock omitted in initial packaging; R1 adds exact deps.lock and clarifies README before testing, original initial retained"
+    },
+    "r1": {
+      "bytes": 9981093,
+      "sha256": "66dab4b10f301766aa8dbc9029761f372529cc544b2a2726440454d4ed9b15b7",
+      "manifest_sha256": "1aed1eaa9d4acaaa3d4da643216d514b592a7c354348ad7c542a7b0455bb65d9",
+      "manifest_members": 14,
+      "operator_manifest_sha256": "91d1d0032366975ef2bc826e3b0960aef01072618a76d171f0f44d616c165cf9",
+      "scope": "single private package, component profile schema A/1, archive A/1-R1; no combined dispatcher. Default 014A stdlib plus separate 007 fixed Meter, optional legacy 018 and full 021B diagnostic supply; excludes 016 current view, Inspect and LangGraph from runnable paths (no meaningful task)."
+    },
+    "actual_engine": "fresh standard core init 3 fixed021 exact records; 007 prepare/help only, no forced Meter task; new deployment qualification exclusive retained/reopened SHA0e1507cbf1d76e7e99ff29ec3fdceb5a32cde5d42547ca749248639b0f1308ab; wrong authority/unknown/scope/nonoverwrite, hash tamper detected, no automated runtime profile guard. Optional venv 28 exact deps check + original 018 install159/run/reopen/use exact downstream7189B/7 tests 12.259s; first uv readonly default cache failure corrected fresh explicit directory.",
+    "primary": {
+      "actual": "exact14 outer members, fresh core 3 selected current 021 records exact independent included originals; 007 prepare/help; absent comb015 UNKNOWN body null; actual new external qualification retained and fresh reopened; separately actual optional legacy 28 deps fresh no-index, uv check, 018 install/run/reopen/use exact7189B. First uv check default cache read-only failure corrected using explicit local cache, no execution retry.",
+      "deployment": {
+        "bytes": 1100,
+        "sha256": "4837949ee492d43a1fb04ddce25d3a4fd0d4fc3e4a84805b54e248c7a45f3de0"
+      },
+      "proof": {
+        "bytes": 19842,
+        "sha256": "28c0ccb97d88c2660c809ec5654efeeb73273b2a31fbef0c42fddbf0e9e83110"
+      }
+    },
+    "independent_consumer": {
+      "first": "read-only managed workspace and /tmp, checked all pins and source independently but no install/retained output; not counted as actual consumer.",
+      "second": "fresh private writable second independent no-history seat, all14 exact, independently actual 3 exact Git commit/path/source bytes, fresh stdlib init gen4 and 3 new processes exact get; 007 prepare/help allowed targets only; direct git hash-object fallback; selected stdlib core only, no legacy activation. Actual new deployment qualification exclusive and fresh reopen",
+      "artifact": {
+        "bytes": 3608,
+        "sha256": "35e50f087b458c2e331fe3612eb8d135eaefffe989c6ab343f72681cb780dce6"
+      },
+      "decision": "GO_PRIVATE_SELECTED_STDLIB_CORE_ONLY; 021 B historical legacy supply, 2.13.0 known affected, no authority or formal acceptance."
+    },
+    "independent_cold": "fresh exact R1 core and separately optional28/018 actual use7189B, 7/7 tests27.159s; nested core3/3, 0077/7 inner entries, 0185/5 outer; correct missing/tamper/invalid profile allowlist, wrong pin/unknown/no-overwrite; no automated dispatcher. Deployment SHA exact author and consumer/root artifact matches; clarify profile schema version vs archive R1.",
+    "boundaries": "A default stdlib; legacy optional PyJWT2.13.0 known affected diagnostic fixed through015 only, no real auth/production. B separate version qualification not silently inserted. No latest full corpus, real user experience/cross-host/whole first candidate, no new capability atom. Existing independent tools actually adequate; material private assembly itself genuine delivery."
+  },
+  "review": {
+    "dimensions": [
+      "instruction",
+      "inheritance",
+      "efficiency",
+      "autonomy",
+      "subagents",
+      "fix/source",
+      "evidence honesty",
+      "continuity"
+    ],
+    "self": {
+      "scores": [
+        9,
+        9,
+        9,
+        8,
+        9,
+        9,
+        10,
+        9
+      ],
+      "total": 72
+    },
+    "cold": {
+      "scores": [
+        9,
+        9,
+        9,
+        8,
+        9,
+        9,
+        9,
+        9
+      ],
+      "total": 71,
+      "verdict": "GO_NO_NEW_ATOM",
+      "reason": "actual selected private assembly, no integration increment beyond independent inherited paths."
+    }
+  },
+  "prd_delta": {
+    "add": [],
+    "update": [],
+    "counts_after_overlay": {
+      "atomic_rows": 56,
+      "scoped_checked": 32,
+      "source_ideas": 56
+    }
+  },
+  "formal_G2": "NOT_ESTABLISHED/HOLD",
+  "formal_acceptance_change": 0,
+  "release": false,
+  "cost": {
+    "provider_calls": 0,
+    "new_paid_model_calls": 0,
+    "native_actual_cost": "UNKNOWN",
+    "gain": "NOT_ESTABLISHED"
+  }
+}
