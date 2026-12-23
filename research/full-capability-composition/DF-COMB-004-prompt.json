@@ -1,0 +1,22 @@
+{
+  "round": "DF-COMB-004",
+  "parent": {
+    "commit": "077f4ac5bd692fd51adf7317b18dd9e71c73cf1d",
+    "path": "research/full-capability-composition/DF-COMB-003-receipt.json",
+    "blob": "af01c3259538e8f9db5900b46e827c1cf31888f0",
+    "score_correction": "7ed50209a36babb7b6308f89355b37a68ccfb979",
+    "readback_exact": true
+  },
+  "roles": {
+    "draft": "003 独立冷评席 comb003_cold",
+    "revision": "new independent comb004_prompt_review",
+    "platform_history_isolation": "UNVERIFIED; ordinary scope per C13"
+  },
+  "prompt": "DF-COMB-004 C13独立修订定稿\n【唯一工程目标】形成当前全能力候选可实际调用的最小只读统一入口，并用它作出一次真实下一步工程选择：针对后续不同于002已完成固定案例的新C19工具复用请求，判断002入口是否真可复用、应否拒绝、普通回退与下一项可行输入；非再次做能力清单报告，不重放002/003任务。冻结判断问题为：“当前候选的002 C19A能否安全处理新的、非固定METER-REUSE-001任务；若不能，哪些现有实际组件可以作为候选、需补什么真实绑定/资格证据，当前应走哪条普通只读路线？”\n【原件】固定PRD 91b34755784a109168c2965220ebcf15edd5c789:vision/prd/DF-PRD-FULL-CAPABILITY-COMPOSITION-001.json；002 1a6ffed6b5c64897a75e573a33c42691f759e4e9、003 077f4ac5bd692fd51adf7317b18dd9e71c73cf1d，均research/full-capability-composition/DF-COMB-00{2,3}-receipt.json；评分更正7ed50209a36babb7b6308f89355b37a68ccfb979同目录DF-COMB-003-cold-score-correction.json。原件按精确ref/path及实际读取核验，baseline/新增子原子/状态变更和更正链动态合成，不能硬编码预期36/12；独立对算34/10→35/11→36/12；更正独立冷评70分，不改历史原件。C19A只闭002具体子范围；C08A只闭003 CAS具体子范围且共有C08/C16父项仍PARTIAL；C20 UNKNOWN/部分、C22 HOLD_UNKNOWN；G2 HOLD、候选首版验收未达。说明历史已验≠当前安装/可调用≠适用≠授权。\n【实现】优先将最小确定性read/query入口附于现有候选包，不另造竞争registry；读取固定原件和必要的实际环境/包/权限见证，输出精确原件引用、时间/版本、状态、适用范围、拒绝理由及普通回退。复用已有只读发现入口（4dec7872916dd8e0f78d327b28418a844e80a271:.handoff/model-tools/v1/source/df_tool_registry/README.md），实际读代码和manifest，已有五候选未独立评审不能升格；不可用就普通git/json/AST直接查原件。不要将发现等于运行，禁止自动执行manifest任意命令、任意路径读取或权限扩大。查002固定包/入口实际约束和SHA；已知其当前固定案例和reopen证据不自动适用新任务，必须依实际读取确认而非沿用我的判断。若遇真正新任务且已有适用、独立验证工具，则实际调用一次并验结果；如无则入口实际返回拒绝及明确普通路线并实际读取新目标原件以判明下一步。本轮统一入口本身必须实际运行、实际输出和独立读回；预计候选选择是拒绝把002固定运行包装器泛化，并确认既有registry是否足以发现当前有效入口/需哪些有限绑定证据，不为凑工具数做伪派发。\n【反证】错版本/错blob、漏002或003增量、重复/错父/顺序矛盾或冷评更正不匹配均拒绝/UNKNOWN；包未取得或摘要无法核验、权限未证、不同任务/旧工具候选未经冷评都不能标可调用。独立原件重算状态与运行输出比对，验证实际决策，不以数字匹配或catalog替代真实功能。证据记录入口和实际调用/未调用的边界、原件与输出哈希、真实耗时及费用UNKNOWN/无新增支出；保留历史证据和失败记录。禁止真实私有数据、原机、扩大权限、付费、发布和改变G2验收；DCC隔离，Dogfooding仅实际适用且有普通回退。冷评/八维自评按实际成果，独立下一轮草案+不同席修订、定稿回读、归档读回、立即进入有效后续工程；没有自然需求不得制造重复实验。本轮不以局部PASS宣布首版交付。",
+  "revisions": [
+    "将读取能力视图转为实际入口的真实选择和拒绝；实际当前原件动态计算而非硬编码。",
+    "明确固定002入口并非泛用；候选注册/可运行/适用/授权区分。",
+    "实际读取PRD、002/003回执及003冷评分更正、registry README、C政策；旧registry脚本及本地实际可用情况待执行核验。"
+  ],
+  "state": "FINAL_REVIEWED_AWAITING_READBACK_AND_LAUNCH"
+}
