@@ -1,0 +1,184 @@
+{
+  "round": "DF-COMB-010",
+  "lane": "A",
+  "status": "PASS_NARROW_SOURCE_BOUND_DYNAMIC_PUBLIC_MEMORY_R1",
+  "parent": {
+    "round": "009",
+    "commit": "673a5ccb2e57bbd06e24ba5781ee30835679e747",
+    "blob": "f4057cd92e85c3f8cbac899fdf60471a1ebd0e15"
+  },
+  "parallel_verified_lane": "010-B commit7f667070be9021bea46bff212aaf46004492b012/blob5ba05c6185dd1032df56d8cafefb0370975ad0cf",
+  "prompt": {
+    "commit": "3cd541cdf8162219d2db3557efc293d13f6ac9fa",
+    "blob": "427c660e317e7036814a52afadc549e65dd1d10a",
+    "remote_readback": "EXACT"
+  },
+  "actual_started": true,
+  "execution": {
+    "original_candidate": {
+      "bytes": 12152,
+      "sha256": "3378991db65875595f9120223d0477e62ad7a0ffc61db3293cb6036f96615685",
+      "members": 5,
+      "memory_sha256": "a212bd9caf1e9a4a4bddb74b6d835af73a3e46c3736c9970a0250680d18c5d65"
+    },
+    "original_proof": {
+      "bytes": 143092,
+      "sha256": "c8cf5a2e347dfb0a3ec5a8b3cd25d8481434ab5065e3d8734992295959c4f86a",
+      "members": 68
+    },
+    "corrected_candidate": {
+      "bytes": 13079,
+      "sha256": "e2c77367cf42b4db76d37547a1199946fb8fab619cc06299d4797c7eabc894ff",
+      "members": 5,
+      "memory_sha256": "6f149e4831c116d07c4a998ed73908b843a9992e850cd9291bdd9ff685d2c6c0"
+    },
+    "correction_proof": {
+      "bytes": 82679,
+      "sha256": "0d190389cfa6c3239106ef749a11ebe18a1624ba601e1d7bb226e84a70c0ba69",
+      "members": 26
+    },
+    "runtime": {
+      "python": "3.12.16",
+      "sqlite": "3.55.0",
+      "AEM_original_blob": "bec1b08b5be3319826b2e50c6eab340c4cd844d9",
+      "AEM_original_sha256": "51b888a785c0ef008a64931d81d519f9d6c8cc6b0ce95ee7a527a5e4610afe18",
+      "new_dependencies": false
+    },
+    "source_originals": [
+      {
+        "id": "006",
+        "bytes": 8820,
+        "blob": "824e5af5c288dd25024bac22da4897bf9fe0d6c1"
+      },
+      {
+        "id": "007",
+        "bytes": 9922,
+        "blob": "339390f13aed3a89333e00c66990fd1c01dbcf96"
+      },
+      {
+        "id": "008",
+        "bytes": 9377,
+        "blob": "9f8aeb290002c0b780bcd53113cdc6c2c97375b2"
+      },
+      {
+        "id": "009",
+        "bytes": 8467,
+        "blob": "f4057cd92e85c3f8cbac899fdf60471a1ebd0e15"
+      },
+      {
+        "id": "owner_calibration",
+        "bytes": 2523,
+        "blob": "a3001cd1f73b3414f136266279b40b4712ac49dc"
+      }
+    ],
+    "original_actual": {
+      "process_calls": 25,
+      "initial_gen": 4,
+      "append_gen": 7,
+      "external_pin1_sha256": "ecb07a5da287c039aa5782ce45bae361831db34efe30b102813736c59f1e606d",
+      "external_pin2_sha256": "cbd954744dbf2f4deb2f3e215883787a333b917bf540b78629a558aeb6021e0f",
+      "store_bytes": 69632,
+      "store_sha256": "652f6a98b6b77ae284fe5bb55a9fa87747baf3377d8519932d3852e986e13886",
+      "objects": "5 original raw objects+2 immutable manifests; same Store identity, two external pins, old prefix preserved",
+      "index_bytes": 20480,
+      "index_sha256": "7696476129e583a3b7517417a095c2b5a4df9f4e6f133bc17d8834f1a884b8e4",
+      "rebuild": "new slot reproduced exact index, original DB/index unchanged",
+      "retrieval": "all 5 exact bytes; queries REQUALIFICATION_REQUIRED→008, B_LINE→009, construction-phase→Owner; independent raw scan and line hash; 4 historical subject candidates, current null.",
+      "decision_sha256": "aa8d6e48c09dd05de1f8e7a4a537f1a73e6363f766906cbd0f873b57b5dd3758",
+      "actual_log_sha256": "e2dd86c08c13f7cad6eef63d30471978fe23750eecef799f2b8a12c35f796ba0",
+      "controls": "source hash/scope, wrong/stale pin, idempotent no append, conflict same ID and synthetic same version, unsafe term, missing/incorrect index and absent record; failclosed and original raw remains."
+    },
+    "cold_initial_failure": "Cold seat actual mixed generation7 checkpoint + genuine generation4 manifest yielded old 3-record prefix incorrectly as current; could build misleading index, C10A HOLD (68/80) not erased.",
+    "correction": {
+      "diff_bytes": 2070,
+      "diff_sha256": "ee50c0ba9348b71cf1e01d36a6c18107ba7a514e46429e20b19ae70a1d35cc2f",
+      "log_sha256": "b77fdea5683ddfef9af05ad97803568aea2538544c28b5a62a357e4c22e9f1c2",
+      "logic": "Original AEM unchanged. Reconstruct whole chronological ordered raw+commit refs, require unique count/gen, exact ending commit, reconstruct seq:digest:size:tier head and use actual retained-tail checkpoint API. Match real full history rather than just object count; no original real replay.",
+      "mixed_corrected": "exit2 COMMIT_CLOSURE_GENERATION body null, no index/mutation",
+      "same_count_reordered": "synthetic actual reordered Store rejected exit2 COMMIT_CLOSURE_HEAD",
+      "valid_original": "gen7 five exact reads + query/rebuild, original DB and primary index unchanged, gen4 prefix independently checked using retained API but not claiming standalone old snapshot",
+      "old_pin": "gen4 checkpoint on gen7 current Store refused STALE_OR_WRONG_CHECKPOINT"
+    }
+  },
+  "root_repro": "New independent 0700 directory safe extraction exact R1 and initial proof SHA; 5 source Git blobs independently recomputed. Actual R1 complete verify.py 25 distinct fresh calls, gen4 initial pin accepted before new append gen7, all exact raw sources, actual scan/lookup/subject/idempotent/conflict/rebuild/negative controls. Then mix fresh genuine p2 checkpoint/p1 manifest; get and rebuild both exit2 COMMIT_CLOSURE_GENERATION and no DB/index change; no original real replay or mutation. Primary synthetic fresh reproduction only.",
+  "actual_decision": "008 bounded method still scoped, 009 HOLD missing pause/merge and never replay original A; current authenticated Owner D/F supports other high-contribution independent construction, only proven delivery-critical blocker concentrates; 006/007 separate historical facts not supersession. Query material non-authority.",
+  "technology_choice": "F9 higher capability-level check: Git already mature versioned source retrieval and AEM exact immutable Store. Mem0/LangMem/LlamaIndex are genuine higher-level semantic/ingestion candidates but not currently installed and their model/embedding dependencies or upsert semantics do not establish immutable original provenance/conflict; no need to replace proven Git/AEM with new backend. SQLite is only disposable metadata index, not competing authority. Future real semantic or large ingestion needed may directly inherit mature solutions; no claim none exists.",
+  "self_review": {
+    "initial": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10,
+      9
+    ],
+    "corrected": [
+      9,
+      9,
+      8,
+      9,
+      9,
+      8,
+      10,
+      9
+    ],
+    "corrected_sum": 71,
+    "basis": "Engineer self after correction recognizes real initial binding defect; corrected tests on independent copies without rewriting original."
+  },
+  "independent_cold": {
+    "seat": "comb010_cold_a",
+    "initial_scores": [
+      8,
+      10,
+      8,
+      8,
+      9,
+      6,
+      10,
+      9
+    ],
+    "initial_sum": 68,
+    "initial_decision": "HOLD_MIXED_PIN",
+    "final_scores": [
+      9,
+      10,
+      8,
+      9,
+      9,
+      9,
+      10,
+      9
+    ],
+    "final_sum": 73,
+    "decision": "GO_NARROW_SCOPE",
+    "basis": "Direct 5 original Git blobs, all 7 raw DB objects checked SHA/bytes/order/gen4+gen7 heads/manifest and SQL integrity, 25 distinct PID logs; actual independent initial counterexample. R1 exact two ZIPs, code and unchanged AEM/authority, 3 actual read-only CLI tests mixed rejected, valid p2 exact009, stale old reject, DB hash unchanged. Independent sequence/head recalculation and same-count reordered control reviewed; primary R1 fresh all25 and mixed get/rebuild failclosed verified.",
+    "limits": "Fixed five selected public originals, trusted local same UID, no semantic generalization/other project authority, not one transaction across AEM+SQLite, no independent custody, runtime/production/G2 or net benefit."
+  },
+  "prd_delta": {
+    "base": "010-B independently archived 42/18; this one additional A scoped atom",
+    "add": [
+      {
+        "id": "C10A",
+        "parent": "C10",
+        "name": "固定公开项目原件可动态追加、有来源跨进程检索、完整外部pin及可重建派生索引",
+        "state": "VERIFIED_SCOPED",
+        "checked": true,
+        "scope": "5 externally fixed authorized public sources, actual new 3→5 append, exact per-record retrieval, conservative historical/unknown/conflict, independent external pins + complete history closure, index rebuild, actual new decision.",
+        "remaining": "General project/semantic memory, private access, time/continuity/retention, cross-domain custody, cross-store crash atomicity, economic/Token impact unproven."
+      }
+    ],
+    "counts_after_overlay": {
+      "atomic_rows": 43,
+      "scoped_checked": 19,
+      "source_ideas": 56
+    }
+  },
+  "new_spend": 0,
+  "native_actual_cost": "UNKNOWN",
+  "formal_G2": false,
+  "formal_acceptance_change": false,
+  "release": false,
+  "archive_scope": "sanitized receipt; private initial and corrected artifacts preserved; no credentials or internal paths"
+}
