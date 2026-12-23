@@ -1,0 +1,13 @@
+{
+  "round": "DF-COMB-002",
+  "base_prompt": {
+    "commit": "2ae2f0e8bbc2d1c3c9ce35fba2e22560d9bf0c75",
+    "path": "research/full-capability-composition/DF-COMB-002-prompt.json",
+    "blob": "1017d4c0bc0e028fffc4674f4d8b0f3d94d6e011",
+    "exact_readback": true
+  },
+  "owner_decision_utc": "2026-12-23T09:00:20Z",
+  "owner_scope": "已实际验证、确切适用的DistillFlow能力默认用于后续研发；批次验证后允许直接使用；保留真实负面与普通成熟工具回退；无新阶段、权限、预算、验收或强制新流程。",
+  "independent_reviewer_confirmation": "适用 Owner 17:00 最新 dogfooding 决议：默认主动调用已经实证且确切适用的 DistillFlow 能力；本轮即以001的公开证据定位和源码导航解决当前真实复用决策。成功且经独立核验的本轮薄入口可供后续已授权研发直接按适用范围使用；记录真实使用与负面/UNKNOWN，遇不适用用普通成熟工具或直接读取回退。不得为显示使用而制造任务，不新增规则层、预算、阶段门、权限或验收，不因此暂停其他有效研发。",
+  "disposition": "独立修订席补充定稿与已回读提示词的Owner补充段一致；同一工程轮次，不另设前置。"
+}
