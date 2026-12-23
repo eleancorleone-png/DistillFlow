@@ -1,0 +1,78 @@
+{
+  "round": "DF-FR-037",
+  "status": "PASS_SCOPED_OWNER_PRIVATE_STATIC_CONSOLE",
+  "frozen": "1544741980e220ba52c268e82ba8870830e9b073",
+  "source_evidence": [
+    {
+      "i": 1,
+      "sha": "9da2e115e91d8e1b38be3ddc4782b2c2cb839573",
+      "exact": true,
+      "bytes": 55000
+    },
+    {
+      "i": 2,
+      "sha": "83ca30db6b43a196166fe5f4fb0ca0c55c22ec49",
+      "exact": true,
+      "bytes": 53316
+    }
+  ],
+  "projection_sha": "2da773b2277d2db14f9728dbefe3bf28ffcf58802e685979421b8fe8bccd74cb",
+  "actual": {
+    "historical_cases": 124,
+    "evolved_cases": 32,
+    "lineage_attempts": 63,
+    "tests": 18,
+    "mock_dom": "PASS",
+    "actual_browser_or_phone": "UNKNOWN",
+    "real_data": false,
+    "ranking": "NOT_RUN",
+    "heldout_gain": "NOT_ESTABLISHED"
+  },
+  "implementation": {
+    "project_sha": "ffffa3150210a7e22fb8711b075e05bdbf2e52604fb6fdd6708a5bac4157140b",
+    "render_sha": "45a2b493d725f03def47c5632b66fdd757142e0d3c3082829e7432bf1013e3a4",
+    "test_sha": "868ee0892401bee9641c7f59dcd12582a0291a1c239e1403353dcf8f7dffacd3",
+    "tests_sha": "eddb93c123d0a6e7d45ac34eec42eb74310d70f2f307ca9a39bab69ff4304f81"
+  },
+  "deployment": {
+    "prior_version": 4,
+    "new_version": 5,
+    "status": "succeeded",
+    "source_commit": "44305e95e1bf6455578e67227057c527746a8268",
+    "archive_sha": "7e4bccf8e2b1898793e7ae21b043ab1c9babef242109eac370524af6848b570f",
+    "owner_only_before_after": true,
+    "external_users": 0,
+    "external_groups": 0,
+    "public_url_recorded": false
+  },
+  "cold": {
+    "score": 77,
+    "dimensions": [
+      9,
+      10,
+      10,
+      10,
+      9,
+      10,
+      10,
+      9
+    ],
+    "finding": "All source pins, 63 lineage records, 32 UI articles and old 124 items exact; all eight diversity comparisons and cohort totals recomputed; 18 controls independently rerun, mock DOM actual, no new external links or remote calls."
+  },
+  "self_review": [
+    9,
+    10,
+    10,
+    10,
+    9,
+    9,
+    10,
+    9
+  ],
+  "dogfood": {
+    "used": "Prior source-bound receipts and fixed v4 snapshot, programmatic aggregation and historical separation. Reuse no simulation rerun.",
+    "feedback": "New data cohort needs source-aware adapter; static console now combined; phone and live actual data not yet verified."
+  },
+  "limits": "No real market, live remote controls, actual browser/mobile, strategy gains, G2. Original private site source version preserved; no audience expansion.",
+  "next": "FR038 parallel diagnostic-only actual Windows. Product line remains ready for Owner observation."
+}
