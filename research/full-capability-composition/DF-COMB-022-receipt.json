@@ -1,0 +1,59 @@
+{
+  "round": "DF-COMB-022",
+  "status": "A_GO_NO_NEW_ATOM_B_GO_NO_NEW_ATOM",
+  "parent": {
+    "commit": "87040bbe08e8111839e1fe4b3a714c7f766480a3",
+    "blob": "3c30d214b4e2a541eb7df6b8283820b2318b635e",
+    "path": "research/full-capability-composition/DF-COMB-021-receipt.json"
+  },
+  "prompt": {
+    "commit": "1363dccca92e8e220cbaed7624db95ac1a004f2e",
+    "blob": "8857b35200dfe8d4508ee737590f90a7c7376a49",
+    "readback": "EXACT"
+  },
+  "lanes": [
+    {
+      "lane": "A",
+      "commit": "64200522ac49f0554c42ae7b9553a639d5de7ba3",
+      "blob": "7b7192356fa8a4b3637820cdefc513ba1dd02ea4",
+      "status": "GO_NO_NEW_ATOM",
+      "cold": 71,
+      "scope": "real private coherent selected core+007, optional legacy diagnostic archive; current 021 selected usage actual deployment result; first read-only consumer not counted, second independent actual; separate optional and excluded capabilities explicit; no new integration atom."
+    },
+    {
+      "lane": "B",
+      "commit": "9d409a756bd7ac963f0dcb20e0997840fbd28acb",
+      "blob": "52a7971b63cea4d9bc32b01c30e856ff20ccf0bb",
+      "status": "GO_NO_NEW_ATOM_SCOPED_VERSION_RISK_UPDATE",
+      "cold": 75,
+      "scope": "new immutable PyJWT2.15.1 exact one-wheel alternate and strict versioned fixed offline workbench actual installation/run/reopen/use and cold controls; existing C02E risk evidence update only, no auth/security guarantee, A older diagnostic remains explicitly separate."
+    }
+  ],
+  "prd_delta": {
+    "add": [],
+    "update": [],
+    "counts_after_overlay": {
+      "atomic_rows": 56,
+      "scoped_checked": 32,
+      "source_ideas": 56
+    }
+  },
+  "actual_deliverables": [
+    "A actual private selectable unified archive (no new dispatcher); real current selected source and deployment result, independent optional installation",
+    "B actual isolated known-risk version update 2.15.1, same scope requalified, old exact source maintained."
+  ],
+  "remaining": [
+    "A legacy optional currently known affected PyJWT2.13.0; B separate new profile. Replace only by explicit future versioned candidate assembly and actual appropriate qualification, not silent pin swap; clarify historical documentation names.",
+    "No full security/user-facing, broad native host, cross-host, arbitrary task dispatch, G2/C22 or 009/C08B completion. First candidate whole acceptance remains open."
+  ],
+  "formal_G2": "NOT_ESTABLISHED/HOLD",
+  "formal_acceptance_change": 0,
+  "release": false,
+  "cost": {
+    "provider_calls": 0,
+    "new_paid_model_calls": 0,
+    "account_wide_billing": "UNKNOWN",
+    "native_actual_cost": "UNKNOWN",
+    "gain": "NOT_ESTABLISHED"
+  }
+}
