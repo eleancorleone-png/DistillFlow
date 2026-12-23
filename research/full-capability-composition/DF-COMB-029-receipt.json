@@ -11,8 +11,8 @@
     "blob": "3a37f71d49d65227c5e90f4482bebbc91c2b0cb5"
   },
   "owner_approval": {
-    "once": "Sentinel_a2da8e7243408191aa55fada41176be4",
-    "fee_safeguard_confirmation": "Sentinel_874c638f07288191b1b9fb9fff495c58",
+    "once": "Owner explicitly gave one-time approval in private conversation",
+    "fee_safeguard_confirmation": "Owner confirmed fee safeguards disabled/not enabled; private evidence retained",
     "conditions": "Existing ChatGPT subscription only, no additional fee, automatic recharge/paid reset off or never enabled, one bounded public read-only session; no retry."
   },
   "actual": {
@@ -23,17 +23,9 @@
       "raw_auth_not_retained": true
     },
     "usage_readback": {
-      "before": {
-        "included_5h_remaining_percent": 100,
-        "weekly_remaining_percent": 25,
-        "credits": 0
-      },
-      "after": {
-        "included_5h_remaining_percent": 100,
-        "weekly_remaining_percent": 25,
-        "credits": 0
-      },
-      "actual_cost": "UNKNOWN; rounded allowance and credit balance unchanged, no native events. Not a billing receipt."
+      "priors": "Official subscription and billing prerequisites verified privately before authorized attempt",
+      "after": "Official usage check performed privately immediately after attempt; no observed change in usage window or credit balance",
+      "actual_cost": "UNKNOWN; no native events and no observed usage balance change. Not a billing receipt."
     },
     "candidate": "Exact existing 027 candidate 47654763d9ef447af0c9902c1018294f5c8c2832cea2801a2d6e8e6cb5ea373e, all 175 listed checks, fresh nested private modes, existing R2 runtime.",
     "invocation": {
@@ -100,5 +92,8 @@
   "formal_acceptance_change": "NONE",
   "release": false,
   "cost": "No observed charged balance change; actual cost unknown, no model events.",
-  "next": "Do not retry same CLI or trust/permission change. Lawful native Work/Codex host route would require separately established actual per-invocation local MCP attachment and fresh one-time authorization; original PC offline at last read-only environment list. Preserve qualified ordinary local 027, prioritize useful ordinary user launch/selected result inspection/reopen/fallback if concrete need, otherwise explicit current candidate scope and HOLD actual native route, no artificial prep."
+  "next": "Do not retry same CLI or trust/permission change. Lawful native Work/Codex host route would require separately established actual per-invocation local MCP attachment and fresh one-time authorization; original PC offline at last read-only environment list. Preserve qualified ordinary local 027, prioritize useful ordinary user launch/selected result inspection/reopen/fallback if concrete need, otherwise explicit current candidate scope and HOLD actual native route, no artificial prep.",
+  "privacy_correction": {
+    "scope": "Owner approved redaction of account usage figures from current public file; no change to engineering status, historical commit preserved; no force push or history rewrite."
+  }
 }
