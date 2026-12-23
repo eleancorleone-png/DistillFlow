@@ -1,0 +1,57 @@
+{
+  "round": "DF-COMB-015",
+  "status": "PASS_TWO_SCOPED_ACTUAL_PROFILE_ASSEMBLY_AND_DURABLE_RESUMPTION",
+  "parent": "434226bb7d31b9faddfc649c53b07d877a952eff:39b0e3ff367e545dfa9a964c98cec22e253bed93",
+  "prompt": "63d67a3a4e892a7323fb9c7800411f5a39742069:d03322c9031aeb639a4f7aba0caa2dfdb7e50fc8",
+  "actual_parallel": {
+    "distinct_engineers": true,
+    "actual_overlap": true,
+    "distinct_new_consumers": true,
+    "distinct_cold": true,
+    "primary_actual": true,
+    "causal_efficiency": "NOT_ESTABLISHED"
+  },
+  "lanes": [
+    {
+      "lane": "A",
+      "atom": "C02C",
+      "commit": "8a992a038b68bbf7b8509bbf7d482d8024efc135",
+      "blob": "31fe67b1e3e9a2e01d0b857971b6ec35599c3b97",
+      "state": "VERIFIED_SCOPED",
+      "cold": 72,
+      "summary": "actual core+optional selected assembly with six current records and pure stdlib fresh core; actual independent choice core-only, optional verified same-host 80 wheel closure/log, not standalone install or gain."
+    },
+    {
+      "lane": "B",
+      "atom": "C08C",
+      "commit": "ff1964e2e8617decf4f20c85b0d796b14923795a",
+      "blob": "21b260e2eb91b61b2ea478d6486c9a8e96cc95cf",
+      "state": "VERIFIED_SCOPED",
+      "cold": 71,
+      "summary": "actual official LangGraph/SQLite durable stage1 then fresh process stage2 (calls1/0 then0/1) with original path unavailable, exact 123144B global capability view used by new consumer. Initial SQLite thread failure retained, official correction in fresh DB, 9 denies. No 009 retroactive pass or external effects."
+    }
+  ],
+  "prd_delta": {
+    "add": [],
+    "counts_after_overlay": {
+      "atomic_rows": 52,
+      "scoped_checked": 28,
+      "source_ideas": 56
+    },
+    "note": "two lane overlays counted once; 015B view is fixed through 014 only (50/26), do not claim dynamic current/015 overlay already in it.",
+    "unchanged": [
+      "C02/C14/C20/C08/C23 parent scope limitations",
+      "009 C08B and G2 HOLD",
+      "native cost UNKNOWN",
+      "first overall candidate not accepted"
+    ]
+  },
+  "continuation": {
+    "actual_view_consumer": "recommends real integrated engineering request and bounded selected-source lifecycle as two concrete global next choices; draft by 015B cold seat in progress, independent other revision required. No 016 dispatch claim here."
+  },
+  "cost": {
+    "additional_fees": 0,
+    "provider_api_calls": 0,
+    "native": "UNKNOWN"
+  }
+}
