@@ -1,0 +1,101 @@
+{
+  "round": "DF-COMB-028",
+  "status": "GO_NO_NEW_ATOM",
+  "parent": {
+    "commit": "9fc5a39ffdcbee691c386868eb76addbcaf317dc",
+    "blob": "d27f9e1fa3586320ce258e77a72f8076fd4bc732",
+    "path": "research/full-capability-composition/DF-COMB-027-receipt.json"
+  },
+  "prompt": {
+    "commit": "8c91101d1e68dc795ff58b147d1398b540b11e73",
+    "blob": "15ccf25f9620667577a99c0a0b5571a34c8a1fc1"
+  },
+  "actual_need": "027 actual CLI help supported local stdio registration but no observed configuration roundtrip.",
+  "actual": {
+    "candidate": {
+      "sha256": "47654763d9ef447af0c9902c1018294f5c8c2832cea2801a2d6e8e6cb5ea373e",
+      "exact_members": 176,
+      "private_nested_dirs_mode": "0700",
+      "files_mode": "0600",
+      "R2_runtime": "existing exact isolated 28 dependencies, PyJWT2.15.1, no reinstall"
+    },
+    "host": {
+      "version": "codex-cli 0.172.0-alpha.2",
+      "scope": "fresh disjoint private HOME/CODEX_HOME/XDG_CONFIG/XDG_CACHE/TMP/cwd, all0700, env-i",
+      "prior_config_absent": true,
+      "initial_list_empty_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "add_rc": 0,
+      "added_name_scope": "one unique private scratch name",
+      "message": "CLI labels user-level entry 'global'; actual file persisted solely at the newly created isolated CODEX_HOME verified, no claim about unobserved system-managed reads",
+      "registered_list_sha256": "8c41bb35748f23988bbc713e5ec4efa0de84f9fe6b185f7493211bfc35250d63",
+      "registered_get_sha256": "199fba79c2fcf3e3dadd874812f6817b2795e893cd9d7c967da2a192a10432b0",
+      "registered_TOML_sha256": "484b34bd8b83b48e1235cf28bc69202d1d19f6962edc198018cc3d97b6aa4817",
+      "registered_TOML_mode": "0600",
+      "verified_receipt_sha256": "619cf70670004631006735c9ac475b14a92877921ae1d109d40c78b1ef52b694",
+      "exact_stdin_command_and_args": true,
+      "one_server_only": true,
+      "stdio": true,
+      "no_auth_or_URL_fields": true,
+      "list_auth_status": "unsupported",
+      "own_remove_rc": 0,
+      "removed_list_empty_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "final_private_TOML_empty_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "final_TOML_mode": "0600",
+      "no_actual_model_invocation": true,
+      "no_native_server_call_claim": true,
+      "no_existing_user_config_or_secret_read_by_agent": true
+    },
+    "proof": {
+      "bytes": 5508,
+      "sha256": "655be07264e0badcb7fec9753ed5a15fa2f9c70c4c5956f3f09389810c2712a2"
+    },
+    "independent_cold": {
+      "proof_only": true,
+      "zip_all_26_entries_byte_equal": true,
+      "independent_JSON_and_TOML_parse_exact": true,
+      "all175_member_bytes_hash_and_private_modes": true,
+      "initial_final_empty": true,
+      "one_own_registration_cleanup_verified": true,
+      "score": [
+        10,
+        10,
+        9,
+        9,
+        8,
+        10,
+        10,
+        9
+      ],
+      "total": 75
+    }
+  },
+  "prd_delta": {
+    "add": [],
+    "update": [],
+    "counts_after_overlay": {
+      "atomic_rows": 57,
+      "scoped_checked": 33,
+      "source_ideas": 56
+    }
+  },
+  "review": {
+    "self": [
+      10,
+      10,
+      9,
+      9,
+      8,
+      9,
+      10,
+      9
+    ],
+    "self_total": 74,
+    "cold_total": 75,
+    "cold_decision": "GO_NO_NEW_ATOM"
+  },
+  "formal_G2": "NOT_ESTABLISHED/HOLD",
+  "formal_acceptance_change": "NONE",
+  "release": false,
+  "cost": "No new paid services or real model invocation, native actual cost UNKNOWN",
+  "next": "No more registration readiness repeats. Only supported lawful real model native discovery/call is meaningful next; separate Owner authorization for one subscription-only session and non-secret login status verification, no persistent config change, no credential transfer/fees; if identity/route unavailable stop and report actual blocker. Preserve current usable local entry and ordinary fallback."
+}
