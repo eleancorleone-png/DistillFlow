@@ -1,0 +1,129 @@
+name: FR007 fixed native Windows browser verification
+on:
+  push:
+    branches: [experiment/fr007-browser-native-windows]
+    paths: ['.github/workflows/df-fr007-browser-native-windows.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 689ccf05cfa39fb1b6119c7f4084c801264a6ec6
+          persist-credentials: false
+          sparse-checkout: research/financial-lab/FR007-fixed-browser-payload.json
+          sparse-checkout-cone-mode: false
+      - name: Verify preinstalled signed Chrome and fixed console
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:PYTHONUTF8 = '1'
+          $env:DEBUG = 'pw:browser'
+          $chrome = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+          if (!(Test-Path -LiteralPath $chrome -PathType Leaf)) { throw 'CHROME_MISSING' }
+          $v = (Get-Item -LiteralPath $chrome).VersionInfo.ProductVersion
+          if ($v -ne '159.0.8154.59') { throw "CHROME_VERSION_MISMATCH $v" }
+          $sig = Get-AuthenticodeSignature -LiteralPath $chrome
+          if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch '(CN|O)=Google (LLC|Inc\.)') { throw 'SIGNATURE_NOT_VALID_GOOGLE' }
+          $dll = Join-Path (Split-Path $chrome) "$v\chrome.dll"
+          if (!(Test-Path -LiteralPath $dll -PathType Leaf)) { throw 'CHROME_DLL_MISSING' }
+          $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $chrome).Hash
+          $dh = (Get-FileHash -Algorithm SHA256 -LiteralPath $dll).Hash
+          $principal = [Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()
+          $admin = $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+          @{image=$env:ImageVersion;version=$v;signer=$sig.SignerCertificate.Subject;thumbprint=$sig.SignerCertificate.Thumbprint;exe_sha=$hash;dll_sha=$dh;existing_admin_token=$admin;sandbox_requested=$true} | ConvertTo-Json -Compress | Write-Output
+          $dir = Join-Path $env:RUNNER_TEMP 'df-browser-native'
+          New-Item -ItemType Directory -Path $dir | Out-Null
+          $requirements = @'
+          playwright==1.66.0 --hash=sha256:7e5dc3ecbe73242f85dc0379dcb18f39938a9ab2463cc960662bd7cd3becaf7d
+          greenlet==3.3.2 --hash=sha256:34308836d8370bddadb41f5a7ce96879b72e2fdfb4e87729330c6ab52376409f
+          '@
+          Set-Content -Encoding ascii -LiteralPath (Join-Path $dir 'requirements.txt') -Value $requirements
+          $test = @'
+          import base64,gzip,hashlib,json,os,pathlib,sys,tempfile
+          from playwright.sync_api import sync_playwright
+          from importlib.metadata import version
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def need(x,s):
+              if not x:raise RuntimeError(s)
+          need(version('playwright')=='1.66.0','PACKAGE_PIN')
+          chrome=pathlib.Path(sys.argv[2])
+          with tempfile.TemporaryDirectory() as td:
+              root=pathlib.Path(td)
+              j=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding='utf-8'))
+              expected={'index.html':(308305,'a4a1081bfd9a365623c38cfde21ca260c985b26f1a4b620f31267102324424ad','d96c9d20f14c1f5c829f4bf10ab01b028eeee5f3ff0f82d34597ddda7055759c'),'projection.json':(94684,'0781ad2542dc2a3ed40e1e3b3105707b58b4c6e6f93c3278dfb7b767e6d16ef3','374e31412d08ea9fe31d5fa470cd8e7b73978e1ef2a2117e1764005d5249b7c3')}
+              need(set(j)==set(expected),'PAYLOAD_NAMES')
+              for n,(length,hash_,ziphash) in expected.items():
+                  z=base64.b64decode(j[n]['gzip_b64'],validate=True)
+                  need(len(z)<65536 and sha(z)==ziphash,'GZIP_PIN')
+                  import io
+                  with gzip.GzipFile(fileobj=io.BytesIO(z)) as f:b=f.read(length+1)
+                  need(len(b)==length and sha(b)==hash_,'RAW_PIN')
+                  (root/n).write_bytes(b)
+              h=root/'index.html';proj=json.loads((root/'projection.json').read_bytes())
+              print('DF_FIXED_PAYLOAD_READY',json.dumps({'html':expected['index.html'][1],'projection':expected['projection.json'][1]}),flush=True)
+              with sync_playwright() as p:
+                  browser=p.chromium.launch(executable_path=str(chrome),headless=True,chromium_sandbox=True,timeout=30000)
+                  need(browser.version=='159.0.8154.59','BROWSER_VERSION');print('DF_BROWSER_VERSION',browser.version,flush=True)
+                  for name,w,hgt,mobile in [('desktop',1280,900,False),('mobile_sim',390,844,True)]:
+                      errors=[];external=[]
+                      ctx=browser.new_context(viewport={'width':w,'height':hgt},device_scale_factor=1,is_mobile=mobile,has_touch=mobile,service_workers='block',locale='zh-CN')
+                      page=ctx.new_page()
+                      page.on('pageerror',lambda e:errors.append(str(e)[:160]))
+                      page.on('console',lambda m:errors.append(m.text[:160]) if m.type=='error' else None)
+                      def route(r):
+                          external.append(r.request.url.split(':',1)[0]);r.abort()
+                      ctx.route('http://**/*',route);ctx.route('https://**/*',route)
+                      page.goto(h.as_uri(),wait_until='load',timeout=15000)
+                      page.evaluate('document.fonts.ready')
+                      need(page.title()=='金融实验室 · 固定证据控制台','TITLE')
+                      metrics=page.locator('.metric[data-source]').evaluate_all("(es)=>es.map(e=>[e.dataset.source,e.dataset.pointer,e.dataset.unit,e.dataset.type,e.querySelector('.value').textContent,e.querySelector('.unit').textContent])")
+                      need(len(metrics)==594 and len(set((m[0],m[1]) for m in metrics))==586,'METRIC_COUNTS')
+                      need(all(m[2] and m[3] and m[2]==m[5] for m in metrics),'META')
+                      def check_value(v):
+                          val=v['value']
+                          val=('是' if val else '否') if type(val) is bool else str(val)
+                          if v['type']=='fraction':val+=' ('+str(v['fraction'][0])+'/'+str(v['fraction'][1])+')'
+                          need(any(m[:5]==[v['source'],v['pointer'],v['unit'],v['type'],val] for m in metrics),'VALUE_MISMATCH')
+                      for v in proj['progress'][0]+proj['capacity_rows'][0]['metrics']+proj['data_qualification']:check_value(v)
+                      need(page.locator('script,form,input,button,img,iframe,object,embed,audio,video').count()==0,'ACTIVE_CONTROL')
+                      ds=page.locator('details');need(ds.count()==32,'DETAIL_COUNT')
+                      def layout():
+                          v=page.evaluate('()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,body:document.body.scrollWidth})')
+                          need(v['width']==w and v['scroll']<=w and v['body']<=w,'HORIZONTAL_OVERFLOW')
+                      layout()
+                      # Capture initial top viewport, no external content or hidden user information.
+                      shot=page.screenshot(type='jpeg',quality=65,full_page=False,animations='disabled',timeout=15000)
+                      need(len(shot)<=180000,'SCREENSHOT_LIMIT')
+                      for i in range(32):
+                          d=ds.nth(i);s=d.locator('summary')
+                          need(s.inner_text().strip()!='' and not d.evaluate('(e)=>e.open'),'DETAIL_INITIAL')
+                          if mobile:s.tap(timeout=3000)
+                          elif i==0:s.focus();s.press('Enter')
+                          else:s.click(timeout=3000)
+                          need(d.evaluate('(e)=>e.open'),'DETAIL_OPEN');layout()
+                          if mobile:s.tap(timeout=3000)
+                          else:s.click(timeout=3000)
+                          need(not d.evaluate('(e)=>e.open'),'DETAIL_CLOSE');layout()
+                      need(not external and not errors,'BROWSER_ERRORS_OR_EXTERNAL')
+                      print('DF_VIEW_RESULT',json.dumps({'name':name,'width':w,'height':hgt,'mobile_sim':mobile,'metrics':len(metrics),'unique':586,'details_expanded_and_closed':32,'overflow':False,'external_attempts':len(external),'errors':len(errors),'screenshot_bytes':len(shot),'screenshot_sha256':sha(shot)}),flush=True)
+                      b64=base64.b64encode(shot).decode()
+                      for i in range(0,len(b64),4000):print('DF_SCREEN',name,i//4000,b64[i:i+4000],flush=True)
+                      ctx.close()
+                  browser.close()
+              print('DF_RENDER_TEST_PASS',flush=True)
+          '@
+          Set-Content -Encoding utf8NoBOM -LiteralPath (Join-Path $dir 'test.py') -Value $test
+          py -3.12 -m venv (Join-Path $dir 'venv')
+          if ($LASTEXITCODE -ne 0) { throw 'PYTHON_VERSION_OR_VENV' }
+          $python = Join-Path $dir 'venv\Scripts\python.exe'
+          & $python -m pip install --disable-pip-version-check --no-cache-dir --only-binary=:all: --require-hashes -r (Join-Path $dir 'requirements.txt')
+          if ($LASTEXITCODE -ne 0) { throw 'LOCKED_PIP_FAILED' }
+          & $python -I -B (Join-Path $dir 'test.py') (Join-Path $env:GITHUB_WORKSPACE 'research\financial-lab\FR007-fixed-browser-payload.json') $chrome
+          $testExit = $LASTEXITCODE
+          if ($hash -ne (Get-FileHash -Algorithm SHA256 -LiteralPath $chrome).Hash -or $dh -ne (Get-FileHash -Algorithm SHA256 -LiteralPath $dll).Hash) { throw 'CHROME_CHANGED' }
+          Write-Output 'DF_CHROME_HASH_POST_MATCH'
+          if ($testExit -ne 0) { throw "BROWSER_TEST_EXIT $testExit" }
