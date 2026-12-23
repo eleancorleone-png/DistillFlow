@@ -1,0 +1,99 @@
+{
+  "round": "DF-COMB-013-B",
+  "status": "PASS_SCOPED_REVERSIBLE_LINUX_CODE_REINSTALL_RETAINED_DATA",
+  "parent": "788e0c18df51f2773472a20c0e5670e2a00c6bb6:14de3f8513df533575cc20bb276273013c79a69c",
+  "prompt": "71d92b7b55546ff59adca19c6e7480471ec8f310:0a275ec0364458d21c28fc21b8f33a907d47650a",
+  "implementation": {
+    "parent_012A_sha256": "e8e90577de25db009e8d67c563d7e9d48f4480854805abd98812fbbe4bd4e809",
+    "defect": "Actual code ROOT served code/authority/store plus CAS/index/handoff, ordinary separate code unpack cannot reopen retained data. Old explicit data path argv returns OPERATION, which itself is API mismatch not global impossibility.",
+    "change": "minimal separate trusted CODE_ROOT vs explicit absolute canonical DATA_ROOT, exact 0700 same UID, no overlap/symlink, empty init only, all data ops in caller selected root. Authority/storage remain disposable code; fresh version and source bootstrap, no old DB or pin migration. 459B net memory.py growth, identical storage.py, no new runtime dependency/launcher/registry.",
+    "version": "DF-COMB-013-B/1",
+    "authority_sha256": "dab4af340c2dd1e328156b39ac8ded4ea759f3aadacf67a1111cd646a22641b9",
+    "memory_sha256": "b269d320a564c636f143ac66e741c921b1668be92c8a77f401e85d10ddc234fa",
+    "storage_sha256": "51b888a785c0ef008a64931d81d519f9d6c8cc6b0ce95ee7a527a5e4610afe18",
+    "manifest_sha256": "b29f8985a1afbd841f0b0bf149b7ecb217ddf8837590fba235c81bdd49eb428f",
+    "bootstrap_sha256": "ea73fccd59f2366b44de5d15c4c30fa7a0e101cf41901da36a3ba60f8d804380",
+    "candidate": {
+      "bytes": 24249,
+      "sha256": "f9c623c9fce88c7685b8af892b54d8dd93807247e5123ff7827fb42b8c00aebd",
+      "members": 6
+    },
+    "proof": {
+      "bytes": 48559,
+      "sha256": "1298adda0d39ce1844c3d1f3be254ddde0d96be37ca95ae4d2edbf418bcd44e1",
+      "members": 11
+    }
+  },
+  "execution": {
+    "author": "Actual fresh code/data/caller siblings, init gen6, source get, separate selected f9/comb-011 receipt gen1 16153B SHA b70dd8370c7d083518df3514c151bde718e7fff09cd7b5477d4ee67d7fe37032, distinct reopen, code-only physical rename, new exact reinstall, actual rollback, 3 stores+2 pins unchanged, 18 controls. No historical data.",
+    "primary": "independent actual fresh candidate extraction and verify.py in new private directory, not reuse author DB. Generation6/1, 16153B actual receipt distinct fresh SHA beeb248d0b40d9f4d9acb76734f8d935f66874b20a713f7eb8ab5750ee156a80, actual before/reinstall/rollback PIDs distinct; all code/data/caller hashes unchanged; five sources retained, f9 exact SHA; 18 controls incl missing archive/code, old version, wrong store, unrelated/missing/relative/symlink/noncanonical/overlap path, nonempty init, tampered package/authority/storage. Reversible rename only, no deletion.",
+    "primary_pins": {
+      "source": "9c574aeb5929f32b2a657cdff2981710b5a5f71ee206c02a85f2712dc5b58cae",
+      "handoff": "1bc8a288111213efe48bd298080f325d198d1ae2a51b171f36490da7938b43f0"
+    },
+    "primary_retained_db_sha256": [
+      "e8bc0b0b1dde5430035201cb931bcb9f1c75086667a7320cdc22f492d1dc7de3",
+      "217013472edd5c8d90312511b137f05dd47ebd2bcb7f93840f501529e7c62a6a",
+      "0fc7e2a773b06d908a06ae19159da21bf2194492c21e4fe29ebdd6e3659441dd"
+    ],
+    "consumer": "new no-history seat read-only, independently verified exact candidate/proof members and root fresh caller pin, actual separate processes reopen in both restored former code and new reinstall same 16153B sha, source_requery false, 3 DB+2 pins unchanged; actual two originals Git blobs/SHA; eight wrong authority/version/task/receipt/path/overlap controls denied. Decision avoid repeating same-host reinstall, preserve scope and ordinary fixed Git fallback. Did not claim own install.",
+    "environment": "Linux Python3.12.16 SQLite3.55.0 trusted same UID",
+    "fallback": "ordinary file exact archive checks and verified code-only rename rollback; fixed Git original reading if unavailable, not reconstructed task/custody."
+  },
+  "evaluation": {
+    "author_self": [
+      9,
+      9,
+      8,
+      9,
+      9,
+      9,
+      10,
+      9
+    ],
+    "primary_self": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10,
+      9
+    ],
+    "cold": [
+      10,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10,
+      9
+    ],
+    "cold_total": 74,
+    "prior_context": "012A cold70; 012B72; domains differ, no linear trend or causal gain inferred",
+    "actual_cold": "All exact ZIP/member hashes, actual independent CLI reopened equal receipt/f9 raw, seven additional wrong authority/scope/path traversal/request digest/receipt length/bool generation/head denied no body; all five files unchanged. Review harness typo before execution corrected, no candidate fault. Lexical './' normalize equivalent, no escaping; quiescent trusted same UID only. No cross-host, hostile writer or independent custody."
+  },
+  "prd_delta": {
+    "add": [
+      {
+        "id": "C02B",
+        "parent": "C02",
+        "name": "限定 Linux 候选代码与数据分离、实际可逆退役/重装/原交接精确重开",
+        "state": "VERIFIED_SCOPED",
+        "remaining": "Windows/other hosts, actual user broader paths, code authenticity, full migration/GUI/formal delivery not established."
+      }
+    ],
+    "counts_after_overlay": {
+      "atomic_rows": 48,
+      "scoped_checked": 24,
+      "source_ideas": 56
+    }
+  },
+  "cost": {
+    "additional_fees": 0,
+    "provider_calls": 0,
+    "native": "UNKNOWN"
+  }
+}
