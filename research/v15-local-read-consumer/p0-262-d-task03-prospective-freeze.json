@@ -1,0 +1,143 @@
+{
+  "round": "P262",
+  "task_id": "D-P262-T03-V1-AEM-ACTUAL-REFRESH",
+  "record": "TASK03_PROSPECTIVE_FREEZE",
+  "scope": "Owner broadened ordinary candidate screening to entire DistillFlow; isolated public read-only maintenance of established V1 metadata path, no product deployment or contract change; no model experiments/fees/origin/private.",
+  "source_head": "75507a82334933123c64f5c279b02cebdcd6aa89",
+  "old_coverage": "437ff63e3595ee8d68b63dc47b862330d718c60b",
+  "source_pins": [
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/NEXT_TASK.json",
+      "blob": "52389946a2a639c90cff935e2c6780c37baf96e2",
+      "bytes": 198822
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/STATE.json",
+      "blob": "d261986fa94248d98208acc6487e87d2d7314888",
+      "bytes": 233862
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/checkpoints/DF6-V1-UNPUBLISHED-PERSONAL-CANDIDATE-191/README.md",
+      "blob": "51d9ca7c8dc08781f53994c43336c42005c0dd2e",
+      "bytes": 2070
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/checkpoints/DF6-V1-UNPUBLISHED-PERSONAL-CANDIDATE-191/corrected-integration-receipt.json",
+      "blob": "573876d3b76a0a66d197d03a602d7f4c22b57405",
+      "bytes": 2417
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/governance/prompt-workflow/aem-facts-meta.json",
+      "blob": "e42d8480679ace0d8569677a12a039e0e6d7a611",
+      "bytes": 1033
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/governance/prompt-workflow/aem-facts.json",
+      "blob": "be03f456e2b970158f69003046dbe8cf30280428",
+      "bytes": 91689
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/governance/prompt-workflow/aem-facts.md",
+      "blob": "6ac7e904cb7c2811f5aa1f4b50affb6531a12336",
+      "bytes": 16622
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/model-tools/df-aem-001/r1/aem002.py",
+      "blob": "5b196215990db8cb1deb8140d4050e2a26a1ce25",
+      "bytes": 39496
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/model-tools/df-aem-001/r1/aem002_authority.py",
+      "blob": "8c2195cd97ea5d475e5c0c8e937c2ce988bbdda2",
+      "bytes": 19736
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/model-tools/df-aem-001/r1/aem002_delta.py",
+      "blob": "a0a219c4948f927a216591aa069629c47d2c8c1b",
+      "bytes": 11562
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/model-tools/df-aem-001/r1/aem002_evidence.py",
+      "blob": "8510680affe1dc255df7eeb2f15b84e869d632f5",
+      "bytes": 4695
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/model-tools/df-aem-001/r1/aem002_governance.py",
+      "blob": "0a6a0d8f4dba86235180ce6b3ee2af3cbe188f2c",
+      "bytes": 18581
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/model-tools/df-aem-001/r1/aem002_history.py",
+      "blob": "f1e38f3ce9955cb4533d61ce65e2a0cf4c8e90bc",
+      "bytes": 22735
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/model-tools/df-aem-001/r1/aem002_objective.py",
+      "blob": "da28b1e3616894e82981c91cdbfb720f742d81cc",
+      "bytes": 12141
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/model-tools/df-aem-001/r1/aem002_pending.py",
+      "blob": "a6d0e8c47218d066ab5a8bda8b5df6bf487c71d7",
+      "bytes": 15171
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/model-tools/df-aem-001/r1/aem002_refresh.py",
+      "blob": "4e14f0e220f7ae42cb6095bb755df686396b3238",
+      "bytes": 18162
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/model-tools/df-aem-001/r1/strategy.py",
+      "blob": "cea2b181ceb19166c833266e100ecbb56cd2f5d9",
+      "bytes": 17351
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": "tools/aem_refresh/driver.py",
+      "blob": "4d2d8e49f137eac76f45693ea94d93b3d5c1a5d6",
+      "bytes": 3277
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": "tools/aem_refresh/export.py",
+      "blob": "d645d850b4b1cff897f08ce20209edab9a381012",
+      "bytes": 3775
+    }
+  ],
+  "genuine_need": "Actual current dev-handoff STATE and corrected receipt R191, AEM facts still R187 with no reusable assets. Current whole-project screening needs trustworthy actual latest V1 scope (not stale W07). Existing P209/P210 are different public repository index path; no current R191 facts artifact found in current dev-handoff managed file.",
+  "acceptance": [
+    "Run existing exact pinned AEM refresh in authorized isolated public Git mirror or equivalent documented exact-source read-only adapter; actual tool run and outputs, no fabricated transport/claims. If HOLD or unable, preserve outcome and classify not qualified; do not weaken tool gates or alter governance.",
+    "Actual valid fresh generated facts/manifest or direct equivalent AEM read-only packet for 75507a82 (only if correct full coverage basis and exact source verification); R191 current vs R187 historical; fixed R191 corrected receipt candidate 63199994339fad7abfe33f66b7b3fe9ca7afb182 and source 98b5e23a2026cab0dd3030f5fcfd6554865e98d8 correctly separated; Owner confirmed personal trial only, formal delta 0, no execution/acceptance grant, no invented reusable assets. Keep stale output history unchanged.",
+    "Independent review of actual execution evidence, fixed output and receipt; root uses fresh artifact to decide current V1 scope and avoid reopening stale task; exact primary sanitized archive readback. No publication of generated facts to live managed paths, no state modification, no branch pushes, no private content or approval bypass."
+  ],
+  "condition": "One real ordinary root-led engineering occurrence, existing AEM tool reuse. Author may attach Dot cloud; include startup, waits, review, rework, platform approvals, archive in actual wall. No paid provider, no origin access, protected data, source branch code beyond independently inspected AEM tools, no remote deployment; public mirror read only. Repo default write approval still applies.",
+  "forecast": {
+    "deadline_seconds": 900,
+    "success_by_deadline_p": 0.65,
+    "nominal_80pct_elapsed_time_interval_seconds": [
+      300,
+      850
+    ],
+    "additional_required_owner_interventions": 1
+  },
+  "measurement": "UTC actual start after exact freeze readback before author dispatch; end at independently GO primary sanitized archive exact readback. If no qualification by deadline record binary 0 and late/unknown; preserve actual outcome, no outcome from tests alone. Screen/pre-freeze excluded; owner physical active minutes/native fees unknown.",
+  "screen_review": "Independent screen and separate cold design review conditional GO. Source-based R191 navigation for real current scope; no repeated AEM repo-index freshness test.",
+  "preparation_utc": "2026-12-23T04:37:35.511Z"
+}
