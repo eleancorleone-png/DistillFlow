@@ -1,0 +1,31 @@
+{
+  "round": "DF-FR-025",
+  "objective": "Actual native synthetic multi-capital spot capacity comparison, completing a distinct user PRD requirement while Windows qualification remains HOLD.",
+  "draft": "Independent financial-method seat: 4 capital tiers, 2 synthetic available depths, 2 sizing policies; use frozen 12 closed bars and existing dynamic candidate, rc11 native Spot CASH; programmatic Decimal ledger for fees, capacity and timing.",
+  "revision": "Independent acceptance seat: exactly 16 fresh native cases. Do not monkeypatch FR022 or misrepresent FR018 unchanged; reuse its signal/time/lot logic, new narrow sizing policy. Same mark-to-quantity convention, enforce actual ask+fee cash no clamping, min request notional measured at submitted limit (10 USDT test fixture only). Positive partial IOC residual and tiny/dust denial controls if grid does not exercise them. No future lookahead, actual submitted quantities, terminal native filled/canceled/rejected separated. Independently reconcile every decision/fill/balance and terminal state; failures counted; no ranking. Preserve default FR022.",
+  "frozen": {
+    "capital_usdt": [
+      1000,
+      10000,
+      100000,
+      1000000
+    ],
+    "snapshot_depth_base": [
+      2,
+      20
+    ],
+    "sizing_rules": [
+      "10_PERCENT_MARK_EQUITY",
+      "FIXED_QUOTE_350_MARK"
+    ],
+    "minimum_requested_limit_notional_usdt": 10,
+    "lot": "0.001",
+    "fee": "0.001",
+    "quotes": "close +/- 0.05",
+    "seed": 123,
+    "bar_count": 12,
+    "candidate": "FR018 frozen dynamic"
+  },
+  "acceptance": "All 16 actual fresh cases; independent Decimal ledger agrees with native requested orders, fill quantities/prices, cancellation residual, quote fees, cash/base including partial regimes and no-order dust control. Fixed baseline 10000/depth20/proportional matches prior native semantic projection. Report failures, no forced dust sell, no rank or extrapolated liquidity. No real market inputs, orders, fees, new dependencies or data license claim. No M6/M7/M8/M10 full or G2 claim.",
+  "dogfood": "Reuse mature engine already installed and fixed signal logic, native evidence; document actual friction from hardcoded capital in earlier narrow adapter."
+}
