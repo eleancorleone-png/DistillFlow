@@ -1,0 +1,229 @@
+{
+  "round": "P262",
+  "task_id": "D-P262-T03-V1-AEM-ACTUAL-REFRESH",
+  "record": "TASK03_ACTUAL_REFRESH_BLOCKED",
+  "preregistered_ref": "1c34e93f474b5cef09e1b76b350d1f1f99280eb0",
+  "preregistered_blob": "2e4718d87bab7e610d1e0bd485c0a65a1e62634b",
+  "scope": "Ordinary isolated existing AEM tool invocation using exact public V1 dev-handoff. No private input, original-machine action, live publish, STATE mutation, cost or formal acceptance. Terminal HOLD for this bounded occurrence; no fresh facts artifact.",
+  "source_pins": [
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/NEXT_TASK.json",
+      "blob": "52389946a2a639c90cff935e2c6780c37baf96e2",
+      "bytes": 198822
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/STATE.json",
+      "blob": "d261986fa94248d98208acc6487e87d2d7314888",
+      "bytes": 233862
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/checkpoints/DF6-V1-UNPUBLISHED-PERSONAL-CANDIDATE-191/README.md",
+      "blob": "51d9ca7c8dc08781f53994c43336c42005c0dd2e",
+      "bytes": 2070
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/checkpoints/DF6-V1-UNPUBLISHED-PERSONAL-CANDIDATE-191/corrected-integration-receipt.json",
+      "blob": "573876d3b76a0a66d197d03a602d7f4c22b57405",
+      "bytes": 2417
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/governance/prompt-workflow/aem-facts-meta.json",
+      "blob": "e42d8480679ace0d8569677a12a039e0e6d7a611",
+      "bytes": 1033
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/governance/prompt-workflow/aem-facts.json",
+      "blob": "be03f456e2b970158f69003046dbe8cf30280428",
+      "bytes": 91689
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/governance/prompt-workflow/aem-facts.md",
+      "blob": "6ac7e904cb7c2811f5aa1f4b50affb6531a12336",
+      "bytes": 16622
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/model-tools/df-aem-001/r1/aem002.py",
+      "blob": "5b196215990db8cb1deb8140d4050e2a26a1ce25",
+      "bytes": 39496
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/model-tools/df-aem-001/r1/aem002_authority.py",
+      "blob": "8c2195cd97ea5d475e5c0c8e937c2ce988bbdda2",
+      "bytes": 19736
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/model-tools/df-aem-001/r1/aem002_delta.py",
+      "blob": "a0a219c4948f927a216591aa069629c47d2c8c1b",
+      "bytes": 11562
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/model-tools/df-aem-001/r1/aem002_evidence.py",
+      "blob": "8510680affe1dc255df7eeb2f15b84e869d632f5",
+      "bytes": 4695
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/model-tools/df-aem-001/r1/aem002_governance.py",
+      "blob": "0a6a0d8f4dba86235180ce6b3ee2af3cbe188f2c",
+      "bytes": 18581
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/model-tools/df-aem-001/r1/aem002_history.py",
+      "blob": "f1e38f3ce9955cb4533d61ce65e2a0cf4c8e90bc",
+      "bytes": 22735
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/model-tools/df-aem-001/r1/aem002_objective.py",
+      "blob": "da28b1e3616894e82981c91cdbfb720f742d81cc",
+      "bytes": 12141
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/model-tools/df-aem-001/r1/aem002_pending.py",
+      "blob": "a6d0e8c47218d066ab5a8bda8b5df6bf487c71d7",
+      "bytes": 15171
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/model-tools/df-aem-001/r1/aem002_refresh.py",
+      "blob": "4e14f0e220f7ae42cb6095bb755df686396b3238",
+      "bytes": 18162
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": ".handoff/model-tools/df-aem-001/r1/strategy.py",
+      "blob": "cea2b181ceb19166c833266e100ecbb56cd2f5d9",
+      "bytes": 17351
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": "tools/aem_refresh/driver.py",
+      "blob": "4d2d8e49f137eac76f45693ea94d93b3d5c1a5d6",
+      "bytes": 3277
+    },
+    {
+      "ref": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "path": "tools/aem_refresh/export.py",
+      "blob": "d645d850b4b1cff897f08ce20209edab9a381012",
+      "bytes": 3775
+    }
+  ],
+  "actual": {
+    "start_utc": "2026-12-23T04:37:37.399Z",
+    "author_attempt": "Author independently read exact input pins and cross-checked old payload SHA/STATE receipt; Dot cloud author sandbox read-only, mktemp /tmp failed, read-only git ls-remote actual fixed head. Root attached own writable cloud; no workaround of author permissions.",
+    "clone": {
+      "source_head": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "root_clone_exit": 0,
+      "isolated_public_bare_single_branch": true,
+      "verified_exact_git_blob_tool_files": true,
+      "remote_head_after": "75507a82334933123c64f5c279b02cebdcd6aa89"
+    },
+    "freshness": {
+      "utc": "2026-12-23T04:40:21.323234883Z",
+      "exit": 2,
+      "status": "CHANGED_SINCE_COVERAGE",
+      "observed_head": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "coverage_commit": "437ff63e3595ee8d68b63dc47b862330d718c60b",
+      "tool_commit": "c14ea1ed8cebe2d919561dc40175fb1e02953086",
+      "execution_authorized": false,
+      "changed_counts": {
+        "engineering_archive_evidence": 43,
+        "generated_output": 3,
+        "state_navigation": 2
+      },
+      "log_bytes": 5168,
+      "log_sha256": "77f6d90485ac5003c44d40c498a799de4ab99dbec1c67fa72cfd27defa7a8015"
+    },
+    "prepare": {
+      "utc_start": "2026-12-23T04:40:30.420241814Z",
+      "utc_end": "2026-12-23T04:41:07.907141793Z",
+      "exit": 2,
+      "status": "PACKET_BLOCKED",
+      "expected_head": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "source": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "coverage_commit": "437ff63e3595ee8d68b63dc47b862330d718c60b",
+      "tool_commit": "75507a82334933123c64f5c279b02cebdcd6aa89",
+      "files": {},
+      "writes": false,
+      "execution_authorized": false,
+      "log_bytes": 345,
+      "sha256": "9e9226e52e31631f8a4d3917dc8c76456e8e8ce2727e158cedbd1a9618e090bf"
+    },
+    "diagnosis": {
+      "exit": 0,
+      "log_bytes": 1683,
+      "log_sha256": "31d5d15418a0ee6a47f8b6b4b14d2202bfecbb0920c5bd101cf73ad5de8279d6",
+      "conflicts": [
+        "evidence_identity_mismatch",
+        "invalid_receipt",
+        "receipt_task"
+      ],
+      "deferred": [
+        "private original PRD",
+        "private original plan"
+      ],
+      "source_mismatch": [
+        {
+          "path": ".handoff/checkpoints/DF6-W09-ORIGINAL-NATIVE-PREPARATION-184R/integration-receipt.json",
+          "blob": "741f65402f86f0b6e50255a17c663db9a0bb8b77",
+          "schema": "DF6-W09-ORIGINAL-NATIVE-PREPARATION-184R/1",
+          "standard_task_identity_absent": true
+        },
+        {
+          "path": ".handoff/checkpoints/DF6-W11-READER-IDENTITY-PREPARATION-188R/integration-receipt.json",
+          "blob": "7eb1457654a8049699c51d4410e5f6f54f5857bf",
+          "schema": "DF6-W11-188-READER-IDENTITY-PREPARATION/1",
+          "standard_task_identity_absent": true
+        }
+      ],
+      "mechanism": "Existing aem002_delta._identity requires explicit task_id/task or id equal path task. Both historical records are preparation-only, not standard generic integration; current guard correctly refuses missing identity. Root did not override; no current AEM package produced."
+    },
+    "root_actual_decision": {
+      "used_fixed_R191_STATE_receipt_not_AEM": "Current V1 scope confirmed from exact STATE and corrected integration receipt 573876d3b76a0a66d197d03a602d7f4c22b57405. Candidate 63199994339fad7abfe33f66b7b3fe9ca7afb182; source 98b5e23a2026cab0dd3030f5fcfd6554865e98d8; personal trial only; formal_acceptance_delta=0; return to V1.5. Burned attempt is not refreshed AEM; old false-current facts not used.",
+      "next_repair_candidate": "source- and schema-bound explicit classification of historical preparation-only evidence, preserve raw and unknown/holds; no guessed identity, no global gate downgrade. Actual implementation separate scope."
+    },
+    "owner_active_minutes": null,
+    "native_cost": null,
+    "additional_paid_model_calls": 0
+  },
+  "independent_review": {
+    "verdict": "HOLD_NO_QUALIFYING_REFRESH",
+    "source_checks": "Independent readback verified exact historical blobs and missing task identities, prep-only boundary and no formal acceptance. Safe to retain hold. Existing tool rejects missing identity correctly. Root local log execution not independently re-run; reviewer could not verify local paths at time of report.",
+    "scores": [
+      9,
+      9,
+      8,
+      8,
+      8,
+      "UNVERIFIED",
+      10,
+      9
+    ]
+  },
+  "self_A": {
+    "scores": [
+      9,
+      9,
+      8,
+      8,
+      8,
+      "UNVERIFIED",
+      10,
+      9
+    ]
+  },
+  "decision": "Terminal unqualified attempt; actual new diagnostic insight retained. No repair via relaxing identity, no old file edits or deployment. Do not repeat prior controls. Task04 separate Owner-requested full-role read-only revision diff design after this task closure."
+}
