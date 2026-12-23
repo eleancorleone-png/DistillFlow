@@ -1,0 +1,139 @@
+{
+  "round": "DF-COMB-014-A",
+  "status": "PASS_SCOPED_CALLER_PINNED_INCREMENTAL_PUBLIC_MEMORY_INTAKE",
+  "parent": "da0c6974846aaa5022cdd12bb3bc74dc2aa02309:50c6b946ac0b86f298236757b5bfe07512ab0f36",
+  "prompt": "ea5352b62556cd5c55b5b7755e3dbdf7f703ef55:a0a2e9eeb5ed7fe5c8f7aad13cfc563c52f029a0",
+  "implementation": {
+    "parent_013B_sha256": "f9c623c9fce88c7685b8af892b54d8dd93807247e5123ff7827fb42b8c00aebd",
+    "version": "DF-COMB-014-A/1",
+    "change": "Inherited Git fixed identities/AEM/SQLite and 013B code/data split. Remove hardcoded individual source manifest and digest from executable, explicit caller-held absolute canonical external manifest/digest; bounded selected repository/path/id/round/status/size/schema and duplicate guards. Manifest directory disjoint code/data; no network, authorization, discovery or automatic supersession. Root materialized exact independently authored code. New manifest = fresh corpus same executable, not in-place authority rotation/migration.",
+    "memory_sha256": "9c7427f54031aa90eee80ca7c849dfc74d524ecdb533396c9607ac46c25fff1c",
+    "storage_sha256": "51b888a785c0ef008a64931d81d519f9d6c8cc6b0ce95ee7a527a5e4610afe18",
+    "candidate": {
+      "bytes": 12279,
+      "sha256": "a3dc22a70e993df694030ec71fc427f2fa53635341ba548f02bd2f3f87dc7078",
+      "members": 4
+    },
+    "proof": {
+      "bytes": 180348,
+      "sha256": "b31ac5e2143d17afd296376e60066a9741464cec5caf1c60a847151bab59863b",
+      "members": 85
+    }
+  },
+  "actual": {
+    "new_sources": [
+      {
+        "id": "comb-012",
+        "path": "research/full-capability-composition/DF-COMB-012-receipt.json",
+        "commit": "788e0c18df51f2773472a20c0e5670e2a00c6bb6",
+        "blob": "14de3f8513df533575cc20bb276273013c79a69c"
+      },
+      {
+        "id": "comb-012-a",
+        "path": "research/full-capability-composition/DF-COMB-012-A-receipt.json",
+        "commit": "222ba95334a76c80c308b3e3e479d306495ba6b7",
+        "blob": "6368b8f6f964c0a03082c07ad2592685370428a3"
+      },
+      {
+        "id": "comb-012-b",
+        "path": "research/full-capability-composition/DF-COMB-012-B-receipt.json",
+        "commit": "00eaf2a4bd1808bdfd0cdb5fa31608716284682f",
+        "blob": "410d00bbcca2877fa62b2a2a2ae79dd040a785c8"
+      },
+      {
+        "id": "owner-inspect",
+        "path": "research/full-capability-composition/DF-COMB-owner-inspect-integration-20261223.json",
+        "commit": "2821ed6f54b9fc44ea50fba9f28c43933648a6d5",
+        "blob": "a9e42af387a93459f1b4a210b414e909c2673668"
+      },
+      {
+        "id": "comb-013",
+        "path": "research/full-capability-composition/DF-COMB-013-receipt.json",
+        "commit": "da0c6974846aaa5022cdd12bb3bc74dc2aa02309",
+        "blob": "50c6b946ac0b86f298236757b5bfe07512ab0f36"
+      },
+      {
+        "id": "comb-013-a",
+        "path": "research/full-capability-composition/DF-COMB-013-A-receipt.json",
+        "commit": "f08ecfe70f81ddc7934c313f558b147ef0aaef23",
+        "blob": "7103de24f67e5aaafa209a05766dfed35e301ab5"
+      },
+      {
+        "id": "comb-013-b",
+        "path": "research/full-capability-composition/DF-COMB-013-B-receipt.json",
+        "commit": "9261e9c523675f65c0503898ee7953893e261382",
+        "blob": "2c78a5baf3c938c7d2e5cadbbd86e6935955f5e3"
+      }
+    ],
+    "full_manifest": {
+      "records": 12,
+      "bytes": 7404,
+      "sha256": "ddc80aac296c7a5bbd754697eb559ff7e03394570fa952d1e73d08dfa8d7ed2b"
+    },
+    "alternate_manifest": {
+      "records": 3,
+      "bytes": 1993,
+      "sha256": "769b23dc77425ce2f60c32202144d6ac6dc3430e75b38d92a9c6710bd40bfc32"
+    },
+    "source_init_append": "root actual fresh store old5 gen6, new seven actual 012/013 receipts and Owner grant gen14, all12 exact get, literal search Inspect, subject, rebuild and rebuilt exact grant read, stale old source pin denied.",
+    "old_handoff": {
+      "bytes": 16142,
+      "sha256": "1ec614419b6f187a76e21578ed82c75f7713c2a646713005f5d47c00dbb6a62a",
+      "actual": "before append separate handoff gen1, after append exact same historical result reopened; no source requery or DB mutation"
+    },
+    "new_handoff": {
+      "bytes": 30081,
+      "sha256": "e7f6f086e233b0d2e0894730a9d6d99204fbce18e46046604d75f7c8fbc65bb2",
+      "actual": "grant and 013A/B actual retained exact current subset new handoff/new reopen; not automatic current status."
+    },
+    "alternate": "same code exact SHA, separately selected 3 documents with distinct externally pinned manifest fresh data root gen4, actual exact 013A get; mixed pin rejected. Not history migration.",
+    "negative": "17+ primary actual controls: stale old source; wrong manifest digest, mixed source/old handoff/alternate store, missing manifest/flags, wrong repo/path/id/bytes, tampered original, duplicate/digest/false-current/old-version/overlap, no body; retained exact. Author in-memory parser 5 malformed manifest controls independently.",
+    "consumer": "new no-history read-only seat actual archive/code/external pins, five selected current/historical raw gets exact, Inspect literal search, old/new retained handoff exact, alternate actual get same executable, wrong/cross/stale pins all refuse. Decision from actual F9+011/012/013/Owner grant: old HOLD remains, 013A real limited Inspect, 013B actual reversible delivery, no reinstall or formal G2; prioritize actual maintenance need only, C20 conditional real routing.",
+    "fallback": "ordinary fixed source Git explicit commit/path/blob/hash and ordinary tools; no auto permissions or independent custody."
+  },
+  "evaluation": {
+    "self": [
+      9,
+      9,
+      8,
+      9,
+      9,
+      9,
+      10,
+      9
+    ],
+    "cold": [
+      9,
+      9,
+      8,
+      9,
+      9,
+      9,
+      10,
+      9
+    ],
+    "cold_total": 72,
+    "actual": "Independent fixed connector read seven new Git originals exact, candidate/proof SHA and manifest members, 12 readonly get, search/subject/rebuilt grant, alternate same executable, old/current reopen exact, malformed manifest and mixed/stale pins denied no body, immutable CAS rows 6/14 checked and retained SQLite SHA unchanged. GO scoped; no generic auth/manifest rotation."
+  },
+  "prd_delta": {
+    "add": [
+      {
+        "id": "C10B",
+        "parent": "C10",
+        "name": "外部显式固定资料清单下新真实公开原件增量纳入、历史交接保留、相同代码另选资料",
+        "state": "VERIFIED_SCOPED",
+        "remaining": "bounded 20 selected fixed public records, fresh corpus for new manifest, no unbounded semantic memory or authority/automatic supersession"
+      }
+    ],
+    "counts_after_overlay": {
+      "atomic_rows": 49,
+      "scoped_checked": 25,
+      "source_ideas": 56
+    }
+  },
+  "cost": {
+    "additional_fees": 0,
+    "provider_calls": 0,
+    "native": "UNKNOWN"
+  }
+}
