@@ -1,0 +1,12 @@
+{
+  "round": "DF-COMB-036",
+  "parent": {
+    "commit": "e9bb86bfcede83bc55fe27ba03d9d55cb932bfe6",
+    "blob": "e8f25f185d29731d349bd3a8f20c7339d6acfdfc"
+  },
+  "goal": "Actual C18/C10C recovery integrity: determine whether inherited backup/restore allows fresh nested destination that mutates source tree contrary to documented private disjoint recovery contract; fix if actual and materially exposed.",
+  "precondition": "Old actual code is exact 014A storage.py SHA51b888a785c0ef008a64931d81d519f9d6c8cc6b0ce95ee7a527a5e4610afe18, used directly in 034. Check original contract and caller enforcement. Use only disposable copies of actual selected public backup, external preexisting checkpoint; no original mutation. If no genuine reachable/unsupported side-effect or intended contract supports it and caller enforces boundary, HOLD/no patch.",
+  "actual": "Old code test once with valid pin into fresh descendant of disposable source/backup, source tree mode/file/hash snapshot before and after, and distinct sibling positive control. Only if observed integrity violation, minimal canonical disjoint root guard before reserve/copy, reject equal and ancestor/descendant both directions, symlink alias and noncanonical routes, no silent normalization, no hostile race claim. New separate version; keep prior code and data unchanged. Update memory.py embedded storage pin only if needed in actual paired usage, no other change.",
+  "verification": "Real old reproduction and new guard physical controls, no unintended destination/source changes/no body. Valid actual sibling backup/restore with external checkpoint and unchanged payload, derived index rebuild/get exact from disposable selected public state. Fresh independent cold and consumer genuine positive and relevant denial, no unrelated full 034 suite or forced extra tool. Preserve failures and original evidence; stop UNKNOWN.",
+  "scope": "No new atom by default; strengthens existing C10C/C18 integrity scope; parents PARTIAL. Existing mature Path checks/SQLite reused; no generic framework, cross-host/independent custody/OS race guarantee, new private data/old029/native/API/fees/original machine/permission expansion/release/G2/acceptance change."
+}
