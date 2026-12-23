@@ -1,0 +1,212 @@
+{
+  "round": "DF-COMB-008",
+  "parent": {
+    "commit": "06fa874018beb8e9f08cfde005fe8f7b09fc8733",
+    "path": "research/full-capability-composition/DF-COMB-007-receipt.json",
+    "blob": "339390f13aed3a89333e00c66990fd1c01dbcf96"
+  },
+  "prompt": {
+    "commit": "6a5962175a780daed68315232da45405b8bcd8e6",
+    "blob": "f3420287c1bd35d9b0f6c7e0bcc8eaaf24a19f0e",
+    "remote_readback": "EXACT"
+  },
+  "status": "PASS_NARROW_EXECUTABLE_METHOD_SCOPE_INVALIDATION",
+  "actual_started": true,
+  "execution": {
+    "private_method": {
+      "bytes": 44556,
+      "sha256": "05985c8b6eb07e4833cf90555abc165249b089ef48e76cee038ffc21f55f43b2",
+      "members": 10,
+      "method_sha256": "ac3850d1b1c96f0a96691d9b68fc743b8ce34380fa01a859865465d6d64846c4",
+      "scope": "Optional finite read-only stdlib CLI, 6 fixed public Git receipts, no old archive nesting or old DB. Requires locally supplied four separately preserved exact archives; no automatic discovery/dispatch."
+    },
+    "private_proof": {
+      "bytes": 61946,
+      "sha256": "8d7d13c1f671b73f1d2df7d70b7046fe9ce2d5584e83e612a3ac6a1b1b90cb97",
+      "members": 20
+    },
+    "initial_design_rejection": "Standalone evidence-packet optimizer not justified: P079/001 already had finite selection, fixed question could be answered using simple fixed references; no real nontrivial cost tradeoff shown. No further MILP or byte claim.",
+    "actual_log_sha256": "a6dfe16ac69ad5160dc0a4e5296a3b5b5d6d2e619c5f0a02fd67c13cd4494027",
+    "actual_delta_sha256": "a6df3ddcce9b2c11469ad5a777ee404de517ef4b8189cb8bbbb929bb5bb71ebe",
+    "delta": {
+      "same": [
+        "ast_navigation.py",
+        "qualified_ast_navigation.py",
+        "public_sources.json",
+        "source.data",
+        "storage.py",
+        "test.data"
+      ],
+      "changed": [
+        "README.md",
+        "manifest.json",
+        "public_evidence_port.py",
+        "workbench.py"
+      ]
+    },
+    "decisions": [
+      {
+        "test": "005 same original fixed observation",
+        "result": "EXACT_HISTORICAL_REUSE"
+      },
+      {
+        "test": "006 same original fixed observation",
+        "result": "EXACT_HISTORICAL_REUSE"
+      },
+      {
+        "test": "005 MCP to 007",
+        "result": "REQUALIFICATION_REQUIRED",
+        "reason": "port changed, fixed wrapper/wheel absent; no new authorization"
+      },
+      {
+        "test": "006 workbench to 007",
+        "result": "REQUALIFICATION_REQUIRED",
+        "reason": "manifest, port and workbench changed"
+      },
+      {
+        "test": "AST method to 007",
+        "result": "METHOD_REUSABLE_WITH_NEW_INPUT_CHECK",
+        "reason": "exact fixed dependencies; current source outside old class-target qualification"
+      },
+      {
+        "test": "AEM method to 007",
+        "result": "METHOD_REUSABLE_WITH_NEW_INPUT_CHECK",
+        "reason": "exact fixed store source, new task and full pin must be actually checked"
+      }
+    ],
+    "negative_controls": [
+      "missing_MCP_in_006",
+      "unknown_version",
+      "fake_qualification",
+      "command_field",
+      "private_scope",
+      "dispatch_request",
+      "wrong_observation",
+      "wrong_archive_sha",
+      "missing_archive"
+    ],
+    "negative_outcome": "All 9 UNKNOWN_OR_OUT_OF_SCOPE exit2 body null and no execution.",
+    "legacy_reuse": "P065/067/068 implementations not located among fixed available materials; do not claim inherited code. Actual P276/AEM byte identities checked. Ordinary fixed stdlib AST chosen because top-level workbench methods are outside previously qualified P276 class-function target; no old tests or SDK, old DB bodies never extracted."
+  },
+  "new_source_decision": {
+    "source": "007 workbench.py",
+    "source_sha256": "7d5b719a144b56141632bad17110bf8303f4daf3bc098a1cea000c31a547b081",
+    "proof_sha256": "de96ca85f1d2578606f7e26395f7ae26c60af17b6e4a7f1c67f528b3bd8514ef",
+    "run": {
+      "lines": [
+        44,
+        81
+      ],
+      "bytes": 3415,
+      "sha256": "636ce0101b4f2eb07aa1c3be37f4a13a6422a14e149a9867a29978d345720db2",
+      "scope": "Reservation L48 before NOT_COMMITTED L49 (not no side effects); possible commit UNKNOWN L74 before put L75, readback/checkpoint before confirmed result; exception no body and reservation retained L81."
+    },
+    "reopen": {
+      "lines": [
+        82,
+        106
+      ],
+      "bytes": 2174,
+      "sha256": "23ae052976b53f16f46f0252eab9a0ca916eb2226506bae1d1a133e584be90a8",
+      "scope": "Version first, Python audit blocks intended source read, checkpoint/DB before and after, exact request/receipt binding, no assertion of OS sandbox or runtime revalidation."
+    },
+    "prior_test_source": {
+      "sha256": "cddea5b62a2704529dcdee2c1a0fc96cdf252ddbd892d0b4685c765e48f3277b",
+      "lines": [
+        36,
+        38,
+        40
+      ],
+      "status": "source as data only; historical tests not repeated, no new runtime or coverage claim"
+    },
+    "actual_uses": "Choose ordinary AST/read for current fixed top-level source, not 005 fixed MCP or 006 old pin. Future real invocation needs exact current 007 contract and fresh task/checkpoint. No current product execution or authorization."
+  },
+  "root_repro": "Fresh 0700 independent directory exact both ZIPs + four prior archive hashes verified; examined method/verify code; ran verify in clean environment. 15/15 cases actual, 6 advisory and 9 denied, 6/4 delta; all 17 JSON outputs parsed values equal exact frozen evidence, stderr zero, no old DB bodies or target execution.",
+  "dogfooding": "Current actual upgrade decision and new source review use verified dependency bytes and ordinary AST, not forced solver/old registry; avoid stale method or result eligibility and preserve ordinary tool fallback.",
+  "prd_delta": {
+    "base": "DF-PRD-FULL-CAPABILITY-COMPOSITION-001 plus 002–007 overlays",
+    "add": [
+      {
+        "id": "C24A",
+        "parent": "C24",
+        "name": "经真实候选版本差异失效检验、可执行复用的有界研发方法资产及一次新工程决策",
+        "implementation_source": "Fixed provenance comparison with stdlib plus inherited original source identities; no claim P065/067/068 code reuse",
+        "state": "VERIFIED_SCOPED",
+        "checked": true,
+        "scope": "Three fixed candidate versions; 4 fixed method IDs/observation scope; 6 factual advisory outcomes and 9 refusal controls, one actual new source review. Not general discovery, authorization or automatic execution.",
+        "evidence": "Frozen artifact/proof, independent raw source & dependency calculation, 15 actual root and 13 actual cold controls, new source SHA/anchors direct verification",
+        "remaining": "No generic methods, unknown candidate provenance, new inputs runtime authority, unconstrained semantic transfer, cross-host, benefit, or actual fees."
+      }
+    ],
+    "update": [
+      {
+        "id": "C24",
+        "state": "PARTIAL",
+        "checked": false,
+        "finding": "Limited C24A, no autonomous semantic method construction/maintenance or general reuse."
+      }
+    ],
+    "unchanged": [
+      "C10/C14/C18/C19 PARTIAL",
+      "C20 native cost UNKNOWN",
+      "C22 HOLD_UNKNOWN",
+      "C26 partial",
+      "C33 CANDIDATE",
+      "first release not accepted"
+    ],
+    "counts_after_overlay": {
+      "atomic_rows": 41,
+      "scoped_checked": 17,
+      "source_ideas": 56
+    }
+  },
+  "self_review": {
+    "scores": [
+      9,
+      9,
+      8,
+      9,
+      9,
+      8,
+      10,
+      9
+    ],
+    "sum": 71,
+    "basis": [
+      "Reviewed scope and rejection of redundant optimizer",
+      "Original fixed assets and independent SHA",
+      "Real source-level decision but fixed-method bounded",
+      "Chosen direct AST and invalidation",
+      "Independent drafting/review/actual clean repro",
+      "Exact code, finite controls, no generic discovery",
+      "No runtime authorization/cost/G2 claims",
+      "007→008 actual start confirmed; cloud reconnection reported"
+    ],
+    "prior_two": "UNVERIFIED heterogeneous tasks, direct continuity observed",
+    "disposition": "CONTINUE"
+  },
+  "independent_cold": {
+    "seat": "comb008_cold",
+    "scores": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      8,
+      10,
+      9
+    ],
+    "sum": 72,
+    "decision": "GO_NARROW_SCOPE",
+    "basis": "Actual two exact ZIPs 10/20 regular unique members, independent source Git origins and 3 candidate raw file differences. Inspected full method/verify, actual 13 CLI cases (6 advisory/7 refusals) outputs equal frozen, no stderr; two missing/tamper controls reviewed and primary actual fresh 15/15 complete, all17 JSON equal. Independent AST run/reopen range/bytes/sha/all anchors, prior test source as data. Rules derive actual file differences, not precomputed outcome table.",
+    "limits": "Finite fixed methods/observations and known archive/version scope, not auto discovery or full P065 registry. Requested scope no authorization, Python audit no OS isolation. NOT_COMMITTED not no side effects, source-level not runtime. No native cost/G2, heterogeneous comparison UNVERIFIED.",
+    "disposition": "CONTINUE"
+  },
+  "new_spend": 0,
+  "native_actual_cost": "UNKNOWN",
+  "formal_G2": false,
+  "formal_acceptance_change": false,
+  "release": false,
+  "archive_scope": "sanitized facts; private method and proof preserved; no raw internal paths/credentials"
+}
