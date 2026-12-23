@@ -1,0 +1,76 @@
+name: DF COMB022 official PyJWT compatibility input
+on:
+  push:
+    branches: [experiment/df-comb019-wheel-supply]
+    paths: ['.github/workflows/df-comb022-pyjwt-wheel.yml']
+permissions:
+  contents: read
+concurrency:
+  group: df-comb022-pyjwt-wheel
+  cancel-in-progress: false
+jobs:
+  supply:
+    if: github.run_attempt == 1 && github.repository == 'eleancorleone-png/DistillFlow' && github.ref == 'refs/heads/experiment/df-comb019-wheel-supply' && github.event_name == 'push' && !github.event.forced && !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12.16'
+          architecture: x64
+          check-latest: false
+      - name: Verify one exact official wheel and preserve license
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test -z "${DEEPSEEK_API_KEY:-}${AWS_ACCESS_KEY_ID:-}${GITHUB_TOKEN:-}"
+          cd "$RUNNER_TEMP"
+          mkdir -m700 df-comb022-pyjwt-wheel
+          cd df-comb022-pyjwt-wheel
+          python -I -B - <<'PY'
+          import hashlib,json,pathlib,urllib.request,urllib.parse,zipfile,email.parser,stat
+          h=lambda b:hashlib.sha256(b).hexdigest()
+          def safeurl(url):
+              p=urllib.parse.urlsplit(url);assert p.scheme=='https' and p.netloc in ('pypi.org','files.pythonhosted.org') and not p.username and not p.password
+          class Redirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  safeurl(newurl);return super().redirect_request(req,fp,code,msg,headers,newurl)
+          opener=urllib.request.build_opener(Redirect())
+          def get(url,cap):
+              safeurl(url)
+              with opener.open(url,timeout=20) as r:
+                  safeurl(r.geturl());b=r.read(cap+1);assert len(b)<=cap;return b
+          d=json.loads(get('https://pypi.org/pypi/PyJWT/2.15.1/json',2000000))
+          fn='pyjwt-2.15.1-py3-none-any.whl';sha='42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193';size=33860
+          url='https://files.pythonhosted.org/packages/50/ca/44de4e75f8aadc457f0634be3b542815078ded46dca30efb960edeecad6e/pyjwt-2.15.1-py3-none-any.whl'
+          rows=[r for r in d['urls'] if r['filename']==fn]
+          assert len(rows)==1 and rows[0]['url']==url and rows[0]['size']==size and rows[0]['digests']['sha256']==sha and not rows[0]['yanked']
+          b=get(url,size);assert len(b)==size and h(b)==sha
+          p=pathlib.Path(fn);p.write_bytes(b)
+          with zipfile.ZipFile(p) as z:
+              assert len(z.namelist())==len(set(z.namelist()))
+              for i in z.infolist():
+                  q=pathlib.PurePosixPath(i.filename);assert not q.is_absolute() and '..' not in q.parts and '\\' not in i.filename and not stat.S_ISLNK(i.external_attr>>16) and not i.filename.lower().endswith('.pth')
+              meta=[n for n in z.namelist() if n.endswith('.dist-info/METADATA')];assert len(meta)==1
+              m=z.read(meta[0]);assert h(m)=='1ea0c9f139b8c928276b3628af165955f6f764491448a6ad8f103cdcbb382da3';md=email.parser.BytesParser().parsebytes(m)
+              assert md['Name'].lower()=='pyjwt' and md['Version']=='2.15.1' and md['Requires-Python']=='>=3.9'
+              licenses=[{'path':n,'sha256':h(z.read(n))} for n in z.namelist() if not n.endswith('/') and ('/licenses/' in n.lower() or pathlib.PurePosixPath(n).name.lower().startswith(('license','copying','notice')))]
+              assert licenses
+              record={'filename':fn,'sha256':sha,'size':size,'url':url,'metadata_sha256':h(m),'requires_dist':md.get_all('Requires-Dist',[]),'requires_python':md['Requires-Python'],'license_expression':md.get('License-Expression'),'license':md.get('License'),'license_files':licenses,'yanked':False,'registry_vulnerabilities':d.get('vulnerabilities'),'scope':'input only; no installation, no authentication use; separate actual compatibility/security qualification required'}
+          out=json.dumps(record,sort_keys=True,separators=(',',':')).encode()
+          pathlib.Path('wheel-manifest.json').write_bytes(out)
+          print('VERIFIED_OFFICIAL_INPUT',h(out),json.dumps(record),flush=True)
+          PY
+          echo "DF_INPUT_DIR=$RUNNER_TEMP/df-comb022-pyjwt-wheel" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: df-comb022-pyjwt-official-input
+          path: |
+            ${{ env.DF_INPUT_DIR }}/pyjwt-2.15.1-py3-none-any.whl
+            ${{ env.DF_INPUT_DIR }}/wheel-manifest.json
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+          overwrite: false
