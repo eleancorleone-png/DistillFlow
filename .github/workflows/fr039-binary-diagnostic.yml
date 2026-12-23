@@ -1,0 +1,104 @@
+name: FR039 binary-pinned native observation diagnostic only
+on:
+  push:
+    branches: [experiment/fr023b-windows-ordinary-import]
+    paths: ['.github/workflows/fr039-binary-diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  observe:
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ccfff975ef3ac40d69fe9c390c6f813710116fed
+          persist-credentials: false
+          sparse-checkout: |
+            research/financial-lab/FR038-diagnostic
+            research/financial-lab/FR039-diagnostic-package.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+          architecture: 'x64'
+      - name: Read-only effective token diagnostic
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:GITHUB_REPOSITORY -cne 'eleancorleone-png/DistillFlow'){throw 'HOST'}
+          $py=Join-Path $env:pythonLocation 'python.exe'
+          & $py -I -B -S -c "import sys;assert sys.version_info[:3]==(3,11,9)"
+          if($LASTEXITCODE -ne 0){throw 'PYTHON'}
+          $stage=Join-Path $env:RUNNER_TEMP ('fr039-'+[Guid]::NewGuid().ToString('N'))
+          if(Test-Path -LiteralPath $stage){throw 'PREEXISTING'}
+          $owned=$false
+          try{
+          $null=New-Item -Path $stage -ItemType Directory
+          $owned=$true
+          @'
+          import base64,hashlib,json,sys,pathlib
+          S=lambda b:hashlib.sha256(b).hexdigest()
+          def pairs(xs):
+           d={}
+           for k,v in xs:
+            if k in d:raise ValueError("DUPLICATE")
+            d[k]=v
+           return d
+          root=pathlib.Path(sys.argv[1])/'research'/'financial-lab'; dest=pathlib.Path(sys.argv[2]); raw=(root/'FR039-diagnostic-package.json').read_bytes()
+          assert len(raw)==15058 and S(raw)=='6f2914f782dd4a30a9c972fb43205839a2ed67cdd5c8c30d470f72522c9692c8'
+          pkg=json.loads(raw,object_pairs_hook=pairs);assert set(pkg)=={'schema','files'} and pkg['schema']=='DF-FR039-BINARY-1'
+          pins={'observer.py':(4809,'5915f639830ff65f4d580b0a9213bd5cf272504dafe62c56fc13a1cb32fa777e'),'native_token.py':(6424,'1673e1a57f032c4a4c0923593cd0fae1c0285e34391031e0cc763076b7297ce8')}
+          assert set(pkg['files'])==set(pins)
+          diag={}
+          for n,(length,pin) in pins.items():
+           v=pkg['files'][n];assert type(v)is str
+           b=base64.b64decode(v,validate=True);assert base64.b64encode(b).decode('ascii')==v and len(b)==length and S(b)==pin
+           checkout=(root/'FR038-diagnostic'/n).read_bytes();diag[n]={'sha':S(checkout),'bytes':len(checkout),'exact':checkout==b,'exact_crlf_conversion':checkout==b.replace(b'\n',b'\r\n')}
+           with (dest/n).open('xb') as f:f.write(b)
+           rb=(dest/n).read_bytes();assert len(rb)==length and S(rb)==pin
+          print('FR039_RAW_CHECKOUT '+json.dumps(diag,sort_keys=True))
+          print('FR039_BINARY_PINS_MATCH 2')
+          '@ | & $py -I -B -S - $env:GITHUB_WORKSPACE $stage
+          if($LASTEXITCODE -ne 0){throw 'BINARY_DECODE_PIN'}
+          $obs=Join-Path $stage 'observer.py';$native=Join-Path $stage 'native_token.py'
+          if((Get-FileHash -LiteralPath $obs -Algorithm SHA256).Hash.ToLowerInvariant() -cne '5915f639830ff65f4d580b0a9213bd5cf272504dafe62c56fc13a1cb32fa777e' -or (Get-FileHash -LiteralPath $native -Algorithm SHA256).Hash.ToLowerInvariant() -cne '1673e1a57f032c4a4c0923593cd0fae1c0285e34391031e0cc763076b7297ce8'){throw 'BINARY_PIN'}
+          $role=$null;$who=$null
+          try{$id=[Security.Principal.WindowsIdentity]::GetCurrent();try{$principal=[Security.Principal.WindowsPrincipal]::new($id);$role=$principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)}finally{$id.Dispose()}}catch{$role=$null}
+          try{$lines=& (Join-Path $env:SystemRoot 'System32/whoami.exe') /groups /fo csv /nh 2>$null;if($LASTEXITCODE -eq 0){$rows=@($lines|ConvertFrom-Csv -Header 'label','kind','sid','attrs');if($rows.Count -gt 0 -and @($rows|Where-Object {$_.sid -cnotmatch '^S-1-[0-9]+(?:-[0-9]+)+$'}).Count -eq 0){$s=@($rows|ForEach-Object {$_.sid});$who=@{admin_sid=('S-1-5-32-544' -cin $s);medium_sid=('S-1-16-8192' -cin $s);high_sid=('S-1-16-12288' -cin $s);system_sid=('S-1-16-16384' -cin $s)}}}}catch{$who=$null}
+          Write-Output ('FR039_AMBIENT_DISTINCT_PROCESS '+(@{admin_role=$role;whoami=$who}|ConvertTo-Json -Compress -Depth 3))
+          $psi=[Diagnostics.ProcessStartInfo]::new();$psi.FileName=$py;$psi.UseShellExecute=$false;$psi.RedirectStandardOutput=$true;$psi.RedirectStandardError=$true;foreach($a in @('-I','-B','-S',$obs)){$psi.ArgumentList.Add($a)}
+          $pr=[Diagnostics.Process]::Start($psi);$so=$pr.StandardOutput.ReadToEndAsync();$se=$pr.StandardError.ReadToEndAsync();if(!$pr.WaitForExit(60000)){$pr.Kill($true);$pr.WaitForExit();throw 'OBSERVER_TIMEOUT'}
+          $raw=$so.GetAwaiter().GetResult();$err=$se.GetAwaiter().GetResult();$rc=$pr.ExitCode;$pr.Dispose()
+          if($rc -ne 0 -or $err.Length -ne 0 -or $raw.Length -gt 8192){Write-Output ('FR039_TRANSPORT_RC '+$rc+' STDERR_LENGTH '+$err.Length);throw 'OBSERVER_TRANSPORT_HOLD'}
+          try{$r=$raw|ConvertFrom-Json -AsHashtable}catch{throw 'BAD_JSON'}
+          function Keys($o,$names){if($null -eq $o){return $false};return ($o.Count -eq $names.Count -and @($o.Keys|Where-Object {$_ -cnotin $names}).Count -eq 0)}
+          if(!(Keys $r @('status','calls','facts','classification','failure','actual_market_data','real_requests')) -or $r.calls -ne 1 -or $r.real_requests -ne 0 -or $r.actual_market_data -ne $false -or !(Keys $r.classification @('status','reason'))){throw 'DIAGNOSTIC_SCHEMA'}
+          $classReasons=@('STANDARD_DEFAULT','FILTERED_LIMITED','FACT_SET','FACT_TYPE','THREAD_TOKEN','TOKEN_TYPE','ELEVATED','INTEGRITY','IDENTITY','EXTRA_TOKEN_MODE','ADMIN_COUNT','ADMIN_ATTRIBUTES','ADMIN_EFFECTIVE','ADMIN_TOKEN_CONFLICT')
+          $nativeReasons=@('NATIVE_UNAVAILABLE','NATIVE_ABI','THREAD_TOKEN','THREAD_UNKNOWN','PROCESS_TOKEN','QUERY_SIZE','QUERY_DATA','QUERY_INTEGER','SID_BOUNDS','SID_LENGTH','SID_INVALID','SID_LAYOUT','QUERY_ENUM','INTEGRITY_SID','GROUP_LAYOUT','GROUP_BOUNDS','ADMIN_SID','MEMBERSHIP_QUERY','HANDLE_CLOSE','NATIVE_UNKNOWN')
+          $kinds=@(1,2,8,18,20,25,26,29)
+          if($r.status -ceq 'DIAGNOSTIC_FACTS'){
+            $bn=@('thread_absent','primary','elevated','user_sid_shape','ui_access','app_container','admin_membership','identity_matches');$in=@('integrity','elevation_type','admin_sid_count');$an=@('admin_deny_only','admin_enabled','admin_enabled_default')
+            if(!(Keys $r.facts ($bn+$in+$an)) -or $null -ne $r.failure -or $r.classification.status -cnotin @('PASS','HOLD') -or $r.classification.reason -cnotin $classReasons){throw 'FACT_SCHEMA'}
+            foreach($k in $bn){if($r.facts[$k] -isnot [bool]){throw 'FACT_BOOL'}}
+            foreach($k in $in){if($r.facts[$k] -isnot [long] -and $r.facts[$k] -isnot [int]){throw 'FACT_NUMBER'};if($r.facts[$k] -lt 0 -or $r.facts[$k] -gt 4294967295){throw 'FACT_NUMBER'}}
+            foreach($k in $an){if($null -ne $r.facts[$k] -and $r.facts[$k] -isnot [bool]){throw 'FACT_ATTR'}}
+          }elseif($r.status -ceq 'DIAGNOSTIC_HOLD'){
+            $f=$r.failure;if($null -ne $r.facts -or !(Keys $f @('stage','kind','reason','exception','last_api')) -or $r.classification.status -cne 'HOLD' -or $r.classification.reason -cne $f.reason -or $f.reason -cnotin $nativeReasons -or $f.stage -cnotin @('START','BIND','THREAD','PROCESS','QUERY_SIZE','QUERY_DATA','PARSE','MEMBERSHIP','CLOSE') -or ($null -ne $f.kind -and $f.kind -notin $kinds) -or $f.exception -cnotin @('NativeHold','OSError','ValueError','TypeError','AttributeError','ImportError','MemoryError','ArgumentError','OverflowError','RuntimeError','OTHER')){throw 'HOLD_SCHEMA'}
+            if($null -ne $f.last_api){$a=$f.last_api;if(!(Keys $a @('api','kind','result','error','expected_error')) -or $a.api -cnotin @('GetCurrentProcess','GetCurrentThread','CloseHandle','OpenProcessToken','OpenThreadToken','GetTokenInformation','IsValidSid','GetLengthSid','CheckTokenMembership') -or ($null -ne $a.kind -and $a.kind -notin $kinds) -or $a.result -cnotin @('TRUE','FALSE') -or $a.expected_error -isnot [bool] -or ($null -ne $a.error -and (($a.error -isnot [long] -and $a.error -isnot [int]) -or $a.error -lt 0 -or $a.error -gt 4294967295))){throw 'API_SCHEMA'}}
+          }else{throw 'DIAGNOSTIC_UNKNOWN'}
+          Write-Output ('FR039_DIAGNOSTIC_RECEIPT '+($r|ConvertTo-Json -Compress -Depth 8))
+          Write-Output 'FR039_DIAGNOSTIC_TRANSPORT_ONLY'
+          }finally{
+            if($owned){
+              $d=Get-Item -LiteralPath $stage -Force
+              if($d.FullName -ine $stage -or ($d.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'CLEANUP_SCOPE'}
+              $children=@(Get-ChildItem -LiteralPath $stage -Force)
+              if(@($children|Where-Object {$_.PSIsContainer -or ($_.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $_.Name -cnotin @('observer.py','native_token.py')}).Count){throw 'CLEANUP_SCOPE'}
+              foreach($file in $children){Remove-Item -LiteralPath $file.FullName -Force}
+              Remove-Item -LiteralPath $stage -Force
+              if(Test-Path -LiteralPath $stage){throw 'CLEANUP_HOLD'}
+              Write-Output 'FR039_CLEANUP_DONE'
+            }
+          }
+          exit 0
