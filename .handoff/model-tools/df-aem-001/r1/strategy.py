@@ -54,6 +54,7 @@ def policy_links(agents):
 def packet(head, base=None, reveal=False, full=False, read=get, *, pending_paths=()):
     head = pin(head)
     data, manifest, gaps, warnings = {}, [], [], []
+    raw_receipts = {}
     view = dict(repository=nav.REPO, head=head, live_rechecked=False, snapshot_mode="fixed",
                 phase="compare" if reveal else "first_pass", execution_authorized=False,
                 read_manifest=manifest, gaps=gaps, conflicts=warnings)
@@ -75,6 +76,8 @@ def packet(head, base=None, reveal=False, full=False, read=get, *, pending_paths
                     delta.strict_json(text)
                 item.update(status="fetched", sha256=hashlib.sha256(raw).hexdigest(), size=len(raw))
                 data[key] = text
+                if delta.RECEIPT.fullmatch(path):
+                    raw_receipts[key] = raw
             except (OSError, ValueError, TypeError) as exc:
                 item.update(status="unavailable", error=type(exc).__name__)
                 gaps.append(path)
@@ -159,7 +162,7 @@ def packet(head, base=None, reveal=False, full=False, read=get, *, pending_paths
                 object_checks[commit] = False
         return object_checks[commit]
 
-    def add_receipt(path, expected=None, indexed=False, current_record=None):
+    def add_receipt(path, expected=None, indexed=False, current_record=None, *, discovered=False):
         actual = json.loads(source(path) or "{}")
         scopes = receipt_index.get(path, [])
         if path in paired:
@@ -169,6 +172,13 @@ def packet(head, base=None, reveal=False, full=False, read=get, *, pending_paths
                     or (delta.scalar_candidate(delta.obj(actual)) and not list(delta.claims(node)))):
                 warnings.append("historical_index_conflict:" + path)
         row = delta.receipt_record(path, head, actual, expected, indexed, current_record, exists, scopes)
+        if row["assessment"] == "task_mismatch_or_missing" and discovered:
+            diagnostic = delta.historical_preparation_diagnostic(
+                path, head, raw_receipts.get((head, path)), discovered=True,
+                expected=expected, indexed=indexed, current=current_record,
+                scoped=scopes, paired=path in paired, pending=path in pending_paths)
+            if diagnostic is not None:
+                row = diagnostic
         row["role"] = "current" if path == current else "parallel" if indexed else "discovered"
         if scopes:
             row["indexed_by_receipt_path"] = True
@@ -256,7 +266,7 @@ def packet(head, base=None, reveal=False, full=False, read=get, *, pending_paths
                     if kind == "removed":
                         warnings.append("receipt_removed")
                     elif p not in (current, parallel):
-                        item = add_receipt(p)
+                        item = add_receipt(p, discovered=True)
                         view["other_receipts"].append(item)
                         if full and reveal and item.get("task") is not None:
                             view["originals"][p] = data[head, p]

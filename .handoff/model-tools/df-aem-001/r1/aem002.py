@@ -244,13 +244,30 @@ def make_packet(*, at=None, base=None, mode="brief", expand=(), read=strategy.ge
             return
         recorded.add(path)
         required="required" if reason=="current_receipt" else "conditional" if reason=="delta_receipt" else "optional"
-        doc = obj(reads.public(head,path,reason,role="receipt",required=required,claim="execution_receipt",task_id=expected))
-        bound = strategy_receipts.get(path) or delta.receipt_record(path,head,doc,expected=expected)
+        prior_bound = strategy_receipts.get(path)
+        typed = (isinstance(prior_bound, dict) and
+                 prior_bound.get("assessment") == "historical_preparation_diagnostic")
+        text = reads.public(head,path,reason,role="receipt",required=required,
+                            claim="historical_preparation_diagnostic" if typed else "execution_receipt",
+                            task_id=expected)
+        doc = obj(text)
+        bound = prior_bound or delta.receipt_record(path,head,doc,expected=expected)
+        datum=reads.manifest[(head,path)]
+        if typed:
+            checked = delta.historical_preparation_diagnostic(
+                path, head, text.encode("utf-8") if isinstance(text, str) else None,
+                discovered=reason == "delta_receipt", expected=expected)
+            if (checked is None or datum.get("status") != "fetched"
+                    or datum.get("sha256") != checked["source_sha256"]
+                    or bound != dict(checked, role="discovered")):
+                # No exemption if source/selection/diagnostic representation does not match.
+                bound = delta.receipt_record(path,head,doc,expected=expected)
+                if bound["assessment"] != "task_mismatch_or_missing":
+                    bound = dict(bound, assessment="task_mismatch_or_missing")
         actual=bound.get("task")
         assessment=bound.get("assessment")
         if assessment in ("source_bound_report","needs_reconciliation","identity_bound_only"):
             bodies[path]=doc
-        datum=reads.manifest[(head,path)]
         if assessment in ("task_mismatch_or_missing","candidate_pin_missing_or_invalid"):
             datum["status"]="task_mismatch" if assessment=="task_mismatch_or_missing" else "invalid_content"
             issues.append("invalid_receipt:"+path)
@@ -258,6 +275,9 @@ def make_packet(*, at=None, base=None, mode="brief", expand=(), read=strategy.ge
             datum["status"]="invalid_content"
         manifest.append(dict(path=path,ref=head,relation=reason,task=actual,assessment=assessment,
                              facts=slim_record(doc) if path in bodies else {}))
+        if assessment == "historical_preparation_diagnostic":
+            manifest[-1]["diagnostic"] = dict(status=bound["status"], schema=bound["diagnostic_schema"],
+                                               source_sha256=bound["source_sha256"], execution_authorized=False)
 
     receipt(task.get("receipt"), "current_receipt", current_id)
     parallel = task.get("parallel_wait", {})

@@ -1,5 +1,6 @@
 """DF-AEM-002: typed public evidence and bounded compare data, not authorization."""
 from collections.abc import Mapping
+from hashlib import sha256
 import re
 import json
 
@@ -94,6 +95,44 @@ def _identity(path, value, expected):
     if expected is not None and task != expected:
         return None
     return task
+
+
+_HISTORICAL_PREPARATION = {
+    ".handoff/checkpoints/DF6-W09-ORIGINAL-NATIVE-PREPARATION-184R/integration-receipt.json": (
+        "DF6-W09-ORIGINAL-NATIVE-PREPARATION-184R/1",
+        "91ec1170e8c7db85d4a6e291acf7885e81197777321ae8f7ae35cf49c232cbbb"),
+    ".handoff/checkpoints/DF6-W11-READER-IDENTITY-PREPARATION-188R/integration-receipt.json": (
+        "DF6-W11-188-READER-IDENTITY-PREPARATION/1",
+        "08c4ad2725f19e112dd5d2d376b870c82495cf2df3633f1f00602ddd774b52c1"),
+}
+
+
+def historical_preparation_diagnostic(path, ref, raw, *, discovered=False,
+                                      expected=None, indexed=False, current=None,
+                                      scoped=(), paired=False, pending=False):
+    """Two exact legacy preparation-only records, never generic receipts."""
+    if (type(path) is not str or path not in _HISTORICAL_PREPARATION
+            or not sha(ref) or type(raw) is not bytes
+            or discovered is not True or expected is not None or indexed is not False
+            or current is not None or scoped or paired is not False or pending is not False):
+        return None
+    schema, expected_digest = _HISTORICAL_PREPARATION[path]
+    actual_digest = sha256(raw).hexdigest()
+    if actual_digest != expected_digest:
+        return None
+    try:
+        body = strict_json(raw.decode("utf-8", errors="strict"))
+    except (ValueError, UnicodeError):
+        return None
+    if (type(body) is not dict or body.get("schema") != schema
+            or any(x in body for x in ("task", "task_id", "id"))):
+        return None
+    return dict(path=path, ref=ref, task=None, indexed=False,
+                assessment="historical_preparation_diagnostic", status="HOLD_PREPARATION_ONLY",
+                diagnostic_schema=schema, source_sha256=actual_digest,
+                candidate_records=[], sections_present=[],
+                execution_authorized=False, completion_proven=False, deployment_proven=False,
+                qualification_proven=False, acceptance_proven=False)
 
 
 def scalar_candidate(record):
