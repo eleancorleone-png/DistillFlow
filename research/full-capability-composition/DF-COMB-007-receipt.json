@@ -1,0 +1,196 @@
+{
+  "round": "DF-COMB-007",
+  "parent": {
+    "commit": "2ba5586fe2683fa4273d77b3ed39ac344dd4b49a",
+    "path": "research/full-capability-composition/DF-COMB-006-receipt.json",
+    "blob": "824e5af5c288dd25024bac22da4897bf9fe0d6c1"
+  },
+  "prompt": {
+    "commit": "8ff28387859b49374090360c633dde3f8ec7961c",
+    "blob": "d84387fd675a8baa5d5fe7a26800b819d3f106b5",
+    "remote_readback": "EXACT"
+  },
+  "actual_started": true,
+  "execution": {
+    "standalone_candidate": {
+      "bytes": 43802,
+      "sha256": "ecad32ebe3703f12d7c35ac35c0a53efb2213171a69f5ca5a9c025ee1ff75a3d",
+      "members": 10,
+      "version": "DF-COMB-007/1",
+      "manifest_sha256": "4612776aa890301f86cb4d03da140005985ac0ab95b43351bcb893d4e259e203"
+    },
+    "private_proof": {
+      "bytes": 74523,
+      "sha256": "5d12d8091237d14d28f6cdf115b5bee1169fce01d9547e6d2346d36630e25de9",
+      "members": 27
+    },
+    "runtime": {
+      "python": "3.12.16",
+      "sqlite": "3.55.0",
+      "git": "2.56.1",
+      "scope": "Linux DCC, no new dependencies"
+    },
+    "revision": {
+      "changed_files": [
+        "README.md",
+        "manifest.json",
+        "public_evidence_port.py",
+        "workbench.py"
+      ],
+      "unchanged_files": 6,
+      "port_from": "e7d15c559b61ac1f5dc8e9ec475692854c3662065bfcda7c866b39fb7339341a",
+      "port_to": "0ffbbb5fd2f352c062b9057987d0ee05025b5079984ebe8cb9276e34feae791b",
+      "workbench_to": "7d5b719a144b56141632bad17110bf8303f4daf3bc098a1cea000c31a547b081",
+      "readme_to": "24cb666be7ab2151b4d11909f1b28994683330f84a356e57539114d7fb2ae807",
+      "scope": "Move SQLite creation/FTS/insert into eligible long-term branch, direct short/mixed scan bypasses unnecessary feature, same fixed validated inputs/rows/hash/limits. No catch/error fallback added."
+    },
+    "git": {
+      "patch_bytes": 8860,
+      "patch_sha256": "fddbf5dc57cbe59b5b471e984226601f28a02fdb8b290804089643dc753cdff3",
+      "log_sha256": "f4a0cef7ecb432221e6b0bb5bf42fba236324dd7cd134ced384b10e5f454ea6d",
+      "allowlist": "4 fixed paths, verify all 10 original file SHA; no arbitrary patch endpoint/commit/push.",
+      "positive_check_apply": "0/0 and all 10 candidate member SHA exact",
+      "reverse_check_apply": "0/0 and all 10 original member bytes exact",
+      "wrong_baseline": "untouched changed file rejected by whole file pins before Git",
+      "wrong_context": "changed touched old row: git apply --check returned 1",
+      "original_archives": "unchanged"
+    },
+    "controls": {
+      "old_log_sha256": "eaa74ec0b0d6a350819bef7ea34b1fb3d7dd19f9702b6f0cdf44120e5a8bec25",
+      "new_log_sha256": "62dd1e5117ccf6aae38027cfee5254186396bf9af805870b0bd34fb49aece90e",
+      "old_normal": [
+        1,
+        2,
+        11
+      ],
+      "old_control": "all 3 fail with synthetic SQLite authorizer CREATE_VTABLE deny",
+      "new_normal": [
+        1,
+        2,
+        11
+      ],
+      "new_control": "two shorts DIRECT_SHORT_OR_MIXED exact 1/2 with zero connection and CREATE_VTABLE; long remains DatabaseError not authorized, no fallback",
+      "boundary": "Pure in-memory synthetic authorizer only, no platform restriction bypass; normal current SQLite supports FTS. No claim across other builds or performance."
+    },
+    "new_task": {
+      "terms": [
+        "UNKNOWN",
+        "证据"
+      ],
+      "target": "Meter.interval",
+      "matches": [
+        "PRD L27",
+        "PRD L38"
+      ],
+      "source_lines": [
+        186,
+        205
+      ],
+      "source_bytes": 1589,
+      "source_sha256": "1e0404c8cae47d833954a504391190a70873990024d82d2d6854a1ec30b77f82",
+      "source_commit": "98b5e23a2026cab0dd3030f5fcfd6554865e98d8",
+      "lecture": "AST only, no target execution or coverage",
+      "receipt_bytes": 5819,
+      "receipt_sha256": "ed97f2f7d58536238ad3da8b43da564ab036b1cd4691a549fcddb7d144a6a362",
+      "run_sha256": "e031b3704ddfc3f35c096a3be72dd340f73f58348df632f542083ed9c2ee705c",
+      "reopen_sha256": "86109b1056a57a4da8dcc4db2f9e0ab8c708e0ddbe5129b83316c82ed53773b1",
+      "external_pin_sha256": "2d1ed6b36bb35f19209689e202237690cfe19478c87928d3e6058422a17b3e4e",
+      "store_generation": 1,
+      "readback": "Distinct processes, actual new Store, exact receipt and caller pin; audit only storage.py and private.sqlite twice; no port calls, source reads, DB change.",
+      "old_pin": "PIN_VERSION exit2/body null",
+      "invalid_terms": "TERMS exit2/body null, no task created, DB unchanged",
+      "result_md_sha256": "0e9e9259d557e6567d80b63e9e3aa9397da662d4ed0e39e2dd75c18c0c337567",
+      "separate_interpretation": "Permissions/reachability/actual calls/result remain separate; source interval project original-period synthetic-only, unknown upper bound remains None not 0, no native billing or executed Meter. Receipt retains PARAMETER_FUNCTIONAL_EVIDENCE_ONLY; real research interpretation appended separately, not rewriting returned receipt."
+    }
+  },
+  "root_repro": "Fresh own dir, exact both package SHA and original 006 SHA verified, actual scripts/patch inspected. Actual old/new port tests six combos each all pass expected (old short controls fail; new short and mixed exact independent scan; normal long TRIGRAM11 and controlled denied). Actual Git 0/0 positive and 0/0 reverse, each 10 SHA exact, wrong untouched pin rejected pre-Git, wrong context rc1. Independent installation/prepare/help and new run receipt matches frozen ed97f2f7…, new process exact reopen, audit only storage/DB, no ports, old pin and invalid request refuse, DB unchanged.",
+  "dogfooding": "Actual 006 workbench short query defect discovered by independent user-like engineering; standard Git and existing direct scan/FTS/CAS inherited; new version used for real UNKNOWN evidence query. No forced extra components or old test replay.",
+  "boundary": "Same trusted Linux UID, bounded fixed data/package/patch, no malicious concurrency/production/real platform permission, no arbitrary Git patch/true model/private project, no long missing-module fallback, no Windows/other SQLite builds or gain claim.",
+  "self_review": {
+    "scores": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10,
+      9
+    ],
+    "sum": 73,
+    "basis": [
+      "Exact reviewed task",
+      "Mature Git and prior six files unchanged",
+      "Actual meaningful defect and controlled repair rather than repeat",
+      "Minimal change retains long refusal",
+      "Distinct drafting/revision/cold plus actual root tests",
+      "Actual patch/reverse all bytes, finite controls",
+      "No fabricated platform faults/fees/production gain",
+      "006→007 direct actual work"
+    ],
+    "prior_two": "UNVERIFIED capability/efficiency trend across different tasks; direct observed continuity",
+    "disposition": "CONTINUE"
+  },
+  "new_spend": 0,
+  "native_actual_cost": "UNKNOWN",
+  "formal_G2": false,
+  "formal_acceptance_change": false,
+  "release": false,
+  "archive_scope": "sanitized facts; private package and proof preserved; no raw internal paths/credentials",
+  "status": "PASS_NARROW_CONTROLLED_PATCH_REGRESSION_ROLLBACK",
+  "prd_delta": {
+    "base": "DF-PRD-FULL-CAPABILITY-COMPOSITION-001 plus 002–006 overlays",
+    "add": [
+      {
+        "id": "C18A",
+        "parent": "C18",
+        "name": "固定公开候选的真实缺陷复现、现成Git标准补丁审查、定向回归与字节精确回退",
+        "implementation_source": "Current Git 2.56.1 standard diff/apply/check/reverse; bounded 006 workbench repair on independent copy",
+        "state": "VERIFIED_SCOPED",
+        "checked": true,
+        "scope": "Fixed owned candidate and patch, exact 10-member pins, two short query and one long query controls, real new version and new-task AEM readback; no arbitrary patch or project.",
+        "evidence": "Frozen candidate/proof/patch, root independent actual apply/reverse/all 10 pins and test controls, independent cold direct original and actual read/calc",
+        "remaining": "C18 broader source manipulation, arbitrary authorized project edits, complete tests or production are not established."
+      }
+    ],
+    "update": [
+      {
+        "id": "C18",
+        "state": "PARTIAL",
+        "checked": false,
+        "finding": "C18A scoped real fix in fixed public candidate; generalized engineering agent and arbitrary project patch still unverified."
+      }
+    ],
+    "unchanged": [
+      "C02/C07/C08/C16/C19 PARTIAL",
+      "C33 CANDIDATE",
+      "C20 native cost UNKNOWN",
+      "C22 HOLD_UNKNOWN",
+      "C26 partial",
+      "first release not accepted"
+    ],
+    "counts_after_overlay": {
+      "atomic_rows": 40,
+      "scoped_checked": 16,
+      "source_ideas": 56
+    }
+  },
+  "independent_cold": {
+    "seat": "comb007_cold",
+    "scores": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10,
+      9
+    ],
+    "sum": 73,
+    "decision": "GO_NARROW_SCOPE",
+    "basis": "Direct fixed original Git and both exact ZIPs (10/27 members), 4 changed/6 unchanged; pure memory old/new 6 combinations each real, short zero SQLite connection/zero CREATE_VTABLE; long normal 11 TRIGRAM and control denied. Read actual Git patch/logs and root independently applied/reversed 10 members byte-exact, wrong pin before Git and wrong context rc1. Independent SQLite actual frozen new Store and root fresh distinct Store each gen1, independent hash/head recompute exact 5819 B receipt. Actual cold new process reopen precise, DB unchanged, old pin/invalid term rejected body null. Source interpretation result.md separate from functional receipt.",
+    "limits": "Current Linux/Python3.12.16/SQLite3.55/Git2.56 only; in-memory synthetic authorizer not platform rights, unknown other builds. No arbitrary patch/project, OS security, independent custody, cross-platform, Meter execution, performance/net benefit, native cost or G2. Previous two capability/efficiency trend UNVERIFIED.",
+    "disposition": "CONTINUE"
+  }
+}
