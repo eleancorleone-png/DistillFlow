@@ -1,0 +1,154 @@
+{
+  "round": "DF-COMB-015-A",
+  "status": "PASS_SCOPED_SELECTED_CORE_OPTIONAL_PROFILE_ASSEMBLY_AND_ACTUAL_RESOURCE_AWARE_USE",
+  "parent": "434226bb7d31b9faddfc649c53b07d877a952eff:39b0e3ff367e545dfa9a964c98cec22e253bed93",
+  "prompt": "63d67a3a4e892a7323fb9c7800411f5a39742069:d03322c9031aeb639a4f7aba0caa2dfdb7e50fc8",
+  "actual_need": "Current selected public engineering state read with no native evaluation need; make usable first-candidate explicit minimal core and optional qualified evaluator without mandatory dependencies, not invented solver/weights.",
+  "configuration": {
+    "actual_observed_host": "Linux x86_64 CPython3.12.16 SQLite3.55.0 glibc2.41 uv0.13.15",
+    "core": {
+      "archive_bytes": 12279,
+      "raw_members_bytes": 31990,
+      "archive_sha256": "a3dc22a70e993df694030ec71fc427f2fa53635341ba548f02bd2f3f87dc7078",
+      "additional_python_distributions": 0,
+      "flags": "-I -S -B actual; existing Python/SQLite/OS prerequisite not zero cost",
+      "network": false
+    },
+    "optional": {
+      "inspect": "0.3.298 existing isolated qualified 013A venv, separate from active core",
+      "wheel_count": 80,
+      "wheel_file_bytes": 93335388,
+      "observed_venv_apparent_bytes": 243553364,
+      "selected_lock_sha256": "00847a2976743b56eb7b4466963dcb0ab46b79b5145c2adccf466e5beb02bcfc",
+      "inventory_sha256": "7d5a6a98c58c45f23529fc3b5f04859150f6466ad1dbc2b76bb061545261426e",
+      "actual": "author/root/cold/consumer all80 hashes and metadata; author read-only uv cache-lock rc2, root actual isolated new UV cache uv offline check all80 compatible rc0; packaging module not available inside venv, wheel tags/Requires-Python actual with observed base Python, same platform. Exact official log read existing 014B 42532B SHA6ff4636f751b045417549b7e43cf0d9dba88447ada2dd324454204eca730ec5f, 4 native C, no model events/usage. No new evaluation/install."
+    },
+    "boundaries": "optional wheel binaries not bundled; actual download-file total not network transfer or installed cost, venv measured apparent bytes not disk occupied/cost, no platform generalization, full advisory UNKNOWN, no optimizer or net gain proved."
+  },
+  "artifact": {
+    "kit": {
+      "bytes": 348227,
+      "sha256": "06a804a3194c67e69cf0864db8dc118216dda77d0b5286f5bbc32d1248e634f1",
+      "manifest_sha256": "e5f6bc29eda79abc8300317bbe679348b1819f74f48bd4267cb7cfb67299b689",
+      "members": 23,
+      "description": "verified 014A core ZIP, caller starter, profile selection, existing optional lock/inventory/safety + exact 013A historical task and ten stages + exact 014B native log, no launcher/installer/network."
+    },
+    "proof": {
+      "bytes": 357687,
+      "sha256": "eb656501e1d639b26e2f1cd4bdde7e4a2a3b87bafa095684b6832027b6e81556",
+      "members": 6
+    },
+    "starter_manifest": {
+      "records": 6,
+      "bytes": 3792,
+      "sha256": "66ac2869f7bd04dbeb18242606a05457f7511de3c7c6d667c75f61116c8fba55"
+    },
+    "starter_request": {
+      "bytes": 36159,
+      "sha256": "4c7b5fd4cd29827f2367fa95e70dae893b3c26da0d7ef39c049bf5100a4c0bfb"
+    },
+    "source_refs": [
+      {
+        "id": "inspect-grant",
+        "path": "research/full-capability-composition/DF-COMB-owner-inspect-integration-20261223.json",
+        "commit": "2821ed6f54b9fc44ea50fba9f28c43933648a6d5",
+        "blob": "a9e42af387a93459f1b4a210b414e909c2673668"
+      },
+      {
+        "id": "comb-013-a",
+        "path": "research/full-capability-composition/DF-COMB-013-A-receipt.json",
+        "commit": "f08ecfe70f81ddc7934c313f558b147ef0aaef23",
+        "blob": "7103de24f67e5aaafa209a05766dfed35e301ab5"
+      },
+      {
+        "id": "comb-013-b",
+        "path": "research/full-capability-composition/DF-COMB-013-B-receipt.json",
+        "commit": "9261e9c523675f65c0503898ee7953893e261382",
+        "blob": "2c78a5baf3c938c7d2e5cadbbd86e6935955f5e3"
+      },
+      {
+        "id": "comb-014",
+        "path": "research/full-capability-composition/DF-COMB-014-receipt.json",
+        "commit": "434226bb7d31b9faddfc649c53b07d877a952eff",
+        "blob": "39b0e3ff367e545dfa9a964c98cec22e253bed93"
+      },
+      {
+        "id": "comb-014-a",
+        "path": "research/full-capability-composition/DF-COMB-014-A-receipt.json",
+        "commit": "96ca60e3c104e1b87df118a6769095f7af2e145d",
+        "blob": "c4c1bfae9a0048aecb520bc49bff76dc86854942"
+      },
+      {
+        "id": "comb-014-b",
+        "path": "research/full-capability-composition/DF-COMB-014-B-receipt.json",
+        "commit": "6ff6318afa0aaf094f15cf8381fe3a53cf7b41fd",
+        "blob": "e47ffeb67a084875f363272d59e1dc7d0f01f064"
+      }
+    ]
+  },
+  "actual": {
+    "root": "Verified 23 safe archive members, nested exact four code; extracted minimal selected core+starter only into fresh disjoint dirs, actual pure stdlib -I -S -B init6 gen7, three new process exact 014/A/B get. Source pin SHA9082570f64461ef90e0ab0b8538eedf9a6c5a98dc467dc9bc01daf07f8649f82.",
+    "consumer": "new no-history independent seat actual full kit verification, independently chose minimal core on real current need, actual 3 read-only CLI gets exact current records and 2 retained SQLite hashes unchanged; separately exact existing optional log readback official and 80 installed metadata/actual bytes, no new framework run. Decision core default, optional only genuine structured scoring/log requirement, ordinary exact fixed Git fallback, no repeat tests for number. 50/26 historical scope, G2 HOLD/native UNKNOWN/overall unaccepted.",
+    "cold": "actual source raw sizes SHA/Git blobs for six starter, exact outer23/22 manifest members and nested, exact three pure stdlib get, mutated checkpoint6 refused rc2 and no body, all80 wheel bytes rehash selected lock and actual installed exact, official exact historical log. Task entry 013A differ bundled 014B log explicitly documented; no claim 014B generated by 013A entry.",
+    "fallback": "core direct CLI/fixed Git, optional unavailable HOLD; no automatic install or arbitrary host."
+  },
+  "evaluation": {
+    "author_self": [
+      9,
+      9,
+      8,
+      8,
+      9,
+      9,
+      10,
+      9
+    ],
+    "primary_self": [
+      9,
+      10,
+      9,
+      8,
+      9,
+      8,
+      10,
+      9
+    ],
+    "cold": [
+      9,
+      10,
+      9,
+      8,
+      9,
+      8,
+      10,
+      9
+    ],
+    "cold_total": 72,
+    "result": "GO scoped actual selected profile assembly/consumer choice, not broad optimization, no install portability, native fee/quality/time/token causal comparison."
+  },
+  "prd_delta": {
+    "add": [
+      {
+        "id": "C02C",
+        "parent": "C02",
+        "related": [
+          "C14",
+          "C20"
+        ],
+        "name": "实际可携带核心与可选评估配置组装、真实需求下独立核心消费",
+        "state": "VERIFIED_SCOPED",
+        "remaining": "observed Linux prerequisites only; no standalone optional installer, cross-host, complete C14/C20 or overall acceptance"
+      }
+    ],
+    "counts_after_overlay": {
+      "atomic_rows": 51,
+      "scoped_checked": 27,
+      "source_ideas": 56
+    }
+  },
+  "cost": {
+    "provider_calls": 0,
+    "additional_fees": 0,
+    "native": "UNKNOWN"
+  }
+}
