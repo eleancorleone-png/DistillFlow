@@ -1,0 +1,155 @@
+{
+  "round": "DF-COMB-010",
+  "lane": "B",
+  "status": "PASS_NARROW_SOURCE_BOUND_STRUCTURED_INTENT",
+  "parent": {
+    "round": "009",
+    "commit": "673a5ccb2e57bbd06e24ba5781ee30835679e747",
+    "blob": "f4057cd92e85c3f8cbac899fdf60471a1ebd0e15"
+  },
+  "prompt": {
+    "commit": "3cd541cdf8162219d2db3557efc293d13f6ac9fa",
+    "blob": "427c660e317e7036814a52afadc549e65dd1d10a",
+    "remote_readback": "EXACT"
+  },
+  "owner_direction": {
+    "D_F": "1cbe25ff10a40c969af3e0c9ed9a18b78c8fa851:a3001cd1f73b3414f136266279b40b4712ac49dc",
+    "F9": "fba766e9a18a3bd2552da138585614c64d0485bd:50332c1fa2bcc87c849904cb1646f9cad7dda51f"
+  },
+  "actual_started": true,
+  "execution": {
+    "private_candidate": {
+      "bytes": 30264,
+      "sha256": "3a1dc0e953c17f238928a7ca3d9860241468e0010599f1ef0b3396823499b3be",
+      "members": 7
+    },
+    "private_proof": {
+      "bytes": 49049,
+      "sha256": "afb9dc73b54bf803593903d3a04759b323c7ea99f965c845b7a5669fbbdd2ae2",
+      "members": 8
+    },
+    "runtime": {
+      "python": "3.12.16",
+      "pydantic": "2.13.4",
+      "pydantic_core": "2.46.4",
+      "jsonschema": "4.26.0",
+      "referencing": "0.37.0",
+      "rpds_py": "2026.6.3",
+      "license": "MIT source metadata",
+      "no_new_install": true
+    },
+    "implementation_seat": {
+      "state": "Cloud attached; file system read-only. Actual in-memory execution 22/22, initial here-doc write blocked (not product failure); transmitted source text to root.",
+      "original_script_bytes": 12484,
+      "original_script_sha256": "3da85dd4099fa000df962bc2dab840832e660e2aaf777caf22c2a18395c76be8"
+    },
+    "primary_materialized": {
+      "base_bytes": 12308,
+      "base_sha256": "7053eaef1a9a18f8bc56e5db3e79d320decbd8b61abae80e8f846a27f07bab80",
+      "note": "Source copied from transmitted text, line/comment variant, not claimed exact author bytes; root reviewed and added bounded nonlink regular file source reads in 0700 directory.",
+      "final_bytes": 12943,
+      "final_sha256": "8e9263e142373632babdb93a1c49a4adef190a975ce00f2b4ba5cd350eb55801",
+      "root_execution": "Actual file-based clean env CLI schema/claims/real-request/selftest/evaluate, 22/22 expected; extra wrong-source and harmless symlink controls both rejected.",
+      "schema_sha256": "17bbe58f4580d3ea30a9ab0dc56e0ae70c04cb184ab99cf19c11e44d9102c56c",
+      "claims_sha256": "6619a299410faa5bdbf2a140ae0ebab7c0f45c81ef54a2ceec767752b9ddb64d",
+      "real_request_sha256": "d5e42602deaae5c90e7ea5025f26def62f6747ed3146b8351f5fcdd4b2b6f119",
+      "selftest_sha256": "9d1fe10464fb60d15465365d9274e41e28066101785ce59b8cf2c02125665c59",
+      "actual_sha256": "40cc66c7ea2033ea3e6165a1b1318f0c3a1ff6b5931a7d8943a271dd98045429"
+    }
+  },
+  "fixed_sources": [
+    {
+      "key": "owner",
+      "blob": "a3001cd1f73b3414f136266279b40b4712ac49dc",
+      "bytes": 2523,
+      "sha256": "36dbcad3994c0c719811a6e2f6566abcf8398bdd9971f72b77f5ba69ab99231b"
+    },
+    {
+      "key": "prd",
+      "blob": "28d62db72983b5274429efc2ec4611d108d73501",
+      "bytes": 64543,
+      "sha256": "c7c2bac91df9184906907b30894bd48fda5e99d562e0c54392c9bce4a8daefbd"
+    },
+    {
+      "key": "r009",
+      "blob": "f4057cd92e85c3f8cbac899fdf60471a1ebd0e15",
+      "bytes": 8467,
+      "sha256": "a3e5a04290f03a5e53d90d08d7b893fed988bee4beb6fcf9dbb342013637b284"
+    }
+  ],
+  "results": {
+    "mapped_claims": 15,
+    "distinct_source_tokens": 10,
+    "source_binding": "actual original UTF8 serialized token half-open byte span incl quotes and token hash, separate decoded text, exact original Git blob; 15 bounded manual analyst mappings reviewed, no automatic NL formalization or private transcript copied.",
+    "actual_status": "QUALIFIED_SUPPORT_WITH_UNRESOLVED_WORLD_FACT",
+    "six_axes": [
+      "priority",
+      "parallel",
+      "hold",
+      "scope",
+      "standard",
+      "focus_rule"
+    ],
+    "actual_global_blocker": "UNKNOWN (including self-declared proven or absent)",
+    "execution_authority": false,
+    "controls": "Root 22 expected: 9 structured-valid conflict, 10 reject, 3 qualified support with unresolved world fact including two selfassertions. Extra source tamper and benign link refused. Cold independently 22 outcomes exact, plus 3 valid structured changed proposals conflict and two in-memory source replacements refused."
+  },
+  "actual_use": "Root used actual file CLI output while deciding separate A/B acceptance handling and keeping009 HOLD, after the authorized engineering had already been launched. Does not claim tool caused initial launch, grants authority, or establishes productivity; later F9 separately applies and was not in this frozen source set.",
+  "technology_choice": "Higher-layer FRET (timed formal requirements) and OPA (Rego rules) considered from official projects in parallel F9 research; current fixed static bilingual source-bound decisions don't match FRET's timing scope and do not need authorization engine/OPA. Reused Pydantic + JSON Schema minimal limited adapter, no claim broad semantic solve; future actual timing/rule needs prioritize mature framework.",
+  "self_review": {
+    "scores": [
+      8,
+      9,
+      8,
+      9,
+      8,
+      8,
+      10,
+      9
+    ],
+    "sum": 69,
+    "basis": "Implementer self evaluation from actual in-memory run and read-only limitation; primary file execution and source guard completed separately, not author exact code bytes."
+  },
+  "independent_cold": {
+    "seat": "comb010_cold_b",
+    "decision": "GO_NARROW_SCOPE",
+    "scores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      10,
+      9
+    ],
+    "sum": 71,
+    "basis": "Actual 2 ZIP hash/CRC members and local files, source Git blobs independently recalculated, 15 spans/exact raw token/SHA/decoded text independently verified. Actual cold read-only CLI 22/22 and evaluate output SHA matches frozen; 3 further structured-valid semantic conflicts, 2 replacement-source failures. Independently checked mapping scope and actual-use decision.",
+    "limits": "first_exit Chinese only scoped projection, not full source contract. G2 claim remaining field and separately independently checked C22.independent_review; not automatic G2 detection. Independent global revision/Dogfooding are source-validated manual mapping, not runtime proposal fields. Dual validators one generated schema not semantic proof. No general NL equivalence, runtime authority, cross-host, gain or G2."
+  },
+  "prd_delta": {
+    "base": "009 41/17; lane B independently verified as first addition in 010; lane A still HOLD pending bounded repair",
+    "add": [
+      {
+        "id": "C11A",
+        "parent": "C11",
+        "name": "固定公开原意局部可核证结构化双语解释及真实工程决策应用",
+        "state": "VERIFIED_SCOPED",
+        "checked": true,
+        "scope": "15 human/model compiled source-bound claims, exact 3 public originals, two validators/finite structured candidates, actual use for independent 010 lane decisions plus failclosed controls and independent semantic review.",
+        "remaining": "No arbitrary language equivalence, automatic translation or authority, full governance coverage, privacy generalization or cost/G2."
+      }
+    ],
+    "counts_after_overlay": {
+      "atomic_rows": 42,
+      "scoped_checked": 18,
+      "source_ideas": 56
+    }
+  },
+  "new_spend": 0,
+  "native_actual_cost": "UNKNOWN",
+  "formal_G2": false,
+  "formal_acceptance_change": false,
+  "release": false,
+  "archive_scope": "additive sanitized lane receipt; no private artifact links, private source conversation or system internals"
+}
