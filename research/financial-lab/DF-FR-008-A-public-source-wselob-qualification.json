@@ -1,0 +1,110 @@
+{
+  "round": "DF-FR-008-A",
+  "status": "GO_PUBLIC_CATALOG_AND_LICENSE_CANDIDATE_ONLY_RAW_NOT_ACQUIRED",
+  "date": "2026-12-24 UTC+08",
+  "goal": "Find lawful real historical data suitable for at-least-minute strategies and fine-grained execution modeling; no trade/account/charge/region bypass.",
+  "sources": [
+    {
+      "url": "https://data.mendeley.com/datasets/3g4mhdp899/1",
+      "doi": "10.17632/3g4mhdp899.1",
+      "authors": "Adam Marszałek (2023)",
+      "license": "CC BY 4.0 as displayed in actual public browser catalog",
+      "scope": "2017 WSE five listed equities, order updates and real trades as HDF5; official page exposed folders and download links without signing in."
+    },
+    {
+      "url": "https://www.ippt.pan.pl/repository/open/o8871.pdf#page=6",
+      "evidence": "Primary author paper reports WSE consultation and approval of open research dataset. Research distribution materially stronger than unclear mixed CEX rights."
+    },
+    {
+      "url": "https://data.mendeley.com/archive-process",
+      "evidence": "Published records are provided for website downloads; API documentation OAuth2, not used."
+    }
+  ],
+  "actual_browser_observation": {
+    "login": "NOT_SIGNED_IN",
+    "cookie": "necessary only",
+    "catalog": "version 1 2023-10-16, CC BY 4.0, Download All 1.24 GB, orders and trades folders actual visible",
+    "orders": [
+      [
+        "KGHM",
+        311
+      ],
+      [
+        "PEKAO",
+        146
+      ],
+      [
+        "PKNORLEN",
+        277
+      ],
+      [
+        "PKOBP",
+        268
+      ],
+      [
+        "PZU",
+        251
+      ]
+    ],
+    "trades": [
+      [
+        "KGHM",
+        10.6
+      ],
+      [
+        "PEKAO",
+        7.33
+      ],
+      [
+        "PKNORLEN",
+        8.97
+      ],
+      [
+        "PKOBP",
+        9.02
+      ],
+      [
+        "PZU",
+        8.99
+      ]
+    ],
+    "display_units": "MB as displayed (not exact byte size)",
+    "official_pekao_order_link": "https://data.mendeley.com/public-files/datasets/3g4mhdp899/files/63e3f3ab-f562-4389-a740-357446266a6c/file_downloaded",
+    "official_pekao_trade_link": "https://data.mendeley.com/public-files/datasets/3g4mhdp899/files/4f19d1b9-5c0a-4e25-a5f8-67dba0613ccb/file_downloaded",
+    "actual_raw_downloads": 0,
+    "actual_raw_bytes": 0,
+    "actual_anonymous_download_result": "NOT_RUN; normal public links visible, successful raw download unproved"
+  },
+  "external_candidate": {
+    "url": "https://github.com/DeepCogNeural/microstructure-lab",
+    "license": "MIT source only; original data CC BY4.0",
+    "source_config_blob": "4a170a97cf7a59c346d90f71bf2f9704d7d6b84c",
+    "pekao_order_expected_bytes": 152759953,
+    "pekao_order_expected_sha256": "3c418a55a492ebe2e39c8513cd7fc7e3e6827dc1a176af09fdcaad9f3485bae6",
+    "metadata_status": "third-party config matched real official filename/URL/rounded size; exact bytes/digest not acquired or checked",
+    "queue_semantics_doc_blob": "aa9f715efb15e60cf47a57d23960423fcd79917e",
+    "findings": "Potential reuse existing Python/C++ replay but not established mature universal engine; zero stars/release, author's reference cross-check needed. Repository claims 85.8M order messages and negative visible-crossing diagnostic; not independently reproduced, not ≥1-minute strategies, no actual simulated fills or PnL.",
+    "boundaries": "Order deletes/modifications alone do not uniquely identify executions, priority/ties/hidden order and trading phases require separate evidence. Actual separate trades catalog now observed; linkage remains UNKNOWN."
+  },
+  "rejected": [
+    {
+      "url": "https://zenodo.org/records/10600374",
+      "reason": "2022 hourly, 20 levels, mixed venues including Binance; insufficient 1min or tick continuity and source rights unresolved."
+    },
+    {
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.q2bvq83rn",
+      "reason": "CC0 and minute snapshots; mixed venues, updated full orderbook 27.41GB, current download login requested, no workaround."
+    },
+    {
+      "url": "https://zenodo.org/records/18184441",
+      "reason": "Huge 195GB, account-level pseudonymous details, rights and funding not confirmed, no download."
+    },
+    {
+      "url": "https://support.kraken.com/articles/360047543791-downloadable-historical-market-data-time-and-sales-",
+      "reason": "Public historical trade data candidate but eligibility/processing/terms and no historical full L2/funding verified."
+    }
+  ],
+  "recommendation": "Start smallest actual independent public spot data trial on PEKAO trade file ~7.33MB only, fixed date/time session and source hash actual, no strategy/actual fill claims, then separately assess same security order file ~146MB and existing reference replay with independent evidence. Require lawful normal download, stop on login/access restrictions/redirect not verified; do not access alternate mirrors. Use read-only HDF5, do not execute embedded notebook/code until source inspected. Preserve researcher attribution and scoped aggregate archive, no raw upload. M6 real perpetual data still HOLD.",
+  "independent_review": "Independent finlab_method_review GO for WSE candidate source rights and public metadata, not raw data; found WSE paper authorization and narrower protocol.",
+  "scope": "Non-crypto historical equities research data source. No G2, current alpha, actual fill, account, extra cost, historical fee/funding or complete M6."
+}
