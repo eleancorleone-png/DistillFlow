@@ -1,0 +1,158 @@
+{
+  "round": "DF-COMB-004",
+  "parent": {
+    "commit": "077f4ac5bd692fd51adf7317b18dd9e71c73cf1d",
+    "path": "research/full-capability-composition/DF-COMB-003-receipt.json",
+    "blob": "af01c3259538e8f9db5900b46e827c1cf31888f0",
+    "score_correction": "7ed50209a36babb7b6308f89355b37a68ccfb979"
+  },
+  "prompt": {
+    "commit": "2d759e6c1b6f2ae65bdabf232f4cef0f36dab770",
+    "blob": "f05d3390cba032ef7669404f725d32ae35869300",
+    "remote_readback": "EXACT"
+  },
+  "status": "PASS_NARROW_FIXED_PUBLIC_READ_ONLY_TOOL_REUSE_DECISION",
+  "actual_started": true,
+  "execution": {
+    "request_id": "DF-COMB-004-NONFIXED-TOOL-REUSE",
+    "private_package_bytes": 122562,
+    "private_package_sha256": "e4db45c01709dd7bdf1049c03b702997a98175a15e83d0470ae144ce17de946e",
+    "first_result": {
+      "bytes": 2848,
+      "sha256": "e56d02ccc2a3e592636674efd7c1c72bc0f5c95a2db1458d840aec220139593c",
+      "actual": "旧catalog不完整/不可达 HOLD；直接固定公开tree API 403，固定较新commit不存在于三个已获准本地旧镜像；无绕过。后发现合法固定公开目录checkpoint和subset README，实际修正候选元数据，不把历史目录升格。"
+    },
+    "final_result": {
+      "bytes": 5511,
+      "sha256": "e736eacd91e226ad83d7263e9ef65cb95ae8e531288ddf8e377026e97c883a85",
+      "actual": "普通固定 Git+JSON/AST 读取实际统一入口，非运行旧工具；root复跑除elapsed_ns外逐值一致"
+    },
+    "authority": {
+      "prd": "91b34755784a109168c2965220ebcf15edd5c789:28d62db72983b5274429efc2ec4611d108d73501",
+      "r002": "1a6ffed6b5c64897a75e573a33c42691f759e4e9:3275050c646276c8bfc35cce87909fd0d42a0cd4",
+      "r003": "077f4ac5bd692fd51adf7317b18dd9e71c73cf1d:af01c3259538e8f9db5900b46e827c1cf31888f0",
+      "score": "7ed50209a36babb7b6308f89355b37a68ccfb979:0a2b178ea5a758c80969a585661370860ccd1184",
+      "catalog_checkpoint": "4dec7872916dd8e0f78d327b28418a844e80a271:.handoff/checkpoints/DF-Model-Tools-Catalog-v1-008ff2cb.json blob4033621d62f0d4e955ac8812a8b73f755ea2a86d",
+      "subset": "4dec7872916dd8e0f78d327b28418a844e80a271:.handoff/model-tools/v1/README.md blob a8b2d6c4198399e725b0f940d7f75bcdd467c3d3"
+    },
+    "dynamic_counts": [
+      [
+        34,
+        10
+      ],
+      [
+        35,
+        11
+      ],
+      [
+        36,
+        12
+      ]
+    ],
+    "actual_score003_corrected": 70,
+    "decision": {
+      "old_fixed_002": "DENIED_SCOPE_MISMATCH. Actual 002 source only fixed REQ and literal run, reopen; new request different. Zero old port invocation. No generalized runtime claim.",
+      "old_catalog_entries": [
+        "local-evidence",
+        "github-evidence",
+        "task-queue",
+        "receipt-check",
+        "packet-preflight"
+      ],
+      "old_catalog": "HISTORICAL_METADATA_VERIFIED_CURRENT_CATALOG_HOLD: fixed checkpoint metadata-only, individual helper not rerun/current package/runtime/authority unknown; subset README confirms not complete installed catalog; no discover_tools invocation or private manifest access; no candidate execution.",
+      "selected_route": "actual ordinary exact Git + JSON/AST fixed source read. For genuinely distinct next task with actual need, choose a currently qualified exact callable with input/authority otherwise HOLD; not an actual tool dispatch or new credential."
+    },
+    "tests": {
+      "author": "4/4 in 0.456s",
+      "primary": "4/4 in 0.298s fresh exact ZIP; actual semantic output sequence equal except elapsed_ns",
+      "controls": "wrong blob, missing increment, tampered ZIP, extra path operation; duplicate/wrong parent/order/missing add; score parent/mismatch; actual scope/counts"
+    }
+  },
+  "dogfooding": {
+    "actual": "fixed 002 and 003 proof/PRD assets consumed via actual read-only entry; ordinary direct tools selected as simpler; no forced component run; no general efficacy"
+  },
+  "prd_delta": {
+    "base": "DF-PRD-FULL-CAPABILITY-COMPOSITION-001 plus DF-COMB-002/003 overlays",
+    "add": [
+      {
+        "id": "C19B",
+        "parent": "C19",
+        "name": "固定公开权威增量能力视图与002非固定任务拒绝",
+        "implementation_source": "004 bounded read-only JSON/Git blob verification and AST inspection, existing catalog historical metadata",
+        "state": "VERIFIED_SCOPED",
+        "checked": true,
+        "scope": "4 fixed public authority inputs + 4 fixed registry sources (exact blobs), current known 002 bundle fixed request only; read-only output and real rejection",
+        "evidence": "actual snapshot+independent source recalculation+4/4 root reproducibility",
+        "remaining": "no actual catalog dispatcher, general tool invocation, arbitrary current task, dynamic provider or authority; C19 PARTIAL"
+      }
+    ],
+    "update": [
+      {
+        "id": "C19",
+        "state": "PARTIAL",
+        "checked": false,
+        "finding": "Existing catalog historical metadata only. Actual fixed C19A task executor not general. 004 read-only current view is scoped new atom; standard transport/current legitimate component integration remains."
+      }
+    ],
+    "unchanged": [
+      "C08/C16 PARTIAL",
+      "C20 PARTIAL native cost UNKNOWN",
+      "C22 HOLD_UNKNOWN",
+      "C26 partial",
+      "first release not accepted"
+    ],
+    "counts_after_overlay": {
+      "atomic_rows": 37,
+      "scoped_checked": 13,
+      "source_ideas": 56
+    }
+  },
+  "self_review": {
+    "scores": [
+      9,
+      9,
+      8,
+      9,
+      9,
+      8,
+      10,
+      9
+    ],
+    "basis": [
+      "exact C13 task",
+      "reused fixed original source+overlays",
+      "real scope refusal but fixed snapshot/metadata, initial missing catalog fallback",
+      "found legitimate fixed historical evidence and avoided blocked routes",
+      "independent roles + root actual test",
+      "fixed input, narrow scope no dispatch",
+      "unverified catalog and no benefit/fee stated",
+      "actual 003→004 immediate after final prompt"
+    ],
+    "prior_two": "UNVERIFIED different tasks; compare observed continuity only, not underlying capability",
+    "disposition": "CONTINUE"
+  },
+  "independent_cold": {
+    "seat": "comb004_cold",
+    "scores": [
+      9,
+      9,
+      8,
+      9,
+      9,
+      8,
+      10,
+      9
+    ],
+    "sum": 71,
+    "decision": "GO_NARROW_SCOPE",
+    "basis": "actual fixed ZIP+output+initial output, eight Git blob identities, independent state arithmetic and score correction; exact 002 source constraints and five candidate metadata/lack of current authority, root 4/4 actual fresh repro; independent cold read-only no re-run.",
+    "limits": "no general dispatch/catalog qualification, no formal acceptance, no net benefit or native cost, fixed snapshot only. Previous rounds not comparable; 003 correction preserved.",
+    "disposition": "CONTINUE"
+  },
+  "new_spend": 0,
+  "native_actual_cost": "UNKNOWN",
+  "formal_G2": false,
+  "formal_acceptance_change": false,
+  "release": false,
+  "archive_scope": "sanitized facts only, private reproducible artifact preserved, no raw internal paths/credentials"
+}
