@@ -1,0 +1,16 @@
+{
+  "round": "DF-FR-036",
+  "owner_approval": "Sentinel_eb7ed13146588191a83a6c612bae1505",
+  "scope": "Cloud Windows only, synthetic contract correction; original machine, real data and existing package unchanged. Preserve FR029 HOLD 9526300753ec6b417a5ddee45043eb2c980e85be and 7dcde150526b4df5ba9197fbf42f278f273efb92.",
+  "goal": "Distinguish current effective privilege from account group membership, not bypass UAC or platform permissions.",
+  "predicate": "Native read-only OpenThreadToken must fail ERROR_NO_TOKEN=1008; OpenProcessToken TOKEN_QUERY, TokenTypePrimary, TokenElevation=0, exact Medium SID S-1-16-8192, TokenUser unchanged SID grammar, TokenUIAccess=0 and TokenIsAppContainer=0. CheckTokenMembership(NULL, built-in Admin binary SID) succeeds false. A: Default=1, no Admin SID; B: Limited=3, precisely one admin SID with deny-only set and ENABLED unset. Record ENABLED_BY_DEFAULT without using it as effective access criterion (initial independent draft explicitly corrected this distinction); any malformed, conflicting or unknown fact HOLD. Full=2/high/mediumplus/low/System/enabled admin/disabled not deny-only/membership mismatch/impersonation reject. No token creation, duplication, adjustment, linked-token use, impersonation, UAC or registry change. Recheck at guard boundary; report no identities or raw token.",
+  "implementation": "Strict WinDLL ABI pointer-width types; validated size/offset/alignment/bounds/valid SID before native reads; close all handles. Native returns only enums/booleans/reason. Keep pinned V1 secondary native ordinary check and ALL FR029 existing ACL/SID ownership/private path/reparse/fixed payload/metadata/atomic/reopen gates unchanged. Real CLI remains locked, no original package replacement.",
+  "test": "Pure classifier table including A/B and all negatives, independently recomputed. Cloud Windows actual naturally privileged token must refuse before file I/O; existing legal FR026 ordinary test user path for actual standard synthetic qualification, with no admin creation/UAC change and verified cleanup; natural existing filtered medium only if already legitimately accessible, otherwise ACTUAL_FILTERED_NOT_RUN/HOLD, no mock promotion. Use FR027 explicit exit contract, terminal result verified. No full old synthetic replay beyond necessary single actual qualification (if meaningful), no paid calls. Actual original unchanged. Independent cold and evidence preservation.",
+  "sources": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-checktokenmembership",
+    "https://learn.microsoft.com/en-us/windows/win32/secauthz/sid-attributes-in-an-access-token",
+    "https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-gettokeninformation",
+    "https://learn.microsoft.com/en-us/windows/desktop/api/processthreadsapi/nf-processthreadsapi-openthreadtoken"
+  ],
+  "review": "Independent draft and revision; final resolve ENABLED_BY_DEFAULT as descriptive not effective membership, fail closed on actual privilege or inconsistent token type."
+}
