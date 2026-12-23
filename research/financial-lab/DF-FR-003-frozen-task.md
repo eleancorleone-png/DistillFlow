@@ -1,0 +1,6 @@
+# DF-FR-003 C13 正式定稿：复用引擎官方扩展口模拟独立Oracle资金结算
+前序002固定回执 3d44a56a694295aee8a7a5cbf3af408fece4b540：实际四组差异为0.02，独立7案例复现；真实数据两次未核实redirect拒绝0B。独立起草、修订与数学预期已事前给出。工程席探索性初试另保留（直接模块pre_process收到mark未收到index；官方Strategy.subscribe_index_prices/on_index_price可传递已见事件；这不是正式冷评）。
+A 复用固定rc11既有官方 SimulationModule，process读取实际持仓，返回真实Money调整并ack；不改底层、不手工虚构引擎余额、不以mark模拟oracle、不发送原生FundingRateUpdate或重复扣款。无module且无原生事件对照钱包9999.90。冻结q±0.100、entry1000、fee0.10、mark1100、oracle900、rate±.001，初始钱包10000；四象限独立合成engine，首次同号9999.81、异号9999.99；第二独立周期oracle1000，费率不变，余额分别9999.71、10000.09。官方 https://nautilustrader.io/docs/latest/concepts/backtesting/simulation-modules/ 仅机制候选，以实际rc11行为验证。
+验证真实position snapshot、module process及ack、前/边界/后钱包、一次结算，若精确同时事件顺序不明保留UNKNOWN，主样本不含同时成交。instrument/account/settlement UTC ns唯一key版本绑定，仅基于截止时点已经可知的独立合成rate/oracle，缺失/陈旧/未来/非法、币种/标的错误拒绝，不使用mark替代，不延后回溯；重复相同/冲突key不二次应用；空仓与结算后入场不计，故障ack后是否已入账UNKNOWN并停止，不盲重试；意外挂native事件必须输入层拒绝。mark与index实际缓存分别原值，不将持仓风险/强平或真实费率已验证扩大。独立Decimal数学+真实引擎独立复跑；若hook不支持真实ack或安全隔离不成立，ADAPTER_API_HOLD而不是重写全引擎。实际探索性结果全部保留，与最终冻输入分开。
+B 真实数据来源独立HOLD：AWS Registry of Open Data Lighter历史交易/OI候选，但登记页软件/文档许可并不证明原始市场数据许可，完整L2、已结算资金费率/费用覆盖亦未证。不取样、不付费AWS、不重复CryptoHFTData失败请求、不绕行或使用Binance镜像。主线继续。
+无真实交易、账户、费用、发布，M1–M9、正式G2不改变。真实证据自评冷评归档后接续有限深度等必要增量。
