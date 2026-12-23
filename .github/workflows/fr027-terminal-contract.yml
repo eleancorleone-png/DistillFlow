@@ -1,0 +1,175 @@
+name: FR027 isolated terminal contract contrasts
+on:
+  push:
+    branches: [experiment/fr023b-windows-ordinary-import]
+    paths: ['.github/workflows/fr027-terminal-contract.yml']
+permissions:
+  contents: read
+jobs:
+  terminal:
+    runs-on: windows-2025
+    timeout-minutes: 4
+    steps:
+      - name: legacy
+        id: legacy
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $mode='legacy'
+          $root=Join-Path $env:RUNNER_TEMP ('fr027_'+$env:GITHUB_RUN_ID+'_'+$env:GITHUB_RUN_ATTEMPT+'_'+$mode)
+          if(Test-Path -LiteralPath $root){throw 'PREEXISTING_MARKER'}
+          Set-Content -LiteralPath $root -Value 'FR027_FIXED_OWNED_MARKER' -NoNewline -Encoding utf8NoBOM
+          if((Get-Content -LiteralPath $root -Raw) -cne 'FR027_FIXED_OWNED_MARKER'){throw 'MARKER_CREATE'}
+          $code="import sys,json;print(json.dumps(dict(status='OK',count=1),separators=(',',':')));sys.exit(2)"
+          $old=$ErrorActionPreference
+          try { $ErrorActionPreference='Continue'; $body=& py -3.12 -I -B -c $code; $nativeRc=$LASTEXITCODE } finally {$ErrorActionPreference=$old}
+          $rcOK=($nativeRc -eq 2);$receiptOK=(@($body).Count -eq 1 -and $body -ceq '{"status":"OK","count":1}')
+          if($mode -cne 'cleanup_false'){Remove-Item -LiteralPath $root -Force}
+          $cleanupOK=!(Test-Path -LiteralPath $root)
+          $mask=[string][int]$rcOK+[string][int]$receiptOK+[string][int]$cleanupOK
+          Write-Output ('FR027 '+$mode+' rc='+$nativeRc+' mask='+$mask)
+          if($mode -in @('legacy','corrected') -and $mask -ceq '111'){
+            Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'gate=ALL_GATES'
+            if($mode -ceq 'corrected'){exit 0}
+            Write-Output 'FR027_LEGACY_FALLTHROUGH'
+          }elseif($mode -ceq 'wrong_rc' -and $mask -ceq '011'){Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'gate=RC_REFUSED';exit 1}
+          elseif($mode -ceq 'wrong_receipt' -and $mask -ceq '101'){Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'gate=RECEIPT_REFUSED';exit 1}
+          elseif($mode -ceq 'cleanup_false' -and $mask -ceq '110'){Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'gate=CLEANUP_REFUSED';exit 1}
+          else{throw 'UNEXPECTED_CONTRAST'}
+      - name: corrected
+        id: corrected
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $mode='corrected'
+          $root=Join-Path $env:RUNNER_TEMP ('fr027_'+$env:GITHUB_RUN_ID+'_'+$env:GITHUB_RUN_ATTEMPT+'_'+$mode)
+          if(Test-Path -LiteralPath $root){throw 'PREEXISTING_MARKER'}
+          Set-Content -LiteralPath $root -Value 'FR027_FIXED_OWNED_MARKER' -NoNewline -Encoding utf8NoBOM
+          if((Get-Content -LiteralPath $root -Raw) -cne 'FR027_FIXED_OWNED_MARKER'){throw 'MARKER_CREATE'}
+          $code="import sys,json;print(json.dumps(dict(status='OK',count=1),separators=(',',':')));sys.exit(2)"
+          $old=$ErrorActionPreference
+          try { $ErrorActionPreference='Continue'; $body=& py -3.12 -I -B -c $code; $nativeRc=$LASTEXITCODE } finally {$ErrorActionPreference=$old}
+          $rcOK=($nativeRc -eq 2);$receiptOK=(@($body).Count -eq 1 -and $body -ceq '{"status":"OK","count":1}')
+          if($mode -cne 'cleanup_false'){Remove-Item -LiteralPath $root -Force}
+          $cleanupOK=!(Test-Path -LiteralPath $root)
+          $mask=[string][int]$rcOK+[string][int]$receiptOK+[string][int]$cleanupOK
+          Write-Output ('FR027 '+$mode+' rc='+$nativeRc+' mask='+$mask)
+          if($mode -in @('legacy','corrected') -and $mask -ceq '111'){
+            Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'gate=ALL_GATES'
+            if($mode -ceq 'corrected'){exit 0}
+            Write-Output 'FR027_LEGACY_FALLTHROUGH'
+          }elseif($mode -ceq 'wrong_rc' -and $mask -ceq '011'){Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'gate=RC_REFUSED';exit 1}
+          elseif($mode -ceq 'wrong_receipt' -and $mask -ceq '101'){Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'gate=RECEIPT_REFUSED';exit 1}
+          elseif($mode -ceq 'cleanup_false' -and $mask -ceq '110'){Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'gate=CLEANUP_REFUSED';exit 1}
+          else{throw 'UNEXPECTED_CONTRAST'}
+      - name: wrong_rc
+        id: wrong_rc
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $mode='wrong_rc'
+          $root=Join-Path $env:RUNNER_TEMP ('fr027_'+$env:GITHUB_RUN_ID+'_'+$env:GITHUB_RUN_ATTEMPT+'_'+$mode)
+          if(Test-Path -LiteralPath $root){throw 'PREEXISTING_MARKER'}
+          Set-Content -LiteralPath $root -Value 'FR027_FIXED_OWNED_MARKER' -NoNewline -Encoding utf8NoBOM
+          if((Get-Content -LiteralPath $root -Raw) -cne 'FR027_FIXED_OWNED_MARKER'){throw 'MARKER_CREATE'}
+          $code="import sys,json;print(json.dumps(dict(status='OK',count=1),separators=(',',':')));sys.exit(3)"
+          $old=$ErrorActionPreference
+          try { $ErrorActionPreference='Continue'; $body=& py -3.12 -I -B -c $code; $nativeRc=$LASTEXITCODE } finally {$ErrorActionPreference=$old}
+          $rcOK=($nativeRc -eq 2);$receiptOK=(@($body).Count -eq 1 -and $body -ceq '{"status":"OK","count":1}')
+          if($mode -cne 'cleanup_false'){Remove-Item -LiteralPath $root -Force}
+          $cleanupOK=!(Test-Path -LiteralPath $root)
+          $mask=[string][int]$rcOK+[string][int]$receiptOK+[string][int]$cleanupOK
+          Write-Output ('FR027 '+$mode+' rc='+$nativeRc+' mask='+$mask)
+          if($mode -in @('legacy','corrected') -and $mask -ceq '111'){
+            Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'gate=ALL_GATES'
+            if($mode -ceq 'corrected'){exit 0}
+            Write-Output 'FR027_LEGACY_FALLTHROUGH'
+          }elseif($mode -ceq 'wrong_rc' -and $mask -ceq '011'){Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'gate=RC_REFUSED';exit 1}
+          elseif($mode -ceq 'wrong_receipt' -and $mask -ceq '101'){Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'gate=RECEIPT_REFUSED';exit 1}
+          elseif($mode -ceq 'cleanup_false' -and $mask -ceq '110'){Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'gate=CLEANUP_REFUSED';exit 1}
+          else{throw 'UNEXPECTED_CONTRAST'}
+      - name: wrong_receipt
+        id: wrong_receipt
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $mode='wrong_receipt'
+          $root=Join-Path $env:RUNNER_TEMP ('fr027_'+$env:GITHUB_RUN_ID+'_'+$env:GITHUB_RUN_ATTEMPT+'_'+$mode)
+          if(Test-Path -LiteralPath $root){throw 'PREEXISTING_MARKER'}
+          Set-Content -LiteralPath $root -Value 'FR027_FIXED_OWNED_MARKER' -NoNewline -Encoding utf8NoBOM
+          if((Get-Content -LiteralPath $root -Raw) -cne 'FR027_FIXED_OWNED_MARKER'){throw 'MARKER_CREATE'}
+          $code="import sys,json;print(json.dumps(dict(status='OK',count=0),separators=(',',':')));sys.exit(2)"
+          $old=$ErrorActionPreference
+          try { $ErrorActionPreference='Continue'; $body=& py -3.12 -I -B -c $code; $nativeRc=$LASTEXITCODE } finally {$ErrorActionPreference=$old}
+          $rcOK=($nativeRc -eq 2);$receiptOK=(@($body).Count -eq 1 -and $body -ceq '{"status":"OK","count":1}')
+          if($mode -cne 'cleanup_false'){Remove-Item -LiteralPath $root -Force}
+          $cleanupOK=!(Test-Path -LiteralPath $root)
+          $mask=[string][int]$rcOK+[string][int]$receiptOK+[string][int]$cleanupOK
+          Write-Output ('FR027 '+$mode+' rc='+$nativeRc+' mask='+$mask)
+          if($mode -in @('legacy','corrected') -and $mask -ceq '111'){
+            Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'gate=ALL_GATES'
+            if($mode -ceq 'corrected'){exit 0}
+            Write-Output 'FR027_LEGACY_FALLTHROUGH'
+          }elseif($mode -ceq 'wrong_rc' -and $mask -ceq '011'){Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'gate=RC_REFUSED';exit 1}
+          elseif($mode -ceq 'wrong_receipt' -and $mask -ceq '101'){Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'gate=RECEIPT_REFUSED';exit 1}
+          elseif($mode -ceq 'cleanup_false' -and $mask -ceq '110'){Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'gate=CLEANUP_REFUSED';exit 1}
+          else{throw 'UNEXPECTED_CONTRAST'}
+      - name: cleanup_false
+        id: cleanup_false
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $mode='cleanup_false'
+          $root=Join-Path $env:RUNNER_TEMP ('fr027_'+$env:GITHUB_RUN_ID+'_'+$env:GITHUB_RUN_ATTEMPT+'_'+$mode)
+          if(Test-Path -LiteralPath $root){throw 'PREEXISTING_MARKER'}
+          Set-Content -LiteralPath $root -Value 'FR027_FIXED_OWNED_MARKER' -NoNewline -Encoding utf8NoBOM
+          if((Get-Content -LiteralPath $root -Raw) -cne 'FR027_FIXED_OWNED_MARKER'){throw 'MARKER_CREATE'}
+          $code="import sys,json;print(json.dumps(dict(status='OK',count=1),separators=(',',':')));sys.exit(2)"
+          $old=$ErrorActionPreference
+          try { $ErrorActionPreference='Continue'; $body=& py -3.12 -I -B -c $code; $nativeRc=$LASTEXITCODE } finally {$ErrorActionPreference=$old}
+          $rcOK=($nativeRc -eq 2);$receiptOK=(@($body).Count -eq 1 -and $body -ceq '{"status":"OK","count":1}')
+          if($mode -cne 'cleanup_false'){Remove-Item -LiteralPath $root -Force}
+          $cleanupOK=!(Test-Path -LiteralPath $root)
+          $mask=[string][int]$rcOK+[string][int]$receiptOK+[string][int]$cleanupOK
+          Write-Output ('FR027 '+$mode+' rc='+$nativeRc+' mask='+$mask)
+          if($mode -in @('legacy','corrected') -and $mask -ceq '111'){
+            Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'gate=ALL_GATES'
+            if($mode -ceq 'corrected'){exit 0}
+            Write-Output 'FR027_LEGACY_FALLTHROUGH'
+          }elseif($mode -ceq 'wrong_rc' -and $mask -ceq '011'){Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'gate=RC_REFUSED';exit 1}
+          elseif($mode -ceq 'wrong_receipt' -and $mask -ceq '101'){Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'gate=RECEIPT_REFUSED';exit 1}
+          elseif($mode -ceq 'cleanup_false' -and $mask -ceq '110'){Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'gate=CLEANUP_REFUSED';exit 1}
+          else{throw 'UNEXPECTED_CONTRAST'}
+      - name: Independently verify exact outcomes and cleanup
+        if: always() && !cancelled()
+        shell: pwsh
+        env:
+          LEGACY_OUTCOME: ${{ steps.legacy.outcome }}
+          LEGACY_GATE: ${{ steps.legacy.outputs.gate }}
+          CORRECTED_OUTCOME: ${{ steps.corrected.outcome }}
+          CORRECTED_GATE: ${{ steps.corrected.outputs.gate }}
+          WRONG_RC_OUTCOME: ${{ steps.wrong_rc.outcome }}
+          WRONG_RC_GATE: ${{ steps.wrong_rc.outputs.gate }}
+          WRONG_RECEIPT_OUTCOME: ${{ steps.wrong_receipt.outcome }}
+          WRONG_RECEIPT_GATE: ${{ steps.wrong_receipt.outputs.gate }}
+          CLEANUP_FALSE_OUTCOME: ${{ steps.cleanup_false.outcome }}
+          CLEANUP_FALSE_GATE: ${{ steps.cleanup_false.outputs.gate }}
+        run: |
+          $ErrorActionPreference='Stop'
+          $root=Join-Path $env:RUNNER_TEMP ('fr027_'+$env:GITHUB_RUN_ID+'_'+$env:GITHUB_RUN_ATTEMPT+'_cleanup_false')
+          if(!(Test-Path -LiteralPath $root) -or (Get-Content -LiteralPath $root -Raw) -cne 'FR027_FIXED_OWNED_MARKER'){throw 'NEGATIVE_MARKER_UNVERIFIED'}
+          Remove-Item -LiteralPath $root -Force
+          foreach($m in @('legacy','corrected','wrong_rc','wrong_receipt','cleanup_false')){
+            if(Test-Path -LiteralPath (Join-Path $env:RUNNER_TEMP ('fr027_'+$env:GITHUB_RUN_ID+'_'+$env:GITHUB_RUN_ATTEMPT+'_'+$m))){throw 'MARKER_REMAINS'}
+          }
+          $actual=@($env:LEGACY_OUTCOME,$env:CORRECTED_OUTCOME,$env:WRONG_RC_OUTCOME,$env:WRONG_RECEIPT_OUTCOME,$env:CLEANUP_FALSE_OUTCOME) -join '|'
+          $gates=@($env:LEGACY_GATE,$env:CORRECTED_GATE,$env:WRONG_RC_GATE,$env:WRONG_RECEIPT_GATE,$env:CLEANUP_FALSE_GATE) -join '|'
+          Write-Output ('FR027_OUTCOMES '+$actual)
+          Write-Output ('FR027_GATES '+$gates)
+          if($actual -cne 'failure|success|failure|failure|failure' -or $gates -cne 'ALL_GATES|ALL_GATES|RC_REFUSED|RECEIPT_REFUSED|CLEANUP_REFUSED'){throw 'TERMINAL_CONTRACT_HOLD'}
+          Write-Output 'FR027_ALL_CONTRASTS_AND_CLEANUP_PASS'
+          exit 0
