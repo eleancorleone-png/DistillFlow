@@ -1,0 +1,152 @@
+name: DF COMB019 exact public wheel supply
+on:
+  push:
+    branches: [experiment/df-comb019-wheel-supply]
+    paths: ['.github/workflows/df-comb019-wheel-supply.yml']
+permissions:
+  contents: read
+concurrency:
+  group: df-comb019-exact-wheel-supply
+  cancel-in-progress: false
+jobs:
+  supply:
+    if: github.run_attempt == 1 && github.repository == 'eleancorleone-png/DistillFlow' && github.ref == 'refs/heads/experiment/df-comb019-wheel-supply' && github.event_name == 'push' && !github.event.forced && !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12.16'
+          architecture: x64
+          check-latest: false
+      - name: Exact official wheels and isolated offline index resolution
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test -z "${DEEPSEEK_API_KEY:-}${AWS_ACCESS_KEY_ID:-}${GITHUB_TOKEN:-}"
+          cd "$(mktemp -d "$RUNNER_TEMP/comb019.XXXXXX")"
+          cat > pins.txt <<'PINS'
+          annotated-types==0.8.0
+          anyio==4.14.2
+          attrs==26.1.0
+          certifi==2026.10.19
+          cffi==2.1.1
+          click==8.4.2
+          cryptography==50.0.0
+          h11==0.16.0
+          httpcore==1.0.9
+          httpx==0.28.1
+          httpx-sse==0.4.3
+          idna==3.18
+          jsonschema==4.26.0
+          jsonschema-specifications==2025.9.1
+          pycparser==3.0
+          pydantic==2.13.4
+          pydantic-core==2.46.4
+          pydantic-settings==2.15.0
+          pyjwt==2.13.0
+          python-dotenv==1.2.2
+          python-multipart==0.0.32
+          referencing==0.37.0
+          rpds-py==2026.6.3
+          sse-starlette==3.4.8
+          starlette==1.6.0
+          typing-extensions==4.16.0
+          typing-inspection==0.4.3
+          uvicorn==0.52.1
+          PINS
+          python -I -B - <<'PY'
+          import hashlib,json,platform,sys,urllib.request,urllib.parse,zipfile,pathlib,email.parser,stat
+          from pip._vendor.packaging.tags import sys_tags
+          from pip._vendor.packaging.utils import parse_wheel_filename,canonicalize_name
+          from pip._vendor.packaging.specifiers import SpecifierSet
+          from pip._vendor.packaging.version import Version
+          assert sys.version_info[:3]==(3,12,16) and platform.machine()=='x86_64' and sys.platform=='linux'
+          print('RUNTIME',platform.python_version(),platform.machine(),platform.libc_ver(),flush=True)
+          h=lambda x:hashlib.sha256(x).hexdigest()
+          raw=pathlib.Path('pins.txt').read_bytes()
+          assert len(raw)==525 and h(raw)=='f5afefe101f69d1dc01568aaa4890d05b6ef9f97ec1b8bc5c572ad181775f576'
+          pins=dict(x.split('==') for x in raw.decode().splitlines()); assert len(pins)==28
+          pins['mcp']='1.30.0'
+          pinned={
+          'annotated-types':'f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0',
+          'attrs':'c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309',
+          'h11':'63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86',
+          'httpcore':'2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55',
+          'jsonschema':'d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce',
+          'jsonschema-specifications':'98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe',
+          'referencing':'381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231',
+          'typing-extensions':'481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8',
+          'mcp':'666edb5009503e1047c9d60346a756f94b261f05cc2625f23d41c728ffc484d0',
+          'anyio':'9f505dda5ac9f0c8309b5e8bd445a8c2bf7246f3ce950121e45ea15bc41d1494',
+          }
+          def check_url(url):
+              u=urllib.parse.urlsplit(url);assert u.scheme=='https' and u.netloc in ('pypi.org','files.pythonhosted.org') and not u.username and not u.password
+          class Redirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  check_url(newurl);return super().redirect_request(req,fp,code,msg,headers,newurl)
+          opener=urllib.request.build_opener(Redirect())
+          def get(url,cap):
+              check_url(url)
+              with opener.open(url,timeout=20) as r:
+                  check_url(r.geturl());b=r.read(cap+1);assert len(b)<=cap;return b
+          tag_order={t:i for i,t in enumerate(sys_tags())}
+          wh=pathlib.Path('wheels');wh.mkdir();manifest=[];lock=[]
+          for name,version in sorted(pins.items()):
+              data=json.loads(get(f'https://pypi.org/pypi/{name}/{version}/json',8*1024*1024))
+              options=[]
+              for x in data['urls']:
+                  if x['packagetype']!='bdist_wheel' or x['yanked']:continue
+                  fn=x['filename'];n,v,_,tags=parse_wheel_filename(fn)
+                  if n!=name or v!=Version(version):continue
+                  req=x.get('requires_python')
+                  if req and not SpecifierSet(req).contains('3.12.16'):continue
+                  rank=min((tag_order[t] for t in tags if t in tag_order),default=10**9)
+                  if rank==10**9:continue
+                  if name in pinned and x['digests']['sha256']!=pinned[name]:continue
+                  options.append((rank,fn,x))
+              assert options,('NO_COMPATIBLE_NONYANKED_WHEEL',name,version)
+              _,fn,x=min(options,key=lambda y:(y[0],y[1]))
+              assert pathlib.PurePosixPath(fn).name==fn and urllib.parse.urlsplit(x['url']).netloc=='files.pythonhosted.org'
+              size=x['size'];assert 0<size<=64*1024*1024
+              b=get(x['url'],size);digest=h(b);assert len(b)==size and digest==x['digests']['sha256']
+              p=wh/fn;p.write_bytes(b)
+              with zipfile.ZipFile(p) as z:
+                  names=z.namelist();assert len(names)==len(set(names))
+                  assert sum(i.file_size for i in z.infolist())<=256*1024*1024
+                  for i in z.infolist():
+                      q=pathlib.PurePosixPath(i.filename);assert not q.is_absolute() and '..' not in q.parts and '\\' not in i.filename and not stat.S_ISLNK(i.external_attr>>16)
+                  assert not any(n.lower().endswith('.pth') for n in names),('UNREVIEWED_PTH',name)
+                  meta=[n for n in names if n.endswith('.dist-info/METADATA')];assert len(meta)==1
+                  m=z.read(meta[0]);md=email.parser.BytesParser().parsebytes(m)
+                  assert canonicalize_name(md['Name'])==name and Version(md['Version'])==Version(version)
+                  lic=[{'path':n,'sha256':h(z.read(n))} for n in names if not n.endswith('/') and ('/licenses/' in n.lower() or pathlib.PurePosixPath(n).name.lower().startswith(('license','copying','notice')))]
+              row={'name':name,'version':version,'wheel':fn,'size':size,'sha256':digest,'official_url':x['url'],'metadata_sha256':h(m),'license_expression':md.get('License-Expression'),'license':md.get('License'),'license_classifiers':[c for c in md.get_all('Classifier',[]) if c.startswith('License ::')],'license_files':lic,'requires_dist':md.get_all('Requires-Dist',[]),'known_pin':name in pinned}
+              manifest.append(row);lock.append(f"{name+'[crypto]' if name=='pyjwt' else name}=={version} --hash=sha256:{digest}")
+              print('VERIFIED_WHEEL',name,version,fn,digest,size,flush=True)
+          assert len(manifest)==29 and len(list(wh.iterdir()))==29
+          encoded=json.dumps(manifest,sort_keys=True,separators=(',',':')).encode();pathlib.Path('manifest.json').write_bytes(encoded)
+          pathlib.Path('lock.txt').write_text('\n'.join(lock)+'\n')
+          print('MANIFEST_SHA256',h(encoded),'TOTAL_WHEEL_BYTES',sum(x['size'] for x in manifest),flush=True)
+          for row in manifest:print('MANIFEST_ROW',json.dumps(row,sort_keys=True),flush=True)
+          print('ADVISORY_SCOPE PyJWT 2.13.0 known affected GHSA-r6x4-923q-g947 GHSA-8wjv-2p76-3863; no tokens or auth/HTTP deployment; no production security qualification',flush=True)
+          PY
+          python -I -m venv v
+          test "$(grep '^include-system-site-packages' v/pyvenv.cfg)" = 'include-system-site-packages = false'
+          PIP_CONFIG_FILE=/dev/null v/bin/python -I -m pip --isolated --disable-pip-version-check install --no-index --only-binary=:all: --find-links="$PWD/wheels" --require-hashes -r lock.txt
+          v/bin/python -I -m pip --isolated --disable-pip-version-check check
+          v/bin/python -I -B - <<'PY'
+          import importlib.metadata as m,sys,pathlib,json,re
+          canon=lambda s:re.sub(r'[-_.]+','-',s).lower()
+          expected={x['name']:x['version'] for x in json.loads(pathlib.Path('manifest.json').read_bytes())}
+          actual={canon(d.metadata['Name']):d.version for d in m.distributions()}
+          assert {k:v for k,v in actual.items() if k not in ('pip','setuptools')}==expected and sys.prefix!=sys.base_prefix
+          from mcp.client.stdio import stdio_client
+          from mcp.server.fastmcp import FastMCP
+          import mcp
+          assert pathlib.Path(mcp.__file__).resolve().is_relative_to(pathlib.Path(sys.prefix).resolve())
+          print('EXACT_VENV_INVENTORY',json.dumps(actual,sort_keys=True))
+          print('SCOPED_SUPPLY_ONLY_PASS; index-disabled fresh venv, no host fallback, no JWT decode, no original 018 payload, no retained wheel artifact, transfer not established')
+          PY
