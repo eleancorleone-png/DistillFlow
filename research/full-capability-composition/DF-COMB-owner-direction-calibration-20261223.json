@@ -1,0 +1,34 @@
+{
+  "document": "DF-COMB-OWNER-DIRECTION-CALIBRATION-20261223",
+  "owner_decision_at": "2026-12-23T18:23:29+08:00",
+  "phase": "CAPABILITY_BUILDOUT",
+  "current_work": "009 ongoing, not interrupted",
+  "decision": "Apply existing D construction-phase full parallelism and F global awareness / proactive direction calibration. C §13.2 drafting primarily uses remaining global PRD capability, delivery contribution and comparative priority, not default continuation of predecessor or cold-review local gap. Allow batch inheritance, parallel combinations and batch validation. Non-critical defects recorded and handled as appropriate; focus resources only on actual delivery-critical blocker. Independent prompt revision assesses global priority as well as local rationality. Existing self/cold review, final prompt, archival, autonomous continuation and Dogfooding unchanged; no new process stage, PRD modification or weakened acceptance.",
+  "governance_fixed": {
+    "D": {
+      "commit": "cac57abf56fc941bff899097fac13830dc0e692d",
+      "blob": "bd0bc48fbd77410fd34bac437a303ad69d32e655"
+    },
+    "F": {
+      "commit": "9d95bb07a0599d8842ab701b1693df5a7c829f56",
+      "blob": "6fbf151bb1f4df24fd472f332a9aadd79ad35c3f"
+    },
+    "C": {
+      "commit": "5f4bb34ee68f677a010913b60c29aa7546556420",
+      "blob": "eefca1824eb29b051f85b4061d1d2adea62f4000"
+    },
+    "prd": {
+      "commit": "91b34755784a109168c2965220ebcf15edd5c789",
+      "blob": "28d62db72983b5274429efc2ec4611d108d73501"
+    }
+  },
+  "actual_status": {
+    "latest_closed_round": "DF-COMB-008",
+    "commit": "c99d2dcce98dd91113b048b69694f5c8507e87de",
+    "atomic_rows": 41,
+    "verified_scoped": 17,
+    "ongoing": "DF-COMB-009",
+    "ongoing_prompt": "57bc58669bcaf027b1b678bb0cc3cf566fb9f485"
+  },
+  "implementation": "In existing next-round draft and independent revision, use PRD+verified overlays, select broad high-contribution capability bundles based on real implementation source, dependencies, budget, permission, feasibility and independent actual evidence. Parallelize separable buildout/validation in existing round, avoid conflicting edits; noncritical defects deferred without discarding evidence. Consider C04/C10/C11/C14/C21/C23/C25/C29/C31 separately from ongoing C08, not pre-order or guaranteed direction. Prioritize actual first-candidate usability and broader novel capabilities; only trigger concentration for proven critical blockage. No new approval/mandatory report. No formal release or prior acceptance change."
+}
