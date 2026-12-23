@@ -1,0 +1,21 @@
+{
+  "round": "DF-COMB-005",
+  "parent": {
+    "commit": "b7ba7df8bed68056a950c22fb0b18cf6b232b491",
+    "path": "research/full-capability-composition/DF-COMB-004-receipt.json",
+    "blob": "2036dcae8d83d3f94740156c03658647930ec79f",
+    "readback": "EXACT"
+  },
+  "roles": {
+    "draft": "004 independent cold comb004_cold",
+    "revision": "new independent comb005_prompt_review",
+    "platform_history_isolation": "UNVERIFIED; ordinary scope per C13"
+  },
+  "prompt": "DF-COMB-005-MCP-LOCAL-PORT-COMPOSITION\n目标：继承官方成熟 MCP Python SDK，让单一新的云端本地宿主通过独立标准 stdio 进程发现、调用两个既有合格的有界只读组件，回答新的公开工程问题：现有成本／缓存原则与 V1 Meter.settle_batch 的真实语义能否支持后续全能力组合记账设计？不把账本语义视为 native Dot 实际成本。通过本发生推进 C07/C19 的具体局部，并为 C33 留下可替换接口证据；不是再造注册表或复跑历史演示。\n固定输入：PRD 91b34755784a109168c2965220ebcf15edd5c789 / blob 28d62db72983b5274429efc2ec4611d108d73501；004回执 b7ba7df8bed68056a950c22fb0b18cf6b232b491 / blob 2036dcae8d83d3f94740156c03658647930ec79f；002回执 1a6ffed6b5c64897a75e573a33c42691f759e4e9 / blob 3275050c646276c8bfc35cce87909fd0d42a0cd4。安全读取固定004包 122562B SHA256 e4db45c01709dd7bdf1049c03b702997a98175a15e83d0470ae144ce17de946e、嵌套002 fdc0c8f61eb3fc6e36ea29836047da37974b0eee9e64bcce16dbe911d9b7f834、001 a06f63bd59b4175cd913e937a84ca5d338f94a716772bf6618e17a00f5c5bd8c。先检查归档成员唯一、固定长度与SHA、拒绝越界/链接/任意额外输入；固定临时隔离目录仅必要文件，实际读取文件也核验；原模块/原件逐项校验，旧模块不动。仅复用001 public_evidence_port.port、qualified_ast_navigation.navigate；禁止002历史固定run/reopen、禁止执行Meter产品源码或测试代码，AST只作数据。\n供应链：优先通过获准途径取得并隔离使用官方 PyPI MCP 1.30.0 或后续兼容v1维护修补版，或合法已可用并验证接口的v2修补版；依据真实发行记录及安全公告核对 exact version、官方来源/可用 provenance、wheel hash、实际导入路径、依赖版本和许可。固定现有已核验依赖优先，不允许任意镜像、未知来源、动态下载安装脚本、全局升级或凭据；记录官方 advisory DOI/URL（如 GHSA-rwrf-2pqf-9j8j，v1 <1.30、v2 <2.2），不能仅以版本号判安全。若获准环境无法取得修补版，可在可信预装1.29.0且明确仅自控固定stdio双端的狭窄临时测试中进行：实际执行时无网络出口/监听、无HTTP、无第三方server、无外部schema或外部$ref解析、固定可信schema在客户端使用前检查，禁止任何外部引用或自动插件发现；父子实际环境干净无凭据，固定解释器/脚本路径，确认未继承隐含环境；若无法证明这些约束，直接HOLD MCP，不以测试替换安全标准或申请扩大权限，保留普通直接工具回退。即使测试成功也不使旧版具有生产资格。修补版同样遵守本轮无HTTP、无外部schema/凭据/任意命令等边界。\n最小实现：仅2个固定名称、严格类型/长度/数量限制的只读工具。①固定五公开原件的查询：仅1至5个明确合法词，优先本轮['成本','缓存']；不得输入来源/文件/URL或改变固定查询策略。②固定公开source/test（002记录commit 98b5e23a2026cab0dd3030f5fcfd6554865e98d8及source/test blobs 17939d8…/d59a40c…）的 Meter AST 导航，严格允许本轮新目标 Meter.settle_batch，必要旧目标只作已知对照不重跑；无路径、任意类或执行入口。拒绝额外键必须由schema extra=forbid或明确业务边界实际落实，不能假定SDK验证默认拒绝。工具注册固定、不接受外部schema/任意插件路径/命令参数，stdout仅协议，stderr无用户内容/秘密；输入、输出、等待及进程寿命均有界。实现客户端使用官方 ClientSession、stdio_client 或适用版本正式等效接口，server使用对应官方API，不自建协议。\n实际使用：另一个真实本地client进程通过stdio完成initialize、list_tools（或正式等效动作）、两次call_tool，不能以直接函数调用假冒MCP。先校验工具清单和实际schema的固定名称、参数、无外部引用，输出原实现结果与来源绑定。用新的['成本','缓存']、Meter.settle_batch 组合结果作具体记账设计判断；允许真实结果为零匹配，禁止预设/伪造答案，不更改真实账单规则。独立直接核原件Git blob及逐行字节／AST span、结果集合、实际匹配、测试候选而非覆盖率，同时保留直接回退。协议证据要能证明真实独立client/server调用而非仅在一个进程mock，记录版本、schema摘要、请求与响应摘要、实际退出，不公开私有路径或正文。\n反证：分别确认未知工具、空/非法或超长词及过量词、非法目标、额外路径/URL/命令键、类型混淆、错误包pin/篡改包、超时/断开等不进入不允许的底层读取或命令执行；拒绝仅结构化状态/无正文、无持久副作用、无自动重试。错误包在spawn前拒绝。用有限的干净进程测试，不发送第三方schema/URL作网络试验；未知状态如实HOLD；执行结束核验服务器与client均退出、无监听/残留子进程。主控独立检查原件并实测产物，冷评依据实际证据而非执行席自述。无需新增审批/自动调度系统或付费，无真实私有项目、秘密、原机、正式发布或扩大权限。\n验收边界：只有两个既有组件在同一实际工程任务内经新本地stdio协议真实列举/调用、原件独立对照、反证通过、新client进程退出清理均成立，才新增唯一原子例如C19C「固定公开规则与源码双工具的官方本地stdio协议接入」，或对应C07局部附证，不能重复划除C19A/B；004基线37项、已划13项，按唯一原子计数，不重复多个PRD父项。C07/C19保留PARTIAL，C33仍CANDIDATE／条件性：两个本地进程非两个实际外部宿主，不证明Chat原生入口、跨会话/管理域/厂商、真实身份授权、工具任意调度、生产安全、经济净收益、G2或统一候选首版验收。新增费用0，native成本UNKNOWN。按现有正式工作流完成八维自评、独立冷评、证据及清单增量归档、下轮独立起草和改稿、定稿回读并接续真正有效任务。不得将归档、组件集成数量或当前局部HOLD误作全局结束。",
+  "revisions": [
+    "固定真实新账本设计问题，两端点实际协议调用且只读、AST不执行产品源码。",
+    "补SDK修补版合法供应链、外部ref漏洞、旧版仅狭窄双端隔离且不能保证则HOLD，普通回退。",
+    "实际握手/列表/调用、严格拒绝额外参数、子进程/协议来源确认、无生产/跨宿主或G2升格。"
+  ],
+  "state": "FINAL_REVIEWED_AWAITING_READBACK_AND_LAUNCH"
+}
