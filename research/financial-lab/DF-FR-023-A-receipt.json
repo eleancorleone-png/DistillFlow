@@ -1,0 +1,727 @@
+{
+  "round": "DF-FR-023-A",
+  "status": "PASS_SCOPED_VECTOR_SCREENING_6_2M_CANDIDATE_INDEX_POINTS",
+  "frozen": {
+    "commit": "b411779f4d0c5f581248d00a414c215a832e5aa5",
+    "blob": "ecfba9599c400e4212859d31e9828a838466004d"
+  },
+  "source_sha256": "249d3e633f715cab9726f693137ee1054634374c83e655b93dcb0f3dd976333b",
+  "source": "\"\"\"FR023-A actual vectorized no-order screening: fixed 31 typed AST, two 100k invented paths.\"\"\"\nimport json,hashlib,runpy,sys,time,resource\nfrom pathlib import Path\nimport numpy as np\nfrom importlib.metadata import version\nROOT=Path(__file__).resolve().parents[1]\ndef need(x,m):\n if not x:raise ValueError(m)\ndef sha(b):return hashlib.sha256(b).hexdigest()\ndef enc(v):return json.dumps(v,sort_keys=True,separators=(',',':'),allow_nan=False).encode()\ndef digest(v):return sha(enc(v))\ndef fixed(path,h):\n p=ROOT/path;need(sha(p.read_bytes())==h,'PIN');return runpy.run_path(str(p))\nG=fixed('df-fr-015/generate.py','d9c2104b7f019dc7cdd070227a2e103eac977d5055764aef58251506eed9913a')\nF=fixed('df-fr-016/diagnostic.py','f68fe5aac7e4bf1bc42f03a0a8a769e6e8067c2a109624d6430d8c3281428be7')\nraw=(ROOT/'df-fr-016/actual.json').read_bytes();need(sha(raw)=='dd6a6f5a2383cd1f9dd9ee45b6ee252d3d8b694d6603cbb0b782d70acd171f43','REFERENCE')\nref=json.loads(raw);C=F['C'];need(len(C)==31 and version('numpy')=='2.3.5','PROFILE')\ndef num(a):\n need(a.dtype==np.int64 and np.all(a>=-1000000) and np.all(a<=1000000),'INT_BOUND');return a\ndef vec(ast,f,n):\n if ast[0]=='term':\n  if ast[1]=='b':return np.full(n,ast[2],dtype=np.bool_)\n  if ast[2] in f:return num(f[ast[2]])\n  return num(np.full(n,int(ast[2]),dtype=np.int64))\n v=[vec(x,f,n) for x in ast[1:]];op=ast[0]\n if op in ('add','sub','abs'):\n  for a in v:num(a)\n  q=v[0]+v[1] if op=='add' else v[0]-v[1] if op=='sub' else np.abs(v[0]);return num(q)\n if op in ('gt','lt'):\n  for a in v:num(a)\n  return v[0]>v[1] if op=='gt' else v[0]<v[1]\n need(all(a.dtype==np.bool_ for a in v),'BOOL')\n if op=='and':return v[0]&v[1]\n if op=='or':return v[0]|v[1]\n if op=='not':return ~v[0]\n raise ValueError('UNKNOWN_NODE')\ndef scalar(x,f):\n if x[0]=='term':\n  if x[1]=='b':return x[2]\n  return f[x[2]] if x[2] in f else int(x[2])\n a=[scalar(y,f) for y in x[1:]];op=x[0]\n if op=='add':r=a[0]+a[1]\n elif op=='sub':r=a[0]-a[1]\n elif op=='abs':r=abs(a[0])\n elif op=='gt':return a[0]>a[1]\n elif op=='lt':return a[0]<a[1]\n elif op=='and':return a[0] and a[1]\n elif op=='or':return a[0] or a[1]\n elif op=='not':return not a[0]\n else:raise ValueError('NODE')\n need(type(r)is int and abs(r)<=1000000,'BOUND');return r\ndef feats(o,c):\n need(o.dtype==c.dtype==np.int64 and len(o)==len(c) and len(c)>5 and np.all(o>0) and np.all(c>0),'INPUT')\n num(o);num(c)\n return {'body':num(c[5:]-o[5:]),'delta1':num(c[5:]-c[4:-1]),'delta5':num(c[5:]-c[:-5])}\ndef one(ast,f,i):return scalar(ast,{k:int(v[i-5]) for k,v in f.items()})\ndef evaluate(ast,f,n):\n G['validate_ast'](ast);a=vec(ast,f,n-5);need(a.dtype==np.bool_ and len(a)==n-5,'TYPE')\n return a\ndef signature(a):\n seq=[None]*5+a.tolist();yes=int(np.count_nonzero(a));no=len(a)-yes\n return {'warmup':5,'valid':len(a),'true':yes,'false':no,'dynamic':yes>0 and no>0,'signal_sha':digest(seq)}\ndef small():\n by={(x['scene'],x['id']):x for x in ref['pairs']};scalar_ns=0;vec_ns=0\n for name in F['NAMES']:\n  rows=F['make'](name);o=np.array([int(r[3]) for r in rows],dtype=np.int64);c=np.array([int(r[6]) for r in rows],dtype=np.int64);f=feats(o,c)\n  for x in C:\n   t=time.perf_counter_ns();a=evaluate(x['ast'],f,len(c));vec_ns+=time.perf_counter_ns()-t\n   t=time.perf_counter_ns();b=[one(x['ast'],f,i) for i in range(5,len(c))];scalar_ns+=time.perf_counter_ns()-t\n   need(a.tolist()==b,'SMALL_SCALAR')\n   v=signature(a);r=by[name,x['id']]\n   need(all(v[k]==r[k] for k in v),'FR016_REFERENCE')\n return {'pairs':124,'vec_eval_ns':vec_ns,'scalar_eval_ns':scalar_ns,'exact':True}\ndef path(name,n=100000):\n i=np.arange(n,dtype=np.int64)\n if name=='A':\n  p=i%240;c=1000+np.minimum(p,240-p)+3*((i//240)%5)\n  o=np.empty_like(c);o[0]=c[0];o[1:]=c[:-1]+(i[1:]%17==0).astype(np.int64)\n elif name=='B':\n  c=2000+3*((i%1000)//50)+np.where(i%2==1,2,-2)-30*(i%400>=200).astype(np.int64)\n  o=c+np.where(i%2==1,1,-1)\n else:raise ValueError('PATH')\n h=np.maximum(o,c)+1;l=np.minimum(o,c)-1;need(np.all(l>0),'OHLC')\n return o,c,h,l\ndef big():\n pairs=[];reports=[];dynamic_ids=set();combined={r['id']:[] for r in C}\n dyn={r['id'] for r in ref['pairs'] if r['dynamic']};ids={r['id'] for r in C}\n scalar_ids={min(dyn),min(ids-dyn)}\n windows=sorted(set([5,6,7,118,119,120,121,198,199,200,201,238,239,240,241,998,999,1000,1001,49998,49999,50000,50001,99997,99998,99999]))\n vec_ns=0;reference_points=0;full_points=0;prefix_points=0\n for name in ('A','B'):\n  o,c,h,l=path(name);f=feats(o,c);altc=c.copy();altc[50000:]+=7;altf=feats(o,altc);need(all(np.array_equal(v[:49995],altf[k][:49995]) for k,v in f.items()),'FEATURE_PREFIX')\n  dynamic=0;fingerprints=set()\n  for r in C:\n   ast=r['ast'];t=time.perf_counter_ns();a=evaluate(ast,f,len(c));vec_ns+=time.perf_counter_ns()-t\n   for i in windows:need(bool(a[i-5])==one(ast,f,i),'WINDOW_REFERENCE')\n   reference_points+=len(windows)\n   if r['id'] in scalar_ids:\n    b=[one(ast,f,i) for i in range(5,len(c))]\n    need(a.tolist()==b,'FULL_SCALAR_REFERENCE');full_points+=len(b)\n   alt=evaluate(ast,altf,len(c));need(np.array_equal(a[:49995],alt[:49995]),'PREFIX');prefix_points+=49995\n   s=signature(a);pairs.append({'scene':name,'id':r['id'],**s});combined[r['id']].append(s['signal_sha'])\n   dynamic+=s['dynamic'];fingerprints.add(s['signal_sha'])\n   if s['dynamic']:dynamic_ids.add(r['id'])\n  reports.append({'scene':name,'rows':len(c),'min_close':int(c.min()),'max_close':int(c.max()),'dynamic_pairs':dynamic,'fingerprints':len(fingerprints),'synthetic_ohlc_sha256':sha(np.stack([o,h,l,c],axis=1).astype('<i8').tobytes())})\n return {'pairs':pairs,'scenes':reports,'candidate_time_points':31*2*100000,'valid_time_points':sum(x['valid'] for x in pairs),'dynamic_pairs':sum(x['dynamic'] for x in pairs),'unique_dynamic_candidates':len(dynamic_ids),'distinct_combined_fingerprints':len(set(tuple(v) for v in combined.values())),'reference_window_points':reference_points,'full_scalar_points':full_points,'prefix_validation_points':prefix_points,'vector_eval_ns':vec_ns}\ndef main():\n start=time.perf_counter_ns();s=small();b=big();neg=[]\n def reject(n,f):\n  try:f()\n  except (ValueError,TypeError,KeyError):neg.append(n);return\n  raise ValueError('ACCEPTED_'+n)\n reject('unknown_ast',lambda:evaluate(['evil'],{},6))\n reject('overflow_bound',lambda:num(np.array([1000001],dtype=np.int64)))\n reject('wrong_type',lambda:num(np.array([1.0])))\n reject('short_window',lambda:feats(np.ones(5,dtype=np.int64),np.ones(5,dtype=np.int64)))\n reject('invalid_price',lambda:feats(np.zeros(8,dtype=np.int64),np.ones(8,dtype=np.int64)))\n need(b['candidate_time_points']==6200000 and b['valid_time_points']==6199690,'DENOMINATOR')\n end=time.perf_counter_ns()\n print(json.dumps({'status':'PASS_SCOPED_VECTOR_SCREENING','small':s,'large':b,'controls':neg,'elapsed_ns':end-start,'peak_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'real_data':False,'orders':0,'pnl_ranking':'NOT_RUN','numpy':version('numpy'),'m7_full':'NOT_ESTABLISHED','m8':'NOT_RUN'},sort_keys=True))\nif __name__=='__main__':\n try:main()\n except Exception as e:print(json.dumps({'status':'HOLD','reason':type(e).__name__+':'+str(e)[:150]}));sys.exit(2)\n",
+  "root_actual_output_sha256": "4f032d88321c60d6b02b9c3df85e310f13e3493a9d440d18f828995514b64d64",
+  "actual": {
+    "controls": [
+      "unknown_ast",
+      "overflow_bound",
+      "wrong_type",
+      "short_window",
+      "invalid_price"
+    ],
+    "elapsed_ns": 733566994,
+    "large": {
+      "candidate_time_points": 6200000,
+      "distinct_combined_fingerprints": 11,
+      "dynamic_pairs": 21,
+      "full_scalar_points": 399980,
+      "pairs": [
+        {
+          "dynamic": false,
+          "false": 99995,
+          "id": "778c090cee837dc71fd1bc762dc30c91106921279249ccf80a6f3a3779fca0d2",
+          "scene": "A",
+          "signal_sha": "739518153d871ba45ef3c29a3178aaa1ff654771754d709a3c66a3800b065c40",
+          "true": 0,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 0,
+          "id": "749a535a6568493375813661ff3297664ae653c733d3e098a7c274e9ba022eef",
+          "scene": "A",
+          "signal_sha": "75e2abd3310105d53d1a8252158f71c05b824be7ed8ef82e75edc7b377742826",
+          "true": 99995,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": true,
+          "false": 49790,
+          "id": "3a4e47d9bcbcf5b855343d4bfc4659dda8ccf1be48c937be070f46f55e2f56aa",
+          "scene": "A",
+          "signal_sha": "caeee312202b7bc373cebd3fe4cea02ac4b6aa5e1fa5ae18585ae2497e999fb4",
+          "true": 50205,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 99995,
+          "id": "ca374b8f9dfbccb69bc302625bd75caee2e13586b64d4471edd8427b7612e7cd",
+          "scene": "A",
+          "signal_sha": "739518153d871ba45ef3c29a3178aaa1ff654771754d709a3c66a3800b065c40",
+          "true": 0,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": true,
+          "false": 50205,
+          "id": "d3d1c12b92ab4477f296e33f0fa01a037df1b44c133d0a048c1a501052b63683",
+          "scene": "A",
+          "signal_sha": "77d57cc80675b50f64376acd811d5a44854be5fe1e6067c676e6b77fb8229ce8",
+          "true": 49790,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 99995,
+          "id": "5111cda8af8da8b3bd77657658f7b7baa1580c8964f2d0b9d932240d52888d9d",
+          "scene": "A",
+          "signal_sha": "739518153d871ba45ef3c29a3178aaa1ff654771754d709a3c66a3800b065c40",
+          "true": 0,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": true,
+          "false": 47425,
+          "id": "608205dc0f11068e9e81b38a171d329761e6753fb4c1699094c628148f923482",
+          "scene": "A",
+          "signal_sha": "d2f25a28e4313c0e25692ac1d89d66ef938fbef5cd6dc3e76b52ee99a5b4804e",
+          "true": 52570,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 99995,
+          "id": "33f894dbe183e5519d164a7a94744634a6ac6b95ea2e517aad5cd95b60609744",
+          "scene": "A",
+          "signal_sha": "739518153d871ba45ef3c29a3178aaa1ff654771754d709a3c66a3800b065c40",
+          "true": 0,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": true,
+          "false": 49790,
+          "id": "94f85d055c304f55764d01a4ec2e66342ed5e8a7bd48c545fd167bfdd79be81c",
+          "scene": "A",
+          "signal_sha": "caeee312202b7bc373cebd3fe4cea02ac4b6aa5e1fa5ae18585ae2497e999fb4",
+          "true": 50205,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": true,
+          "false": 50538,
+          "id": "95db49902f7c162ba70ff8c72c9b47e63d574ff5352da4079a43bccadd65e160",
+          "scene": "A",
+          "signal_sha": "6066c0bf95952b74eb59ec000fa809b176990c0720ede8a024e23fb9c6a2528c",
+          "true": 49457,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": true,
+          "false": 94113,
+          "id": "9ebc22485487e25f1668d2bf71b54f64da81499895c7dfe5655fbc9130dfa278",
+          "scene": "A",
+          "signal_sha": "b574b79652f4a79331519e24c358a688040b099db105b98bb43cc75ec7eaebb2",
+          "true": 5882,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 99995,
+          "id": "331e588dad81c1b0d34f97244dfa1a927d1def494e790c15979cc45465b03b03",
+          "scene": "A",
+          "signal_sha": "739518153d871ba45ef3c29a3178aaa1ff654771754d709a3c66a3800b065c40",
+          "true": 0,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 99995,
+          "id": "a521cd542121cfc3d8e7e1713ad0f83f6d447c95354d8aad13a6563f94ba8bb8",
+          "scene": "A",
+          "signal_sha": "739518153d871ba45ef3c29a3178aaa1ff654771754d709a3c66a3800b065c40",
+          "true": 0,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 0,
+          "id": "7c5fc961bcbcaa2bf37e7ceedfba1ab0f5606ef315ada53c9f585c8d0aeb00d6",
+          "scene": "A",
+          "signal_sha": "75e2abd3310105d53d1a8252158f71c05b824be7ed8ef82e75edc7b377742826",
+          "true": 99995,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 0,
+          "id": "bcacedc1d438cbfe3836608c5a09e702dfe4e7ab8c179b1625274d14ea858ca3",
+          "scene": "A",
+          "signal_sha": "75e2abd3310105d53d1a8252158f71c05b824be7ed8ef82e75edc7b377742826",
+          "true": 99995,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 0,
+          "id": "865b06fb77fe2e49c1d27e9d20fc6fc6a597862839cb0738eb0f5540c722c68b",
+          "scene": "A",
+          "signal_sha": "75e2abd3310105d53d1a8252158f71c05b824be7ed8ef82e75edc7b377742826",
+          "true": 99995,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": true,
+          "false": 50187,
+          "id": "7d4a8a336ec4ef5ca238ce36b19953986f5c5365d61dbd4243d0b2853fa0ee0e",
+          "scene": "A",
+          "signal_sha": "4343407a10df10271ffea2a2cd74daff666e273360f30cc09074e57f16f46fcb",
+          "true": 49808,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": true,
+          "false": 49626,
+          "id": "756bd0883ea64a7fb64dfdb34ca8f68e4f9ec6d989ee7768dfbe2e1465e5e3fe",
+          "scene": "A",
+          "signal_sha": "a7bdb3942853a2154e8cfe1087d6bce1cf3e2846058af9440e7aacd2c5b15076",
+          "true": 50369,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": true,
+          "false": 49626,
+          "id": "561d11bf89e784d25d50c8600042aac262e56b50722dbd5bf9d88e02c2bfedc3",
+          "scene": "A",
+          "signal_sha": "a7bdb3942853a2154e8cfe1087d6bce1cf3e2846058af9440e7aacd2c5b15076",
+          "true": 50369,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": true,
+          "false": 50205,
+          "id": "93bb5dc9c30696b5a7888d858cd8ce94d6daa9726ce958e8929f13ce668aaf69",
+          "scene": "A",
+          "signal_sha": "77d57cc80675b50f64376acd811d5a44854be5fe1e6067c676e6b77fb8229ce8",
+          "true": 49790,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 0,
+          "id": "7c9f281104ae0486888dcd3f9249f101334f62bdad749eaf5de442093cf2dc02",
+          "scene": "A",
+          "signal_sha": "75e2abd3310105d53d1a8252158f71c05b824be7ed8ef82e75edc7b377742826",
+          "true": 99995,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 0,
+          "id": "04ec59254076f56f4f519238a82768fc213afcb8e14a112dd0a36cea7213aca0",
+          "scene": "A",
+          "signal_sha": "75e2abd3310105d53d1a8252158f71c05b824be7ed8ef82e75edc7b377742826",
+          "true": 99995,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 99995,
+          "id": "6f804ddebd78d14fc2511ed7fc55582ddccf00b9ca5e63f87e31cf56ae3c67a0",
+          "scene": "A",
+          "signal_sha": "739518153d871ba45ef3c29a3178aaa1ff654771754d709a3c66a3800b065c40",
+          "true": 0,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 0,
+          "id": "b8018776970ba4112fae4df64f6d205b28af69e4eb364b42a71dd51061ee6595",
+          "scene": "A",
+          "signal_sha": "75e2abd3310105d53d1a8252158f71c05b824be7ed8ef82e75edc7b377742826",
+          "true": 99995,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 99995,
+          "id": "83c4afa18cd4a44d32ae0a5b95f139c81df7008e87dcea760ffcde7d3ad44ff5",
+          "scene": "A",
+          "signal_sha": "739518153d871ba45ef3c29a3178aaa1ff654771754d709a3c66a3800b065c40",
+          "true": 0,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 0,
+          "id": "49dcdf84125c54e1f4951125da311aa8a056c30427a47bd5e5952b7206260c68",
+          "scene": "A",
+          "signal_sha": "75e2abd3310105d53d1a8252158f71c05b824be7ed8ef82e75edc7b377742826",
+          "true": 99995,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 0,
+          "id": "a5e0f517f58b2c2cdb665494f448ded53c09e3505784d3ec5d6ec703a6f501a9",
+          "scene": "A",
+          "signal_sha": "75e2abd3310105d53d1a8252158f71c05b824be7ed8ef82e75edc7b377742826",
+          "true": 99995,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 0,
+          "id": "72f2376bc6f6c115da447259e41cb94b776a3fedb730a2798ef2dc8d498f2172",
+          "scene": "A",
+          "signal_sha": "75e2abd3310105d53d1a8252158f71c05b824be7ed8ef82e75edc7b377742826",
+          "true": 99995,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 0,
+          "id": "293657f7802a96eee8e7b0c651502323465731e040b394ad9d514cf7815b4866",
+          "scene": "A",
+          "signal_sha": "75e2abd3310105d53d1a8252158f71c05b824be7ed8ef82e75edc7b377742826",
+          "true": 99995,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 99995,
+          "id": "26e44435dc7e1fd328c2267f73180ebd41c85fd68fe39118003a0f0586a647fe",
+          "scene": "A",
+          "signal_sha": "739518153d871ba45ef3c29a3178aaa1ff654771754d709a3c66a3800b065c40",
+          "true": 0,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 99995,
+          "id": "0a573d992c28543aaf1b733dce948467fbde32c03f6517bb4aae761e182d0736",
+          "scene": "A",
+          "signal_sha": "739518153d871ba45ef3c29a3178aaa1ff654771754d709a3c66a3800b065c40",
+          "true": 0,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 99995,
+          "id": "778c090cee837dc71fd1bc762dc30c91106921279249ccf80a6f3a3779fca0d2",
+          "scene": "B",
+          "signal_sha": "739518153d871ba45ef3c29a3178aaa1ff654771754d709a3c66a3800b065c40",
+          "true": 0,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 0,
+          "id": "749a535a6568493375813661ff3297664ae653c733d3e098a7c274e9ba022eef",
+          "scene": "B",
+          "signal_sha": "75e2abd3310105d53d1a8252158f71c05b824be7ed8ef82e75edc7b377742826",
+          "true": 99995,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": true,
+          "false": 49995,
+          "id": "3a4e47d9bcbcf5b855343d4bfc4659dda8ccf1be48c937be070f46f55e2f56aa",
+          "scene": "B",
+          "signal_sha": "e02dc4b41695bc1c098a517f8fb4c16924fa3db0a91b38fb20445fbfeaa7db1a",
+          "true": 50000,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 99995,
+          "id": "ca374b8f9dfbccb69bc302625bd75caee2e13586b64d4471edd8427b7612e7cd",
+          "scene": "B",
+          "signal_sha": "739518153d871ba45ef3c29a3178aaa1ff654771754d709a3c66a3800b065c40",
+          "true": 0,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": true,
+          "false": 50000,
+          "id": "d3d1c12b92ab4477f296e33f0fa01a037df1b44c133d0a048c1a501052b63683",
+          "scene": "B",
+          "signal_sha": "3302985f58f5f864709c3e3f2b31e83b9a0eed70d847d5d88eef6a7099faefb3",
+          "true": 49995,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 99995,
+          "id": "5111cda8af8da8b3bd77657658f7b7baa1580c8964f2d0b9d932240d52888d9d",
+          "scene": "B",
+          "signal_sha": "739518153d871ba45ef3c29a3178aaa1ff654771754d709a3c66a3800b065c40",
+          "true": 0,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": true,
+          "false": 49997,
+          "id": "608205dc0f11068e9e81b38a171d329761e6753fb4c1699094c628148f923482",
+          "scene": "B",
+          "signal_sha": "e41de583a1b446f44868b318bf526b957614dac1fef0710bc1006e17719d5b26",
+          "true": 49998,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 99995,
+          "id": "33f894dbe183e5519d164a7a94744634a6ac6b95ea2e517aad5cd95b60609744",
+          "scene": "B",
+          "signal_sha": "739518153d871ba45ef3c29a3178aaa1ff654771754d709a3c66a3800b065c40",
+          "true": 0,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": true,
+          "false": 93195,
+          "id": "94f85d055c304f55764d01a4ec2e66342ed5e8a7bd48c545fd167bfdd79be81c",
+          "scene": "B",
+          "signal_sha": "7d2290331e6a528928544de686e08d7d4b60ce407c61bb168faba7b270340a0a",
+          "true": 6800,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": true,
+          "false": 50000,
+          "id": "95db49902f7c162ba70ff8c72c9b47e63d574ff5352da4079a43bccadd65e160",
+          "scene": "B",
+          "signal_sha": "3302985f58f5f864709c3e3f2b31e83b9a0eed70d847d5d88eef6a7099faefb3",
+          "true": 49995,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": true,
+          "false": 49797,
+          "id": "9ebc22485487e25f1668d2bf71b54f64da81499895c7dfe5655fbc9130dfa278",
+          "scene": "B",
+          "signal_sha": "95874b87913435671b5e89df246dccd4d7b5961a463d1a32848865deca759eaa",
+          "true": 50198,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 99995,
+          "id": "331e588dad81c1b0d34f97244dfa1a927d1def494e790c15979cc45465b03b03",
+          "scene": "B",
+          "signal_sha": "739518153d871ba45ef3c29a3178aaa1ff654771754d709a3c66a3800b065c40",
+          "true": 0,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 99995,
+          "id": "a521cd542121cfc3d8e7e1713ad0f83f6d447c95354d8aad13a6563f94ba8bb8",
+          "scene": "B",
+          "signal_sha": "739518153d871ba45ef3c29a3178aaa1ff654771754d709a3c66a3800b065c40",
+          "true": 0,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 0,
+          "id": "7c5fc961bcbcaa2bf37e7ceedfba1ab0f5606ef315ada53c9f585c8d0aeb00d6",
+          "scene": "B",
+          "signal_sha": "75e2abd3310105d53d1a8252158f71c05b824be7ed8ef82e75edc7b377742826",
+          "true": 99995,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 0,
+          "id": "bcacedc1d438cbfe3836608c5a09e702dfe4e7ab8c179b1625274d14ea858ca3",
+          "scene": "B",
+          "signal_sha": "75e2abd3310105d53d1a8252158f71c05b824be7ed8ef82e75edc7b377742826",
+          "true": 99995,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 0,
+          "id": "865b06fb77fe2e49c1d27e9d20fc6fc6a597862839cb0738eb0f5540c722c68b",
+          "scene": "B",
+          "signal_sha": "75e2abd3310105d53d1a8252158f71c05b824be7ed8ef82e75edc7b377742826",
+          "true": 99995,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": true,
+          "false": 49995,
+          "id": "7d4a8a336ec4ef5ca238ce36b19953986f5c5365d61dbd4243d0b2853fa0ee0e",
+          "scene": "B",
+          "signal_sha": "e02dc4b41695bc1c098a517f8fb4c16924fa3db0a91b38fb20445fbfeaa7db1a",
+          "true": 50000,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": true,
+          "false": 49797,
+          "id": "756bd0883ea64a7fb64dfdb34ca8f68e4f9ec6d989ee7768dfbe2e1465e5e3fe",
+          "scene": "B",
+          "signal_sha": "95874b87913435671b5e89df246dccd4d7b5961a463d1a32848865deca759eaa",
+          "true": 50198,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": true,
+          "false": 49797,
+          "id": "561d11bf89e784d25d50c8600042aac262e56b50722dbd5bf9d88e02c2bfedc3",
+          "scene": "B",
+          "signal_sha": "95874b87913435671b5e89df246dccd4d7b5961a463d1a32848865deca759eaa",
+          "true": 50198,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": true,
+          "false": 50000,
+          "id": "93bb5dc9c30696b5a7888d858cd8ce94d6daa9726ce958e8929f13ce668aaf69",
+          "scene": "B",
+          "signal_sha": "3302985f58f5f864709c3e3f2b31e83b9a0eed70d847d5d88eef6a7099faefb3",
+          "true": 49995,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 0,
+          "id": "7c9f281104ae0486888dcd3f9249f101334f62bdad749eaf5de442093cf2dc02",
+          "scene": "B",
+          "signal_sha": "75e2abd3310105d53d1a8252158f71c05b824be7ed8ef82e75edc7b377742826",
+          "true": 99995,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 0,
+          "id": "04ec59254076f56f4f519238a82768fc213afcb8e14a112dd0a36cea7213aca0",
+          "scene": "B",
+          "signal_sha": "75e2abd3310105d53d1a8252158f71c05b824be7ed8ef82e75edc7b377742826",
+          "true": 99995,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": true,
+          "false": 50198,
+          "id": "6f804ddebd78d14fc2511ed7fc55582ddccf00b9ca5e63f87e31cf56ae3c67a0",
+          "scene": "B",
+          "signal_sha": "1d5b58adb6c8816f96e44b2e638bcf76541ba81e46952e0f60eeefae538c203a",
+          "true": 49797,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 0,
+          "id": "b8018776970ba4112fae4df64f6d205b28af69e4eb364b42a71dd51061ee6595",
+          "scene": "B",
+          "signal_sha": "75e2abd3310105d53d1a8252158f71c05b824be7ed8ef82e75edc7b377742826",
+          "true": 99995,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 99995,
+          "id": "83c4afa18cd4a44d32ae0a5b95f139c81df7008e87dcea760ffcde7d3ad44ff5",
+          "scene": "B",
+          "signal_sha": "739518153d871ba45ef3c29a3178aaa1ff654771754d709a3c66a3800b065c40",
+          "true": 0,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 0,
+          "id": "49dcdf84125c54e1f4951125da311aa8a056c30427a47bd5e5952b7206260c68",
+          "scene": "B",
+          "signal_sha": "75e2abd3310105d53d1a8252158f71c05b824be7ed8ef82e75edc7b377742826",
+          "true": 99995,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 0,
+          "id": "a5e0f517f58b2c2cdb665494f448ded53c09e3505784d3ec5d6ec703a6f501a9",
+          "scene": "B",
+          "signal_sha": "75e2abd3310105d53d1a8252158f71c05b824be7ed8ef82e75edc7b377742826",
+          "true": 99995,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 0,
+          "id": "72f2376bc6f6c115da447259e41cb94b776a3fedb730a2798ef2dc8d498f2172",
+          "scene": "B",
+          "signal_sha": "75e2abd3310105d53d1a8252158f71c05b824be7ed8ef82e75edc7b377742826",
+          "true": 99995,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 0,
+          "id": "293657f7802a96eee8e7b0c651502323465731e040b394ad9d514cf7815b4866",
+          "scene": "B",
+          "signal_sha": "75e2abd3310105d53d1a8252158f71c05b824be7ed8ef82e75edc7b377742826",
+          "true": 99995,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 99995,
+          "id": "26e44435dc7e1fd328c2267f73180ebd41c85fd68fe39118003a0f0586a647fe",
+          "scene": "B",
+          "signal_sha": "739518153d871ba45ef3c29a3178aaa1ff654771754d709a3c66a3800b065c40",
+          "true": 0,
+          "valid": 99995,
+          "warmup": 5
+        },
+        {
+          "dynamic": false,
+          "false": 99995,
+          "id": "0a573d992c28543aaf1b733dce948467fbde32c03f6517bb4aae761e182d0736",
+          "scene": "B",
+          "signal_sha": "739518153d871ba45ef3c29a3178aaa1ff654771754d709a3c66a3800b065c40",
+          "true": 0,
+          "valid": 99995,
+          "warmup": 5
+        }
+      ],
+      "prefix_validation_points": 3099690,
+      "reference_window_points": 1612,
+      "scenes": [
+        {
+          "dynamic_pairs": 10,
+          "fingerprints": 9,
+          "max_close": 1132,
+          "min_close": 1000,
+          "rows": 100000,
+          "scene": "A",
+          "synthetic_ohlc_sha256": "e07357408a983bda366c10fd3c7ce33e80e6c6b002ee58b1a16aa59fe42e0af0"
+        },
+        {
+          "dynamic_pairs": 11,
+          "fingerprints": 8,
+          "max_close": 2059,
+          "min_close": 1968,
+          "rows": 100000,
+          "scene": "B",
+          "synthetic_ohlc_sha256": "178ed02b81e2a051b875b86ba502728dc22e6072cedfd82a2a53fa4fb72d0ba5"
+        }
+      ],
+      "unique_dynamic_candidates": 11,
+      "valid_time_points": 6199690,
+      "vector_eval_ns": 38343851
+    },
+    "m7_full": "NOT_ESTABLISHED",
+    "m8": "NOT_RUN",
+    "numpy": "2.3.5",
+    "orders": 0,
+    "peak_rss_kib": 55328,
+    "pnl_ranking": "NOT_RUN",
+    "real_data": false,
+    "small": {
+      "exact": true,
+      "pairs": 124,
+      "scalar_eval_ns": 19153083,
+      "vec_eval_ns": 5716476
+    },
+    "status": "PASS_SCOPED_VECTOR_SCREENING"
+  },
+  "self_review": {
+    "scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      10,
+      10,
+      9
+    ],
+    "total": 75
+  },
+  "cold": {
+    "scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      10,
+      10,
+      9
+    ],
+    "total": 75,
+    "actual": "Fresh private copy with exact venv, capped AS512MiB/wall90s, single thread, rc0 stderr0; non-timing large outputs exact. Independently reconstructed both OHLC hashes and full 2 fixed candidate scalar signals per path. Main computation 0.971841s, peak RSS56608KiB; root 0.733567s/55328KiB."
+  },
+  "dogfooding": {
+    "policy_commit": "102bae02c49266a9f2fe2a256a451055d25c9558",
+    "use": "Actual frozen FR015 candidate ledger/FR016 diagnostic and NumPy reuse, no regenerated candidate or model work.",
+    "friction": "Large bounded integer vectors can do screening separately from high-fidelity native execution; not same workload as M7 or native simulation speed.",
+    "feedback": "Measure workflow-specific workloads with precise denominator, no source ingestion performance claim."
+  },
+  "limits": [
+    "Six million candidate-index calculations, not full events or actual bars with timestamps. Pure synthetic indexed price arrays and strategy signals only; no fees/slippage/order/portfolio/P&L. Main timer after imports; vector slice excludes prep/hash/reference/prefix.",
+    "Fixed integer grammar precision and two artificial paths; no global no-lookahead/market credibility. Suffix perturb tests feature/signal prefix, not full alternative OHLC.",
+    "M7 full M8 M12 G2 not established; no new data/payments or actual market."
+  ],
+  "new_atom": false
+}
