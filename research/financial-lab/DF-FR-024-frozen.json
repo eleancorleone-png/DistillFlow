@@ -1,0 +1,14 @@
+{
+  "round": "DF-FR-024",
+  "objective": "Localize actual Windows ordinary-account synthetic failure, and complete same single synthetic import occurrence if all unchanged admission and controls succeed.",
+  "sources": {
+    "prior_failure": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/51407356981",
+    "base_payload": "5de8522987d8fd8c11eb2fca0d8bee471994a617",
+    "base_sha256": "8ff0ebb940686241da3fb48f51431a10d3993b2161f6856a7e337f133ea53a60"
+  },
+  "draft": "Independent design seat: stage-coded fail closed; do not spend separate broad precheck; stop at first unexpected failure. Real mode locked.",
+  "revision": "Independent revision seat: preserve full existing fixture controls, exactly one successful commit; unchanged guards, Python/image, ACL, parser and storage; annotate stages only, fixed enums and no exception text. Preserve cleanup. Parent checks fixed result fields and all checks, stage report not PASS. No rerun or fallback.",
+  "execution": "One public standard Windows hosted Actions run using the same pinned 18-file synthetic scope plus diagnostic instrumentation and strict receipt decoding. Existing code assets unchanged historically. No actual market data/requests, account credentials from Owner, paid service, original machine operation, permission expansion, public deployment, or retries. If any gate unknown retain HOLD; local conditional approval remains unused.",
+  "acceptance": "Pin all inputs, ordinary SID/elevation/integrity, real-mode denied before path and elevated refusal, exact frozen 1440 rows/manifest digests plus independent fresh read-only reopen, all prior negative controls and cleanup. Failure retains exact stage or UNKNOWN and NOT_RUN for subsequent checks. Independent cold after actual run.",
+  "dogfood": "Reuse FR020 source and FR023B pinned V1 native guard, FR023A unrelated work retained; no redundant new security system. Actual diagnostics should replace blind replay."
+}
