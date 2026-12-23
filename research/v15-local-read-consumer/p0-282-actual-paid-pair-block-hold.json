@@ -1,0 +1,105 @@
+{
+  "round": "P282",
+  "parent": "0401c80357e55dd04128beb61817a0fc26718a10",
+  "scope": "REAL_OWNER_APPROVED_0_A_PRO_MAX_OCCURRENCE_BLOCK_HOLD",
+  "status": "HOLD_NO_QUALIFIED_COMPARISON",
+  "user_authorization": {
+    "cap_cny": 50,
+    "one_occurrence": true,
+    "max_requests": 30
+  },
+  "free_readback": {
+    "run": 51270614038,
+    "job": 158374241429,
+    "observed_sha": "5003a58705b1f8985779f14fd3dcbff63e099ffd",
+    "match": true
+  },
+  "actual": {
+    "repo": "eleancorleone-png/DistillFlow",
+    "branch": "experiment/df-g2-metered-pilot",
+    "commit": "5003a58705b1f8985779f14fd3dcbff63e099ffd",
+    "run": 51270725956,
+    "job": 158374613102,
+    "outer_workflow": "success",
+    "actual_pair_status": "BLOCK_HOLD",
+    "provider": "deepseek-v4-pro/max",
+    "transport_invocations": 13,
+    "complete_provider_meters": 13,
+    "unknown_or_pending_provider": 0,
+    "baseline": {
+      "assigned": true,
+      "started": true,
+      "attempts": 13,
+      "status": "BLOCK_HOLD",
+      "reason": "PUBLIC_RUNNER_UNKNOWN",
+      "candidate_artifact_sha256": "e2b8ef53f6f88a538c707bf0fd9b961e6d93591356cfd50dd76ceb037b2c5ad5",
+      "known_invalid_no_effect": 8,
+      "tool_calls": 10,
+      "method_calls": 0
+    },
+    "A": {
+      "assigned": true,
+      "started": false,
+      "attempts": 0,
+      "status": "NOT_STARTED_BLOCK_HOLD"
+    },
+    "B_effect": null,
+    "AB_effect": null,
+    "formal_G2": false
+  },
+  "cost": {
+    "input_hit": 343680,
+    "input_miss": 34203,
+    "output": 13685,
+    "total_tokens": 391568,
+    "known_peak_rate_estimate_cny": "0.780426",
+    "peak_obligation_units": 78042600,
+    "balance_window_delta_cny": "0.35",
+    "balance_delta_attributable": false,
+    "actual_billed_cny": null,
+    "qualified_work_denominator": 0,
+    "successful_work_cost": "UNDEFINED"
+  },
+  "custody": {
+    "artifact_id": 17636507107,
+    "zip_bytes": 508315,
+    "zip_sha256": "094c20ef7297494d231482354f53c0fb81acc696a8d6c628ee2e63a1cb6c2ee2",
+    "cipher_bytes": 507161,
+    "cipher_sha256": "c0611db1d9fdecb9fe976f2e8abed339d711f2c5049c33b3db4d3a7d243bdb22",
+    "decrypted_files": 61,
+    "decrypted_total_bytes": 2152773,
+    "actual_authenticated_cms_decryption": true,
+    "private_cleanup_verified": true,
+    "pre_dispatch_plan_sha256": "a26e394cc47f0ad6ffc5a133034d31f4c3ec1dcb23e4accd81248c020e76230e",
+    "private_seed_reproduced_exact_plan": true,
+    "allocation_unblinded_only_after_static_grade_seal": true,
+    "raw_audit_not_published": true
+  },
+  "blind_static_grade": {
+    "sha256": "5bd756c57f23d4f4b5b03cf0da38c5667eada4bb8f0547569e267c98bb7f2d0f",
+    "grade": "FAIL_ENGINEERING_DELIVERY_RETAIN_PARTIAL_REGRESSION_DRAFT",
+    "four_implementation_files_byte_identical_to_original": true,
+    "new_test_sha256": "531bc5bd27dc6a3197a6d9121c7c555431744ce1633058ad5ec70657f2846842",
+    "new_test_bytes": 1426,
+    "reviewer": "Independent blind acceptance reviewer judged narrow regression draft for valid absolute-ID instance, missing other controls; no implementation change. No actual hidden-case execution and no comparative score."
+  },
+  "failure_boundary": "Last paid provider response call13 asked integration; last provider response complete; no 013 tool receipt persisted. Exact runner status or raw output unknown, root cause not proven. No source patch. No second seat, no A comparison or gain.",
+  "independent_cold": {
+    "actual_public_job_logs_verified": true,
+    "process_scores": [
+      9,
+      9,
+      8,
+      8,
+      9,
+      8,
+      10,
+      9
+    ],
+    "total": 70,
+    "decision": "HOLD scope limited; no paid repeat; exact missing runner receipt must be retained."
+  },
+  "next": "P283 separate credential-free sandbox diagnostic on exact sealed test candidate, not replay provider occurrence. Capture exact underlying runner receipt independently before wrapper; preserve old UNKNOWN. Fix only actual diagnosed instrumentation issue, no new paid model without distinct authorization.",
+  "formal_G2": false,
+  "gate_delta": 0
+}
