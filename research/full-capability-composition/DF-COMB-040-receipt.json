@@ -1,0 +1,52 @@
+{
+  "round": "DF-COMB-040",
+  "coupled": "DF-FR-005",
+  "task": "267f26f9d2f355a3a5c7fc612b0c73d8170fb5a1",
+  "parent": "b170e39a714c5de6d1a3b7a403c1eb8b3097bae4",
+  "status": "GO_SCOPED_DOGFOODING_REUSE_NO_NEW_ATOM",
+  "actual": {
+    "need": "FR004 unguarded module import executed 12 historical probes; batch FR005 requires callable case without hidden repeated experiments. Old immutable.",
+    "source_ref": "fb407a0ce243f91dd01b9f66dcc47e2c4918f5cb:research/financial-lab/DF-FR-004-receipt.json",
+    "old_sha256": "74ad84df7196a5dd2da17277614a81ee29c6f14176840aabfab9e59c966f51bd",
+    "new_sha256": "5847a99a2d570d2d01331b380cfc890db741f292a325aed6b50993c9a2b37ed5",
+    "prefix_exact_bytes": 4079,
+    "change": "guard main only",
+    "import_stderr_stdout_bytes": [
+      0,
+      0
+    ],
+    "no_old_specs_or_actual_globals": true,
+    "new_consumer": "Actual FR005 linked 16 distinct configuration matrix, serial/2/4 spawned process scopes all16×3 root and independent exact match",
+    "actual_consumer_ref": "3503b04844887b325b5c52e1f826ce348196aff1:research/financial-lab/DF-FR-005-receipt.json",
+    "actual_consumer_blob": "58d5d4e85795725cabcfbf713ecb4aabe5f5f40c",
+    "canonical_result_sha256": "658ca839f5e733268309fbd3b675152bea627a4415e2c9386e38b39122f701d7",
+    "negative": "Parallel wall in tiny work slower; no broad efficiency claim."
+  },
+  "review": {
+    "cold": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      10,
+      10,
+      9
+    ],
+    "cold_total": 75,
+    "actual": "independent root import/guard exact and three modes same result, math independently checked."
+  },
+  "prd_delta": {
+    "add": [],
+    "update": [],
+    "counts": {
+      "atomic_rows": 58,
+      "scoped_checked": 34,
+      "source_ideas": 56
+    },
+    "C24B": "manual scoped",
+    "C25": "PARTIAL"
+  },
+  "boundary": "No new framework, generic automated discovery, new capability atom, fees, real/private data, live trading, or formal acceptance. No duplicated round solely for CRC. Provenance link to FR005 actual code and results; source-bound reuse only.",
+  "next": "Use guarded function in real next research, prioritize batch performance for realistic workload when actual need, M10 new multi-capital requirement and licensed source discovery; retain C25 partial without repeated low-value rate-limited queries."
+}
