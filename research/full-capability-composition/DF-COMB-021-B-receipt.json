@@ -1,0 +1,177 @@
+{
+  "round": "DF-COMB-021-B",
+  "status": "VERIFIED_SCOPED_AUXILIARY_019_SUPPLY_R1",
+  "parent": {
+    "commit": "3ee6a93e9aed794035b7c283a2790b2aeb8c9571",
+    "blob": "e4ed7b98d861388be5d038ea99c4f910a4e31c09",
+    "path": "research/full-capability-composition/DF-COMB-020-receipt.json"
+  },
+  "owner_authorization": {
+    "commit": "a37207d070d7378c8508f2e5489da316d84f7c7f",
+    "blob": "5e6e2dd4636498a4bc6e2fba885a9707e56eb50d",
+    "path": "research/full-capability-composition/DF-COMB-owner-runtime-supply-20261223.json",
+    "readback": "EXACT"
+  },
+  "historical_hold": {
+    "commit": "5e6509f9663d294269474e15f781016d6b0a4a17",
+    "blob": "ea24eab74cd837ce99794b5e44dc305a239b9b20",
+    "unchanged": true,
+    "reason": "original available wheel set missing 20, DNS unavailable; this real subsequent supply R1 is distinct evidence, not rewriting old HOLD."
+  },
+  "actual_need": "Owner independent auxiliary authorized after019; qualified fixed 018 runtime closure without host site-packages and full actual use. Mainline 020/021 continued independently.",
+  "actual": {
+    "supply": {
+      "branch": "experiment/df-comb019-wheel-supply",
+      "workflow_commit": "dd17f7ef551daaf052640969e237c21652a51415",
+      "workflow_blob": "f9015a49846f9f005f8293368450eb4c9ef1087f",
+      "run": 51331766367,
+      "job": 158580521196,
+      "conclusion": "success",
+      "environment": "standard public ubuntu24.04 CPython3.12.16 x86_64 glibc2.39; official setup-python pinned action; no checkout/cache/artifact on first run",
+      "wheel_count": 29,
+      "bytes": 9420001,
+      "actual": "official PyPI exact files metadata/name/version/SHA/size, all license files, original 8 reuse pins, SDK official pin, AnyIO exact previously unavailable source; all 29 fresh no-index venv pip check and imports, no actual 018 in runner",
+      "manifest": {
+        "commit": "3c569591865c45f50def2b33701478a8abf420bf",
+        "blob": "cd8eba2c8cfb674975eccfbc627c4e91a395e2da",
+        "canonical_bytes": 25269,
+        "canonical_sha256": "b86866756a8932070f754e18c0f5fdb8b33b6c2afdab939154e96877e78a7129",
+        "readback": "EXACT"
+      }
+    },
+    "transfer": {
+      "workflow_commit": "e731556bf69468299888fed949a24895c1e46368",
+      "workflow_blob": "18aa820a297020a9a8d20c3ac1893b35254c74bc",
+      "run": 51332532938,
+      "conclusion": "success",
+      "artifact_id": 17663010201,
+      "bytes": 9454022,
+      "sha256": "e5ec24b3e331885128f21356266dd725a932dcd790ffdc01ac016f2b3538d070",
+      "retention_days": 1,
+      "expires": "2026-12-24T12:30:04Z",
+      "actual": "29 exact original official publicly available wheel bytes and license files, metadata, lock, diagnostic notice only. No project private data, no release. Connector actual download, local size/hash exact; retained private user Library to avoid dependence on short expiry."
+    },
+    "primary": {
+      "host": "Linux x86_64 glibc2.41 CPython3.12.16, existing base interpreter only",
+      "all_wheels": 29,
+      "installed_dependencies": 28,
+      "embedded_mcp": "official 1.30.0 wheel SHA666edb5009503e1047c9d60346a756f94b261f05cc2625f23d41c728ffc484d0, unchanged 116 member SDK verified, not duplicate installed distribution",
+      "lock": {
+        "bytes": 2745,
+        "sha256": "0c24dcbd221ea7146440f6b7250a1bbf02bd35aa4cb3e3137c4853026e35a643"
+      },
+      "venv": "new uv 0.13.15 no-system-site, offline no-index no-cache only-binary require-hashes, 28 exact versions, uv pip check pass, critical import origins in isolated venv, actual MCP from embedded path",
+      "actual_018": "unchanged exact candidate603315B SHA0e73038de330c15c52b2ac098405e025af439d972e092c2274b895d131f2f0e3 clean install159, actual two tools run, caller-held external pin, process reopen/use ordinary CLI downstream; all159 files byte equivalent, 7/7 tests16.530s",
+      "result": {
+        "bytes": 11381,
+        "sha256": "633086e2e1f2abf49d2858c6a3d440eb98c88e9b98555c43f0cae47f9793d7c5"
+      },
+      "downstream": {
+        "bytes": 7189,
+        "sha256": "56e4f9b66b20b8eab169c673a51ae8d8ee9daec5d93a936212a603710d203ca3"
+      },
+      "proof": {
+        "bytes": 26658,
+        "sha256": "ec172369a92528aebae86805c8d06691f58507971cdfaa977eb35d4d76e88160"
+      }
+    },
+    "independent_consumer": {
+      "fresh_no_history": true,
+      "actual": "fresh separate private wheel validation metadata/hash/license files, 28 exact installs, all import origins in fresh venv, pip check pass, MCP absent before use, embedded SDK exact supplied wheel and all116 files verified; actual original018 install/run/reopen/use exact result and original SHA, independently direct -I -B -S fallback exact; initial runtime listing read-only cache refused but --no-cache recovered pre-install, ordinary hardlink fallback copy warning preserved; official URLs pinned receipt not network refreshed",
+      "result_sha256": "633086e2e1f2abf49d2858c6a3d440eb98c88e9b98555c43f0cae47f9793d7c5",
+      "downstream_sha256": "56e4f9b66b20b8eab169c673a51ae8d8ee9daec5d93a936212a603710d203ca3"
+    },
+    "cold": {
+      "actual": "independent runner/artifact metadata, exact zip/manifest, all29 names/versions/dependency metadata/license hashes; empty venv missing anyio and corrupt wheel both refused rc1 zero distributions; structurally valid altered METADATA wheel explicit SHA mismatch rc1 zero distributions; exact 28 installed no host fallback, pip check; original018 actual exact result/original; old tests7/7 14.136s. Separate genuine negative controls not product scope expansion.",
+      "verdict": "GO_NARROW_RUNTIME_CLOSURE",
+      "scores": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        10,
+        9
+      ],
+      "total": 73
+    },
+    "security": {
+      "verified_reported_advisories": [
+        "https://github.com/jpadilla/pyjwt/security/advisories/GHSA-r6x4-923q-g947",
+        "https://github.com/advisories/GHSA-8wjv-2p76-3863"
+      ],
+      "boundary": "PyJWT2.13.0 known affected; this immutable fixed offline local stdio diagnostic does not handle tokens or HTTP/JWT authentication. Do not deploy production/auth; general security and full advisory audit UNKNOWN; compatible safer alternate requires fresh qualified candidate, not silent pin change. Base OS/Python required, no OS network sandbox, cross-host portability not proven; license files and metadata verified not legal assurance or universal provenance."
+    },
+    "cost": {
+      "standard_public_runner": true,
+      "new_subscription": false,
+      "provider_calls": 0,
+      "repo_active_artifacts_prior_bytes": 31781967,
+      "artifact_bytes": 9454022,
+      "retention_days": 1,
+      "account_wide_actual_billing": "UNKNOWN",
+      "native_cost": "UNKNOWN",
+      "gain": "NOT_ESTABLISHED"
+    }
+  },
+  "review": {
+    "dimensions": [
+      "instruction",
+      "inheritance",
+      "efficiency",
+      "autonomy",
+      "subagents",
+      "fix/source",
+      "evidence honesty",
+      "continuity"
+    ],
+    "self": {
+      "scores": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        10,
+        9
+      ],
+      "total": 73,
+      "reason": "user new supply route actually closes exact local runtime requirement, original failure preserved, no new paid provider or formal release; known affected dependency and limits explicit."
+    },
+    "cold": {
+      "scores": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        10,
+        9
+      ],
+      "total": 73,
+      "verdict": "GO_SCOPED_C02_LEAF"
+    }
+  },
+  "prd_delta": {
+    "add": [
+      {
+        "id": "C02E",
+        "parent": "C02",
+        "name": "官方精确wheel闭包跨合法供应环境传回并在本地全新隔离Python运行时实际完成未修改018工作台与重开回退",
+        "state": "VERIFIED_SCOPED",
+        "remaining": "exact Linux CPython3.12.16 current host fixed through015 diagnostic stdio; PyJWT2.13.0 security affected no production/auth; OS/Python external, no cross-host/general portability, broad security or full candidate acceptance"
+      }
+    ],
+    "counts_after_overlay": {
+      "atomic_rows": 56,
+      "scoped_checked": 32,
+      "source_ideas": 56
+    }
+  },
+  "formal_G2": "NOT_ESTABLISHED/HOLD",
+  "formal_acceptance_change": 0,
+  "release": false
+}
