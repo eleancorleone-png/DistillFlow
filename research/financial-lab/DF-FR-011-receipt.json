@@ -1,0 +1,84 @@
+{
+  "round": "DF-FR-011",
+  "status": "PASS_SPOT_REST_BOUNDED_STREAM_1001",
+  "frozen": {
+    "commit": "ab62c281e6d5ba6bc0d263dd5478db602efd79ec",
+    "blob": "c1e3be235fffcb2eef1c2441ed94cc553683aa89",
+    "path": "research/financial-lab/DF-FR-011-frozen-task.md"
+  },
+  "source_sha256": "b4e0361279eb4ad3006acb5c21d71f163b4e11394ced082111e1931c7c634123",
+  "source": "\"\"\"FR011: bounded page seam ingest. Reuses hash-pinned FR009 and FR010.\nNo market values leave process. No data files, no live orders, no retry.\"\"\"\nimport hashlib,json,sys,time\nfrom pathlib import Path\nfrom datetime import datetime,timezone\nROOT=Path(__file__).resolve().parents[1]\ndef fixed(path,digest):\n b=path.read_bytes()\n if hashlib.sha256(b).hexdigest()!=digest:raise ValueError('DEPENDENCY_PIN')\n ns={'__file__':str(path),'__name__':'FR011_reused_dependency'}\n exec(compile(b,str(path),'exec'),ns);return ns\nfr9=fixed(ROOT/'df-fr-009/probe.py','caec1dce386a62527f20166d74fa86a0af5cfc14d5bf9d4e3741b8de3f1bbd87')\nfr10=fixed(ROOT/'df-fr-010/planner.py','162c138467f1c36840741b02f44b478a7902ccfbac8038c26af5cb2b40fcade3')\nHold=fr9['Hold']\nSTART=1735862400000;SPLIT=1735922400000;STOP=1735922460000\nBASE='https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1m&'\nGOLD=[{'url':BASE+'startTime=1735862400000&endTime=1735922399999&limit=1000','start_ms':START,'end_exclusive_ms':SPLIT,'expected_rows_max':1000},{'url':BASE+'startTime=1735922400000&endTime=1735922459999&limit=1','start_ms':SPLIT,'end_exclusive_ms':STOP,'expected_rows_max':1}]\ndef plan():\n p=fr10['plan_rest']('BTCUSDT','2025-01-03T00:00:00Z','2025-01-03T16:41:00Z','2026-12-23',1000)\n if p['pages']!=GOLD or p['expected_rows_max']!=1001:raise Hold('PLAN_BINDING')\n return p['pages']\ndef do(getter,delay):\n done=[];requests=0;cursor=START;count=0\n for i,p in enumerate(plan()):\n  try:\n   if p['start_ms']!=cursor:raise Hold('CURSOR_BINDING')\n   if i:delay(1)\n   requests+=1;raw=getter(p['url'],524288,'json')\n   if type(raw)is not bytes or not 0<len(raw)<=524288:raise Hold('PAGE_BYTES')\n   try:rows=json.loads(raw,parse_constant=lambda _:(_ for _ in ()).throw(Hold('NONFINITE_JSON')))\n   except (ValueError,UnicodeError):raise Hold('JSON_INVALID') from None\n   # Parameterize the fixed original parser without rewriting the source.\n   fr9['START']=p['start_ms']\n   result=fr9['parse'](rows,1,p['expected_rows_max'])\n   n=len(result);keys=tuple(result)\n   if n!=p['expected_rows_max'] or keys[0]!=cursor or keys[-1]+60000!=p['end_exclusive_ms']:raise Hold('PAGE_SEAM')\n   # No financial values retained between pages or exposed in the receipt.\n   del raw,rows,result,keys\n   cursor=p['end_exclusive_ms'];count+=n\n   done.append({'page':i+1,'status':'PASS','rows':n,'expected':p['expected_rows_max'],'timestamp_unit':'ms','field_count':12})\n  except Hold as e:\n   done.append({'page':i+1,'status':'HOLD','error':e.code,'http_status':e.status})\n   return {'status':'HOLD','pages':done,'requests':requests,'validated_rows':count,'overall_continuity':'NOT_ESTABLISHED','market_values_output':False,'raw_data_written':False}\n  except Exception as e:\n   return {'status':'HOLD_INTERNAL','pages':done,'requests':requests,'validated_rows':count,'error_class':type(e).__name__,'overall_continuity':'NOT_ESTABLISHED','market_values_output':False,'raw_data_written':False}\n if cursor!=STOP or count!=1001:raise Hold('FINAL_BOUNDARY')\n return {'status':'PASS_SPOT_REST_BOUNDED_STREAM_1001','pages':done,'requests':requests,'validated_rows':count,'overall_continuity':'EXACT','market_values_output':False,'raw_data_written':False}\ndef synth(start,n):\n return [[start+i*60000,'10','12','9','11','3',start+(i+1)*60000-1,'30',7,'1','10','0'] for i in range(n)]\ndef test():\n checks=[]\n def check(name,replacements=None,first_ok=False,complete=False):\n  rows=[synth(START,1000),synth(SPLIT,1)];calls=[]\n  if replacements:\n   for i,r in replacements.items():rows[i]=r\n  def fake(url,cap,kind):\n   i=len(calls);calls.append(url);assert url==GOLD[i]['url'] and cap==524288 and kind=='json'\n   if isinstance(rows[i],Exception):raise rows[i]\n   return json.dumps(rows[i]).encode() if not isinstance(rows[i],bytes) else rows[i]\n  o=do(fake,lambda _:None)\n  assert o['market_values_output'] is False and o['raw_data_written'] is False\n  if complete:assert o['status']=='PASS_SPOT_REST_BOUNDED_STREAM_1001' and o['validated_rows']==1001 and len(calls)==2\n  elif first_ok:assert o['status']=='HOLD' and o['validated_rows']==1000 and len(calls)==2\n  else:assert o['status']=='HOLD' and o['validated_rows']==0 and len(calls)==1\n  checks.append(name)\n check('exact_two_page',complete=True)\n check('first_short',{0:synth(START,999)})\n check('first_extra',{0:synth(START,1001)})\n x=synth(START,1000);x[1]=x[0];check('first_duplicate',{0:x})\n x=synth(START,1000);x[0],x[1]=x[1],x[0];check('first_reorder',{0:x})\n x=synth(START,1000);x[0][0]*=1000;check('first_microseconds',{0:x})\n check('first_rate_limit',{0:Hold('HTTP_STATUS',True,429)})\n check('first_bytes_cap',{0:b'A'*524289})\n check('second_wrong_boundary',{1:synth(SPLIT-60000,1)},first_ok=True)\n check('second_missing',{1:[]},first_ok=True)\n check('second_unknown',{1:Hold('NETWORK_OR_IO_UNKNOWN',True)},first_ok=True)\n return checks\ndef main():\n try:\n  checks=test()\n  if sys.argv[-1]=='test':print(json.dumps({'status':'CONTROLS_PASS','checks':checks,'count':len(checks)}));return 0\n  if sys.argv[-1]!='live':raise Hold('MODE')\n  if int(datetime.now(timezone.utc).timestamp()*1000)<=STOP:raise Hold('LIVE_CLOCK')\n  result=do(fr9['get'],time.sleep);result['local_controls']=len(checks)\n  print(json.dumps(result,sort_keys=True,separators=(',',':')));return 0\n except Exception as e:\n  print(json.dumps({'status':'HOLD_SETUP','error_class':type(e).__name__}));return 2\nif __name__=='__main__':sys.exit(main())\n",
+  "dependencies": {
+    "FR009": "caec1dce386a62527f20166d74fa86a0af5cfc14d5bf9d4e3741b8de3f1bbd87",
+    "FR010": "162c138467f1c36840741b02f44b478a7902ccfbac8038c26af5cb2b40fcade3"
+  },
+  "execution": {
+    "local_controls": 11,
+    "market_values_output": false,
+    "overall_continuity": "EXACT",
+    "pages": [
+      {
+        "expected": 1000,
+        "field_count": 12,
+        "page": 1,
+        "rows": 1000,
+        "status": "PASS",
+        "timestamp_unit": "ms"
+      },
+      {
+        "expected": 1,
+        "field_count": 12,
+        "page": 2,
+        "rows": 1,
+        "status": "PASS",
+        "timestamp_unit": "ms"
+      }
+    ],
+    "raw_data_written": false,
+    "requests": 2,
+    "status": "PASS_SPOT_REST_BOUNDED_STREAM_1001",
+    "validated_rows": 1001,
+    "exit_code": 0,
+    "wall_timeout_s": 60,
+    "cpu_limit_s": 18,
+    "address_space_limit_mib": 512,
+    "file_size_limit": 0,
+    "network_requests": 2,
+    "range": "BTCUSDT spot 1m UTC 2025-01-03 [00:00,16:41)"
+  },
+  "self_review": {
+    "scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      10,
+      10,
+      9
+    ],
+    "total": 75,
+    "qualification": "Bounded exact continuity, not persistence or market replay; no remote retention claim."
+  },
+  "cold": {
+    "scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      10,
+      10,
+      9
+    ],
+    "total": 75,
+    "actual": "Independent python -I -B stream.py test 11/11 offline, exact dependency hash and cursor checks. No live rerun.",
+    "qualification": "GO_SCOPED; total wall/resource bounds rely on external runner, FR009 basic schema only."
+  },
+  "limits": [
+    "No raw or market values archived, no persistent data store established, provider-side retention not independently measured",
+    "No derivatives, complete historical archive, market replay, strategy or M6 acceptance",
+    "No repeat of unknown archive path; no account, fees or credentials"
+  ],
+  "next": "Separate genuine durable data-ingestion path or engine capability; no repeated spot paging."
+}
