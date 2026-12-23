@@ -1,0 +1,16 @@
+{
+  "round": "DF-FR-034",
+  "phase": "PRE_HELDOUT_EVOLUTION_MANIFEST",
+  "frozen_contract": "e4a316d4c60b560e1729cb3b5f8c96cf66456de7",
+  "heldout_freeze": "9cc9077c3cd00912c83ac9ce5625e1d42a785c5a",
+  "manifest_sha256": "e868bec85dcabcfa7cb28952541e4ac53f6c5a39b786fcc2dd92555dd9a3891b",
+  "reported_pool_sizes": [
+    11,
+    16,
+    16
+  ],
+  "child_accepted": 25,
+  "child_duplicates": 7,
+  "child_rejected": 0,
+  "scope": "implementation seat reported byte-identical evolution; independent cold review pending"
+}
