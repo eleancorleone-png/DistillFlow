@@ -1,0 +1,32 @@
+{
+  "round": "P280",
+  "scope": "OWNER_AUTHORIZED_ONCE_REAL_PAIR_PRE_PROVIDER_HOLD",
+  "status": "HOLD_PRE_PROVIDER_PUBLIC_FILE_MODE",
+  "prepared_archive": "25024a0d2d776c596c49336e0fef826af86f0601",
+  "actual_commit": "72075d5b7bbe2af7e4e000f302b28e289b5b4c3b",
+  "previous_branch_head": "6d343ab029b2081c679a5a0e915b9cb3b57c3858",
+  "run": 51269185830,
+  "job": 158369592337,
+  "owner_approved_cap_cny": 50,
+  "owner_confirmed_exact_variable": "2026-12-23T14:46:27+08:00",
+  "actual_job_conclusion": "failure",
+  "owner_gate": "success",
+  "qualification": "failure",
+  "paid_step": "skipped",
+  "artifact_step": "skipped",
+  "provider_requests": 0,
+  "provider_api_cost_cny": 0,
+  "actual_wheel_install": "11 exact packages installed, pip check PASS",
+  "actual_unit_receipt": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "cleanup_verified": true,
+    "diagnostic": "COMPLETE",
+    "stdout_empty": true,
+    "exception": "PermissionError: [Errno 13] Permission denied: '/opt/df/public_probe.py'"
+  },
+  "cause": "Trusted gate materialized all bundled inputs mode 0600; Dockerfile COPY preserved mode/owned root in image. Public probe imported as ordinary non-root candidate sandbox user and failed; P279 earlier inline shell created public file with ordinary readable mode. Exact baseline assertion rejected wrong failure rather than mistaking it for known bug, thus no model-key step or provider invocation.",
+  "decision": "Retain original failure. No rerun, no bypass, no switch to root or weakening isolation. Separate corrected preparation may make only two public copied fixture/harness files mode 0444 in derived image, keep host materialization and private files mode0600, rootfs read-only and nonroot. New exact commit and separate approval required before activation.",
+  "formal_G2": false,
+  "gate_delta": 0
+}
