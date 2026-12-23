@@ -1,0 +1,149 @@
+{
+  "round": "DF-FR-022",
+  "status": "PASS_SCOPED_INTEGRATED_SYNTHETIC_LAB_FAST_DEFAULT",
+  "frozen": {
+    "commit": "43e1c632cce8f36dbadfe90508c493e1b27d71b9"
+  },
+  "native_fast_sha256": "a696ebdf6beb7f3b4c55f72b03bf208ce7ef331b354c4fc0cc740033aa30fea1",
+  "native_fast_source": "\"\"\"FR022 only persistent native candidate runner; no fallback or baseline execution.\"\"\"\nimport hashlib,runpy,json,sys,time\nfrom pathlib import Path\nROOT=Path(__file__).resolve().parents[1];p=ROOT/'df-fr-021/compare.py'\ndef need(x,m):\n if not x:raise ValueError(m)\nneed(hashlib.sha256(p.read_bytes()).hexdigest()=='32363d430a0bb60f4bbc6e741cae458d9f4c2e1d8f7eb2d81a8d3f5e7f6dbdfc','TRANSPORT_PIN')\nC=runpy.run_path(str(p));G=C['G'];Client=C['Client'];t=time.monotonic_ns();rs={};trace=[];starts=[]\ntry:\n for arm,session,missing in [('constant','constant',False),('dynamic','dynamic',False),('empty','empty',False),('constant','missing_control',True)]:\n  c=Client('persistent',arm,session);old=G['actual'].__globals__['subprocess'];G['actual'].__globals__['subprocess']=c\n  try:rs[session]=G['actual'](arm,missing=missing);c.finish()\n  finally:G['actual'].__globals__['subprocess']=old;c.abort()\n  need(c.p is not None and c.p.poll() is not None,'WORKER_RESIDUAL')\n  trace+=c.trace;starts+=[{'session':session,**v} for v in c.starts]\n expected=ROOT/'df-fr-018/actual.json';raw=expected.read_bytes()\n need(hashlib.sha256(raw).hexdigest()=='a5792861e322f9fc75706685abd1cf23d198d7a8328fea84b10a4569b54cec2d','REFERENCE_PIN')\n need(rs==json.loads(raw)['results'] and len(trace)==47 and len(starts)==4,'SEMANTIC_OR_COUNT')\n out={'status':'PASS_SCOPED_SYNTHETIC_NATIVE_CANDIDATE_CHAIN','results':rs,'mismatches':[],'actual_market_data':False,'pnl_ranking':'NOT_RUN','transport':{'mode':'persistent-v1','logical_requests':len(trace),'process_starts':len(starts),'trace_sha256':C['sha'](C['canon']([{k:r[k] for k in ('session','seq','request_sha','result_sha')} for r in trace])),'native_semantic_sha256':C['sha'](C['canon'](rs)),'worker_roundtrip_ns':sum(r['roundtrip_ns'] for r in trace),'process_start_ns':sum(r['popen_ns'] for r in starts),'wall_ms':(time.monotonic_ns()-t)//1000000,'all_workers_exited':True,'automatic_fallback':False}}\n print(json.dumps(out,sort_keys=True))\nexcept Exception as e:\n print(json.dumps({'status':'NATIVE_CANDIDATE_FILL_HOLD','results':rs,'transport':{'mode':'persistent-v1','automatic_fallback':False},'error':type(e).__name__+':'+str(e)[:150]},sort_keys=True));sys.exit(2)\n",
+  "launcher_sha256": "0326d1beed5f0b403b63c9f7dff9377f6548c7070fd7ed53a17fcb93eafc4408",
+  "launcher_source": "#!/usr/bin/env python3\n\"\"\"DF FR019 fixed synthetic local lab launcher. No real market/credentials/orders.\"\"\"\nimport argparse,hashlib,html,json,os,stat,subprocess,sys,time,uuid\nfrom decimal import Decimal as D\nfrom pathlib import Path\nROOT=Path(__file__).resolve().parents[1]\nMODE='synthetic-native-arena'\nPINS={\n 'df-fr-018/native_candidate.py':'ac6572d118feaf776d984d0b897534cb7c71cfbfa806f2352162bd65aa3a332c',\n 'df-fr-018/risk_worker.py':'2d252dedba1d66922e961849df710da68e633b9d98227df948836e9fcf4116f5',\n 'df-fr-017/intent.py':'51fa9dd519fa0a11290e04b374c86b8ea8c365c01717e1e498f99450fe847181',\n 'df-fr-017/actual.json':'1fb4f8f31cb033a336d7955d8fa970174bac9e46604565a41bc38b352bc089f0',\n 'df-comb-044/selected/selection.json':'6de932c7c2ca7f018eeda53bb96ca88cae1561b3adf8016f54af57fe23b213bc',\n 'df-fr-015/generate.py':'d9c2104b7f019dc7cdd070227a2e103eac977d5055764aef58251506eed9913a',\n 'df-fr-016/diagnostic.py':'f68fe5aac7e4bf1bc42f03a0a8a769e6e8067c2a109624d6430d8c3281428be7',\n 'df-fr-015/actual.json':'0d85bfaa1cda7beb1f2df261b474a83f4b2e3f7ad09c03f8d00008bfdb227f4f',\n 'df-fr-012/store.py':'999ea1a0e6ffe119ca559a1ba08301991b21ff316a094ba1529276e212fd1160',\n 'df-fr-011/stream.py':'b4e0361279eb4ad3006acb5c21d71f163b4e11394ced082111e1931c7c634123',\n 'df-fr-010/planner.py':'162c138467f1c36840741b02f44b478a7902ccfbac8038c26af5cb2b40fcade3',\n 'df-fr-009/probe.py':'caec1dce386a62527f20166d74fa86a0af5cfc14d5bf9d4e3741b8de3f1bbd87'}\nPINS.update({'df-fr-021/compare.py':'32363d430a0bb60f4bbc6e741cae458d9f4c2e1d8f7eb2d81a8d3f5e7f6dbdfc','df-fr-021/persistent_worker.py':'7457ea486cf99499db3da6bab1f2c4877ce1389f2b495775a2b832e800af3772','df-fr-022/native_fast.py':'a696ebdf6beb7f3b4c55f72b03bf208ce7ef331b354c4fc0cc740033aa30fea1'})\nVERSION='DF-FR-022/2'\nMAX=2*1024*1024\ndef need(x,m):\n if not x:raise ValueError(m)\ndef sha(b):return hashlib.sha256(b).hexdigest()\ndef enc(x):return json.dumps(x,sort_keys=True,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode()\ndef parse(b):\n def pairs(p):\n  d={}\n  for k,v in p:need(k not in d,'DUPLICATE_KEY');d[k]=v\n  return d\n return json.loads(b,object_pairs_hook=pairs,parse_constant=lambda x:(_ for _ in ()).throw(ValueError('NONFINITE')))\ndef private_dir(p):\n need(p.is_absolute() and p.resolve()==p,'PATH');s=p.lstat();need(stat.S_ISDIR(s.st_mode) and s.st_uid==os.getuid() and stat.S_IMODE(s.st_mode)==0o700,'DIR')\ndef read(p):\n need(p.is_absolute() and p.resolve()==p,'PATH')\n fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)\n with os.fdopen(fd,'rb') as f:\n  s=os.fstat(f.fileno());need(stat.S_ISREG(s.st_mode) and s.st_uid==os.getuid() and not s.st_mode&0o022 and s.st_nlink==1 and s.st_size<=MAX,'FILE')\n  b=f.read(MAX+1);z=os.fstat(f.fileno());need(len(b)==s.st_size and (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)==(z.st_dev,z.st_ino,z.st_size,z.st_mtime_ns,z.st_ctime_ns),'FILE_CHANGED')\n  return b\ndef check_inputs():\n for p,h in PINS.items():need(sha(read(ROOT/p))==h,'INPUT_PIN:'+p)\ndef summary(a):\n need(a['status']=='PASS_SCOPED_SYNTHETIC_NATIVE_CANDIDATE_CHAIN' and a['actual_market_data'] is False and a['pnl_ranking']=='NOT_RUN' and not a['mismatches'],'NATIVE_RESULT')\n tr=a['transport'];need(tr['mode']=='persistent-v1' and tr['logical_requests']==47 and tr['process_starts']==4 and tr['all_workers_exited'] is True and tr['automatic_fallback'] is False and tr['native_semantic_sha256']=='6817a79fa41ee45582f6db6392c6a5b29dd05594a169c06fcd7c0e4b31244819','TRANSPORT')\n out=[]\n for k,n in [('constant',1),('dynamic',5),('empty',0)]:\n  v=a['results'][k];need(v['bar_count']==12 and v['decision_count']==12 and v['open_orders']==0 and not v['denials'] and len(v['orders'])==len(v['fills'])==n,'ARM_EVENT')\n  need(all(o['status']=='FILLED' and D(o['leaves'])==0 for o in v['orders']),'TERMINAL')\n  fees=[]\n  for f in v['fills']:\n   value,currency=f['commission'].split();need(currency=='USDT' and D(value)>=0,'FEE');fees.append(D(value))\n  out.append({'arm':k,'bar_callbacks':v['bar_count'],'risk_decisions':v['decision_count'],'native_virtual_orders':len(v['orders']),'native_virtual_fills':len(v['fills']),'virtual_cash_USDT':v['cash'],'virtual_inventory_BTC':v['base'],'simulated_fee_USDT':str(sum(fees,D(0)))})\n m=a['results']['missing_control'];need(m['missing_t']==[1735862760000] and len(m['orders'])==1 and all(o['t']!=m['missing_t'][0] for o in m['orders']),'MISSING_CONTROL')\n return {'status':'PASS_SCOPED_SYNTHETIC_LAB_RUN','arms':out,'missing_snapshot_no_order':True,'real_market_data':False,'real_account_orders':0,'real_account_fees':0,'ranking':'NOT_RUN','native_current_run':True,'transport':tr}\ndef render(s,m):\n e=lambda x:html.escape(str(x),quote=True)\n h=['<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src &apos;none&apos;; style-src &apos;unsafe-inline&apos;; base-uri &apos;none&apos;; form-action &apos;none&apos;\"><title>DF 金融实验室 · 合成研究候选</title><style>html{color-scheme:dark}body{background:#101827;color:#e8f2fc;font:16px/1.6 system-ui,sans-serif;margin:0;padding:18px}main{max-width:1120px;margin:auto}h1{font-size:clamp(26px,5vw,40px)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.card{padding:16px;border:1px solid #49607a;border-radius:13px;background:#18263a;overflow-wrap:anywhere}.warn{background:#392b1e;border-left:4px solid #ffcc7e;padding:12px}small{color:#b8cce1}a{color:#91d5ff}code{overflow-wrap:anywhere}</style><main><h1>金融实验室 · 合成研究工作台</h1><p class=\"warn\">本次为实际本地原生模拟引擎运行，只使用固定合成行情。不是实盘、不是投资收益评选、不代表真实市场或完整验收。</p><p>运行编号：<code>'+e(m['run_id'])+'</code><br>当前运行状态：<strong>限定通过</strong><br>实际运行耗时：'+e(m['elapsed_ms'])+' 毫秒（单次含子进程，不是性能验收）<br>47 次逻辑风险判断 · 4 次实际进程启动 · 无自动回退</p><div class=\"grid\">']\n labels={'constant':'常量候选','dynamic':'动态候选','empty':'不交易基线'}\n for a in s['arms']:\n  h+=['<article class=\"card\"><h2>'+e(labels[a['arm']])+'</h2><p><strong>'+e(a['native_virtual_fills'])+'</strong> 笔原生模拟成交<br>实际模拟订单 '+e(a['native_virtual_orders'])+'<br>闭合分钟行情 '+e(a['bar_callbacks'])+'<br>风险决策 '+e(a['risk_decisions'])+'</p><p>虚拟现金 '+e(a['virtual_cash_USDT'])+' USDT<br>虚拟持仓 '+e(a['virtual_inventory_BTC'])+' BTC<br>模拟手续费 '+e(a['simulated_fee_USDT'])+' USDT</p></article>']\n h+=['</div><section class=\"card\"><h2>风险与证据</h2><p>缺盘口控制：该时点没有订单。真实账户订单 0；真实账户手续费 0；盈利排名未执行。持仓差异意味着不能直接比较现金作为收益。</p><p>当次原生结果：<a href=\"actual.json\">原始合成回执</a> · <a href=\"summary.json\">程序汇总</a> · <a href=\"manifest.json\">完整性清单</a></p><small>SHA-256（本次结果）：'+e(m['result_sha256'])+'<br>上一轮已独立验收的引擎合同：FR018；本页由本次实跑自动生成，不是历史截图。</small></section></main></html>']\n return ''.join(h).encode()\ndef write(p,b):\n with p.open('xb') as f:f.write(b);f.flush();os.fsync(f.fileno())\ndef create(out):\n need(out.is_absolute() and out.parent.resolve()==out.parent and out.name not in ('.','..'),'PATH');private_dir(out.parent)\n need(not os.path.lexists(out),'OUTPUT_EXISTS');out.mkdir(mode=0o700);private_dir(out)\ndef publish(out,m):\n # No final manifest exists before all final objects committed.\n write(out/'manifest.pending',enc(m))\n os.link(out/'manifest.pending',out/'manifest.json',follow_symlinks=False);(out/'manifest.pending').unlink()\ndef finalize(out,result,stderr,rc,elapsed,run_id):\n private_dir(out)\n need(not os.path.lexists(out/'manifest.json'),'MANIFEST_EXISTS')\n need(len(result)<=MAX and len(stderr)<=MAX,'CAP')\n write(out/'actual.json',result);write(out/'stderr.txt',stderr)\n m={'schema':VERSION,'mode':MODE,'run_id':run_id,'elapsed_ms':elapsed,'exit_code':rc,'result_sha256':sha(result),'stderr_sha256':sha(stderr),'pins':PINS,'launcher_sha256':sha(Path(__file__).read_bytes()),'transport':'persistent-v1','dependency_versions':{'nautilus-trader':'2.0.0rc11','deap':'1.4.3','numpy':'2.3.5'}}\n try:\n  need(rc==0 and not stderr,'ENGINE_EXIT');s=summary(parse(result));sb=enc(s);hb=render(s,m);write(out/'summary.json',sb);write(out/'index.html',hb)\n  m.update(status='PASS_SCOPED_SYNTHETIC_LAB_RUN',summary_sha256=sha(sb),html_sha256=sha(hb))\n except Exception as ex:m.update(status='HOLD_RUN_OR_CONTRACT',reason=type(ex).__name__+':'+str(ex)[:120])\n publish(out,m);return {'status':m['status'],'run_id':run_id,'manifest_sha256':sha(enc(m)),'elapsed_ms':elapsed}\ndef run(mode,out):\n need(mode==MODE,'MODE');check_inputs();create(out)\n start=time.perf_counter_ns();rid=uuid.uuid4().hex\n try:\n  ex=subprocess.run([str(ROOT/'df-fr-001-engine/.venv/bin/python'),'-I','-B',str(ROOT/'df-fr-022/native_fast.py')],cwd=ROOT,capture_output=True,timeout=90,env={'HOME':str(out),'PATH':'/usr/local/bin:/usr/bin:/bin','LANG':'C.UTF-8'})\n  return finalize(out,ex.stdout,ex.stderr,ex.returncode,(time.perf_counter_ns()-start)//1000000,rid)\n except subprocess.TimeoutExpired as e:\n  return finalize(out,(e.stdout or b'')[:MAX],(e.stderr or b'')[:MAX],124,(time.perf_counter_ns()-start)//1000000,rid)\ndef inspect(out,pin=None):\n private_dir(out);raw=read(out/'manifest.json');m=parse(raw)\n need(m['schema']==VERSION and m['mode']==MODE and m['transport']=='persistent-v1' and m['pins']==PINS and m['launcher_sha256']==sha(Path(__file__).read_bytes()),'MANIFEST')\n if pin is not None:need(sha(raw)==pin,'MANIFEST_PIN')\n a=read(out/'actual.json');err=read(out/'stderr.txt');need(sha(a)==m['result_sha256'] and sha(err)==m['stderr_sha256'],'RESULT_PIN')\n if m['status']=='PASS_SCOPED_SYNTHETIC_LAB_RUN':\n  need(m['exit_code']==0 and not err,'EXIT');s=summary(parse(a));sb=read(out/'summary.json');hb=read(out/'index.html')\n  need(sha(sb)==m['summary_sha256'] and sha(hb)==m['html_sha256'] and sb==enc(s) and hb==render(s,m),'REPORT_PIN')\n  return {'status':m['status'],'run_id':m['run_id'],'manifest_sha256':sha(raw),'summary':s,'engine_rerun':False,'manifest_external_pin_checked':pin is not None}\n need(m['status']=='HOLD_RUN_OR_CONTRACT','STATUS')\n return {'status':m['status'],'run_id':m['run_id'],'reason':m['reason'],'engine_rerun':False,'manifest_external_pin_checked':pin is not None}\nif __name__=='__main__':\n os.umask(0o077)\n try:\n  p=argparse.ArgumentParser();sub=p.add_subparsers(dest='action',required=True);r=sub.add_parser('run');r.add_argument('--mode',required=True);r.add_argument('--out',required=True)\n  i=sub.add_parser('inspect');i.add_argument('--out',required=True);i.add_argument('--expected-manifest-sha')\n  a=p.parse_args();x=run(a.mode,Path(a.out)) if a.action=='run' else inspect(Path(a.out),a.expected_manifest_sha)\n  print(json.dumps(x,ensure_ascii=False,sort_keys=True));sys.exit(0 if x['status']=='PASS_SCOPED_SYNTHETIC_LAB_RUN' else 2)\n except Exception as e:print(json.dumps({'status':'DENIED_OR_UNKNOWN','reason':type(e).__name__+':'+str(e)[:120],'body':None}));sys.exit(2)\n",
+  "test_sha256": "7f3d6c853a3194fa80a3b3025f78932de03b3bbeef921daa477a9083ef33baf4",
+  "test_source": "import json,runpy,subprocess,sys,tempfile,shutil,os,hashlib\nfrom pathlib import Path\nP=Path(__file__).resolve().parent;M=runpy.run_path(str(P/'lab.py'));root=P/'runs';base=root/'first';checks=[]\ndef ok(n,b):assert b,n;checks.append(n)\ndef invoke(*args):return subprocess.run([sys.executable,'-I','-B',str(P/'lab.py'),*map(str,args)],capture_output=True,text=True)\ndef denied(n,r):ok(n,r.returncode!=0 and json.loads(r.stdout)['status']=='DENIED_OR_UNKNOWN')\nhash_=M['sha']((base/'manifest.json').read_bytes());old={f.name:M['sha'](f.read_bytes()) for f in base.iterdir()}\nr=invoke('inspect','--out',base,'--expected-manifest-sha',hash_);x=json.loads(r.stdout);ok('actual_reopen',r.returncode==0 and x['engine_rerun'] is False and x['manifest_external_pin_checked'] and [a['native_virtual_orders'] for a in x['summary']['arms']]==[1,5,0])\nok('no_reopen_write',old=={f.name:M['sha'](f.read_bytes()) for f in base.iterdir()})\ndenied('wrong_manifest_pin',invoke('inspect','--out',base,'--expected-manifest-sha','0'*64))\ndenied('existing_output',invoke('run','--mode',M['MODE'],'--out',base))\nok('existing_unchanged',old=={f.name:M['sha'](f.read_bytes()) for f in base.iterdir()})\nwith tempfile.TemporaryDirectory(dir=root) as td:\n t=Path(td);t.chmod(0o700)\n denied('wrong_mode',invoke('run','--mode','real-market','--out',t/'x'))\n ok('no_wrong_mode_output',not (t/'x').exists())\n l=t/'link';l.symlink_to(base,target_is_directory=True);denied('symlink_output',invoke('run','--mode',M['MODE'],'--out',l))\n denied('relative_path',invoke('run','--mode',M['MODE'],'--out','relative'))\n q=t/'copy';shutil.copytree(base,q);q.chmod(0o700)\n raw=(q/'actual.json').read_bytes();(q/'actual.json').write_bytes(raw+b' ');denied('tampered_result',invoke('inspect','--out',q))\n (q/'actual.json').write_bytes(raw);(q/'index.html').unlink();denied('missing_report',invoke('inspect','--out',q))\n f=t/'failed';M['create'](f);x=M['finalize'](f,b'{\"status\":\"FAILED\"}',b'controlled_failure',1,0,'synthetic_negative_test')\n ok('failed_exit_no_report',x['status']=='HOLD_RUN_OR_CONTRACT' and not (f/'index.html').exists() and M['inspect'](f)['engine_rerun'] is False)\n g=t/'fake';M['create'](g);x=M['finalize'](g,b'{\"status\":\"PASS_SCOPED_SYNTHETIC_NATIVE_CANDIDATE_CHAIN\",\"actual_market_data\":true}',b'',0,0,'synthetic_negative_test')\n ok('false_engine_success_rejected',x['status']=='HOLD_RUN_OR_CONTRACT' and not (g/'index.html').exists())\n m=json.loads((base/'manifest.json').read_bytes());s=json.loads((base/'summary.json').read_bytes());m['run_id']='<script>alert(1)</script>'\n b=M['render'](s,m);ok('html_escape',b'&lt;script&gt;' in b and b'<script>' not in b)\ntransport=json.loads((base/'summary.json').read_bytes())['transport'];ok('fast_transport_default',transport['mode']=='persistent-v1' and transport['logical_requests']==47 and transport['process_starts']==4 and transport['automatic_fallback'] is False)\nold_src=P.parent/'df-fr-019/lab.py';ok('explicit_legacy_unmodified',M['sha'](old_src.read_bytes())=='a587aba771ede4190a1900a885d9279cb244f3e456f6a0ef8bec98e0f2c601dd')\nwith tempfile.TemporaryDirectory(dir=root) as td:\n t=Path(td);t.chmod(0o700);q=t/'transport';shutil.copytree(base,q);q.chmod(0o700);m=json.loads((q/'manifest.json').read_bytes());m['transport']='legacy';(q/'manifest.json').write_text(json.dumps(m));denied('manifest_transport_tamper',invoke('inspect','--out',q))\nprint(json.dumps({'status':'PASS','checks':checks,'count':len(checks),'reopen_manifest_sha256':hash_,'actual_result_unchanged':old},sort_keys=True))\n",
+  "initial_test_issue": "test.py overwritten local variable x, KeyError after previous controls; only test corrected; product unchanged.",
+  "actual": {
+    "manifest": {
+      "dependency_versions": {
+        "deap": "1.4.3",
+        "nautilus-trader": "2.0.0rc11",
+        "numpy": "2.3.5"
+      },
+      "elapsed_ms": 2655,
+      "exit_code": 0,
+      "html_sha256": "b2c4a9cd213f86d7c9e34eead814b22c15ce936e980995f5cd8516c89168188f",
+      "launcher_sha256": "0326d1beed5f0b403b63c9f7dff9377f6548c7070fd7ed53a17fcb93eafc4408",
+      "mode": "synthetic-native-arena",
+      "pins": {
+        "df-comb-044/selected/selection.json": "6de932c7c2ca7f018eeda53bb96ca88cae1561b3adf8016f54af57fe23b213bc",
+        "df-fr-009/probe.py": "caec1dce386a62527f20166d74fa86a0af5cfc14d5bf9d4e3741b8de3f1bbd87",
+        "df-fr-010/planner.py": "162c138467f1c36840741b02f44b478a7902ccfbac8038c26af5cb2b40fcade3",
+        "df-fr-011/stream.py": "b4e0361279eb4ad3006acb5c21d71f163b4e11394ced082111e1931c7c634123",
+        "df-fr-012/store.py": "999ea1a0e6ffe119ca559a1ba08301991b21ff316a094ba1529276e212fd1160",
+        "df-fr-015/actual.json": "0d85bfaa1cda7beb1f2df261b474a83f4b2e3f7ad09c03f8d00008bfdb227f4f",
+        "df-fr-015/generate.py": "d9c2104b7f019dc7cdd070227a2e103eac977d5055764aef58251506eed9913a",
+        "df-fr-016/diagnostic.py": "f68fe5aac7e4bf1bc42f03a0a8a769e6e8067c2a109624d6430d8c3281428be7",
+        "df-fr-017/actual.json": "1fb4f8f31cb033a336d7955d8fa970174bac9e46604565a41bc38b352bc089f0",
+        "df-fr-017/intent.py": "51fa9dd519fa0a11290e04b374c86b8ea8c365c01717e1e498f99450fe847181",
+        "df-fr-018/native_candidate.py": "ac6572d118feaf776d984d0b897534cb7c71cfbfa806f2352162bd65aa3a332c",
+        "df-fr-018/risk_worker.py": "2d252dedba1d66922e961849df710da68e633b9d98227df948836e9fcf4116f5",
+        "df-fr-021/compare.py": "32363d430a0bb60f4bbc6e741cae458d9f4c2e1d8f7eb2d81a8d3f5e7f6dbdfc",
+        "df-fr-021/persistent_worker.py": "7457ea486cf99499db3da6bab1f2c4877ce1389f2b495775a2b832e800af3772",
+        "df-fr-022/native_fast.py": "a696ebdf6beb7f3b4c55f72b03bf208ce7ef331b354c4fc0cc740033aa30fea1"
+      },
+      "result_sha256": "09a81c83ad02706b5352225f84e7ebf5ff258cf4baa81887cd7046a66fc2fb89",
+      "run_id": "a4b4268363eb46d6bcaba705ea30817a",
+      "schema": "DF-FR-022/2",
+      "status": "PASS_SCOPED_SYNTHETIC_LAB_RUN",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary_sha256": "1aedfafbe7e91111acd497ceca3e4b39fa3a35fb98fa98c4b945388f6d0bad8c",
+      "transport": "persistent-v1"
+    },
+    "manifest_sha256": "a7732c473bd37a8e9acf53ac06c41fb7c561f0752db87d126a449b339eb68ca7",
+    "summary": {
+      "arms": [
+        {
+          "arm": "constant",
+          "bar_callbacks": 12,
+          "native_virtual_fills": 1,
+          "native_virtual_orders": 1,
+          "risk_decisions": 12,
+          "simulated_fee_USDT": "1.00040940",
+          "virtual_cash_USDT": "8998.59019060",
+          "virtual_inventory_BTC": "9.70800000"
+        },
+        {
+          "arm": "dynamic",
+          "bar_callbacks": 12,
+          "native_virtual_fills": 5,
+          "native_virtual_orders": 5,
+          "risk_decisions": 12,
+          "simulated_fee_USDT": "4.91435655",
+          "virtual_cash_USDT": "8931.84129345",
+          "virtual_inventory_BTC": "9.73100000"
+        },
+        {
+          "arm": "empty",
+          "bar_callbacks": 12,
+          "native_virtual_fills": 0,
+          "native_virtual_orders": 0,
+          "risk_decisions": 12,
+          "simulated_fee_USDT": "0",
+          "virtual_cash_USDT": "10000.00000000",
+          "virtual_inventory_BTC": "0E-8"
+        }
+      ],
+      "missing_snapshot_no_order": true,
+      "native_current_run": true,
+      "ranking": "NOT_RUN",
+      "real_account_fees": 0,
+      "real_account_orders": 0,
+      "real_market_data": false,
+      "status": "PASS_SCOPED_SYNTHETIC_LAB_RUN",
+      "transport": {
+        "all_workers_exited": true,
+        "automatic_fallback": false,
+        "logical_requests": 47,
+        "mode": "persistent-v1",
+        "native_semantic_sha256": "6817a79fa41ee45582f6db6392c6a5b29dd05594a169c06fcd7c0e4b31244819",
+        "process_start_ns": 1877236,
+        "process_starts": 4,
+        "trace_sha256": "9563f3563858a0945ebb4f65c0ea99f618a81a562293f4f292e573af69ae0277",
+        "wall_ms": 2282,
+        "worker_roundtrip_ns": 1986057458
+      }
+    },
+    "summary_sha256": "1aedfafbe7e91111acd497ceca3e4b39fa3a35fb98fa98c4b945388f6d0bad8c",
+    "native_result_sha256": "09a81c83ad02706b5352225f84e7ebf5ff258cf4baa81887cd7046a66fc2fb89",
+    "html_sha256": "b2c4a9cd213f86d7c9e34eead814b22c15ce936e980995f5cd8516c89168188f",
+    "integration_controls": 17,
+    "elapsed_ms": 2655,
+    "legacy_launcher": "FR019 old path unchanged explicit only"
+  },
+  "self_review": {
+    "scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      10,
+      10,
+      9
+    ],
+    "total": 75
+  },
+  "cold": {
+    "scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      10,
+      10,
+      9
+    ],
+    "total": 75,
+    "actual": "Fresh independent optimized run 2.531s; first preflight missing FR015 actual pinned file DENIED no engine/out; supplied exact file, one actual run, 17 controls, external manifest inspect no rerun; all native results and non-timing transport identical."
+  },
+  "dogfooding": {
+    "policy_commit": "102bae02c49266a9f2fe2a256a451055d25c9558",
+    "actual_use": "FR021 persistent transport adopted into one-entry user-facing synthetic launcher, no automatic legacy fallback.",
+    "measured": "Actual root integrated run 2.655s, independent 2.531s; 47 logical requests, 4 actual starts, all workers exited, exact native results. Paired FR021 evidence 8.97–13.32x, no unpaired causal attribution.",
+    "friction": "Independent copy missed transitive input once; pin guard rejects before execution. Actual controlled source identity matters. Future owner real data/Windows separately."
+  },
+  "limits": [
+    "Qualified DCC only, fixed synthetic scenario, no actual Owner device/control, real market, fee, strategy profitability, M7/M8/M12/G2.",
+    "Root/cold actual run elapsed not new matched baseline or statistical throughput. No generic hostile process or crash custody."
+  ]
+}
