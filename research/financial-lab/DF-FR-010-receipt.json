@@ -1,0 +1,280 @@
+{
+  "round": "DF-FR-010",
+  "status": "GO_PLAN_ONLY_DIRECT_UPSTREAM_REUSE",
+  "upstream": {
+    "repo": "https://github.com/binance/binance-public-data",
+    "commit": "65789b9bdaf74e065f9db6540296b148be0eac0a",
+    "license": "Official README declares MIT for source; raw datasets distinct terms",
+    "sources": {
+      "python/utility.py": {
+        "git_blob": "588e459db1258a12d8dcc3aaa4921014bea752c9"
+      },
+      "python/enums.py": {
+        "git_blob": "d56751fa2aabae2cabcc6dc568e53c3965ed22a9"
+      },
+      "python/download-kline.py": {
+        "git_blob": "1be67917f7e8b27d60f2ce3d58493cd927601a90"
+      },
+      "python/download-trade.py": {
+        "git_blob": "af75964660caa9a48ac087b9402a8eda6ba580c1"
+      },
+      "python/download-aggTrade.py": {
+        "git_blob": "7be5d5e6e36f089b2a815f053424608fe87009d7"
+      },
+      "python/download-futures-markPriceKlines.py": {
+        "git_blob": "d1a2bf34441951d2e711a3729911f1292a2d75c0"
+      },
+      "python/download-futures-indexPriceKlines.py": {
+        "git_blob": "b432c4cd334dc86b52eda6e6968fe067fe86f17b"
+      },
+      "python/download-futures-premiumIndexKlines.py": {
+        "git_blob": "74bfae744bce78f99fc675cf6788a417b3795a9b"
+      }
+    },
+    "inheritance": "Use only pinned get_path/get_download_url function AST and literal constants; all other scripts inspected and pinned, not executed. Source filename rules actually verified.",
+    "not_reused": "Broad automatic discovery/defaults and destructive directory handler, unbounded direct downloader that conflates HTTP failures and optional checksum."
+  },
+  "frozen": {
+    "commit": "4d80990340308965d746f26dfd68a37b4aa1e91d",
+    "blob": "7757cffe86a6bd1428513333ebe322ea0480ad7e"
+  },
+  "adapter": "\"\"\"DF-FR-010 plan-only adapter.\nBinance upstream utility.py/get_path/get_download_url and enums.py exact fixed sources.\nUpstream: https://github.com/binance/binance-public-data/tree/65789b9bdaf74e065f9db6540296b148be0eac0a\nSource repository README declares MIT; code only, data terms distinct. No network or writes.\n\"\"\"\nimport ast,hashlib,json,re,sys\nfrom pathlib import Path\nfrom datetime import date,datetime,timezone,timedelta\nfrom urllib.parse import quote,urlencode\nP=Path(__file__).resolve().parent/'upstream'\nUPSTREAM='65789b9bdaf74e065f9db6540296b148be0eac0a'\nPINS={\n 'utility.py':'373bc8262b1383a93d61b43cbe62d01dcb7b6741c3845309f1f3b56f8545efc9',\n 'enums.py':'e8337aa5ddfb0d2837cb797135bf909749c8ca4c733f538aa3cd934627bfc5a6',\n 'download-kline.py':'1ed04117a4902d55af2498fb755c585587e1f73f0ad2679ebfd226f6c12aa006',\n 'download-trade.py':'9acd63d2dca09dd198949a28e00a0a54f13100a70f8b24ac932678e14c7e02b6',\n 'download-aggTrade.py':'deffdd3322d5396dd258599d600e20b5f79c6c0fcf0781e30127c1b736ed15fe',\n 'download-futures-markPriceKlines.py':'e701b6dc4104c688285b1a17ef42833f65061a34d1555e7c94dedc1c5ed156a3',\n 'download-futures-indexPriceKlines.py':'2458410121be131278ef208545b1468d1c3d66d6ec59f29238ed66c5cb882a08',\n 'download-futures-premiumIndexKlines.py':'f8941b4eb8c90afaf834823d937278dbcd478c8a59651d4199154b61a5ee5577'}\nclass Reject(ValueError):pass\ndef require(ok,reason):\n if not ok:raise Reject(reason)\ndef source(name,override=None):\n b=(P/name).read_bytes() if override is None else override\n require(hashlib.sha256(b).hexdigest()==PINS[name],'UPSTREAM_PIN')\n return ast.parse(b,filename=name)\ndef inherited():\n trees={n:source(n) for n in PINS}\n e=trees['enums.py'];u=trees['utility.py'];constants={}\n for n in e.body:\n  if isinstance(n,ast.Assign) and len(n.targets)==1 and isinstance(n.targets[0],ast.Name) and n.targets[0].id in ('BASE_URL','INTERVALS','DAILY_INTERVALS','TRADING_TYPE'):\n   constants[n.targets[0].id]=ast.literal_eval(n.value)\n require(set(constants)=={'BASE_URL','INTERVALS','DAILY_INTERVALS','TRADING_TYPE'},'UPSTREAM_CONSTANTS')\n require(constants['BASE_URL']=='https://data.binance.vision/','UPSTREAM_BASE')\n funcs=[n for n in u.body if isinstance(n,ast.FunctionDef) and n.name in ('get_path','get_download_url')]\n require(len(funcs)==2 and {n.name for n in funcs}=={'get_path','get_download_url'},'UPSTREAM_FUNCTIONS')\n # Only the two pinned AST definitions execute. No imports, I/O, defaults from upstream.\n ns={'__builtins__':{},'quote':quote,'BASE_URL':constants['BASE_URL']}\n exec(compile(ast.Module(body=funcs,type_ignores=[]),'pinned-binance-utility.py','exec'),ns)\n return constants,ns['get_path'],ns['get_download_url']\nCONSTANTS,GET_PATH,GET_URL=inherited()\nCOMMON={'klines','trades','aggTrades'}\nSPECIAL={'markPriceKlines','indexPriceKlines','premiumIndexKlines'}\ndef symbol_ok(s):return type(s)is str and re.fullmatch(r'[A-Z0-9][A-Z0-9_]{0,39}',s) is not None\ndef day(s):\n require(type(s)is str and re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}',s,flags=re.ASCII) is not None,'DATE_FORMAT')\n try:return date.fromisoformat(s)\n except ValueError:raise Reject('DATE_VALUE') from None\ndef plan_archive(market,dataset,symbol,period,when,interval,as_of):\n require(type(market)is str and market in CONSTANTS['TRADING_TYPE'],'MARKET')\n require(type(dataset)is str and dataset in COMMON|(SPECIAL if market!='spot' else set()),'DATASET')\n require(symbol_ok(symbol),'SYMBOL')\n require(type(period)is str and period in ('daily','monthly'),'PERIOD')\n ref=day(as_of)\n is_kline=dataset=='klines' or dataset in SPECIAL\n if is_kline:\n  opts=CONSTANTS['DAILY_INTERVALS'] if period=='daily' else CONSTANTS['INTERVALS']\n  require(type(interval)is str and interval in opts and interval!='1s','INTERVAL')\n else:require(interval is None,'TRADE_INTERVAL_FORBIDDEN')\n if period=='daily':\n  d=day(when);require(d<ref,'PERIOD_NOT_COMPLETE')\n else:\n  require(type(when)is str and re.fullmatch(r'\\d{4}-\\d{2}',when,flags=re.ASCII) is not None,'MONTH_FORMAT')\n  d=day(when+'-01');require((d.year,d.month)<(ref.year,ref.month),'PERIOD_NOT_COMPLETE')\n require(d>=date(2017,1,1),'OUTSIDE_INITIAL_PLANNING_SCOPE')\n # Date-format and symbol validation occur before invoking upstream path logic.\n base=GET_PATH(market,dataset,period,symbol,interval)\n filename=f'{symbol}-{interval if is_kline else dataset}-{when}.zip'\n url=GET_URL(base+filename)\n return {'mode':'PLAN_ONLY','market':market,'dataset':dataset,'symbol':symbol,'period':period,'when':when,'interval':interval,'as_of_utc_date':as_of,'zip_url':url,'checksum_url':GET_URL(base+filename+'.CHECKSUM'),'filename':filename,'availability':'UNKNOWN_NOT_DOWNLOADED','source_commit':UPSTREAM}\ndef utc(s):\n require(type(s)is str and re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:00Z',s,flags=re.ASCII) is not None,'UTC_MINUTE_FORMAT')\n try:return datetime.strptime(s,'%Y-%m-%dT%H:%M:00Z').replace(tzinfo=timezone.utc)\n except ValueError:raise Reject('UTC_MINUTE_VALUE') from None\ndef plan_rest(symbol,start,end,as_of,page_size):\n require(symbol_ok(symbol),'SYMBOL')\n require(type(page_size)is int and 1<=page_size<=1000,'PAGE_SIZE')\n a,b=utc(start),utc(end);ref=day(as_of)\n require(a<b<=datetime.combine(ref,datetime.min.time(),tzinfo=timezone.utc) and a>=datetime(2017,1,1,tzinfo=timezone.utc),'RANGE_OR_INCOMPLETE')\n n=int((b-a).total_seconds())//60\n require(0<n<=20000 and (n+page_size-1)//page_size<=20,'PAGE_CAP')\n pages=[]\n epoch=datetime(1970,1,1,tzinfo=timezone.utc)\n def ms(x):return (x-epoch)//timedelta(milliseconds=1)\n cur=a\n while cur<b:\n  stop=min(cur+timedelta(minutes=page_size),b)\n  lim=(stop-cur)//timedelta(minutes=1)\n  args={'symbol':symbol,'interval':'1m','startTime':ms(cur),'endTime':ms(stop)-1,'limit':lim}\n  pages.append({'url':'https://data-api.binance.vision/api/v3/klines?'+urlencode(args),'start_ms':args['startTime'],'end_exclusive_ms':ms(stop),'expected_rows_max':lim});cur=stop\n return {'mode':'PLAN_ONLY','market':'spot','interval':'1m','as_of_utc_date':as_of,'availability':'UNKNOWN_NOT_REQUESTED','pages':pages,'expected_rows_max':n,'page_limit':20,'on_missing_or_access_error':'STOP_NO_RETRY'}\ndef main():\n try:\n  raw=json.load(sys.stdin);require(type(raw)is dict,'INPUT')\n  mode=raw.pop('mode',None)\n  if mode=='archive':result=plan_archive(**raw)\n  elif mode=='rest':result=plan_rest(**raw)\n  else:raise Reject('MODE')\n  print(json.dumps(result,ensure_ascii=False,sort_keys=True,separators=(',',':')))\n except (Reject,TypeError,ValueError,OverflowError):\n  print('{\"status\":\"DENIED_INPUT\"}');return 2\n return 0\nif __name__=='__main__':sys.exit(main())\n",
+  "test_code": "import hashlib,json,runpy,pathlib,sys\nP=pathlib.Path(__file__).resolve().parent\np=P/'sentinel.txt'\nwith p.open('xb') as f:f.write(b'preserve, never overwrite')\nbefore=p.read_bytes()\nnet=[]\ndef audit(event,args):\n if event.startswith('socket.') or event in ('subprocess.Popen','os.system'):\n  net.append(event);raise RuntimeError('NETWORK_OR_PROCESS_DENIED')\nsys.addaudithook(audit)\nm=runpy.run_path(str(P/'planner.py'))\nplan=m['plan_archive'];rest=m['plan_rest'];Reject=m['Reject'];checks=[]\ndef yes(name,ok):\n assert ok,name;checks.append(name)\ndef no(name,fn):\n try:fn()\n except (Reject,TypeError):checks.append(name);return\n raise AssertionError(name)\nD='2026-12-23';base='https://data.binance.vision/'\ngold=[\n ('spot','klines','BTCUSDT','daily','2025-01-02','1m','data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-02.zip'),\n ('cm','aggTrades','BTCUSD_PERP','monthly','2025-02',None,'data/futures/cm/monthly/aggTrades/BTCUSD_PERP/BTCUSD_PERP-aggTrades-2025-02.zip'),\n ('cm','aggTrades','BTCUSD_PERP','daily','2024-02-29',None,'data/futures/cm/daily/aggTrades/BTCUSD_PERP/BTCUSD_PERP-aggTrades-2024-02-29.zip'),\n ('um','markPriceKlines','BTCUSDT','daily','2025-01-02','1m','data/futures/um/daily/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2025-01-02.zip'),\n ('um','indexPriceKlines','BTCUSDT','monthly','2025-01','1h','data/futures/um/monthly/indexPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2025-01.zip'),\n ('cm','premiumIndexKlines','BTCUSD_PERP','daily','2025-01-02','5m','data/futures/cm/daily/premiumIndexKlines/BTCUSD_PERP/5m/BTCUSD_PERP-5m-2025-01-02.zip'),\n ('spot','trades','ETHUSDT','monthly','2025-01',None,'data/spot/monthly/trades/ETHUSDT/ETHUSDT-trades-2025-01.zip'),\n ('spot','klines','BTCUSDT','monthly','2025-01','1mo','data/spot/monthly/klines/BTCUSDT/1mo/BTCUSDT-1mo-2025-01.zip')]\nactual=[]\nfor n,g in enumerate(gold):\n r=plan(*g[:-1],D);yes('gold_'+str(n),r['zip_url']==base+g[-1] and r['checksum_url']==base+g[-1]+'.CHECKSUM' and r['mode']=='PLAN_ONLY');actual.append(r)\nargs=['spot','klines','BTCUSDT','daily','2025-01-02','1m',D]\ndef tweak(i,v):\n a=args.copy();a[i]=v;return lambda:plan(*a)\nfor n,i,v in [('market',0,'fapi'),('spot_mark',1,'markPriceKlines'),('unknown_dataset',1,'fundingRate'),('traversal',2,'../BTCUSDT'),('backslash',2,'BTC\\\\USDT'),('encoded_slash',2,'BTC%2FUSDT'),('CRLF',2,'BTC\\r\\nUSDT'),('nonascii',2,'比特币'),('too_long',2,'A'*41),('lowercase',2,'btcusdt'),('period',3,'yearly'),('bad_day',4,'2025-02-29'),('no_zero_pad',4,'2025-1-2'),('month_as_day',4,'2025-01'),('future_day',4,'2027-01-01'),('same_day',4,D),('null_interval',5,None),('monthly_as_daily',5,'1mo'),('submin',5,'1s'),('bad_asof',6,'2026-99-01')]:no(n,tweak(i,v))\nno('trade_interval',lambda:plan('spot','aggTrades','BTCUSDT','daily','2025-01-02','1m',D))\nno('unfinished_month',lambda:plan('spot','klines','BTCUSDT','monthly','2026-12','1mo',D))\nno('full_date_as_month',lambda:plan('spot','klines','BTCUSDT','monthly','2025-01-02','1mo',D))\nno('api_1M_alias',lambda:plan('spot','klines','BTCUSDT','monthly','2025-01','1M',D))\nno('before_scope',lambda:plan('spot','klines','BTCUSDT','daily','2016-12-01','1m',D))\nno('source_tamper',lambda:m['source']('utility.py',b'not genuine'))\nno('missing_args',lambda:plan('spot','klines'))\nr=rest('BTCUSDT','2025-01-02T00:00:00Z','2025-01-03T17:41:00Z',D,1000)\nyes('rest_pages',r['expected_rows_max']==2501 and [x['expected_rows_max'] for x in r['pages']]==[1000,1000,501])\nyes('rest_contiguous',all(r['pages'][i]['end_exclusive_ms']==r['pages'][i+1]['start_ms'] for i in range(2)))\nyes('rest_exact_first',r['pages'][0]['url']=='https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1m&startTime=1735776000000&endTime=1735835999999&limit=1000')\nfor n,a,b,ps in [('rest_secs','2025-01-02T00:00:01Z','2025-01-03T00:00:00Z',1000),('rest_bad_tz','2025-01-02T00:00:00+00:00','2025-01-03T00:00:00Z',1000),('rest_order','2025-01-04T00:00:00Z','2025-01-03T00:00:00Z',1000),('rest_bad_page','2025-01-02T00:00:00Z','2025-01-03T00:00:00Z',1001),('rest_page_bool','2025-01-02T00:00:00Z','2025-01-03T00:00:00Z',True),('rest_total_cap','2025-01-02T00:00:00Z','2025-02-03T00:00:00Z',1000),('rest_page_cap','2025-01-02T00:00:00Z','2025-01-03T00:00:00Z',1),('rest_future','2026-12-23T00:00:00Z','2026-12-24T00:00:00Z',1000)]:no(n,lambda a=a,b=b,ps=ps:rest('BTCUSDT',a,b,D,ps))\nyes('no_network',net==[])\nyes('sentinel_unchanged',p.read_bytes()==before)\nprint(json.dumps({'status':'PASS_PLAN_ONLY','checks':checks,'count':len(checks),'actual_archive_plans':actual,'rest_plan':r,'raw_market_data_requests':0,'sentinel_sha256':hashlib.sha256(before).hexdigest()},sort_keys=True,separators=(',',':')))\n",
+  "adapter_sha256": "162c138467f1c36840741b02f44b478a7902ccfbac8038c26af5cb2b40fcade3",
+  "tests_sha256": "000cd83e38e648d4aefc158e6abc2a47ce4c24b4f5c8cf4f9555d09d5a99046c",
+  "result_sha256_with_lf": "4e7974b41cc59fe9d52280cb07193687060f74070b3ce0d3b2aa7e4decec5ef8",
+  "actual": {
+    "actual_archive_plans": [
+      {
+        "as_of_utc_date": "2026-12-23",
+        "availability": "UNKNOWN_NOT_DOWNLOADED",
+        "checksum_url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-02.zip.CHECKSUM",
+        "dataset": "klines",
+        "filename": "BTCUSDT-1m-2025-01-02.zip",
+        "interval": "1m",
+        "market": "spot",
+        "mode": "PLAN_ONLY",
+        "period": "daily",
+        "source_commit": "65789b9bdaf74e065f9db6540296b148be0eac0a",
+        "symbol": "BTCUSDT",
+        "when": "2025-01-02",
+        "zip_url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-02.zip"
+      },
+      {
+        "as_of_utc_date": "2026-12-23",
+        "availability": "UNKNOWN_NOT_DOWNLOADED",
+        "checksum_url": "https://data.binance.vision/data/futures/cm/monthly/aggTrades/BTCUSD_PERP/BTCUSD_PERP-aggTrades-2025-02.zip.CHECKSUM",
+        "dataset": "aggTrades",
+        "filename": "BTCUSD_PERP-aggTrades-2025-02.zip",
+        "interval": null,
+        "market": "cm",
+        "mode": "PLAN_ONLY",
+        "period": "monthly",
+        "source_commit": "65789b9bdaf74e065f9db6540296b148be0eac0a",
+        "symbol": "BTCUSD_PERP",
+        "when": "2025-02",
+        "zip_url": "https://data.binance.vision/data/futures/cm/monthly/aggTrades/BTCUSD_PERP/BTCUSD_PERP-aggTrades-2025-02.zip"
+      },
+      {
+        "as_of_utc_date": "2026-12-23",
+        "availability": "UNKNOWN_NOT_DOWNLOADED",
+        "checksum_url": "https://data.binance.vision/data/futures/cm/daily/aggTrades/BTCUSD_PERP/BTCUSD_PERP-aggTrades-2024-02-29.zip.CHECKSUM",
+        "dataset": "aggTrades",
+        "filename": "BTCUSD_PERP-aggTrades-2024-02-29.zip",
+        "interval": null,
+        "market": "cm",
+        "mode": "PLAN_ONLY",
+        "period": "daily",
+        "source_commit": "65789b9bdaf74e065f9db6540296b148be0eac0a",
+        "symbol": "BTCUSD_PERP",
+        "when": "2024-02-29",
+        "zip_url": "https://data.binance.vision/data/futures/cm/daily/aggTrades/BTCUSD_PERP/BTCUSD_PERP-aggTrades-2024-02-29.zip"
+      },
+      {
+        "as_of_utc_date": "2026-12-23",
+        "availability": "UNKNOWN_NOT_DOWNLOADED",
+        "checksum_url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2025-01-02.zip.CHECKSUM",
+        "dataset": "markPriceKlines",
+        "filename": "BTCUSDT-1m-2025-01-02.zip",
+        "interval": "1m",
+        "market": "um",
+        "mode": "PLAN_ONLY",
+        "period": "daily",
+        "source_commit": "65789b9bdaf74e065f9db6540296b148be0eac0a",
+        "symbol": "BTCUSDT",
+        "when": "2025-01-02",
+        "zip_url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2025-01-02.zip"
+      },
+      {
+        "as_of_utc_date": "2026-12-23",
+        "availability": "UNKNOWN_NOT_DOWNLOADED",
+        "checksum_url": "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2025-01.zip.CHECKSUM",
+        "dataset": "indexPriceKlines",
+        "filename": "BTCUSDT-1h-2025-01.zip",
+        "interval": "1h",
+        "market": "um",
+        "mode": "PLAN_ONLY",
+        "period": "monthly",
+        "source_commit": "65789b9bdaf74e065f9db6540296b148be0eac0a",
+        "symbol": "BTCUSDT",
+        "when": "2025-01",
+        "zip_url": "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2025-01.zip"
+      },
+      {
+        "as_of_utc_date": "2026-12-23",
+        "availability": "UNKNOWN_NOT_DOWNLOADED",
+        "checksum_url": "https://data.binance.vision/data/futures/cm/daily/premiumIndexKlines/BTCUSD_PERP/5m/BTCUSD_PERP-5m-2025-01-02.zip.CHECKSUM",
+        "dataset": "premiumIndexKlines",
+        "filename": "BTCUSD_PERP-5m-2025-01-02.zip",
+        "interval": "5m",
+        "market": "cm",
+        "mode": "PLAN_ONLY",
+        "period": "daily",
+        "source_commit": "65789b9bdaf74e065f9db6540296b148be0eac0a",
+        "symbol": "BTCUSD_PERP",
+        "when": "2025-01-02",
+        "zip_url": "https://data.binance.vision/data/futures/cm/daily/premiumIndexKlines/BTCUSD_PERP/5m/BTCUSD_PERP-5m-2025-01-02.zip"
+      },
+      {
+        "as_of_utc_date": "2026-12-23",
+        "availability": "UNKNOWN_NOT_DOWNLOADED",
+        "checksum_url": "https://data.binance.vision/data/spot/monthly/trades/ETHUSDT/ETHUSDT-trades-2025-01.zip.CHECKSUM",
+        "dataset": "trades",
+        "filename": "ETHUSDT-trades-2025-01.zip",
+        "interval": null,
+        "market": "spot",
+        "mode": "PLAN_ONLY",
+        "period": "monthly",
+        "source_commit": "65789b9bdaf74e065f9db6540296b148be0eac0a",
+        "symbol": "ETHUSDT",
+        "when": "2025-01",
+        "zip_url": "https://data.binance.vision/data/spot/monthly/trades/ETHUSDT/ETHUSDT-trades-2025-01.zip"
+      },
+      {
+        "as_of_utc_date": "2026-12-23",
+        "availability": "UNKNOWN_NOT_DOWNLOADED",
+        "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1mo/BTCUSDT-1mo-2025-01.zip.CHECKSUM",
+        "dataset": "klines",
+        "filename": "BTCUSDT-1mo-2025-01.zip",
+        "interval": "1mo",
+        "market": "spot",
+        "mode": "PLAN_ONLY",
+        "period": "monthly",
+        "source_commit": "65789b9bdaf74e065f9db6540296b148be0eac0a",
+        "symbol": "BTCUSDT",
+        "when": "2025-01",
+        "zip_url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1mo/BTCUSDT-1mo-2025-01.zip"
+      }
+    ],
+    "checks": [
+      "gold_0",
+      "gold_1",
+      "gold_2",
+      "gold_3",
+      "gold_4",
+      "gold_5",
+      "gold_6",
+      "gold_7",
+      "market",
+      "spot_mark",
+      "unknown_dataset",
+      "traversal",
+      "backslash",
+      "encoded_slash",
+      "CRLF",
+      "nonascii",
+      "too_long",
+      "lowercase",
+      "period",
+      "bad_day",
+      "no_zero_pad",
+      "month_as_day",
+      "future_day",
+      "same_day",
+      "null_interval",
+      "monthly_as_daily",
+      "submin",
+      "bad_asof",
+      "trade_interval",
+      "unfinished_month",
+      "full_date_as_month",
+      "api_1M_alias",
+      "before_scope",
+      "source_tamper",
+      "missing_args",
+      "rest_pages",
+      "rest_contiguous",
+      "rest_exact_first",
+      "rest_secs",
+      "rest_bad_tz",
+      "rest_order",
+      "rest_bad_page",
+      "rest_page_bool",
+      "rest_total_cap",
+      "rest_page_cap",
+      "rest_future",
+      "no_network",
+      "sentinel_unchanged"
+    ],
+    "count": 48,
+    "raw_market_data_requests": 0,
+    "rest_plan": {
+      "as_of_utc_date": "2026-12-23",
+      "availability": "UNKNOWN_NOT_REQUESTED",
+      "expected_rows_max": 2501,
+      "interval": "1m",
+      "market": "spot",
+      "mode": "PLAN_ONLY",
+      "on_missing_or_access_error": "STOP_NO_RETRY",
+      "page_limit": 20,
+      "pages": [
+        {
+          "end_exclusive_ms": 1735836000000,
+          "expected_rows_max": 1000,
+          "start_ms": 1735776000000,
+          "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1m&startTime=1735776000000&endTime=1735835999999&limit=1000"
+        },
+        {
+          "end_exclusive_ms": 1735896000000,
+          "expected_rows_max": 1000,
+          "start_ms": 1735836000000,
+          "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1m&startTime=1735836000000&endTime=1735895999999&limit=1000"
+        },
+        {
+          "end_exclusive_ms": 1735926060000,
+          "expected_rows_max": 501,
+          "start_ms": 1735896000000,
+          "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1m&startTime=1735896000000&endTime=1735926059999&limit=501"
+        }
+      ]
+    },
+    "sentinel_sha256": "1878c60571cefb0d2a92733ff9f601a69e7ac031464bd8750202498239951355",
+    "status": "PASS_PLAN_ONLY"
+  },
+  "self_review": [
+    9,
+    10,
+    9,
+    9,
+    9,
+    10,
+    10,
+    9
+  ],
+  "independent_cold": {
+    "score": 75,
+    "dimensions": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      10,
+      10,
+      9
+    ],
+    "actual": "Own fresh private copied sources; offline test 48/48 exact result SHA, independent review of upstream blob and naming for all 8. 2501 plan rows divided 1000+1000+501, no actual data requests, sentinel unchanged.",
+    "limits": "As_of supplied by caller is not trusted clock; check actual UTC time before any future executor. Duplicate JSON keys currently last-wins, must reject before execution integration. Syntax and path planning not proof of actual symbol, interval, archive existence. Audit hook test not OS isolation."
+  },
+  "remaining": "FR009 Spot REST actual limited pass preserved. Historical archive network HOLD not rerun. Plan-only; no acquisition, storage, market fidelity, perpetual funding, actual strategy or G2 qualification."
+}
