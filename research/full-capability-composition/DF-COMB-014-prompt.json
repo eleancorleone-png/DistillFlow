@@ -1,0 +1,15 @@
+{
+  "round": "DF-COMB-014",
+  "parent": {
+    "commit": "da0c6974846aaa5022cdd12bb3bc74dc2aa02309",
+    "blob": "50c6b946ac0b86f298236757b5bfe07512ab0f36",
+    "readback": "EXACT"
+  },
+  "roles": {
+    "draft": "013B independent cold reviewer",
+    "revision": "different independent comb014_prompt_review"
+  },
+  "revision": "global C10 actual current incremental intake supersedes repeat old 013B regression; C19 actual downstream combined capability, no invented task; C20 incidental",
+  "prompt": "DF-COMB-014 独立 C13 定稿：建设期全局优先级恢复；013联合 @da0c6974846aaa5022cdd12bb3bc74dc2aa02309 blob50c6b946ac0b86f298236757b5bfe07512ab0f36，A @f08ecfe70f81ddc7934c313f558b147ef0aaef23 blob7103de24f67e5aaafa209a05766dfed35e301ab5，B @9261e9c523675f65c0503898ee7953893e261382 blob2c78a5baf3c938c7d2e5cadbbd86e6935955f5e3；PRD @91b34755784a109168c2965220ebcf15edd5c789 blob28d62db72983b5274429efc2ec4611d108d73501，48原子/24限定/56灵感。D/F/F9固定校准保持。新 Owner Inspect 授权 @2821ed6f54b9fc44ea50fba9f28c43933648a6d5 blob a9e42af387a93459f1b4a210b414e909c2673668；013A真实限定通过不证明增益，完整安全公告 UNKNOWN。选题优先 C10 与 C19，而不是继续对五份旧记录做 C18 回归。PRD 首版最直接缺口是统一入口和真实能力组合，现有记忆固定范围阻碍自然接续。\n\nA 席：C10 实际增量项目记忆。使用 013B 已验证的代码与数据分离候选，在全新隔离数据目录开展。处理实际新增且已获授权的 012、013 公开研发记录及相关授权依据，不重复使用仅为回归设计的旧五份材料。优先采用 Git/AEM/SQLite，以调用者显式选择、独立固定的 manifest 及外部 pin 识别新来源；不应每次新增来源都修改产品代码。固定 Git commit/blob/path/SHA/size，独立外部 pin，明确 scope、实际选定资料；仅合法公开有限固定工程记录，绝不把 manifest 当授权、自动发现任意仓库或替代当前版本，不能将旧 pin/DB移入新的不兼容候选。实际验证增量纳入、新旧来源准确检索、精确重开、原有交接保留、错误版本及混合 pin 拒绝；可选择在实际旧 corpus 的新鲜隔离数据初始状态下增量纳入真正新资料，验证旧 source pin 失效、历史交接仍准确可读，确保每个新入选来源仍按原字节约束与具体身份核验。C18 回归作为必要保障，不单独制造新能力。若调用者可信 pin 被错误升级为自身授权或无法隔离实际数据，局部 HOLD。禁止自动扩大授权、任意仓库发现、未经确认版本替代、真实私有数据导入。\n\nB 席：C19 实际统一入口与能力组合。不依赖 A 的新成果，基于已存在的固定候选独立开展。从全局 PRD 选择当下确有价值的新工程判断，实际使用至少两项互补成熟能力完成，例如来源及回执验证、现有工具调用或 Inspect 原生结果读取。优先复用 005 官方 MCP 本地入口、现有 CLI、Git 和 013A 已验证的 Inspect 能力，旧 MCP 资格不可移植到新版本。实际下游产物优先是让下一位合法消费者能够通过现成入口选择一个真正新的工程任务，得到可立即执行或消费的评估/工程交付，例如把已验证离线框架用在新的真实当前首版交付问题；不是仅复述 013A log/旧 metadata、又做一次同题或加一层 API 包装。不强行加入 MCP，不仅为统一入口重复安装、增加无必要包装器或另造注册表。必须有实际可消费的工程产物、明确权限和版本边界、真实错误处理、普通 Git/工具直接调用的回退路线，至少两种互补能力有真实使用且对同一交付有实质作用，并由新独立消费席真实验证。如果没有自然适用的两项能力或独立的新需求，如实 HOLD，不制造任务或伪造路由收益。已通过的 C19D 不重复计数，完整 C19 尚未验收；Inspect 安装和已有评估不自动授权新付费或网络模型。\n\nC20 仅作附属实际计量，记录读取量、调用次数、耗时与结果，原生模型费用 UNKNOWN，局部差异不归因为生产力增益。C14需实际计算目标、C07需合法宿主通道、C26需新真实可证伪问题、C33非首版硬门，不为补数立即建设。双席独立并行实际开工，八维自评、真实主控复验、独立新冷评、由冷评独立起草后继全局优先级及另一席改稿定稿回读、固定增量归档，不新增流程。只按实际证据更新原子，保留 009 C08B/G2 HOLD，整体首版仍未正式验收，无新增费用/API、原机/真实私有数据/全局安装/权限/发布变更。",
+  "state": "FINAL_REVIEWED_AWAITING_READBACK_AND_LAUNCH"
+}
