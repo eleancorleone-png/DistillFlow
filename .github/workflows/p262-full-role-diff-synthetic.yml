@@ -1,0 +1,50 @@
+name: P262 full-role revision review synthetic source test
+on:
+  push:
+    branches: [experiment/p262-full-role-diff-v1]
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.repository == 'eleancorleone-png/DistillFlow' && github.ref == 'refs/heads/experiment/p262-full-role-diff-v1' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Fetch exact public candidate and original fixed product
+        env:
+          CANDIDATE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$CANDIDATE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          export GIT_TERMINAL_PROMPT=0
+          git init -q .
+          git remote add origin https://github.com/eleancorleone-png/DistillFlow.git
+          git -c core.hooksPath=/dev/null -c credential.helper= fetch --no-tags --depth=1 origin "$CANDIDATE_SHA"
+          git -c core.hooksPath=/dev/null checkout --detach --quiet "$CANDIDATE_SHA"
+          mkdir -p "$RUNNER_TEMP/df-p262-t04-source" "$RUNNER_TEMP/df-p262-t04-fixtures"
+          src="$RUNNER_TEMP/df-p262-t04-source"
+          git init -q "$src"
+          git -C "$src" remote add origin https://github.com/eleancorleone-png/DistillFlow.git
+          git -C "$src" -c core.hooksPath=/dev/null -c credential.helper= fetch --no-tags --depth=1 origin 98b5e23a2026cab0dd3030f5fcfd6554865e98d8
+          git -C "$src" -c core.hooksPath=/dev/null checkout --detach --quiet 98b5e23a2026cab0dd3030f5fcfd6554865e98d8
+          test "$(git -C "$src" rev-parse HEAD)" = 98b5e23a2026cab0dd3030f5fcfd6554865e98d8
+          test "$(git hash-object "$src/distillflow/task_intent_review.py")" = efbb1516bd1623f0ea13b0accd7a1b223513f4bf
+          sha256sum -c <<'SHAS'
+          df776853f4067275334824cea688fed552e548f84cc3d146c410083465080456  research/p262-task04/task_intent_review.py
+          f0df3f908b3d0e332c4fc8b30138de59e9c551ce52519dbe3fc2fdf41df3a112  research/p262-task04/test_full_role_diff_p262.py
+          SHAS
+          cp research/p262-task04/task_intent_review.py "$src/distillflow/task_intent_review.py"
+          cp research/p262-task04/test_full_role_diff_p262.py "$src/tests/test_full_role_diff_p262.py"
+      - name: Ordinary synthetic full-role source command and legacy regression
+        run: |
+          set -euo pipefail
+          export TMPDIR="$RUNNER_TEMP/df-p262-t04-fixtures"
+          export PYTHONDONTWRITEBYTECODE=1
+          cd "$RUNNER_TEMP/df-p262-t04-source"
+          for f in test_task_intent_review.py test_selected_task_intent.py test_retain_reviewed_revision_result_165.py test_full_role_diff_p262.py; do
+            python3 -B -m unittest discover -s tests -p "$f" -v
+          done
+          echo DF_P262_T04_SOURCE_SYNTHETIC_AND_LEGACY_PASS
