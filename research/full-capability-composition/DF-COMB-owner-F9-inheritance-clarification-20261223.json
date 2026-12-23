@@ -1,0 +1,32 @@
+{
+  "document": "DF-COMB-OWNER-F9-MATURE-TECHNOLOGY-INHERITANCE-CLARIFICATION-20261223",
+  "owner_decision_at": "2026-12-23T18:34:51+08:00",
+  "status": "OWNER_CLARIFICATION_WITHIN_EXISTING_F9",
+  "existing_governance": {
+    "F": {
+      "commit": "9d95bb07a0599d8842ab701b1693df5a7c829f56",
+      "blob": "6fbf151bb1f4df24fd472f332a9aadd79ad35c3f",
+      "section": "F.9"
+    },
+    "D": {
+      "commit": "cac57abf56fc941bff899097fac13830dc0e692d",
+      "blob": "bd0bc48fbd77410fd34bac437a303ad69d32e655"
+    },
+    "previous_phase_calibration": {
+      "commit": "1cbe25ff10a40c969af3e0c9ed9a18b78c8fa851",
+      "blob": "a3001cd1f73b3414f136266279b40b4712ac49dc"
+    }
+  },
+  "decision": "Before new capability construction, technology selection or major module refactoring, research mature open-source projects, ready frameworks, standards, Agent Skills, public research, or other legitimate inheritable complete solutions. Start at the desired capability layer rather than default to building upper-level systems with base libraries. As needed, examine actual implementation, capability coverage, license, maintenance, compatibility, security and integration cost using primary sources, GitHub and scientific literature. Prefer direct inheritance, composition or extensions, reuse existing DistillFlow when better suited, build only the residual actual gap. Do not inherit or research just to do so, or re-investigate sufficiently researched directions every round. Preserve useful findings in existing cognitive assets for reuse. Independent C13 prompt revision must also evaluate whether the inheritance layer is appropriate and whether proposed self-build is unnecessary. This clarifies existing F.9 action-before-cognition check, no new preflight round, approval/report burden or weakened security/real acceptance.",
+  "application": "Current 010 A/B already underway under previously verified assets; do not interrupt effective engineering. Revisit target-layer alternatives in parallel when useful, compare real integration fit/minimal replacement before any future new capability choice. Use existing known global counter-review as prior; record findings and rejected alternatives in ordinary receipts/known assets, not a second registry or mandatory repeated audit. If mature higher-level technology best fits within current authorization, use it directly; if unavailable/unsafe/license unclear or less practical than existing tested assets, document why chosen existing route remains useful. Future C13 independent revision explicitly checks whole capability-layer solution and avoids default bottom-up self-reimplementation.",
+  "current": {
+    "ongoing_round": "DF-COMB-010",
+    "prompt": "3cd541cdf8162219d2db3557efc293d13f6ac9fa",
+    "prompt_blob": "427c660e317e7036814a52afadc549e65dd1d10a",
+    "prior_verified_counts": "41/17",
+    "formal_G2": "HOLD",
+    "permission_expansion": false,
+    "prd_modified": false,
+    "governance_new_stage": false
+  }
+}
