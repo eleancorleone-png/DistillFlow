@@ -1,0 +1,87 @@
+{
+  "round": "DF-FR-006-A",
+  "date": "2026-12-24 UTC+08",
+  "trigger": "Owner explicit public Binance candidate and lawful limited read-only trial; no account, real trading, key, cost or bypass",
+  "baseline": "V0.6 M10 e3497a15f6a4d3464e35a15dc7bbd31974f919db",
+  "status": "TECHNICAL_CANDIDATE_GO_PURPOSE_PERMISSION_CONFIRMED_RAW_AND_INDEX_HOLD",
+  "c13": "Independent legal and technology draft plus independent metadata-only scope revision; evidence retains unknowns. Official public pages only; no raw queries.",
+  "official_legal": {
+    "api": {
+      "url": "https://www.binance.com/en/about-legal/terms-market-data",
+      "actual_embedded_pdf": "https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/357e770240217327e18cb0709bffb5012253c00efaa7b52eb96add4d2fdb99c9.pdf",
+      "version": "1.0 2026-12-04",
+      "finding": "Actual official embedded PDF full 4 pages read. §4.1 noncommercial academic/personal nonproduction historical backtesting purpose explicit; §2.4 derived results; §3 license/other commercial limits; §4.5 attribution/same license; §7 compliant access. No explicit third-party cloud/AI processor exception in accessible v1.0."
+    },
+    "general": {
+      "actual_embedded_pdf": "https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/f7c3c8a8fbda48eaa272ff503b8c2e54c6c98ad4f0f2a1e5da3667af5962c7de.pdf",
+      "date": "2026-10-27",
+      "finding": "Actual 74 page official PDF; §2.1(f) location/residence/operator restrictions, §7.1.1 generally account required for services including API; §25 no VPN/location bypass. Specific API terms precedence insufficient to derive anonymous eligibility. Official prohibited countries page returned homepage, geographic applicability UNKNOWN."
+    },
+    "vision": {
+      "terms": "https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md",
+      "faq": "https://data.binance.vision/faq.pdf",
+      "version": "1.1 2026-12-21",
+      "finding": "Archive free no-key/account documented; personal nonproduction research terms; notice of processor-specific cloud/AI access limits, no training or retention beyond processing, aggregate or derived materials not automatically exempt. Code license not data license. Personal purpose permission separate from geography/access/processor eligibility."
+    }
+  },
+  "technical": {
+    "spot": {
+      "source": "https://developers.binance.com/en/docs/products/spot/faqs/market_data_only",
+      "host": "data-api.binance.vision",
+      "scope": "Spot public NONE endpoints only; ping/time/exchangeInfo/recent and aggregate trades/klines/current depth/market tickers; WS data-stream only public market data. NOT futures host. Spot archive timestamp changed to microseconds 2025-01-01; REST defaults milliseconds unless requested."
+    },
+    "usd_m": {
+      "source": "https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data",
+      "host": "fapi.binance.com",
+      "scope": "Spot stablecoin-denominated derivatives not implied; perpetual/dated contracts distinct. Funding history includes settlement time/rate/mark; current fundingInfo and premiumIndex; funding and mark history, agg/recent trades, marks, index, premium, current book/ticks, current OI and limited OI history; current exchangeInfo only current precision/filters/status. Some historical trade and account-tier endpoints require credentials, excluded."
+    },
+    "coin_m": {
+      "source": "https://developers.binance.com/zh-CN/docs/catalog/core-trading-derivatives-trading-coin-futures/api/rest-api/market-data",
+      "host": "dapi.binance.com",
+      "scope": "Coin collateral/settlement, contract quantity/base units differ; separate symbols and funding/product schedules. COIN-M aggregate trades documented grouping/time-window limitations; OI history limited; no full L2 historical queue."
+    },
+    "history": {
+      "source": "https://github.com/binance/binance-public-data/blob/master/README.md",
+      "scope": "Daily/monthly public trades/aggTrades/klines documented with checksums and revisions. Other depth/funding/OI/mark categories or continuous coverage not verified live. L2 snapshot current; incremental WS replay requires sequence continuity plus snapshot, discard gaps; cannot reconstruct complete historical L2/queue from trades/Klines. Historical race/fees/mark/oracle rules require venue-specific current and historical effective evidence. Account fee rates require USER_DATA not permitted; public current tiers only parameter scenario. No measured acquisition speed, bytes or storage cost yet."
+    }
+  },
+  "actual_index": {
+    "url": "https://data.binance.vision/",
+    "observations": [
+      "normal public cloud browser entry timed out",
+      "web read same official homepage returned only Item/Size/Last Modified table header, no rows"
+    ],
+    "status": "STATIC_INDEX_HOLD_NO_ROWS",
+    "actual_listing_categories": 0,
+    "no_alternate_host": true,
+    "no_data_file_or_object_get": true,
+    "no_ping_or_market_api": true
+  },
+  "qualification_matrix": {
+    "purpose": "EXPLICITLY_PERMITTED_PERSONAL_NONCOMMERCIAL_HISTORICAL_RESEARCH",
+    "api_geography_account": "UNKNOWN/HOLD",
+    "archive_access_purpose": "DOCUMENTED_ACCOUNTLESS_PUBLIC subject to applicable terms",
+    "archive_view": "NORMAL_PUBLIC_INDEX_ONLY attempted, HOLD no rows",
+    "cloud_raw_and_derived_processor": "UNKNOWN/HOLD both API and archive, separate terms",
+    "commercial_or_redistribution": "not authorized",
+    "raw_market_data": "0 bytes",
+    "actual_trading": "NONE",
+    "expenses": "0"
+  },
+  "decision": "Non-market ping is not required and cannot settle account/region eligibility; after general ToU found, hold API ping too. No region/network/identity change, no key or account. No actual market data request. Public docs/index metadata investigation completed, source candidate conditionally valuable.",
+  "review": {
+    "cold": "GO_SCOPED_METADATA_ONLY prior to result; actual index HOLD no rows, no permission expansion. Purpose license evidence positive, cloud/region/account complete verification unknown.",
+    "self": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10,
+      10
+    ],
+    "boundary": "Research and identity/access evidence only; not actual data, speed, full coverage or financial market fidelity."
+  },
+  "next": "If owner wants to seek precise written clarification from Binance licensing/support, draft only and ask approval before external message. In meantime explore other clearly licensed sources and maintain synthetic mechanism/performance/M10 tasks. Do not retry Vision timeout or CryptoHFTData redirect without materially changed legitimate route; no account-side action."
+}
