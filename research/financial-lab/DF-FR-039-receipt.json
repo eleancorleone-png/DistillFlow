@@ -1,0 +1,67 @@
+{
+  "round": "DF-FR-039",
+  "status": "PASS_SCOPED_DIAGNOSTIC_TRANSPORT__HOLD_NATIVE_QUERY",
+  "frozen": "65076ae0ad97e3d9d7d9b6d79ad6c62cba3841f7",
+  "prior": "4581b4fc458195dbc4ead45e660fee28f55e115d",
+  "package": "ccfff975ef3ac40d69fe9c390c6f813710116fed",
+  "workflow": "f077e17392d5b10639cb35334403fa2a386b557a",
+  "run": 51425071335,
+  "job": 158903216181,
+  "actual_job": "success",
+  "actual_marks": [
+    "2026-12-23T19:59:06.3016853Z FR039_RAW_CHECKOUT {\"native_token.py\": {\"bytes\": 6517, \"exact\": false, \"exact_crlf_conversion\": true, \"sha\": \"09773bd4730b1e4b5b881364c2b76791029e571d2240f348b5c04914ca18594d\"}, \"observer.py\": {\"bytes\": 4866, \"exact\": false, \"exact_crlf_conversion\": true, \"sha\": \"8f8c20aaacf9aa9c91677a15c5891959539892948e280ce6cf99906d07bcc47a\"}}\r",
+    "2026-12-23T19:59:06.3018888Z FR039_BINARY_PINS_MATCH 2\r",
+    "2026-12-23T19:59:06.4463022Z FR039_AMBIENT_DISTINCT_PROCESS {\"whoami\":{\"system_sid\":false,\"admin_sid\":true,\"high_sid\":true,\"medium_sid\":false},\"admin_role\":true}\r",
+    "2026-12-23T19:59:06.6181514Z FR039_DIAGNOSTIC_RECEIPT {\"actual_market_data\":false,\"calls\":1,\"classification\":{\"reason\":\"QUERY_SIZE\",\"status\":\"HOLD\"},\"facts\":null,\"failure\":{\"exception\":\"NativeHold\",\"kind\":20,\"last_api\":{\"api\":\"GetTokenInformation\",\"error\":24,\"expected_error\":false,\"kind\":20,\"result\":\"FALSE\"},\"reason\":\"QUERY_SIZE\",\"stage\":\"QUERY_SIZE\"},\"real_requests\":0,\"status\":\"DIAGNOSTIC_HOLD\"}\r",
+    "2026-12-23T19:59:06.6184026Z FR039_DIAGNOSTIC_TRANSPORT_ONLY\r",
+    "2026-12-23T19:59:06.6447779Z FR039_CLEANUP_DONE\r"
+  ],
+  "actual": {
+    "native_observations": 1,
+    "classification": "HOLD",
+    "stage": "QUERY_SIZE",
+    "kind": 20,
+    "win32_error": 24,
+    "raw_checkout_exact_crlf_both": true,
+    "binary_pins": 2,
+    "cleanup": true,
+    "real_requests": 0,
+    "accounts_created": 0,
+    "original": false
+  },
+  "cold": {
+    "score": 76,
+    "dimensions": [
+      10,
+      9,
+      9,
+      10,
+      10,
+      10,
+      9,
+      9
+    ],
+    "finding": "Observed exact CRLF on distinct runner, binary restored, single native query error24 (ERROR_BAD_LENGTH). Green transport not qualification. FR038 historic cause and FR036 native cause not retroactively established."
+  },
+  "self_review": [
+    10,
+    9,
+    9,
+    10,
+    10,
+    10,
+    9,
+    9
+  ],
+  "sources": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-token_elevation",
+    "https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-gettokeninformation",
+    "https://github.com/dotnet/runtime/blob/main/src/libraries/System.Private.CoreLib/src/System/Environment.Windows.cs",
+    "https://github.com/microsoft/wil/blob/master/include/wil/token_helpers.h"
+  ],
+  "dogfood": {
+    "reused": "FR036 binary transport; exact source pin failure retained",
+    "feedback": "Byte-preserving transport is critical on Windows git checkout; fixed-size native structures require documented direct buffer, not assumption generic size probe. Preserve effective-token classifier."
+  },
+  "next": "One bounded new correction only fixed DWORD info classes; actual privilege and ordinary qualification still HOLD, no original."
+}
