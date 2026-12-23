@@ -1,0 +1,76 @@
+{
+  "round": "P269",
+  "scope": "ACTUAL_PROVIDER_REPORTED_SERVICE_CHARGE_RECONCILIATION_FOR_P267_ONLY",
+  "parent": "3a3a4115fa4a44f088b2491c484a792e68484357",
+  "p267": {
+    "ref": "766ad39dec677d2e079786e107d38b6b8c5f5b5f",
+    "blob": "a0c1a6ad8a2854fb29c34194e4255f53f4160b29",
+    "run_id": 51257571829,
+    "model": "deepseek-v4-pro",
+    "completed_requests": 3,
+    "unknown": 0,
+    "observed_time_utc": "2026-12-23T05:35:23Z–05:35:32Z"
+  },
+  "source": {
+    "description": "Owner supplied official-format date-filtered provider exports in private conversation after request for existing experiment key/date. Only 2026-12-23 contents read; 2026-12-22 attachment not opened. Local ZIP inspection: two CSV members, one cost row and four amount rows. One distinct API key and project in amount rows; identifiers withheld. Raw file, key/account/project names and values are not uploaded or linked. This is owner-supplied export, not direct authenticated download by Dot.",
+    "privacy": "Only P267 related aggregate counts, price and provider-reported service amount (already the bounded task's research metrics) retained publicly. No broader account consumption, raw file, identity, key, wallet or private billing identifiers are included."
+  },
+  "actual_matching_bucket": {
+    "start_time_iso": "2026-12-23T13:00:00+08:00",
+    "end_time_iso": "2026-12-23T14:00:00+08:00",
+    "model": "deepseek-v4-pro",
+    "amount_rows": 4,
+    "cost_rows": 1,
+    "distinct_key_groups": 1,
+    "distinct_project_groups": 1,
+    "request_count": 3,
+    "output_tokens": 407,
+    "input_cache_hit_tokens": 2944,
+    "input_cache_miss_tokens": 1383,
+    "input_tokens": 4327,
+    "total_tokens": 4734,
+    "currency": "CNY",
+    "provider_reported_service_cost": "0.0121596000000000"
+  },
+  "calculation": {
+    "output": {
+      "tokens": 407,
+      "price_per_token_cny": "0.0000135",
+      "subtotal_cny": "0.0054945"
+    },
+    "hit": {
+      "tokens": 2944,
+      "price_per_token_cny": "0.00000015",
+      "subtotal_cny": "0.0004416"
+    },
+    "miss": {
+      "tokens": 1383,
+      "price_per_token_cny": "0.0000045",
+      "subtotal_cny": "0.0062235"
+    },
+    "sum_cny": "0.0121596",
+    "matches_provider_cost_exact": true,
+    "matches_runtime_request_count_and_all_token_categories": true,
+    "matches_published_offpeak_estimate": true
+  },
+  "conclusion": {
+    "scope": "High-confidence key/model/hour aggregate match for P267's three completed requests; provider-reported service consumption evidence.",
+    "attributable_at_aggregate_scope": "GO",
+    "per_request_ids_independently_matched": false,
+    "independent_account_exclusivity_proof": false,
+    "independent_invoice_or_cash_settlement": false,
+    "actual_provider_reported_service_consumption_cny": "0.0121596",
+    "native_dot_cost": "UNKNOWN",
+    "G2": "HOLD",
+    "AB": "HOLD",
+    "whole_successful_task_cost": "UNKNOWN",
+    "reason": "Does not include all host, owner, review, rework or amortized overhead; no control comparison and not a native model measurement. Provider export filter completeness/key identity and possible simultaneous identical traffic not independently verified; hourly aggregate is strong corroboration, not per-request allocation."
+  },
+  "review": {
+    "root": "Read actual user-provided 23 December ZIP locally, minimized fields, compared fixed P267 provider-returned usage. No paid calls, no account login, no unrelated date inspected.",
+    "independent": "Cold reviewer received redacted relevant rows only, independently recomputed 0.0121596 and verified reconciliation logic with fixed P267; scoped GO with residual attribution and invoice limits. No reviewer raw account access.",
+    "next": "Provider usage reconciliation now available as a real supplemental cost asset for future genuine matched comparison. Don't repeat P267 or this export merely to add rounds. Formal AB still needs fresh unresolved task with natural fit; native Dot C and total cost remain distinct. For future trials preserve key/time/model and exact aggregate token-count match, controlled cache namespace and all attempted cells; no new paid execution until frozen eligible task and separate approved budget."
+  },
+  "no_new_fees": true,
+  "gate_delta": 0
+}
