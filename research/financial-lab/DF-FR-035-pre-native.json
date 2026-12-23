@@ -1,0 +1,9 @@
+{
+  "round": "DF-FR-035",
+  "phase": "PRE_NATIVE",
+  "frozen_task": "6fda5f5ad94ff08979d3bbe5a61fca2045d8e3bd",
+  "manifest_sha256": "8e39c77a6728d94dd46ad2411564c3407493187741695d3edc25f9a8b3dbb0f0",
+  "prepare_sha256": "9f766ed29fbc0c6db163bbf698ede3f43c496a6f2090577f77da149cc2d47d34",
+  "count": 32,
+  "scope": "16 final ASTs x 2 previously evaluated synthetic scenes; prepared by actual program; no engine invocation yet"
+}
