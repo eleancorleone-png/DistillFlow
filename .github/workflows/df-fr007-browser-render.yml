@@ -1,0 +1,126 @@
+name: FR007 fixed browser verification
+on:
+  push:
+    branches: [experiment/fr007-browser-render]
+    paths: ['.github/workflows/df-fr007-browser-render.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: bd193978315ece0dff154fe7e3bc0408f88da224
+          persist-credentials: false
+          sparse-checkout: |
+            research/financial-lab/DF-FR-007-DF-COMB-042-receipt.json
+            research/financial-lab/DF-FR-005-receipt.json
+            research/financial-lab/DF-FR-006-A-binance-source-qualification.json
+            research/financial-lab/DF-FR-006-B-receipt.json
+            research/full-capability-composition/DF-COMB-041-receipt.json
+          sparse-checkout-cone-mode: false
+      - name: Verify exact fixed console in independent browser
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/df-browser-stage"
+          chmod 755 "$RUNNER_TEMP/df-browser-stage"
+          cp research/financial-lab/DF-FR-007-DF-COMB-042-receipt.json "$RUNNER_TEMP/df-browser-stage/FR007.json"
+          cp research/financial-lab/DF-FR-005-receipt.json "$RUNNER_TEMP/df-browser-stage/FR005.json"
+          cp research/financial-lab/DF-FR-006-A-binance-source-qualification.json "$RUNNER_TEMP/df-browser-stage/FR006A.json"
+          cp research/financial-lab/DF-FR-006-B-receipt.json "$RUNNER_TEMP/df-browser-stage/FR006B.json"
+          cp research/full-capability-composition/DF-COMB-041-receipt.json "$RUNNER_TEMP/df-browser-stage/DF041.json"
+          chmod 644 "$RUNNER_TEMP/df-browser-stage/"*.json
+          cd "$RUNNER_TEMP/df-browser-stage"
+          cat > test.py <<'PY'
+          import base64, hashlib, json, os, pathlib, shutil, subprocess, sys, tempfile
+          from playwright.sync_api import sync_playwright
+          from importlib.metadata import version
+          P=pathlib.Path('/stage')
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def need(x,s):
+              if not x:raise RuntimeError(s)
+          need(os.getuid()!=0,'ROOT_DENIED')
+          need(version('playwright')=='1.66.0','PACKAGE_PIN')
+          print('DF_BROWSER_META',json.dumps({'uid':os.getuid(),'playwright':version('playwright'),'sandbox':True,'network':'none'}),flush=True)
+          with tempfile.TemporaryDirectory() as td:
+              root=pathlib.Path(td); os.chmod(root,0o700)
+              inputs=root/'input';inputs.mkdir(mode=0o700)
+              rec=json.loads((P/'FR007.json').read_text())
+              src=rec['source'].encode()
+              need(sha(src)=='2a514c09d666fd061f2764b8c5b442a2f06d2986660c6f29a8f8d59c40b0ee5f','RENDERER_PIN')
+              renderer=root/'render.py';renderer.write_bytes(src)
+              for k in ['FR005','FR006A','FR006B','DF041']:
+                  q=inputs/(k+'.json');shutil.copyfile(P/(k+'.json'),q);q.chmod(0o600)
+              subprocess.run([sys.executable,'-I','-B',str(renderer),str(inputs),str(root/'out')],check=True,timeout=30)
+              h=root/'out/index.html'; raw=h.read_bytes()
+              need(sha(raw)=='a4a1081bfd9a365623c38cfde21ca260c985b26f1a4b620f31267102324424ad','HTML_PIN')
+              pb=(root/'out/projection.json').read_bytes()
+              need(sha(pb)=='0781ad2542dc2a3ed40e1e3b3105707b58b4c6e6f93c3278dfb7b767e6d16ef3','PROJECTION_PIN')
+              proj=json.loads(pb)
+              fonts=subprocess.run(['fc-list',':lang=zh','family'],capture_output=True,text=True,timeout=10,check=True).stdout
+              print('DF_FONT',json.dumps({'zh_families':sorted(set(fonts.splitlines()))[:20]}),flush=True)
+              with sync_playwright() as p:
+                  browser=p.chromium.launch(headless=True,chromium_sandbox=True,timeout=30000)
+                  print('DF_BROWSER_VERSION',browser.version,flush=True)
+                  for name,w,hgt,mobile in [('desktop',1280,900,False),('mobile_sim',390,844,True)]:
+                      errors=[];external=[]
+                      ctx=browser.new_context(viewport={'width':w,'height':hgt},device_scale_factor=1,is_mobile=mobile,has_touch=mobile,service_workers='block',locale='zh-CN')
+                      page=ctx.new_page()
+                      page.on('pageerror',lambda e:errors.append(str(e)[:160]))
+                      page.on('console',lambda m:errors.append(m.text[:160]) if m.type=='error' else None)
+                      def route(r):
+                          external.append(r.request.url.split(':',1)[0]);r.abort()
+                      ctx.route('http://**/*',route);ctx.route('https://**/*',route)
+                      page.goto(h.as_uri(),wait_until='load',timeout=15000)
+                      page.evaluate('document.fonts.ready')
+                      need(page.title()=='金融实验室 · 固定证据控制台','TITLE')
+                      metrics=page.locator('.metric[data-source]').evaluate_all("(es)=>es.map(e=>[e.dataset.source,e.dataset.pointer,e.dataset.unit,e.dataset.type,e.querySelector('.value').textContent,e.querySelector('.unit').textContent])")
+                      need(len(metrics)==594 and len(set((m[0],m[1]) for m in metrics))==586,'METRIC_COUNTS')
+                      need(all(m[2] and m[3] and m[2]==m[5] for m in metrics),'META')
+                      def check_value(v):
+                          val=v['value']
+                          val=('是' if val else '否') if type(val) is bool else str(val)
+                          if v['type']=='fraction':val+=' ('+str(v['fraction'][0])+'/'+str(v['fraction'][1])+')'
+                          need(any(m[:5]==[v['source'],v['pointer'],v['unit'],v['type'],val] for m in metrics),'VALUE_MISMATCH')
+                      for v in proj['progress'][0]+proj['capacity_rows'][0]['metrics']+proj['data_qualification']:check_value(v)
+                      need(page.locator('script,form,input,button,img,iframe,object,embed,audio,video').count()==0,'ACTIVE_CONTROL')
+                      ds=page.locator('details');need(ds.count()==32,'DETAIL_COUNT')
+                      def layout():
+                          v=page.evaluate('()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,body:document.body.scrollWidth})')
+                          need(v['width']==w and v['scroll']<=w and v['body']<=w,'HORIZONTAL_OVERFLOW')
+                      layout()
+                      # Capture initial top viewport, no external content or hidden user information.
+                      shot=page.screenshot(type='jpeg',quality=65,full_page=False,animations='disabled',timeout=15000)
+                      need(len(shot)<=180000,'SCREENSHOT_LIMIT')
+                      for i in range(32):
+                          d=ds.nth(i);s=d.locator('summary')
+                          need(s.inner_text().strip()!='' and not d.evaluate('(e)=>e.open'),'DETAIL_INITIAL')
+                          if mobile:s.tap(timeout=3000)
+                          elif i==0:s.focus();s.press('Enter')
+                          else:s.click(timeout=3000)
+                          need(d.evaluate('(e)=>e.open'),'DETAIL_OPEN');layout()
+                          if mobile:s.tap(timeout=3000)
+                          else:s.click(timeout=3000)
+                          need(not d.evaluate('(e)=>e.open'),'DETAIL_CLOSE');layout()
+                      need(not external and not errors,'BROWSER_ERRORS_OR_EXTERNAL')
+                      print('DF_VIEW_RESULT',json.dumps({'name':name,'width':w,'height':hgt,'mobile_sim':mobile,'metrics':len(metrics),'unique':586,'details_expanded_and_closed':32,'overflow':False,'external_attempts':len(external),'errors':len(errors),'screenshot_bytes':len(shot),'screenshot_sha256':sha(shot)}),flush=True)
+                      b64=base64.b64encode(shot).decode()
+                      for i in range(0,len(b64),4000):print('DF_SCREEN',name,i//4000,b64[i:i+4000],flush=True)
+                      ctx.close()
+                  browser.close()
+              print('DF_RENDER_TEST_PASS',flush=True)
+          PY
+          cat > requirements.txt <<'REQ'
+          playwright==1.66.0 --hash=sha256:1c761e39d5b665e38d99abf939781ea41d4d23a18c161683816c353d9726a143
+          greenlet==3.3.2 --hash=sha256:43e99d1749147ac21dde49b99c9abffcbc1e2d55c67501465ef0930d6e78e070
+          REQ
+          cat > Dockerfile <<'DOCKER'
+          FROM mcr.microsoft.com/playwright/python@sha256:32b42101e8c7e01caef809e7211a7114be177e3ebf4ebc68220fe66d2d316f9a
+          COPY requirements.txt /tmp/requirements.txt
+          RUN python -m pip install --no-cache-dir --disable-pip-version-check --only-binary=:all: --require-hashes -r /tmp/requirements.txt
+          USER pwuser
+          DOCKER
+          docker build --platform linux/amd64 --tag df-fr007-test:fixed .
+          docker run --rm --network none --user pwuser --shm-size=512m --mount "type=bind,src=$RUNNER_TEMP/df-browser-stage,dst=/stage,readonly" df-fr007-test:fixed python -I -B /stage/test.py
