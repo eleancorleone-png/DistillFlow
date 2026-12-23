@@ -1,0 +1,64 @@
+{
+  "round": "P288",
+  "parent": "0579351b520931b4510b72894934fe7a64a6c8b7",
+  "scope": "INDEPENDENT_POST_NEGATIVE_TASK_SCREEN_AND_PROSPECTIVE_NATIVE_OBSERVATION_DECISION",
+  "status": "HOLD_PAID_MATCHED_PAIR_NO_NEW_ELIGIBLE_TASK_IN_INSPECTED_SUBSET",
+  "source_pins": {
+    "ref": "0579351b520931b4510b72894934fe7a64a6c8b7",
+    "p286_actual": "dc2683bcaff25a2956abd5129cef46e0cac16ff2",
+    "p287_repair": "33f3281dde7a514c620ef37493256cea43c532ce",
+    "p276_navigation": "1eb26b631978a31262fecd4dcbe0a517516fdea9",
+    "v16_maintenance": "2dbb0e9144c6dbf1aa9f7faa60ad43a4b3e8f0d8",
+    "v16_pacd": "8a4464471493d59710d814dd161109930ab13fac",
+    "p261_commit": "c45335b161649d23874896a9040ad7771e9fe9b7",
+    "p263_commit": "4dec7872916dd8e0f78d327b28418a844e80a271"
+  },
+  "screen": {
+    "independent_reviewer": "task screen",
+    "limits": "Recent P286/P287/P276 records, prior P262 task screens, V1.6 strategy subset, not entire repository; cannot claim no task exists anywhere.",
+    "excluded": [
+      {
+        "task": "jsonschema #1362",
+        "reason": "Adaptive repeat already failed twice, no third paid run"
+      },
+      {
+        "task": "referencing #448",
+        "url": "https://github.com/python-jsonschema/referencing/issues/448",
+        "reason": "Independent screening reported issue itself gives mapping branch and examples; heuristic navigation has low natural marginal fit, no reason to substitute for PASS. Root has not independently verified issue current state; not selected."
+      },
+      {
+        "task": "prior PACD/projection/lifecycle ordinary cases",
+        "reason": "Previously consumed, not unseen."
+      },
+      {
+        "task": "V1.6 maintenance/PACD",
+        "reason": "Actual strategic documents designate NOT_RUN, no early full V1.6 launch."
+      }
+    ]
+  },
+  "decision": "Prefer prospective native Dot observations on independently needed ordinary tasks; no additional paid trial, no invented task or new mandatory governance. Retain G2 C, A/B/AB evidence distinctions, no causal inference from observation. Resume a paid A pair only if a genuine fresh task has independently reproducible nontrivial navigation bottleneck and verified working bounded tool path, with separate authorization.",
+  "prospective_native_observation": {
+    "before": [
+      "freeze task ID and source pins",
+      "document genuine need, scope, acceptance tests",
+      "forecast ordinal success and elapsed band",
+      "identify natural A fit or no fit and resource cap, not disclose predicted answer"
+    ],
+    "during": [
+      "external start/stop/archive events",
+      "actual method use and output",
+      "all attempted work and abandoned/HOLD outcomes",
+      "known Owner prompts and mandatory boundaries",
+      "independent grade, exact readback"
+    ],
+    "after": [
+      "forecast calibration plus external gross wall time and verified outcome",
+      "unknown native runtime, token cost, active time or invoice remain null",
+      "no causal effect or successful-work fee inferred"
+    ],
+    "stop": "At most next two organically arising tasks or first actual no-new-work blockage; do not manufacture tasks. Existing authorized normal research can continue."
+  },
+  "new_fees": 0,
+  "formal_G2": false,
+  "gate_delta": 0
+}
