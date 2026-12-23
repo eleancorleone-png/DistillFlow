@@ -1,0 +1,18 @@
+{
+  "round": "DF-COMB-032",
+  "parent": {
+    "commit": "27e3910929ea0dd20f400b812303990a0234f299",
+    "blob": "5e246b95b9beb429df2f1f71a3e7a2bbbbb5555c"
+  },
+  "prd": {
+    "commit": "91b34755784a109168c2965220ebcf15edd5c789",
+    "blob": "28d62db72983b5274429efc2ec4611d108d73501"
+  },
+  "goal": "Private reproducible candidate handoff using existing qualified exact assets through one entry; no replacement launcher or duplicate dependency installation.",
+  "selection": "Existing 030 README is sufficient for operating once assets are acquired, not a self-contained acquisition entry. Use a minimally versioned private manifest with existing assets and exact independent SHA256 pins; retain original assets.",
+  "scope": "R2 default stdlib core and optional 027/030 local stdio through 026; 024 setup only when qualified runtime missing and profile matches; direct original fallback. Optional other assets separately scoped, not default integrated. No native retry, model API, fees, release, protected data, permission changes or original PC.",
+  "actual": "Root and new no-history recipient retrieve via one private entrance and an externally retained pin. Default stdlib source-only when sufficient; dual-tool 030 only where both source and capability view are genuinely needed. Natural task is real delivery onboarding/route selection and resulting usable handoff, not mandatory replay of previous C19 decision. Retain/reopen where actually used. Verify direct ordinary fallback and exact asset bindings. If no different useful use case, delivery verification alone and no artificial second demonstration.",
+  "negative": "Wrong/missing asset and mixed versions reject before invocation, unsafe extraction not reused, horizon mismatch rejects, UNKNOWN stops; repeat historical controls only where new combined delivery requires it.",
+  "boundary": "No new capability atom, no G2/official release/native/independent custody upgrade. 57/33/56, 24 open, C19 parent partial. If existing delivery entry already fulfills the task, reuse and do not build duplicate. If actual scope adequate, assess candidate exit based on evidence and submit precise scope for Owner decision.",
+  "revision": "Independent revision GO_SCOPED: no new wrapper/registration, no repeated setup if qualified environment exists; explicit historical horizon, source-only default, bounded delivery-specific wrong-pin/missing/unsafe rejection, no private links or fingerprints in public receipts."
+}
