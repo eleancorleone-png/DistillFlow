@@ -1,0 +1,138 @@
+{
+  "round": "DF-FR-019",
+  "status": "PASS_SCOPED_FIRST_INTEGRATED_SYNTHETIC_LAB_CANDIDATE",
+  "frozen": {
+    "commit": "2ee639578ca53186a55e1f50a0fd0e1e7d3879a3",
+    "blob": "702021cfda6def800d5bc72b5912f55c4dc01822"
+  },
+  "launcher_sha256": "a587aba771ede4190a1900a885d9279cb244f3e456f6a0ef8bec98e0f2c601dd",
+  "launcher_source": "#!/usr/bin/env python3\n\"\"\"DF FR019 fixed synthetic local lab launcher. No real market/credentials/orders.\"\"\"\nimport argparse,hashlib,html,json,os,stat,subprocess,sys,time,uuid\nfrom decimal import Decimal as D\nfrom pathlib import Path\nROOT=Path(__file__).resolve().parents[1]\nMODE='synthetic-native-arena'\nPINS={\n 'df-fr-018/native_candidate.py':'ac6572d118feaf776d984d0b897534cb7c71cfbfa806f2352162bd65aa3a332c',\n 'df-fr-018/risk_worker.py':'2d252dedba1d66922e961849df710da68e633b9d98227df948836e9fcf4116f5',\n 'df-fr-017/intent.py':'51fa9dd519fa0a11290e04b374c86b8ea8c365c01717e1e498f99450fe847181',\n 'df-fr-017/actual.json':'1fb4f8f31cb033a336d7955d8fa970174bac9e46604565a41bc38b352bc089f0',\n 'df-comb-044/selected/selection.json':'6de932c7c2ca7f018eeda53bb96ca88cae1561b3adf8016f54af57fe23b213bc',\n 'df-fr-015/generate.py':'d9c2104b7f019dc7cdd070227a2e103eac977d5055764aef58251506eed9913a',\n 'df-fr-016/diagnostic.py':'f68fe5aac7e4bf1bc42f03a0a8a769e6e8067c2a109624d6430d8c3281428be7',\n 'df-fr-015/actual.json':'0d85bfaa1cda7beb1f2df261b474a83f4b2e3f7ad09c03f8d00008bfdb227f4f',\n 'df-fr-012/store.py':'999ea1a0e6ffe119ca559a1ba08301991b21ff316a094ba1529276e212fd1160',\n 'df-fr-011/stream.py':'b4e0361279eb4ad3006acb5c21d71f163b4e11394ced082111e1931c7c634123',\n 'df-fr-010/planner.py':'162c138467f1c36840741b02f44b478a7902ccfbac8038c26af5cb2b40fcade3',\n 'df-fr-009/probe.py':'caec1dce386a62527f20166d74fa86a0af5cfc14d5bf9d4e3741b8de3f1bbd87'}\nVERSION='DF-FR-019/1'\nMAX=2*1024*1024\ndef need(x,m):\n if not x:raise ValueError(m)\ndef sha(b):return hashlib.sha256(b).hexdigest()\ndef enc(x):return json.dumps(x,sort_keys=True,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode()\ndef parse(b):\n def pairs(p):\n  d={}\n  for k,v in p:need(k not in d,'DUPLICATE_KEY');d[k]=v\n  return d\n return json.loads(b,object_pairs_hook=pairs,parse_constant=lambda x:(_ for _ in ()).throw(ValueError('NONFINITE')))\ndef private_dir(p):\n need(p.is_absolute() and p.resolve()==p,'PATH');s=p.lstat();need(stat.S_ISDIR(s.st_mode) and s.st_uid==os.getuid() and stat.S_IMODE(s.st_mode)==0o700,'DIR')\ndef read(p):\n need(p.is_absolute() and p.resolve()==p,'PATH')\n fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)\n with os.fdopen(fd,'rb') as f:\n  s=os.fstat(f.fileno());need(stat.S_ISREG(s.st_mode) and s.st_uid==os.getuid() and not s.st_mode&0o022 and s.st_nlink==1 and s.st_size<=MAX,'FILE')\n  b=f.read(MAX+1);z=os.fstat(f.fileno());need(len(b)==s.st_size and (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)==(z.st_dev,z.st_ino,z.st_size,z.st_mtime_ns,z.st_ctime_ns),'FILE_CHANGED')\n  return b\ndef check_inputs():\n for p,h in PINS.items():need(sha(read(ROOT/p))==h,'INPUT_PIN:'+p)\ndef summary(a):\n need(a['status']=='PASS_SCOPED_SYNTHETIC_NATIVE_CANDIDATE_CHAIN' and a['actual_market_data'] is False and a['pnl_ranking']=='NOT_RUN' and not a['mismatches'],'NATIVE_RESULT')\n out=[]\n for k,n in [('constant',1),('dynamic',5),('empty',0)]:\n  v=a['results'][k];need(v['bar_count']==12 and v['decision_count']==12 and v['open_orders']==0 and not v['denials'] and len(v['orders'])==len(v['fills'])==n,'ARM_EVENT')\n  need(all(o['status']=='FILLED' and D(o['leaves'])==0 for o in v['orders']),'TERMINAL')\n  fees=[]\n  for f in v['fills']:\n   value,currency=f['commission'].split();need(currency=='USDT' and D(value)>=0,'FEE');fees.append(D(value))\n  out.append({'arm':k,'bar_callbacks':v['bar_count'],'risk_decisions':v['decision_count'],'native_virtual_orders':len(v['orders']),'native_virtual_fills':len(v['fills']),'virtual_cash_USDT':v['cash'],'virtual_inventory_BTC':v['base'],'simulated_fee_USDT':str(sum(fees,D(0)))})\n m=a['results']['missing_control'];need(m['missing_t']==[1735862760000] and len(m['orders'])==1 and all(o['t']!=m['missing_t'][0] for o in m['orders']),'MISSING_CONTROL')\n return {'status':'PASS_SCOPED_SYNTHETIC_LAB_RUN','arms':out,'missing_snapshot_no_order':True,'real_market_data':False,'real_account_orders':0,'real_account_fees':0,'ranking':'NOT_RUN','native_current_run':True}\ndef render(s,m):\n e=lambda x:html.escape(str(x),quote=True)\n h=['<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src &apos;none&apos;; style-src &apos;unsafe-inline&apos;; base-uri &apos;none&apos;; form-action &apos;none&apos;\"><title>DF 金融实验室 · 合成研究候选</title><style>html{color-scheme:dark}body{background:#101827;color:#e8f2fc;font:16px/1.6 system-ui,sans-serif;margin:0;padding:18px}main{max-width:1120px;margin:auto}h1{font-size:clamp(26px,5vw,40px)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.card{padding:16px;border:1px solid #49607a;border-radius:13px;background:#18263a;overflow-wrap:anywhere}.warn{background:#392b1e;border-left:4px solid #ffcc7e;padding:12px}small{color:#b8cce1}a{color:#91d5ff}code{overflow-wrap:anywhere}</style><main><h1>金融实验室 · 合成研究工作台</h1><p class=\"warn\">本次为实际本地原生模拟引擎运行，只使用固定合成行情。不是实盘、不是投资收益评选、不代表真实市场或完整验收。</p><p>运行编号：<code>'+e(m['run_id'])+'</code><br>当前运行状态：<strong>限定通过</strong><br>实际运行耗时：'+e(m['elapsed_ms'])+' 毫秒（单次含子进程，不是性能验收）</p><div class=\"grid\">']\n labels={'constant':'常量候选','dynamic':'动态候选','empty':'不交易基线'}\n for a in s['arms']:\n  h+=['<article class=\"card\"><h2>'+e(labels[a['arm']])+'</h2><p><strong>'+e(a['native_virtual_fills'])+'</strong> 笔原生模拟成交<br>实际模拟订单 '+e(a['native_virtual_orders'])+'<br>闭合分钟行情 '+e(a['bar_callbacks'])+'<br>风险决策 '+e(a['risk_decisions'])+'</p><p>虚拟现金 '+e(a['virtual_cash_USDT'])+' USDT<br>虚拟持仓 '+e(a['virtual_inventory_BTC'])+' BTC<br>模拟手续费 '+e(a['simulated_fee_USDT'])+' USDT</p></article>']\n h+=['</div><section class=\"card\"><h2>风险与证据</h2><p>缺盘口控制：该时点没有订单。真实账户订单 0；真实账户手续费 0；盈利排名未执行。持仓差异意味着不能直接比较现金作为收益。</p><p>当次原生结果：<a href=\"actual.json\">原始合成回执</a> · <a href=\"summary.json\">程序汇总</a> · <a href=\"manifest.json\">完整性清单</a></p><small>SHA-256（本次结果）：'+e(m['result_sha256'])+'<br>上一轮已独立验收的引擎合同：FR018；本页由本次实跑自动生成，不是历史截图。</small></section></main></html>']\n return ''.join(h).encode()\ndef write(p,b):\n with p.open('xb') as f:f.write(b);f.flush();os.fsync(f.fileno())\ndef create(out):\n need(out.is_absolute() and out.parent.resolve()==out.parent and out.name not in ('.','..'),'PATH');private_dir(out.parent)\n need(not os.path.lexists(out),'OUTPUT_EXISTS');out.mkdir(mode=0o700);private_dir(out)\ndef publish(out,m):\n # No final manifest exists before all final objects committed.\n write(out/'manifest.pending',enc(m))\n os.link(out/'manifest.pending',out/'manifest.json',follow_symlinks=False);(out/'manifest.pending').unlink()\ndef finalize(out,result,stderr,rc,elapsed,run_id):\n private_dir(out)\n need(not os.path.lexists(out/'manifest.json'),'MANIFEST_EXISTS')\n need(len(result)<=MAX and len(stderr)<=MAX,'CAP')\n write(out/'actual.json',result);write(out/'stderr.txt',stderr)\n m={'schema':VERSION,'mode':MODE,'run_id':run_id,'elapsed_ms':elapsed,'exit_code':rc,'result_sha256':sha(result),'stderr_sha256':sha(stderr),'pins':PINS,'launcher_sha256':sha(Path(__file__).read_bytes()),'dependency_versions':{'nautilus-trader':'2.0.0rc11','deap':'1.4.3','numpy':'2.3.5'}}\n try:\n  need(rc==0 and not stderr,'ENGINE_EXIT');s=summary(parse(result));sb=enc(s);hb=render(s,m);write(out/'summary.json',sb);write(out/'index.html',hb)\n  m.update(status='PASS_SCOPED_SYNTHETIC_LAB_RUN',summary_sha256=sha(sb),html_sha256=sha(hb))\n except Exception as ex:m.update(status='HOLD_RUN_OR_CONTRACT',reason=type(ex).__name__+':'+str(ex)[:120])\n publish(out,m);return {'status':m['status'],'run_id':run_id,'manifest_sha256':sha(enc(m)),'elapsed_ms':elapsed}\ndef run(mode,out):\n need(mode==MODE,'MODE');check_inputs();create(out)\n start=time.perf_counter_ns();rid=uuid.uuid4().hex\n try:\n  ex=subprocess.run([str(ROOT/'df-fr-001-engine/.venv/bin/python'),'-I','-B',str(ROOT/'df-fr-018/native_candidate.py')],cwd=ROOT,capture_output=True,timeout=90,env={'HOME':str(out),'PATH':'/usr/local/bin:/usr/bin:/bin','LANG':'C.UTF-8'})\n  return finalize(out,ex.stdout,ex.stderr,ex.returncode,(time.perf_counter_ns()-start)//1000000,rid)\n except subprocess.TimeoutExpired as e:\n  return finalize(out,(e.stdout or b'')[:MAX],(e.stderr or b'')[:MAX],124,(time.perf_counter_ns()-start)//1000000,rid)\ndef inspect(out,pin=None):\n private_dir(out);raw=read(out/'manifest.json');m=parse(raw)\n need(m['schema']==VERSION and m['mode']==MODE and m['pins']==PINS and m['launcher_sha256']==sha(Path(__file__).read_bytes()),'MANIFEST')\n if pin is not None:need(sha(raw)==pin,'MANIFEST_PIN')\n a=read(out/'actual.json');err=read(out/'stderr.txt');need(sha(a)==m['result_sha256'] and sha(err)==m['stderr_sha256'],'RESULT_PIN')\n if m['status']=='PASS_SCOPED_SYNTHETIC_LAB_RUN':\n  need(m['exit_code']==0 and not err,'EXIT');s=summary(parse(a));sb=read(out/'summary.json');hb=read(out/'index.html')\n  need(sha(sb)==m['summary_sha256'] and sha(hb)==m['html_sha256'] and sb==enc(s) and hb==render(s,m),'REPORT_PIN')\n  return {'status':m['status'],'run_id':m['run_id'],'manifest_sha256':sha(raw),'summary':s,'engine_rerun':False,'manifest_external_pin_checked':pin is not None}\n need(m['status']=='HOLD_RUN_OR_CONTRACT','STATUS')\n return {'status':m['status'],'run_id':m['run_id'],'reason':m['reason'],'engine_rerun':False,'manifest_external_pin_checked':pin is not None}\nif __name__=='__main__':\n os.umask(0o077)\n try:\n  p=argparse.ArgumentParser();sub=p.add_subparsers(dest='action',required=True);r=sub.add_parser('run');r.add_argument('--mode',required=True);r.add_argument('--out',required=True)\n  i=sub.add_parser('inspect');i.add_argument('--out',required=True);i.add_argument('--expected-manifest-sha')\n  a=p.parse_args();x=run(a.mode,Path(a.out)) if a.action=='run' else inspect(Path(a.out),a.expected_manifest_sha)\n  print(json.dumps(x,ensure_ascii=False,sort_keys=True));sys.exit(0 if x['status']=='PASS_SCOPED_SYNTHETIC_LAB_RUN' else 2)\n except Exception as e:print(json.dumps({'status':'DENIED_OR_UNKNOWN','reason':type(e).__name__+':'+str(e)[:120],'body':None}));sys.exit(2)\n",
+  "test_sha256": "e176f2faa298be34ca058ce4c0ec91610b76f3f7e8b675b3fb472c87cddd9ece",
+  "test_source": "import json,runpy,subprocess,sys,tempfile,shutil,os,hashlib\nfrom pathlib import Path\nP=Path(__file__).resolve().parent;M=runpy.run_path(str(P/'lab.py'));root=P/'runs';base=root/'first';checks=[]\ndef ok(n,b):assert b,n;checks.append(n)\ndef invoke(*args):return subprocess.run([sys.executable,'-I','-B',str(P/'lab.py'),*map(str,args)],capture_output=True,text=True)\ndef denied(n,r):ok(n,r.returncode!=0 and json.loads(r.stdout)['status']=='DENIED_OR_UNKNOWN')\nhash_=M['sha']((base/'manifest.json').read_bytes());old={f.name:M['sha'](f.read_bytes()) for f in base.iterdir()}\nr=invoke('inspect','--out',base,'--expected-manifest-sha',hash_);x=json.loads(r.stdout);ok('actual_reopen',r.returncode==0 and x['engine_rerun'] is False and x['manifest_external_pin_checked'] and [a['native_virtual_orders'] for a in x['summary']['arms']]==[1,5,0])\nok('no_reopen_write',old=={f.name:M['sha'](f.read_bytes()) for f in base.iterdir()})\ndenied('wrong_manifest_pin',invoke('inspect','--out',base,'--expected-manifest-sha','0'*64))\ndenied('existing_output',invoke('run','--mode',M['MODE'],'--out',base))\nok('existing_unchanged',old=={f.name:M['sha'](f.read_bytes()) for f in base.iterdir()})\nwith tempfile.TemporaryDirectory(dir=root) as td:\n t=Path(td);t.chmod(0o700)\n denied('wrong_mode',invoke('run','--mode','real-market','--out',t/'x'))\n ok('no_wrong_mode_output',not (t/'x').exists())\n l=t/'link';l.symlink_to(base,target_is_directory=True);denied('symlink_output',invoke('run','--mode',M['MODE'],'--out',l))\n denied('relative_path',invoke('run','--mode',M['MODE'],'--out','relative'))\n q=t/'copy';shutil.copytree(base,q);q.chmod(0o700)\n raw=(q/'actual.json').read_bytes();(q/'actual.json').write_bytes(raw+b' ');denied('tampered_result',invoke('inspect','--out',q))\n (q/'actual.json').write_bytes(raw);(q/'index.html').unlink();denied('missing_report',invoke('inspect','--out',q))\n f=t/'failed';M['create'](f);x=M['finalize'](f,b'{\"status\":\"FAILED\"}',b'controlled_failure',1,0,'synthetic_negative_test')\n ok('failed_exit_no_report',x['status']=='HOLD_RUN_OR_CONTRACT' and not (f/'index.html').exists() and M['inspect'](f)['engine_rerun'] is False)\n g=t/'fake';M['create'](g);x=M['finalize'](g,b'{\"status\":\"PASS_SCOPED_SYNTHETIC_NATIVE_CANDIDATE_CHAIN\",\"actual_market_data\":true}',b'',0,0,'synthetic_negative_test')\n ok('false_engine_success_rejected',x['status']=='HOLD_RUN_OR_CONTRACT' and not (g/'index.html').exists())\n m=json.loads((base/'manifest.json').read_bytes());s=json.loads((base/'summary.json').read_bytes());m['run_id']='<script>alert(1)</script>'\n b=M['render'](s,m);ok('html_escape',b'&lt;script&gt;' in b and b'<script>' not in b)\nprint(json.dumps({'status':'PASS','checks':checks,'count':len(checks),'reopen_manifest_sha256':hash_,'actual_result_unchanged':old},sort_keys=True))\n",
+  "readme_sha256": "9925c8fc460806dd42f2ed78a80826a11bbaf49449728673151722d53cb55a7a",
+  "readme": "# DistillFlow 金融实验室 · 首个集成合成候选\n\n当前支持已配置的 Dot 云端 Linux 隔离环境，未发布、未在 Owner 原机安装。所有行情由固定合成场景生成；不会接入真实账户或行情，也不会产生真实订单。无需输入 API 密钥。\n\n在已准备好的项目根目录运行（输出父目录须是自己所有的 0700 私有目录，输出子目录不能已存在）：\n\n```sh\npython -I -B df-fr-019/lab.py run --mode synthetic-native-arena --out \"$PWD/df-fr-019/runs/new-run\"\npython -I -B df-fr-019/lab.py inspect --out \"$PWD/df-fr-019/runs/new-run\"\n```\n\n- `run` 实际运行 3 个固定合成候选，保留独立缺行情控制；不读取旧结果代替本次执行。\n- `index.html` 是本次实际运行自动生成的离线报告；`actual.json` 是完整合成证据；`summary.json` 是程序汇总；`manifest.json` 校验回执。\n- `inspect` 只读复核，不重跑。可加 `--expected-manifest-sha <固定回执摘要>` 检查调用者持有的外部固定值。\n- 目前唯一模式合成原生竞技候选，不支持任意策略代码或真实行情输入。旧验证环境分别锁 NautilusTrader 2.0.0rc11 与 DEAP 1.4.3/NumPy 2.3.5，无新增下载。实际硬件、手机私有控制、真实行情与正式验收仍未完成。\n",
+  "actual": {
+    "mode": "synthetic-native-arena",
+    "manifest": {
+      "dependency_versions": {
+        "deap": "1.4.3",
+        "nautilus-trader": "2.0.0rc11",
+        "numpy": "2.3.5"
+      },
+      "elapsed_ms": 24573,
+      "exit_code": 0,
+      "html_sha256": "0ebdab62852d2ed8865c7670c2602425b1373d78b7f6f628435dfcd75b003360",
+      "launcher_sha256": "a587aba771ede4190a1900a885d9279cb244f3e456f6a0ef8bec98e0f2c601dd",
+      "mode": "synthetic-native-arena",
+      "pins": {
+        "df-comb-044/selected/selection.json": "6de932c7c2ca7f018eeda53bb96ca88cae1561b3adf8016f54af57fe23b213bc",
+        "df-fr-009/probe.py": "caec1dce386a62527f20166d74fa86a0af5cfc14d5bf9d4e3741b8de3f1bbd87",
+        "df-fr-010/planner.py": "162c138467f1c36840741b02f44b478a7902ccfbac8038c26af5cb2b40fcade3",
+        "df-fr-011/stream.py": "b4e0361279eb4ad3006acb5c21d71f163b4e11394ced082111e1931c7c634123",
+        "df-fr-012/store.py": "999ea1a0e6ffe119ca559a1ba08301991b21ff316a094ba1529276e212fd1160",
+        "df-fr-015/actual.json": "0d85bfaa1cda7beb1f2df261b474a83f4b2e3f7ad09c03f8d00008bfdb227f4f",
+        "df-fr-015/generate.py": "d9c2104b7f019dc7cdd070227a2e103eac977d5055764aef58251506eed9913a",
+        "df-fr-016/diagnostic.py": "f68fe5aac7e4bf1bc42f03a0a8a769e6e8067c2a109624d6430d8c3281428be7",
+        "df-fr-017/actual.json": "1fb4f8f31cb033a336d7955d8fa970174bac9e46604565a41bc38b352bc089f0",
+        "df-fr-017/intent.py": "51fa9dd519fa0a11290e04b374c86b8ea8c365c01717e1e498f99450fe847181",
+        "df-fr-018/native_candidate.py": "ac6572d118feaf776d984d0b897534cb7c71cfbfa806f2352162bd65aa3a332c",
+        "df-fr-018/risk_worker.py": "2d252dedba1d66922e961849df710da68e633b9d98227df948836e9fcf4116f5"
+      },
+      "result_sha256": "a5792861e322f9fc75706685abd1cf23d198d7a8328fea84b10a4569b54cec2d",
+      "run_id": "d426d08593af459c8d7b3fbe0c0e94aa",
+      "schema": "DF-FR-019/1",
+      "status": "PASS_SCOPED_SYNTHETIC_LAB_RUN",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary_sha256": "15d4b4dc107c7632da53a5501f5f1be556d82a6199f409372ff08256302576bb"
+    },
+    "manifest_sha256": "bbc33b8487b9b988e8845953a0cc5c27c1ea43ea12da669d3a64f50ecc07f6ff",
+    "summary": {
+      "arms": [
+        {
+          "arm": "constant",
+          "bar_callbacks": 12,
+          "native_virtual_fills": 1,
+          "native_virtual_orders": 1,
+          "risk_decisions": 12,
+          "simulated_fee_USDT": "1.00040940",
+          "virtual_cash_USDT": "8998.59019060",
+          "virtual_inventory_BTC": "9.70800000"
+        },
+        {
+          "arm": "dynamic",
+          "bar_callbacks": 12,
+          "native_virtual_fills": 5,
+          "native_virtual_orders": 5,
+          "risk_decisions": 12,
+          "simulated_fee_USDT": "4.91435655",
+          "virtual_cash_USDT": "8931.84129345",
+          "virtual_inventory_BTC": "9.73100000"
+        },
+        {
+          "arm": "empty",
+          "bar_callbacks": 12,
+          "native_virtual_fills": 0,
+          "native_virtual_orders": 0,
+          "risk_decisions": 12,
+          "simulated_fee_USDT": "0",
+          "virtual_cash_USDT": "10000.00000000",
+          "virtual_inventory_BTC": "0E-8"
+        }
+      ],
+      "missing_snapshot_no_order": true,
+      "native_current_run": true,
+      "ranking": "NOT_RUN",
+      "real_account_fees": 0,
+      "real_account_orders": 0,
+      "real_market_data": false,
+      "status": "PASS_SCOPED_SYNTHETIC_LAB_RUN"
+    },
+    "summary_sha256": "15d4b4dc107c7632da53a5501f5f1be556d82a6199f409372ff08256302576bb",
+    "native_sha256": "a5792861e322f9fc75706685abd1cf23d198d7a8328fea84b10a4569b54cec2d",
+    "html": "<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src &apos;none&apos;; style-src &apos;unsafe-inline&apos;; base-uri &apos;none&apos;; form-action &apos;none&apos;\"><title>DF 金融实验室 · 合成研究候选</title><style>html{color-scheme:dark}body{background:#101827;color:#e8f2fc;font:16px/1.6 system-ui,sans-serif;margin:0;padding:18px}main{max-width:1120px;margin:auto}h1{font-size:clamp(26px,5vw,40px)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.card{padding:16px;border:1px solid #49607a;border-radius:13px;background:#18263a;overflow-wrap:anywhere}.warn{background:#392b1e;border-left:4px solid #ffcc7e;padding:12px}small{color:#b8cce1}a{color:#91d5ff}code{overflow-wrap:anywhere}</style><main><h1>金融实验室 · 合成研究工作台</h1><p class=\"warn\">本次为实际本地原生模拟引擎运行，只使用固定合成行情。不是实盘、不是投资收益评选、不代表真实市场或完整验收。</p><p>运行编号：<code>d426d08593af459c8d7b3fbe0c0e94aa</code><br>当前运行状态：<strong>限定通过</strong><br>实际运行耗时：24573 毫秒（单次含子进程，不是性能验收）</p><div class=\"grid\"><article class=\"card\"><h2>常量候选</h2><p><strong>1</strong> 笔原生模拟成交<br>实际模拟订单 1<br>闭合分钟行情 12<br>风险决策 12</p><p>虚拟现金 8998.59019060 USDT<br>虚拟持仓 9.70800000 BTC<br>模拟手续费 1.00040940 USDT</p></article><article class=\"card\"><h2>动态候选</h2><p><strong>5</strong> 笔原生模拟成交<br>实际模拟订单 5<br>闭合分钟行情 12<br>风险决策 12</p><p>虚拟现金 8931.84129345 USDT<br>虚拟持仓 9.73100000 BTC<br>模拟手续费 4.91435655 USDT</p></article><article class=\"card\"><h2>不交易基线</h2><p><strong>0</strong> 笔原生模拟成交<br>实际模拟订单 0<br>闭合分钟行情 12<br>风险决策 12</p><p>虚拟现金 10000.00000000 USDT<br>虚拟持仓 0E-8 BTC<br>模拟手续费 0 USDT</p></article></div><section class=\"card\"><h2>风险与证据</h2><p>缺盘口控制：该时点没有订单。真实账户订单 0；真实账户手续费 0；盈利排名未执行。持仓差异意味着不能直接比较现金作为收益。</p><p>当次原生结果：<a href=\"actual.json\">原始合成回执</a> · <a href=\"summary.json\">程序汇总</a> · <a href=\"manifest.json\">完整性清单</a></p><small>SHA-256（本次结果）：a5792861e322f9fc75706685abd1cf23d198d7a8328fea84b10a4569b54cec2d<br>上一轮已独立验收的引擎合同：FR018；本页由本次实跑自动生成，不是历史截图。</small></section></main></html>",
+    "html_sha256": "0ebdab62852d2ed8865c7670c2602425b1373d78b7f6f628435dfcd75b003360",
+    "zip_sha256": "f6219ed826d58e1cc61150880d06dfb99d413ebd0cbc4762fb4dd1fa92923f85",
+    "integration_controls": 14,
+    "elapsed_ms": 24573,
+    "inspect_engine_rerun": false
+  },
+  "self_review": {
+    "scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      10,
+      10,
+      9
+    ],
+    "total": 75
+  },
+  "cold": {
+    "scores": [
+      9,
+      10,
+      9,
+      9,
+      9,
+      10,
+      10,
+      9
+    ],
+    "total": 75,
+    "actual": "Independent fresh tree, actual full launcher run 33.226s, native and summary hashes identical, independent inspect external manifest pin, 14/14 integration controls. Preflight shell PATH miss before product execution; resolved absolute interpreter. Actual run and report IDs/time intentionally differ."
+  },
+  "dogfooding": {
+    "policy_commit": "102bae02c49266a9f2fe2a256a451055d25c9558",
+    "actual_use": "Existing source-bound roles, frozen risk/engine code and exact actual archive contract used directly; no new framework or lower-level smoke loop.",
+    "friction": "Independent consumer sanitized PATH omitted python; qualified absolute /usr/bin/python3.13 inspect verified. Launcher still uses 47 local risk subprocesses per underlying run; user-facing access not proven.",
+    "fallback": "Existing DCC isolated environments; no model native/MCP, no causal cost/time savings."
+  },
+  "limitations": [
+    "Only one fixed synthetic native arena mode; user device, owner private access/control, real data persistence and market realism not qualified.",
+    "Capture limit after child stdout capture; direct timeout not verified descendant cleanup, no directory fsync crash durability or independent custody.",
+    "Actual 24.573s and cold33.226s not controlled performance or M7/M8 acceptance. No profit ranking, real trade or extra paid service, M6/M11/M12/G2 not established.",
+    "Actual HTML generated, no new browser render for this version."
+  ]
+}
