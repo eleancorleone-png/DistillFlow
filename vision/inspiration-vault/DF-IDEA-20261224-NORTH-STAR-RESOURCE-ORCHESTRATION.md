@@ -166,3 +166,18 @@ capture_only / deferred / NOT_RUN。将成功轨迹中的稳定操作、数据�
 ## 22. 第三次整体反方审查、长期战略定位与外部智能增幅依据
 capture_only / deferred / NOT_RUN。八项反方：原生平台替代、局部收益不等于整体收益、dogfooding 自我强化偏差、确定化转移维护成本、基础智能上限、无限自我建设、研究领先于实证、简单替代方案可能更优。Owner 反驳：更担忧前沿能力获取分层而非原生替代；模型能力优先、模型使用优先，北辰是外骨骼而非竞争者，模型越强越高兴；局部增幅即使不通用、不持续也值得优化探索；主动积累可掌握的生产资料，即使高阶科研失败也争取经济价值。行业资源集中是风险情景而非确定预测；近期模型开放及限制报道未在本次归档重新核验，不据此宣称全面禁止数学或确定未来趋势。战略选择权：原生能力改善则吸纳替换，开放模型进步则利用，保留合法可迁移工具、程序、知识与方法；不绕过平台安全或访问限制。
 冻结权重外部增幅：区分基础模型内在智能与系统任务表现。研究线索（此前讨论，本次未重新核验或复现）：推理时计算扩展、Large Language Monkeys https://arxiv.org/abs/2407.21787 、FunSearch、Same Model Different Harness https://arxiv.org/abs/2608.26218 、Beyond the Model、PAL https://proceedings.mlr.press/v202/gao23f.html 、Reflexion https://proceedings.neurips.cc/paper/2023/hash/1b44b878bb782e6954cd888628510e90-Abstract-Conference.html 、Voyager https://github.com/MineDojo/Voyager 。局部任务表现增强有公开研究支持；不证明通用内在智能增强、无限持续增长、消除所有代差或 Dot 实际增幅。反证包括无可靠反馈的自我纠错退化、Harness 与模型不匹配、额外计算和维护成本。科研与商业循环：增强→外部真实生产→收益与经验→选择性再投资→有效成果资产化；商业收入未验证，不保证市场需求或利润。开源承诺与商业并存，母机优先但不要求完美才生产。保留第三轮反方及 Owner 回应，不修改北辰 README、PRD、任务、架构、权限、预算或发布。
+
+
+## 23. 商业变现与资源再投资（MIGT/FOVC）
+capture_only / deferred / NOT_RUN。延续开源母机与商业产出分离；不必等待母机完美才开展低成本市场试验。候选 COS（Commercial Opportunity Screening）：公开商业情报→资本、合规、渠道、支付、能力硬筛→单位经济性与反方审查→小规模真实付费试验→扩大或停止。候选领域专业自动化、软件、商业情报、文学/IP、跨媒体；Owner 优先考虑 DF-FR 与小说文本，因低成本、高产出、迭代快、本人可直接提供读者反馈。DF-FR 合成实验不证明实盘收益。市场线索：RevenueCat https://www.revenuecat.com/state-of-subscription-apps/ 、Plausible、Blender、Godot、Upwork、Authors Guild、KDP、YouTube、Steam、Gumroad；此前讨论的数字和平台规则本次未重新核验，不作为盈利预测。收入、市场资产与认知资产分别记录；实际回款、获客、留存、平台合规、人工和固定成本均须验证。商业议题暂收束，Owner 已有初步想法。
+
+## 24. RFCA 读者反馈认知资产化与文学迁移
+Owner 提议从合法可访问的公开小说评论中提取真实正负反馈，重视具体负面经验，过滤低信息、重复及疑似营销内容，不假定负评必真或正评必假。RFCA（Reader Feedback Cognitive Assetization，候选名称）：来源与信息提纯→细粒度评价对象/语义聚类→机制假设→正负对照及反例→独立验证→可复用概念、方法、教材→未见作品迁移。适用于文学、软件、游戏、商品、影视等；已有评论分析商业品类不证明本方案盈利。尊重平台条款、版权与隐私，不绕付费墙，不批量复制受保护内容。
+Owner 强调文学存在潜在跨语言底层共性，市场与文化偏好有别；保留概念化观点、经验与具体教材。候选四层：共享叙事认知、文学方法、文化/市场参数、具体案例；贯穿来源、适用条件、反例、验证状态。比较案例而非仅堆积案例；TPTI 按需供给，避免过度约束。候选对照：原生、仅原则、仅案例、原则+案例、对照教材+动态供给、随机教材、模型自行生成知识；同基础模型、可比预算、未见题材及语言、匿名真人评价，测质量、多样性、成本、人工修订量。
+此前联网讨论的研究线索（本次归档未重新核验原文或复现）：Impact & Fiction、Modelling Social Readers、Assessing the Impact of Reading in Online Book Reviews、Mining Goodreads；AppFollow、Enterpret、Chattermill；PyABSA https://github.com/yangheng95/PyABSA 、SetFit、Sentence Transformers、BERTopic、spaCy；The Narrative Arc、小说六类情感轨迹、跨语言叙事原创性与沉浸研究；Gick/Holyoak 1983 Schema Induction and Analogical Transfer、Gentner 2003 Analogical Encoding；LEAP、ExpeL https://arxiv.org/abs/2308.10144 、Thought Propagation、Analogical Prompting、Re3、DOC、Reflexion；反方线索包括规则与案例不一定叠加增益、随机案例可能有效、Help Me Write a Story、LitBench、The Reader is the Metric、Style over Story。保留研究方向而不将未复核数字当成已验证结果。部分叙事共性不等于普遍审美规律；评论是研究线索而非因果证明；冻结权重外部文学增强、跨作品/跨语言迁移及中文适配均 NOT_RUN。
+
+## 25. 文学工程、双阶段抽卡与工业母机
+Owner 主张先稳定产出中等至中上质量产品，再由市场选择超额收益作品。DSVS（Dual-stage Sampling and Value Selection，候选名称）：内部低成本候选采样、独立质量筛选与修订→合规发行→真实市场选择→收益与反馈→生产能力改进。质量与市场回报不同；不保证盈利，不以低质批量投放代替原创价值；独立同概率抽样公式仅为示意，市场事件存在相关性。关注单位合格产出成本、合格率、质量下限、周期、净回款、人工和获客成本。
+Owner 将软件工程迁移至小说：市场需求对应 PRD，世界观对应架构，人物/规则对应契约，分卷章节对应模块，正文对应实现，局部/跨章/回归检查对应测试，独立审稿对应 review。先在创意、大纲、场景等低成本层探索，再选择性生产，不必整部百万字反复生成。免费或低价模型在合法额度内承担可胜任的基层候选生成，程序调度与检查，动态升级处理异常。百万字成本此前仅为假设 Token 模拟，不是实际报价或生产测量。
+Owner 修正：文风可前置为短提示词或 Style Skill，随任务提供人物状态、世界规则、叙事视角与局部契约，减少事后旗舰模型统合；不默认全文重写。短提示词跨模型一致性、跨章情绪衔接、实际候选质量仍待验证。复用 RFCA/LCC/LFAC、PCS、TPTI、ROES、ACPN、IDR、FGAO、CNIA、FOVC、SBEA 等已有思想，不强制新系统。
+Owner 再次明确北辰工业母机定位：抽卡快、顺手、出货率高；对应吞吐、生产摩擦、合格率、单位合格成本及经验复用。产出可形成产品、认知、生产与经济资产；复利是待证假设，不保证能力叠加收益。商业讨论暂告一段落，后续回到非变现技术难题。以上仅追加历史灵感归档，capture_only / deferred / NOT_RUN；无新增北辰任务、PRD、架构、权限、预算、发布或部署。
