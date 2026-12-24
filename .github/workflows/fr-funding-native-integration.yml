@@ -1,0 +1,53 @@
+name: DF-FR fixed synthetic funding integration candidate
+on:
+  push:
+    branches:
+      - experiment/fr-funding-native-integration-v1
+    paths:
+      - .github/workflows/fr-funding-native-integration.yml
+      - research/financial-lab/fr-funding-native-integration-candidate/**
+permissions:
+  contents: read
+concurrency:
+  group: fr-funding-native-integration-v1
+  cancel-in-progress: false
+jobs:
+  synthetic-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      PIP_NO_CACHE_DIR: "1"
+    steps:
+      - name: Checkout fixed branch event commit, read only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Set up exact approved Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.13.5"
+      - name: Verify scope and files before installation
+        working-directory: research/financial-lab/fr-funding-native-integration-candidate
+        run: |
+          set -euo pipefail
+          sha256sum -c <<'HASHES'
+          f051d2e5dea4eea6a0ce284b8d84276e1eb46276945fb7f2e0e5f12c301d529e  funding_native.py
+          a6e74e29538e0954ddefcd303b3db33201c686df9751adedc517ea56f6dda3da  requirements.lock
+          2127c6ae2bf12ce04ef3d13fc882149bb505dcc1d5cf89493b2c9a00be144794  fr003-original.py
+          83dcf6349a6e9c1015843f3192bdd978cb071ba148478d8ba635638da81d027e  frozen-plan.json
+          HASHES
+          python --version
+          python -m py_compile funding_native.py
+      - name: Install exact previously approved release only
+        working-directory: research/financial-lab/fr-funding-native-integration-candidate
+        run: |
+          set -euo pipefail
+          python -m venv .venv
+          env -u PIP_INDEX_URL -u PIP_EXTRA_INDEX_URL -u PIP_FIND_LINKS PIP_CONFIG_FILE=/dev/null .venv/bin/python -I -m pip --isolated install --only-binary=:all: --require-hashes --index-url https://pypi.org/simple --timeout 20 --retries 0 -r requirements.lock
+      - name: Run fixed synthetic native replay and output only synthetic results
+        working-directory: research/financial-lab/fr-funding-native-integration-candidate
+        run: |
+          set -euo pipefail
+          .venv/bin/python -I funding_native.py
