@@ -109,3 +109,28 @@ Owner 要求不一次性集成全部能力，而是缓慢接入、逐步 dogfood
 ## 15. 本轮收敛与归档决定
 2026-12-24 Owner 认为继续抽象反驳与调研的边际效益已低，授权总结并归档。近期工程判断：持久化、MCP、成熟技术选择性吸纳与渐进改进原则可行，多属成熟工程；具体原机、平台审批和 Events 仍有条件，复杂组件移植难度因组件而异。未发现必须先取得重大原创科学突破的近期门槛，不等于证明项目成功。剩余重点证据：外部能力可达性、移植后实际净收益、自主接续可靠性及长期维护/人工负担/生产力变化。待真实使用后再针对性研究，不继续空转。
 状态 capture_only / deferred / NOT_RUN；此次只补充旧 DistillFlow vision-archive 专题灵感，保留此前原文及反方风险。不改变 North Star 仓库、任务、架构、权限、预算、发布或实施授权；不强制 Dot 阅读或执行，不转 PRD。唯一判断标准仍为对模型实际是否更好用。
+
+
+## 16. 异构智能资源组织与动态智能升级（2026-12-24）
+状态 capture_only / deferred / NOT_RUN。继基础环境与选择性能力吸纳讨论后，Owner 明确单个 Dot 不足以承担未来全部生产需求，提出程序、独立抽卡、分层管理相结合。此为未来资源组织研究，不改变当前能力吸纳阶段“不以其他 LLM 代替 Dot”的约束，不授权调用付费模型或新增资源。Dot 为关键决策主体；高阶智能可承担独立工作域；基层智能池承担适合的低成本任务；确定性程序负责依赖、预算、并发、状态、计算及可验证筛选。基层独立工作，不强制互相通信；按任务需要决定组织形式。
+### 16.1 外部研究线索及反证
+当日对话报告的文献与实现线索如下；本次归档未逐项重新联网核验，先前报告的具体数字、发布日期、成本和效果须回原文核查，不视为本项目实证。
+- Large Language Monkeys https://arxiv.org/abs/2407.21787 ：多次采样提高正确候选覆盖率，oracle/pass@k 不等于实际选择器成功率。
+- CodeMonkeys https://github.com/ScalingIntelligence/codemonkeys ：代码候选、测试驱动搜索、选择与组合；完整实验成本及实际验收边界须核实。
+- Google Research https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/ ：并行任务与强顺序任务的多智能体收益可能相反，协调开销和错误传播须计入。
+- FrugalGPT https://arxiv.org/abs/2305.05176 、RouteLLM https://arxiv.org/abs/2406.18665 与 https://github.com/lm-sys/RouteLLM ：模型级联及路由的成本质量权衡。
+- Adaptive test-time compute https://arxiv.org/abs/2408.03314 ：按难度分配推理预算，不能假定小模型在所有任务上可替代大模型。
+- FunSearch https://deepmind.google/blog/funsearch-making-new-discoveries-in-mathematical-sciences-using-large-language-models/ 、AlphaEvolve https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/ ：候选生成、程序评价、进化积累、异构模型分工；明确评价函数领域的成功不等于开放式通用能力。
+- LLMCompiler https://github.com/SqueezeAILab/LLMCompiler ：计划与确定性依赖调度分离；Anthropic 多智能体 Research 工程经验作为并行研究及成本对照线索。
+- OpenEvolve https://github.com/algorithmicsuperintelligence/openevolve 、DSPy https://github.com/stanfordnlp/dspy 、https://github.com/open-multi-agent/open-multi-agent ：候选进化、指标驱动优化、分层路由候选，未审计。
+- Debate or Vote https://github.com/deeplearning-wisc/debate-or-vote 、Minority Sentinel https://arxiv.org/abs/2606.29270 、Why Do Multi-Agent LLM Systems Fail? https://arxiv.org/abs/2503.13657 ：辩论未必优于独立投票，多数可能错误，目标错位、验证及协调失败。后两项具体实验数字未重核。
+- 社区反面经验线索：https://www.reddit.com/r/aiagents/comments/1rpq0cy/lessons_from_running_a_12_agent_coordination/ 、https://www.reddit.com/r/AI_Agents/comments/1t49k7p 、https://www.reddit.com/r/ArtificialInteligence/comments/1s5xekx 、https://www.reddit.com/r/ollama/comments/1ss19jx 。未经独立审计或本次重核，重点调查管理成本、状态丢失、竞争条件、过度分解、权限和回滚。
+### 16.2 动态智能升级扩展为动态求解策略选择
+初始候选：程序直接求解、基层单次、基层多候选、高阶分析、Dot 关键决策。智能资源分层不意味着任务必须逐级执行。执行前按任务类型、风险、历史表现、预算直接路由；验收失败可同级重试、换模型、补知识、调用专业工具、重新分解、跨级升级或停止。通过可靠验收即结束。程序维护经验表、任务状态、依赖、成本、耗时、重试、验收及高阶介入记录。初期规则与统计即可，后期可研究多臂老虎机、策略优化等；不要求先训练路由模型。独立验收优先于多数投票，开放式任务允许高阶或人工审查及 UNKNOWN。强顺序/强耦合任务可直接单主体处理。
+相关线索：AutoMix https://www.cse.iitd.ac.in/~mausam/papers/neurips24.pdf 、UCCI https://arxiv.org/abs/2605.18796 、Is Escalation Worth It? https://arxiv.org/abs/2605.06350 、LiteLLM https://docs.litellm.ai/docs/proxy/auto_routing 。本次未重新核验论文及实现细节。候选 Temporal、Optuna、DSPy、RouteLLM、LLMCompiler、pytest、Z3 等，未部署。任务队列、预算、失败恢复、模型接入及规则路由属成熟工程类别；通用最优资源分配、未知难度预测、开放式评价仍是研究问题。主观成熟度不等于实测成功率。
+### 16.3 简化经济模型与边界
+若高阶直接成本 CH、基层单次 CL、抽卡 n 次、验证调度 CV、可靠验收比例 q，且未通过者升级成本等于 CH，则期望成本 n*CL+CV+(1-q)*CH，节省条件 n*CL+CV<q*CH。独立同概率 p 的 n 次采样至少一份正确概率 1-(1-p)^n；相关错误使独立假设失效。模型不含误验损失、维护、排队、返工、额度机会成本及不同质量价值，不能当作实测。免费资源只降低部分边际调用成本，仍需验证总净收益。对照高阶直接执行、程序直接执行、单次基层、固定抽卡、动态路由；按任务类别及真实质量、耗时、成本、人工介入衡量，不以模型数量或轮次为成果。
+### 16.4 近期工程与远期研究明确分离
+近期（基础环境及 Harness 可用后按真实需求逐步实施，非当前强制任务）：异构资源池；确定性程序优先；独立抽卡；可验证领域程序验收；分层智能管理；异步依赖、并行、持久状态及故障恢复；动态路由、重试、跳级、升级、停止；预算、额度及并发约束；历史能力表现记录；独立成果审查。先用成熟实现再吸纳改进，不追求通用最优。Dot 原生结果接收与自主接续仍有平台依赖，须实际验证。
+远期（研究候选，非近期前置条件）：全局智能资源优化、未知任务难度预测、基层智能外部持续增强、自适应抽卡及探索策略、开放式成果评价、跨层语义保真、自主组织演化、自动数学化、自主科研、生产力持续自举。允许延后、缩小、替换、淘汰，不承诺全部实现。近期可积累证据以支持远期研究。
+Owner 于本轮明确要求区分现在需要实现与未来需要实现并归档。此处“近期”是相对研究成熟度与需求的工程候选，不是要求 Dot 立即执行或新增 PRD；不改变 North Star 仓库、架构、权限、预算、发布或当前研发任务。无源码全面审计、复现、实际调用或 Dot 集成验证。唯一判断标准为对模型实际是否更好用。
