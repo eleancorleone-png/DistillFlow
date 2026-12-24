@@ -77,3 +77,35 @@ MCP 外部能力：此前北辰 Railway 独立服务原生读取及隧道试验�
 ## 11. 自主接续与授权可靠性研判（候选，NOT_RUN）
 Owner 指出旧自主工作流在收敛期出现异常，北辰无固定 PRD、由 Dot 自主修改工作流，亦出现接续异常。目标是长时间有效自主推进而非永久在线；Owner 愿在异常时支援，不要求 Dot 为维持运行而制造任务。候选组合：Dot 自主工作流、原机持久状态、MCP Events、独立 Watchdog、有限重试与人工通知。区分主动休息、正常结束、等待任务/额度/授权与异常停滞；事件投递成功不等于实际接续，验证触发、上下文恢复、有效工作、失败发现与通知。外部线索 https://developers.openai.com/plugins/build/mcp-events 与 https://github.com/uezo/dots-bridge ，Plus 权益、隧道兼容、延迟、额度恢复、原会话接续未实测。社区报告及先前引用本次未重新核实。
 授权：Owner 希望常规研发长期授权，避免守窗口；高风险或未知操作人工确认。候选为官方持久授权、真实 MCP annotations、细粒度接口、原机受限预授权任务、独立权限策略、手机通知。GitHub 会话级批准此类操作体验作为对照，CAR/North Star Pilot 可作为候选对照；自定义插件是否能获得同等原生按钮未证实，未发现公开按钮配置接口。Codex 审批配置不能假定适用于 Dot。参考 https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt 、https://developers.openai.com/plugins/build/mcp-server 、https://developers.openai.com/plugins/build/plugins 。不自动代替平台强制人工审批，不伪造工具风险属性。成熟外部机制存在，平台原生审批异常尚无可靠彻底解决证据。未发现必须新增采购；未实施、未改变北辰工作流、未扩大授权或预算。由 Dot 自主选择是否采用。
+
+
+## 12. 能力吸纳调查与候选筛选（2026-12-24，capture_only / NOT_RUN）
+本阶段只研究 Dot 自身使用其他技术的功能，不以调用其他 LLM 代替 Dot；未来分层智能网络仍是独立远期灵感。直接使用、SDK/CLI/MCP 适配、合法模块提取、完整有效功能组合、公开源码分析、二次开发、必要独立原创均可选。若原功能依赖模型/宿主协同，允许整体迁移有效组合并尝试以 Dot 替代智能主体；若仍失效或收益不足，改进或淘汰，不要求通用移植。外部工具不能假定控制 Dot 原生推理循环、隐藏状态、缓存、内部上下文或 Hooks。
+调查候选（当日对话报告的线索，本次归档未逐项重新联网核验，项目存在性、维护、许可证、数字及兼容性均须实际核查）：
+- 工程工具分离：https://github.com/agynio/codex-tools-mcp 、https://github.com/hypnguyen1209/codex-free 、https://github.com/zjx20/codex-mcp-server 、https://github.com/xyTom/coding-tools-mcp 。候选补丁、进程、版本校验、回滚、计划、工具发现；不假定继承原 Harness 智能表现。
+- 仓库理解：https://aider.chat/docs/repomap.html 、https://github.com/oraios/serena 、https://github.com/Tomatio13/repo-map-skill 、https://github.com/fkenmar/atlas 、https://github.com/yoavkozokabab-blip/atlas-repo 、https://github.com/raymondchins/agentmap 。Tree-sitter/LSP/图排序等独立能力；作者自报小样本对照不证明普遍增益。
+- Harness/技能：https://pi-agent-docs.pages.dev/sdk 、https://github.com/langchain-ai/deepagents 、https://github.com/openhands/software-agent-sdk/ 、https://agentskills.io/home 、https://github.com/microsoft/skills 、https://github.com/K-Dense-AI/scientific-agent-skills 。技能知识与脚本可研究复用，宿主触发与权限不能自动迁移。
+- 外部执行、异步与动态发现：https://github.com/BudEcosystem/taskgraph 、https://github.com/tommypj/mcp-job-queue 、https://github.com/uezo/dots-bridge 、https://github.com/docker/mcp-gateway 、https://blog.cloudflare.com/code-mode-mcp/ 、https://github.com/Open330/context-compress 。外部结果索引/检索可选，不强行优化 Dot 内部上下文；动态加载、Code Mode 等实验性功能可研究改进，不视为生产可靠性证明。
+- 原始开发者经验线索：https://demianbrecht.com/posts/the-harness-within-the-harness/ 、https://demianbrecht.com/posts/dude-how-does-this-help-me/ 、https://www.reddit.com/r/ClaudeAI/comments/1s4s8fc 。调查应追踪 Issues、PR、失败案例、放弃原因、独立实现及真实对照，而非仅 README。后台任务持久不等于模型记住任务 ID；工具描述膨胀、宿主耦合、动态状态及命名冲突为待核实风险。此前对话中的具体性能数字、星数及社区引文未在归档时独立核验，不作为实证。
+- 广义专业能力候选（远期按真实需求，不要求覆盖 V1—L4）：DVC/DataLad/RO-Crate/W3C PROV/RDFLib/Soufflé/NetworkX/OpenAlex；Z3/cvc5/OR-Tools/MiniZinc/SymPy/PySR/egg/Lean/Rocq/TLA+/Alloy/CVXPY/CasADi；Hypothesis/mutmut/CrossHair/CBMC/KLEE/Daikon/AFL++/Inspect AI/OpenTelemetry/ReproZip；DEAP/pyribs/pymoo/Optuna/Nevergrad/Mesa/GUDHI/OpenSpiel/SimPy；Jupyter/Papermill/MLflow/Snakemake/MADSci；Blender/FreeCAD/CadQuery/OpenUSD/OpenTimelineIO/FFmpeg/Manim/Godot/VTK/Typst/vectorbt/LEAN/OpenFOAM/FEniCSx/KiCad/ngspice/ROS2/MuJoCo。LLM 依赖的 OpenEvolve/ScienceEvolve 仅研究可独立机制，不默认调用其他模型。以上未逐项审计或部署。
+筛选以能力为单位而非项目：独立有效则保留；需要适配或组合则评估；有价值但不成熟则可二次开发；依赖不可访问机制或净收益不足则暂缓/淘汰。不存在必须吸纳的名单。
+
+## 13. 两轮反方审查及 Owner 逐条澄清
+第一轮曾将通用数学化、自主科研、内部上下文优化等远期灵感与近期工程混同，导致难度高估。Owner 澄清：不强行优化 Dot 内部上下文；自动数学化、自主科研、持续自主增强均为非常后期的实验候选，不要求实现。近期目标为 Dot 使用现有 Harness、选择性吸纳、逐步改进和减少人工操作；不要求无人值守或永久会话。第二轮按此范围审查：
+1. 主体平台依赖：当前只有 Dot，接受约束，后期再考虑其他主体；独立资产有助迁移，不提前建设通用架构。平台变更、额度、权限及生命周期仍不可控。
+2. 技术提取可能保留功能却丢失价值：Owner 提出整体带入有效组合、尝试替换智能主体为 Dot；失效则改进或寻找其他技术。外部程序不能假定可主动控制 Dot 内部循环。可移植性是筛选条件而非必须攻克的通用问题。
+3. Dogfooding 自我评价偏差：必须真实使用；以 Dot 原生及使用其他 Harness 的前期表现为基准，与北辰集成后对照。历史对照受任务、模型及上下文变化影响，关键场景可同期比较，不强制每次正式实验。轮次、字节、测试通过数不等于净生产力。
+4. 复杂性：Owner 主张按需吸纳、冲突出现再解决。反方指出依赖升级、漏洞、接口及数据格式变化可使冲突复发。候选独立环境、容器、uv/venv、锁文件、版本回滚、CI 与局部维护；不要求预建复杂架构。
+5. 维护：Owner 认为大量工作可交给程序。确定性健康检查、备份、重启、扫描、回归可自动化；常规修复由程序与 Dot 协作；重大行为变化、替换和风险判断仍需智能。候选 Renovate、Dependabot、OSV-Scanner、pytest、GitHub Actions、Restic；未新增部署。持续维护及上游变化可能吞噬收益。
+6. 人工 Watchdog：Owner 明确愿意作为唯一人类发起者承担必要工作，常规自动 Watchdog 与人工询问、审批、资源支持互补。目标减少人工频率、耗时和技术复杂度，不消除人类。MCP Events 不完美不否定基础环境；仍须验证实际触发、接续和人工负担是否下降。
+7. 原机安全：Owner 愿承担实验风险，提出先把候选能力放云端，云端检查和 Dot 使用验证通过后再部署原机。采用隔离试验、无生产凭证、确切版本、原机兼容性检查、基础权限隔离和回滚；云端通过不证明绝对安全或 Windows 兼容，不能忽略关联云账户及项目资产风险。现有云资源按需，非新增预算授权。
+8. 经济合理性：Owner 明确不盲目收集好技术，先调查研判、低成本试用、有效保留、无效淘汰。收益包含新增可达能力而非仅时间；计入额度、返工、维护及人工操作。无法预先保证投资回收。
+反方最强剩余假设：可被 Dot 有效吸纳且长期净收益为正的能力可能较少；北辰可能成为维护自身的系统而非真实生产工具。单项失败不否定整个选择性路线，但真实任务产出不改善、人工负担不下降或维护成本持续超过收益，可否定相应价值主张。直接成熟工具/简单脚本仍是合理竞争基线，但不能假定 Dot 已可直接使用。两轮仅逻辑与工程研判，未新增实测、未完整重审全部历史实验；主观难度不作为统计概率。
+
+## 14. 自举式能力吸纳与 Harness 自然演化
+Owner 要求不一次性集成全部能力，而是缓慢接入、逐步 dogfooding，避免越接越无法接。使用现有 Harness 建立经验及基准→调查有效机制→选择性吸纳→真实使用验证→改进缺陷→逐渐形成更适合 Dot 的 Harness→必要原创。各活动可交叉、回退、替换，不是固定阶段或 PRD。开源优先不等于拒绝自研，实验性不等于淘汰；例如 MCP 动态管理已有候选实验机制，可在其基础上研究工具注册表、状态持久化、命名空间、按需发现、版本与故障回退，具体平台可行性未验证。
+已吸纳的代码分析、依赖分析、验证、维护自动化等能力可以帮助下一次吸纳；自举净收益为待验证假设，不承诺持续加速或指数增长。Dogfooding 是发现摩擦的方法，不是独立成功证明。复杂性、维护及评价偏差须保留反证；允许缩小、简化和直接使用成熟工具。无需覆盖全部 V1—L4，不预先设计最终 Harness。关联 SBEA/CLT/ACPN/CLCM/IDR/HAIE/MIGT，仅思想参考，不复活旧 PRD。
+
+## 15. 本轮收敛与归档决定
+2026-12-24 Owner 认为继续抽象反驳与调研的边际效益已低，授权总结并归档。近期工程判断：持久化、MCP、成熟技术选择性吸纳与渐进改进原则可行，多属成熟工程；具体原机、平台审批和 Events 仍有条件，复杂组件移植难度因组件而异。未发现必须先取得重大原创科学突破的近期门槛，不等于证明项目成功。剩余重点证据：外部能力可达性、移植后实际净收益、自主接续可靠性及长期维护/人工负担/生产力变化。待真实使用后再针对性研究，不继续空转。
+状态 capture_only / deferred / NOT_RUN；此次只补充旧 DistillFlow vision-archive 专题灵感，保留此前原文及反方风险。不改变 North Star 仓库、任务、架构、权限、预算、发布或实施授权；不强制 Dot 阅读或执行，不转 PRD。唯一判断标准仍为对模型实际是否更好用。
