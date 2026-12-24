@@ -144,3 +144,15 @@ Owner 于本轮明确要求区分现在需要实现与未来需要实现并归�
 不另建评价智能组织。复用第16节统一动态求解策略、资源池、预算、异步调度与经验记录。生产与评价分别按复杂度、风险、可验证性分配，允许直接跳级；复杂开放式成果不应默认交给基层智能生成或评价。生产难度与评价难度不必相同，复杂数学证明可能可由程序验证，简单文章可能需要复杂事实核查。评价专业能力仅提供适用标准、判断依据、独立验证、误差校准、证据与低成本方法。PASS/FAIL/UNKNOWN；避免将模型自报置信度当作已校准概率。关注误放行、误淘汰、覆盖率、成本及耗时；按风险抽检、保留独立样本，防止评价器自证。日常生产筛选与阶段性 Harness 对照分开，后者按匹配任务比较质量、时间、成本、返工、人工介入，不要求每次完整对照。近期复用程序验证、轻量筛选、盲评、误差抽检及高阶疑难审查；通用开放式自动评价、最优评价标准、跨域迁移和自主增强属远期候选，不阻塞近期。评价体系自身必须接受净收益检验。
 ### 17.3 收敛与下一研究议题
 Owner 明确本轮先归档，不再继续抽象讨论评价能力；认为平台约束不值得当前继续反复讨论，尤其担忧的是 OpenAI 放弃 Dot 的情形。此为研究优先级判断，不是平台稳定性保证，既有权限、额度、接续等实测边界仍保留。下一重点：净生产力，研究新增能力的实际收益是否超过集成、调度、评价、维护、返工及机会成本；具体机制待讨论，不预设结论或强制指标。仅归档，不改变北辰当前任务、架构、预算、权限或发布，不建立新 PRD。
+
+
+## 18. 净生产力与复杂度代谢
+状态 capture_only / deferred / NOT_RUN。Owner 修正：边际收益递减应触发删减、整合、替换、优化，而非因噎废食停止进步。区分能力规模、模型认知负担、维护复杂度；增加、减少、组合、替换均可能产生净收益。净收益须在可比质量、任务与资源边界下衡量，计入集成、运行、维护、调度、评价、返工和机会成本；时间、金钱、质量不可直接相加。简化回收模型为初始投入 I、周期收益 B、维护 M，若 B>M 则回收周期 I/(B-M)，不含风险、折现及探索价值。低频安全/恢复能力不得仅凭频率淘汰。渐进式替换、隔离试验、回归、回滚、按需加载；复用既有调度与评价，不另建庞大组织。防止自我优化吞噬外部生产。近期为冗余检测、模块化、替换、维护自动化及相对净收益评价；远期为自主复杂度代谢、协同发现、全局演化与持续复合增长，均未实证。
+外部线索（此前讨论报告，本次未重新核验数字、源码或论文）：Google SRE Simplicity https://sre.google/workbook/simplicity/ 、Sensenmann https://testing.googleblog.com/2023/04/sensenmann-code-deletion-at-scale.html 、Toil Management、技术债务与持续重构研究（亦有重构缺陷风险反证）、Uber Piranha https://github.com/uber/piranha 、Vulture、deptry、Anthropic Advanced Tool Use https://www.anthropic.com/research/advanced-tool-use 、March 1991 exploration/exploitation、Strangler Fig https://martinfowler.com/bliki/StranglerFigApplication.html 、SPACE/DevEx、METR 2025及2026后续研究。概念增长曲线及回收模拟非实际数据；不预设无限增长。
+
+## 19. TPTI 专项研究
+原始灵感 DF-IDEA-20261218-005（已实际回读）：任务感知型工具主动注入与就绪管理，主调/副调类比，程序预测需求、主动递交最小必要指南、准备依赖和资源，保留模型拒绝与自主检索。区分指南供应、真实工具暴露、执行环境就绪；按当前阶段补充与撤回，不要求一次预测全任务。推荐不等于授权，不提前执行未经批准的有副作用操作。优先规则、任务属性、关键词、依赖和历史经验；复杂匹配复用动态调度，效果复用评价。工具库可增长而工作台保持精简，维护负担仍需代谢。
+外部候选线索（此前报告，本次未重新核验）：OpenAI Agents SDK MCP filtering https://openai.github.io/openai-agents-python/mcp/ 、Tool Search https://developers.openai.com/api/docs/guides/tools-tool-search 、LangChain dynamic tools、MCP notifications/tools/list_changed、ChatGPT Use dynamic tools、DynMCP https://github.com/hugyu/dymcp 、FastMCP Gateway https://github.com/Ultrathink-Solutions/fastmcp-gateway 、Agent Skills、Kubernetes readiness/init containers、MCP Events、PASTE https://arxiv.org/abs/2603.18897 、TomasuLLM https://arxiv.org/abs/2609.38201 。反证线索 ToolRet https://aclanthology.org/2025.findings-acl.1258/ 、多工具检索完整性 https://arxiv.org/abs/2610.41905 。检索可能遗漏依赖，预测性执行属远期，非近期必要。协议与SDK支持不等于 Dot 原生热更新或内部状态可见；固定代理入口为候选降级路径。近期规则匹配、注册表、最小指南、依赖检查、按需加载、安全预取；远期长程预测、未知工具理解、最优组合、隔离预测执行。此前独立 Harness 90–95、Dot 80–85 为主观工程研判而非成功概率；无部署、复现、源码审计或净收益实测。
+
+## 20. 研究盘点与下一议题
+工具相关理论讨论暂收敛。工具使用经验资产化与既有 AEM、能力画像重合，不必另建系统。下一重点为工具组合与认知确定化：从已验证的重复工具序列提取稳定规律、参数化并封装为可复用程序，减少未来智能需求；关联 PCS、UGCD、SBEA。之后讨论生产力持续释放与再投资，关联 MIGT、问题驱动成长循环，动态权衡自我增强、外部任务、商业生产、优化与开放研究，不预设固定周期。Owner 同意先归档再详细讨论。本节及18–19仅捕获研究，不改变北辰任务、架构、权限、预算、发布，不建立新 PRD；NOT_RUN。
