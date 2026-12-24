@@ -156,3 +156,8 @@ Owner 明确本轮先归档，不再继续抽象讨论评价能力；认为平�
 
 ## 20. 研究盘点与下一议题
 工具相关理论讨论暂收敛。工具使用经验资产化与既有 AEM、能力画像重合，不必另建系统。下一重点为工具组合与认知确定化：从已验证的重复工具序列提取稳定规律、参数化并封装为可复用程序，减少未来智能需求；关联 PCS、UGCD、SBEA。之后讨论生产力持续释放与再投资，关联 MIGT、问题驱动成长循环，动态权衡自我增强、外部任务、商业生产、优化与开放研究，不预设固定周期。Owner 同意先归档再详细讨论。本节及18–19仅捕获研究，不改变北辰任务、架构、权限、预算、发布，不建立新 PRD；NOT_RUN。
+
+
+## 21. 工具组合与认知确定化专项研究
+capture_only / deferred / NOT_RUN。将成功轨迹中的稳定操作、数据依赖、参数与规则提取为可复用技能、工作流、程序或求解器；保留必要智能判断与 UNKNOWN 回退，不强制逐级升级。关联 PCS/UGCD/IDR/SBEA，复用 TPTI、ROES、动态调度、CLCM；以未见任务、反例、独立验证、适用边界及净收益验收。简化成本模型：原单次 B，编译投入 I，程序成本 R，回退比例 p，则 N 次成本 I+N(R+pB)，回收条件 B>R+pB；未计维护、误判及风险。近期参数化脚本、复合工具、稳定规则、混合工作流与回退；远期通用归纳、自动数学化、跨域抽象及自主优化。此前90–95/100为主观近期工程研判，不是成功概率。
+外部研究线索（此前讨论报告，本次未重新核验论文、数字或源码）：AWM https://proceedings.mlr.press/v267/wang25bx.html 、SkillWeaver https://arxiv.org/abs/2504.07079 、DreamCoder https://www.pldi21.org/poster_pldi.355.html 、Microsoft PROSE https://www.microsoft.com/en-us/research/project/prose-framework/ 、FlashScript https://arxiv.org/abs/2610.33876 、ReTrace https://arxiv.org/abs/2611.14492 、TraceCompiler https://arxiv.org/abs/2608.02680 、CUAWright Skill Factory https://github.com/microsoft/CUAWright/tree/main/extensions/skill-factory 、IBM AgenticHarvest https://github.com/IBM/agenticharvest 、AutoCompile https://github.com/mirkokiefer/autocompile 、Voyager https://github.com/MineDojo/Voyager 、PM4Py（许可证需核查）、Anthropic Code execution with MCP https://www.anthropic.com/research/code-execution-with-mcp 、Microsoft CodeAct、经典部分求值 https://raspi.itu.dk/people/sestoft/pebook/ 、SkillLearnBench https://github.com/cxcscmu/SkillLearnBench 。反证：轨迹不等于通用规则，未见分支、搜索空间、编译成本、递归偏移、开放任务泛化困难；局部成功不证明全局净收益。无源码审计、复现、部署或长期测量。Owner 要求先归档再对北辰整体进行尖锐客观反驳；不改变北辰任务、权限、预算、架构或发布。
