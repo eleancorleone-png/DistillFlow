@@ -1,0 +1,31 @@
+{
+  "round": "DF-FR-048",
+  "status": "PASS_SCOPED_LOCAL_STATIC_PROJECTION_AND_REUSED_MOCK_DOM__M11_FORMAL_HOLD",
+  "source_assets": "d64e10fa86db86ba3e7cb4cdf21ee09c81fc1cab",
+  "result_assets": "aef8642e4d665e80cc11b60a9b9758223bc3afff",
+  "actual": {
+    "program_sha256": "ac64b6b968811e6f7e273af6171914f0ed0771081d5153147bfd006b1d436a5e",
+    "projection_sha256": "42b3b979b5e44c72950b6cd12cdf4fcdcde7bfb2f838d775bcc8e631643a2f19",
+    "receipt_sha256": "fcec3493617023a9225888162f23c6fb6aee9f6dbec95c3e1fc38a825152dc28",
+    "exit_code": 0,
+    "elapsed_s": 0.434,
+    "verified_sources": 11,
+    "legacy_arena_cases": 124,
+    "evolved_cases": 32,
+    "lineage_records": 63,
+    "added_cards": 8,
+    "dom_unique_ids": 18,
+    "real_data": false,
+    "deployment": "NOT_DONE"
+  },
+  "cold": {
+    "status": "GO_SCOPED",
+    "observed": "Independent new directory exact restored 9 receipts+2 old archive pieces, Python direct rerun, Node syntax and reused legacy mock DOM. Five outputs byte-exact. Program extracts and verifies FR040 through FR047, negative results not withheld. Old HTML/title still contains legacy private-preview wording; before actual display, change top-level title to candidate or verified deployment state. No actual browser/mobile validation.",
+    "source_program_hash": "ac64b6b968811e6f7e273af6171914f0ed0771081d5153147bfd006b1d436a5e",
+    "projection_hash": "42b3b979b5e44c72950b6cd12cdf4fcdcde7bfb2f838d775bcc8e631643a2f19",
+    "receipt_hash": "fcec3493617023a9225888162f23c6fb6aee9f6dbec95c3e1fc38a825152dc28",
+    "html_hash": "65c36f583644acbcf6a8d1ddec78f55c8eeb23431f59c634a0fffb9cb8e0b030"
+  },
+  "dogfood": "Cloud executor dropped and same ID reattached with empty working root; restored from exact committed blobs instead of assuming persistence. Actual source-linked program output is now available as natural Events producer, not artificial historical task.",
+  "limitations": "No update to actual private preview, live refresh, actual phone/browser, market data, ranking, formal M7/M8/M11/G2 or real import qualification."
+}
