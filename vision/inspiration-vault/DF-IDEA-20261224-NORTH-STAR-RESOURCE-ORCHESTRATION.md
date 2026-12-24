@@ -38,3 +38,34 @@ Owner 原始构想：Dot 为总管/Project Owner；可调配约六个直属高�
 state: captured
 disposition: deferred / dormant / NOT_RUN
 owner_decision: 仅归档；待额度恢复且 Dot 环境配置完成后共同探讨；不启动研究、部署、付费、发布或修改北辰路线。
+
+
+## 8. 2026-12-24 后续讨论合并补充：低成本智能生产与跨媒介价值转化
+
+本节为原有专题的增量，不另立重复灵感。直接关联原始库 037 SBEA、038 IDR、039 FOVC、040 LFAC 及 LCC、041 MNMP 及 MNCC、042 ACPN、011 非参数化增强、044 CLCM、20261222-002 MIGT、20261223-001 HAIE。原条目保留历史语境与未验证状态。
+
+### 8.1 资源分层与可验证收敛
+低成本模型不只是随机候选生成器：通过任务降阶、专业工具、结构化上下文、提示词、Skills、Harness、MCP、可执行反馈提高任务适配能力。基层生产、独立复审、反例发现、修订及方法提炼尽量由基层承担；程序负责调度、确定性检查、渲染与重复操作；高智能负责目标、创意、审美、复杂判断、突破及必要验收。不是固定组织编制。多候选生成、局部重组、有限重试与失败升级按净收益选择。独立同概率模型 1-(1-p)^n 仅示意；错误相关、验证器误判、候选拼接冲突、上下文及协调成本均可能使收益消失。不能保证零错漏。免费仍有额度、时间、算力、隐私和商用限制。
+
+### 8.2 负知识、竞争与资源贡献
+失败教科书优先采用可复现反例、去重、回归测试、静态规则及有适用域的 Skills；一次失败不证明路径不可行，自动剪枝须验证，避免误杀创新。竞争从独立候选、生产与证伪、红蓝方案比较开始；长期多阵营竞争演化仅远期假设，不提前建设战争或数字文明系统，不进行现实攻击。比较竞争与合作、单代理及简单采样的净收益。亲友或社区贡献闲置计算、工具、知识及合法智能资源须自愿、可撤回、符合服务商明确许可；不集中收集密钥，不以多账户或代理规避免费配额。当前不优先建设资源贡献网络。
+
+### 8.3 文学生产：LFAC/LCC 的具体化
+高智能或数据工具研究市场；低成本模型探索题材、大纲、人物候选，高智能选择整合世界观、剧情与人物；按章节、场景、对话、冲突等适当粒度生成多候选，独立复审、修订、组合及整体文风统一。程序维护人物状态、时间线、知识边界、伏笔、版本及可确定的错别字/格式/重复检查；语病、审美、叙事连贯性不能完全确定化。每日免费额度恢复与连载节奏结合，先建立合格库存，不保证额度独立或稳定；不追求低质批量发布。去除模板化表达是文学质量目标，不是规避 AI 检测或披露。方法、正反例、读者反馈形成可复用创作工艺。原始 LFAC 已包含该机制，不另造理论。
+
+### 8.4 视觉生产：MNMP/MNCC 的具体化
+Owner 澄清：不是要求免费文本模型原生生成图片/视频，而是给模型装上绘图的手，经 MCP、CLI、API、Harness 操作专业工具，主动构造可编辑资产。一个模型画一笔或做一帧只是极端粒度比喻，不是实施要求。优先共享角色、骨骼、场景、材质、动作、镜头、矢量路径等结构化资产；基层生成绘图/建模/动画指令与候选，程序渲染、插帧、合成、检查，高智能处理艺术方向及复杂一致性。独立逐帧绘图可能闪烁、漂移且开销高；按对象、图层、动作、镜头或关键帧拆分，优先复用成熟程序化组件。文本额度不等于视觉生成额度，渲染算力亦非零成本。候选 Blender Python、Inkscape/SVG、Krita、OpenToonz、Manim、Godot、GSAP、FFmpeg、Pillow/OpenCV；不要求全部接入，不排斥适合的混合生成。
+
+### 8.5 公开研究及复用线索（待复核，不是北辰实测）
+- 候选生成与验证：OpenEvolve https://github.com/algorithmicsuperintelligence/openevolve 、AlphaCodium https://arxiv.org/abs/2401.08500 、S* https://aclanthology.org/2025.findings-emnlp.865.pdf 、FunSearch/AlphaEvolve/CEGIS；反面线索 Inference Scaling fLaws、Variation in Verification、VerifierBench、Debate or Vote。需核对原文、实验范围与适用性；弱验证器和相关错误会使抽卡失效。
+- 动画：MotionGraphicsBench https://motion-graphics-bench.github.io/ 、https://huggingface.co/datasets/figma-ai/motion-graphics-bench 。对话报告称19模型单次43.5%至32次77.8%，最弱五模型18%至55.4%，确定性验收与人工一致率93.3%；归档时未独立复核数字，不作为已验证事实。仅结构化动画，非电影级质量证明。SceneCraft https://proceedings.mlr.press/v235/hu24g.html 、https://github.com/ahujasid/mcp-for-blender 、https://github.com/remi-kailli/blender-procedural-animation-skill 为构造式生产候选；小模型 SVG 反馈/语法约束可能负收益，原文待定位。
+- 文学：DOC https://arxiv.org/abs/2212.10077 、https://github.com/facebookresearch/doc-storygen-v2 ；StoryWriter https://github.com/THU-KEG/StoryWriter ；DOME https://arxiv.org/abs/2412.13575 。分层大纲、状态管理、冲突检测的候选证据，不证明中文长篇商业质量。
+- 中文创作工具候选：https://github.com/tpos8/Ai-Novel-Workflow 、https://github.com/Huaji-Wang/novel-engine 、https://github.com/xzstar/novel-agent 、https://github.com/LizardLiang/noveler 、https://github.com/Xiaoyangy/novel-studio 、https://github.com/DuckTraDo/Novel 。归档未重新核实存在性、维护、许可证、功能或实际盈利，不承诺兼容；优先直接使用合适工具，不拼装全部项目。
+- 商业渠道线索：番茄小说 https://fanqienovel.com/writer/zone/article/7639950766869839897 、Amazon KDP https://kdp.amazon.com/en_US/help/topic/G200635600 。签约门槛、AI生成内容许可/披露、版权、税务、收款及免费API商用权须投稿前重新核查；不以历史规则或示例版税作为收入预测。短故事、长篇连载、知识动画、原创IP跨媒介复用均为候选，未获真实收入证据。
+
+### 8.6 可行性筛选与经济闭环
+近期应用候选（非当前任务）：增强基层文本生产、多候选筛选、基层复审、反例复用；文学短篇或连载可作为低启动成本的商业验证，结构化矢量动画及固定角色程序动画为后续候选。先直接使用成熟工具，匹配任务与验收比较直接生成、增强生成、多候选及必要高智能参与；计入全成本、真实合格产出、人工分钟、返工、维护及审美盲评。真实读者反馈、合法发布及到账净收入才能支持商业扩张。经济自举：合规生产→真实净收入→经授权再投资→能力提升；不提前建虚拟公司，不假定盈利或指数增长。所有质量、吞吐、成本及收入模拟均非实测；不把此前建议的百分比、天数、代理数作为强制指标。
+
+## 9. Owner 最新战略澄清（2026-12-24）
+Owner 原话：“我们讨论回最初的最初，就是我们要先实现我们的distillflow北城。它是我们最大的工业母机，最大的生产力工具。” 结合现有项目名称，此处北城指 DistillFlow North Star · 北辰。
+优先实现并完善北辰本身，使模型真实获得更好用的工作环境和生产力。文学、动画、视频、商业自举等是未来应用候选，不与当前母机建设争夺资源，不因今日讨论自动启动。与 MIGT 的高净增益阶段优先增强原则一致，但不设固定版本或商业转向门槛。Dot 自主决定实际技术、成熟工具复用与必要原创；不复活旧产品 PRD，不要求完整实现历史灵感，不以功能数量、代理规模、理论完整性为成功标准。唯一判断标准仍为对模型实际是否更好用。待环境与 Harness 工作完成、适当时机再共同研判应用方向。此次仅原始灵感库增量归档，不改北辰仓库、权限、预算、任务、发布或实施授权。
