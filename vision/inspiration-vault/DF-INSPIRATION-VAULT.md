@@ -761,3 +761,15 @@ V1 完整落地并完成既定验收后，以现行 L2 规划及原始灵感库�
 - owner_decision：V1.5 结束时先进行一次全局技术复盘，尽早完成经评估必要的架构转型。此项为后续战略安排，不再仅作为休眠灵感。
 - review_scope：追溯既有避免重复造轮子原则及实际选型证据；盘点存量资产；调查成熟开源 Harness、论文、官方文档；比较依赖集成、模块复用、二次开发与自主实现；保留有效资产，评估迁移、许可证、安全、质量、兼容性、全成本与回退。
 - execution_boundary：当前 G2 条件不变；复盘应导向实际工程行动，不预设框架或全面重写，不新增繁重治理流程。具体转型方案、执行权限、费用及发布仍按既有授权机制确定；与 V1.6 长期维护目标协调，不擅自改变其范围。当前仅归档战略决定，复盘及转型尚未执行。
+
+
+### DF-IDEA-20261224-001：北辰开放能力组合与资源受限分层智能工程网络
+
+- date：2026-12-24（UTC+08:00）
+- source_ref：Owner 与 Chat 当日专题讨论；Owner 明确授权归档。
+- original_idea：Dot 作为 Project Owner，以成熟 Harness、MCP、Skills、异步调度及免费/低价模型增强整个执行网络；高能力直属代理承担困难工程、拆解与集成，基层独立代理承担简单任务，程序负责确定性工作。按需复用优秀模块，必要时原创，以模型实际好用为唯一标准。
+- 专题原件：[2026-12-24 独立专题归档](./DF-IDEA-20261224-NORTH-STAR-RESOURCE-ORCHESTRATION.md)，固定提交 c188cde34b8728dc9c442f97ab2e388ffbbc7a70。
+- related_to：HAIE、IDR、FGAO、PCS、CNIA、SBEA、ACPN、CLCM、DTCO、AMCIA。
+- state：captured
+- disposition：deferred / dormant；NOT_RUN。
+- owner_decision：待额度恢复及 Dot 完成工作环境与 Harness 配置后，单独整理本日灵感并共同探讨是否成为北辰未来方向；不提前批准实施、预算、发布或修改北辰路线，不复活旧产品 PRD。
