@@ -1,0 +1,19 @@
+{
+  "acceptance": [
+    "native engine exact rc11 official pinned dependency available in private new ordinary user environment",
+    "positive and negative synthetic rate, opening and partial closing actual native fills, timing at least one minute for strategy commands, explicit rate availability not exposed to strategy beforehand",
+    "independent Decimal ledger checks actual commission+realized PnL+remaining signed quantity and settled funding",
+    "Seven named controls only: duplicate_rate, conflicting_rate, missing_rate, future_rate, missing_index, missing_mark, future_index. Exact rejection reason required for six negative controls; duplicate native process visits not assumed, direct duplicate guard explicitly separate.",
+    "preserve negative cases and exact code+result SHA; no market realism, no profit claim, no trading or real account/API, no new paid usage"
+  ],
+  "candidate": "M1/M4 synthetic native partial-close prior to settled funding boundary",
+  "pre_execution_revision": "Independent static review scope clarification; no native result yet",
+  "reference": "FR003 source-bound native OracleModule; FR032/035 spot only; FR001 official rc11 exact lock",
+  "status": "FROZEN_PRE_EXECUTION",
+  "stop": "HOLD if dependency cannot be resolved from lawful exact lock or existing approved runtime; no alternative version or route substitution; no independently invented native engine.",
+  "unverified_boundaries": [
+    "conflicting index/mark, future mark, actual rate-driven strategy decisions, real exchange event ordering and rules",
+    "Fixed strategy decisions do not depend on rate. Observed pre-publication visibility is limited to the synthetic adapter, not full strategy causality or production isolation.",
+    "FR003 prior evidence is inherited hook provenance, not new control results."
+  ]
+}
