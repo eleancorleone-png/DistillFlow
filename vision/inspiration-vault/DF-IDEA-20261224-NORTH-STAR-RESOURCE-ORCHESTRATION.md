@@ -181,3 +181,14 @@ Owner 主张先稳定产出中等至中上质量产品，再由市场选择超�
 Owner 将软件工程迁移至小说：市场需求对应 PRD，世界观对应架构，人物/规则对应契约，分卷章节对应模块，正文对应实现，局部/跨章/回归检查对应测试，独立审稿对应 review。先在创意、大纲、场景等低成本层探索，再选择性生产，不必整部百万字反复生成。免费或低价模型在合法额度内承担可胜任的基层候选生成，程序调度与检查，动态升级处理异常。百万字成本此前仅为假设 Token 模拟，不是实际报价或生产测量。
 Owner 修正：文风可前置为短提示词或 Style Skill，随任务提供人物状态、世界规则、叙事视角与局部契约，减少事后旗舰模型统合；不默认全文重写。短提示词跨模型一致性、跨章情绪衔接、实际候选质量仍待验证。复用 RFCA/LCC/LFAC、PCS、TPTI、ROES、ACPN、IDR、FGAO、CNIA、FOVC、SBEA 等已有思想，不强制新系统。
 Owner 再次明确北辰工业母机定位：抽卡快、顺手、出货率高；对应吞吐、生产摩擦、合格率、单位合格成本及经验复用。产出可形成产品、认知、生产与经济资产；复利是待证假设，不保证能力叠加收益。商业讨论暂告一段落，后续回到非变现技术难题。以上仅追加历史灵感归档，capture_only / deferred / NOT_RUN；无新增北辰任务、PRD、架构、权限、预算、发布或部署。
+
+
+## 26. 跨模型认知传递：现有能力吸纳与动态表达
+capture_only / deferred / NOT_RUN。Owner 要求大范围审查开源及论文，优先无需修改基础权重、无需访问闭源模型内部状态的方案。研究线索：LLMLingua https://github.com/microsoft/LLMLingua 、DSPy https://github.com/stanfordnlp/dspy 、PromptBridge https://arxiv.org/abs/2512.01420 、ACE https://arxiv.org/abs/2510.04618 、ExpeL https://arxiv.org/abs/2308.10144 、Agent Workflow Memory、MemSkill https://github.com/ViktorAxelsen/MemSkill 、Transfer-Prompting、Agent Skills for Context Engineering。通信层 A2A https://github.com/a2aproject/A2A 、ADOL Internet-Draft；机器原生语言、精简自然语言、JSON、固定动词协议作为候选比较对象。潜空间长期线索 C2C https://github.com/thu-nics/C2C 、KV Cache Alignment、XKV、Universal Context-Reuse Layer、ExpWeaver；可能要求内部状态访问及适配器训练，冻结基础权重不等于零训练。通信成功不等于理解成功，压缩后答对不等于无损。
+候选动态认知表达选择：共享原始认知资产及证据，依据任务、接收模型、风险、成本选择精简自然语言、结构化字段、Skill、程序/公式、正负案例或原文入口；按需模型适配，不为每个模型重复建设知识库。ACE 的简洁偏差与上下文坍缩线索支持增量更新、版本及原始证据保留。可直接调用已验证能力时，不必传递全部认知。上述论文与项目来自此前讨论的公开检索线索，本次归档未重新核验原文、数字、源码、许可证或可用性，不将报告收益当作北辰实测。
+
+## 27. 认知充分性、保真度与自动验证
+Owner 提醒此前已有自动验证归档；优先复用 CIR、AMCIA-E17/E18、ACS、FGAO、ROES、P079/P082、DF-DRIVE-CHAT-003 等历史研究线索。此前对话提及 E18 243 状态/43 决策错误、P079 27/27 指定事实覆盖及 4092→3386 B、P082 新 Agent 读取交接包；本次未重新核对原始回执，不升级证据等级。
+五层验证：数据守恒、约束守恒、决策守恒、操作守恒、未见任务认知迁移。研究线索：KEEP-Bench https://arxiv.org/abs/2610.26827 、Information Preservation https://aclanthology.org/2025.findings-emnlp.949/ 、ASP、AlignScore https://github.com/yuh-zha/AlignScore 、QAFactEval https://aclanthology.org/2022.naacl-main.187/ 、Sufficient Context https://arxiv.org/abs/2411.06037 、Dynamic Context Cutoff、FActScore、SAFE；统计语义评价不等于证明，部分方法需额外模型或内部状态。双向核验必要事实与约束，区分信息不足、接收能力不足、偶然答对及真实执行成功。
+成熟候选工具 Z3 https://github.com/Z3Prover/z3 、Hypothesis https://github.com/HypothesisWorks/hypothesis 、CheckList https://github.com/marcotcr/checklist ；SAT/SMT、集合覆盖、整数规划、属性测试、蜕变测试。形式化 A/B 等价可检验 A∧¬B 与 B∧¬A 均 UNSAT，保证仅限正确形式化的范围。最小充分信息集合 S：min C(S)，满足所有指定 q∈Q 的 V(S,q)=1；有限 Q 不证明开放任务通用无损。借鉴 CEGAR 反例引导抽象精化：候选认知包→验证→反例定位→局部补充→再验证；原方法的数学保证不能直接移植到自然语言。保留 UNKNOWN、原文回退、有限重试、必要时模型升级；避免把接收模型能力不足误判为缺信息。综合成本含传递、验证、修复、延迟与错误损失。
+Owner 判断该方向已有较高技术成熟度，暂收束专项讨论。成熟的是确定性验证与若干基础组件，而非通用认知充分性、跨模型迁移或严格语义无损。未复现、未集成、未测北辰净收益；此前公开检索的论文数字本次不重新确认。仅历史灵感归档，capture_only / deferred / NOT_RUN，不新增北辰任务、PRD、架构、权限、预算或发布。
