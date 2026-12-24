@@ -1,0 +1,208 @@
+{
+  "round": "DF-FR-043",
+  "status": "PASS_SCOPED_SYNTHETIC_DIAGNOSTIC_AND_STRUCTURAL_VALIDATION_CANDIDATE",
+  "source": {
+    "fr040_receipt": "1a0f16bdff2ff5665bcc39fc1105c54f48041b16",
+    "fr040_archive_sha256": "48a4096da798d7a68c88c55e18aaa6849d228ea10d85dce75e0d30b5a7bb1710",
+    "unpacked_sha256": "fd5cccd91a6ef8ee9ceff6f908e721e9cff1e399603b42c55ef0e4c18db20f6f",
+    "restored_files": 7,
+    "restored_bytes": 1138082,
+    "individual_sha256_verified": true,
+    "source_unmodified": true
+  },
+  "profile": {
+    "source_commit": "ad4a7588fd6fcf8c5479975515aecfdd37ba0fd1",
+    "source_sha256": "96df4499d3bc63ac1497c8f150693de541893c64ec4dcbd2ed414974f0ad42ed",
+    "manifest_sha256": "e89d0be27df6b2023237eae305300d3286e7da24fdc8be18df3a755c5f4d5b71",
+    "original_manifest_sha256": "1fedd3cb359dce398c2fd5d18ec2ca520668c87731ff50d697ed9ce6876b3e07",
+    "scoped_workload": "First 10 frozen AST candidates × seeds 40000..40015 × 10005 bars; 5 warmup, 10000 measured effective bars per case; all 16 full original input rows hashes verified and shortened prefixes matched; all four families",
+    "verified_case_count": 160,
+    "valid_events_per_run": 1600000,
+    "blocks_per_run": 79,
+    "result_checkpoint_sha256": "f8bc3b12beac211cee1e6d593ff147095be3fdaf550514749dcc085940f98209",
+    "environment": {
+      "ordinary_uid": 1000,
+      "python": "3.12.3",
+      "numpy": "2.3.5",
+      "bubblewrap": "0.9.0",
+      "network_namespace_isolation": true,
+      "cpu_affinity": [
+        0,
+        1
+      ],
+      "address_space_limit_bytes": 1610612736,
+      "per_run_timeout_seconds": 90,
+      "process_cache": "fresh separate processes; OS page cache uncontrolled"
+    },
+    "initial_three_runs": {
+      "retained": true,
+      "measurement_bias": "Each checkpoint mistakenly rehashed manifest instead of reusing frozen mp; overcounted JSON/fsync. Corrected diagnostic only; result SHA remained identical.",
+      "timing_sha256": [
+        "775ad13bdf357bd578d37b546721be601de6e7d440c6ee89251aa7ad220de1c6",
+        "0e45dc778a6f6f5e81cddecb8c37c880ab73027cde6dee7144a6f954b1937ab8",
+        "d134a398a6af749455a8aa6574f3a49fceaf5bcae9f52cd342418f4fcc247b93"
+      ]
+    },
+    "corrected_runs": [
+      {
+        "block_digest_sha": "499ba064c42abe03e0b0d26ca0d0b2b9c9dc440d6e17ecccd0d7afb892fed714",
+        "blocks": 79,
+        "case_ids_sha": "90c8ebba4a2315596dc1cde8a6ab2658cf68b448d76a8a4d40d7e07ec84bc40a",
+        "ledger_digest_sha": "00c1d001e0301c64ffc46a4fc1493cc51335de0fdd1a5b9bc440b6972f41e405",
+        "overall_ns": 1278519429,
+        "peak_rss_kib": 101248,
+        "phase_ns": {
+          "copy_hash": 235481831,
+          "generation_signals": 47814367,
+          "json_fsync": 180478061,
+          "readback_verify": 1722793,
+          "step_counter": 812293856
+        },
+        "result_sha": "f8bc3b12beac211cee1e6d593ff147095be3fdaf550514749dcc085940f98209",
+        "status": "PASS_DIAGNOSTIC_ONLY",
+        "total": {
+          "all_cancels": 342246,
+          "fee8": 3139832670000,
+          "orders": 350063,
+          "partial_cancels": 7884,
+          "positive_fills": 15701,
+          "zero_fill_cancels": 334362
+        },
+        "unattributed_ns": 728521,
+        "valid_events": 1600000,
+        "warmup_events": 800
+      },
+      {
+        "block_digest_sha": "499ba064c42abe03e0b0d26ca0d0b2b9c9dc440d6e17ecccd0d7afb892fed714",
+        "blocks": 79,
+        "case_ids_sha": "90c8ebba4a2315596dc1cde8a6ab2658cf68b448d76a8a4d40d7e07ec84bc40a",
+        "ledger_digest_sha": "00c1d001e0301c64ffc46a4fc1493cc51335de0fdd1a5b9bc440b6972f41e405",
+        "overall_ns": 1367111488,
+        "peak_rss_kib": 101272,
+        "phase_ns": {
+          "copy_hash": 242084483,
+          "generation_signals": 32506169,
+          "json_fsync": 197840552,
+          "readback_verify": 1759550,
+          "step_counter": 892147271
+        },
+        "result_sha": "f8bc3b12beac211cee1e6d593ff147095be3fdaf550514749dcc085940f98209",
+        "status": "PASS_DIAGNOSTIC_ONLY",
+        "total": {
+          "all_cancels": 342246,
+          "fee8": 3139832670000,
+          "orders": 350063,
+          "partial_cancels": 7884,
+          "positive_fills": 15701,
+          "zero_fill_cancels": 334362
+        },
+        "unattributed_ns": 773463,
+        "valid_events": 1600000,
+        "warmup_events": 800
+      },
+      {
+        "block_digest_sha": "499ba064c42abe03e0b0d26ca0d0b2b9c9dc440d6e17ecccd0d7afb892fed714",
+        "blocks": 79,
+        "case_ids_sha": "90c8ebba4a2315596dc1cde8a6ab2658cf68b448d76a8a4d40d7e07ec84bc40a",
+        "ledger_digest_sha": "00c1d001e0301c64ffc46a4fc1493cc51335de0fdd1a5b9bc440b6972f41e405",
+        "overall_ns": 1241773289,
+        "peak_rss_kib": 101356,
+        "phase_ns": {
+          "copy_hash": 227073610,
+          "generation_signals": 39951436,
+          "json_fsync": 181795081,
+          "readback_verify": 1871226,
+          "step_counter": 790366521
+        },
+        "result_sha": "f8bc3b12beac211cee1e6d593ff147095be3fdaf550514749dcc085940f98209",
+        "status": "PASS_DIAGNOSTIC_ONLY",
+        "total": {
+          "all_cancels": 342246,
+          "fee8": 3139832670000,
+          "orders": 350063,
+          "partial_cancels": 7884,
+          "positive_fills": 15701,
+          "zero_fill_cancels": 334362
+        },
+        "unattributed_ns": 715415,
+        "valid_events": 1600000,
+        "warmup_events": 800
+      }
+    ],
+    "corrected_timing_sha256": [
+      "cc9e63fae3675d4335a9583403d34dc0b5daf13c8582318b9e9ea1b12f531f31",
+      "1fc6cebe9b23655a5a54b5cbce67d7d6069e62d1e648b00d7cd31dd1138bbd6f",
+      "851c389810013a81974451081ab0cdbf634ee6bc43029beabd56b46458edffee"
+    ],
+    "notes": "Run-loop elapsed includes generation, step/counter, block/case hashing, original checkpoint save/fsync and readback, excluding process startup and writing timing report itself. Timed instrumentation not a no-profiler baseline. Separate medians step 0.8123s, copy/hash 0.2355s, JSON/fsync 0.1818s, generation 0.0400s, readback 0.0018s; median overall 1.2785 seconds. Cannot extrapolate to 100M original workload.",
+    "reproduction": "Put the archived profile source in a new diagnostic directory adjacent to the restored-fr040 directory. Prepare manifest with exact NumPy 2.3.5 and `python -I profile-revised.py prepare`; run with `python -I profile-revised.py run run1` using a fresh output name, ordinary UID, bounded offline namespaces, two CPUs, 1.5 GiB AS limit and 90s timeout, original source read-only. No new package or privileged operation required where previously installed. This describes the tested layout; no claim of whole-host portability."
+  },
+  "case_binding": {
+    "patch_commit": "9dc309400bc063e60227ba172c3f308354dc8b5b",
+    "patch_sha256": "1b4cdb2ba4d9f9302a908e2ea364e26b126e6a443a401266cedc5f571aef958b",
+    "original_scale_sha256": "8e6b29f881c692cd8dbd148764b319de896b1738a71594518da34f7be2d33a20",
+    "candidate_scale_sha256": "62158b0bde74926741408d7f09b805a94ff9a3f720986a4adc6f4ac144ad3828",
+    "original_result_sha256": "39cd5e10d738763df4e1f8d1e6cd1da421c4b479c8dcaabed487cd9c22872761",
+    "mutated_result_sha256": "df734d8a443a9635864387f0eb30172fc7a5b188e94832c372a9caee44008730",
+    "mutated_receipt_sha256": "5e973c36aa20cdb49f5387b36fe573c48d6df39173f0c1aaec9cbe026e246d77",
+    "function_test": {
+      "baseline": [
+        "ACCEPT",
+        "ACCEPT"
+      ],
+      "whole_record_order_swap": [
+        "FALSE_ACCEPT",
+        "CASE_MANIFEST_ORDER"
+      ],
+      "id_only_swap": [
+        "FALSE_ACCEPT",
+        "CASE_MANIFEST_ORDER"
+      ],
+      "unknown_id_replacement": [
+        "FALSE_ACCEPT",
+        "CASE_MANIFEST_ORDER"
+      ],
+      "duplicate_id": [
+        "CASE_IDS",
+        "CASE_IDS"
+      ],
+      "missing_case": [
+        "CASE_IDS",
+        "CASE_IDS"
+      ],
+      "wrong_manifest_pin": [
+        "NOT_APPLICABLE",
+        "PIN"
+      ]
+    },
+    "cli_test": {
+      "original_baseline": {
+        "exit": 0,
+        "status": "PASS_ONE_CAPACITY_OBSERVATION"
+      },
+      "candidate_baseline": {
+        "exit": 0,
+        "status": "PASS_ONE_CAPACITY_OBSERVATION"
+      },
+      "original_mutant_rebound_outer_hash": {
+        "exit": 0,
+        "status": "FALSE_ACCEPT"
+      },
+      "candidate_mutant_rebound_outer_hash": {
+        "exit": 2,
+        "status": "HOLD_OR_DENIED",
+        "error": "ValueError:CASE_MANIFEST_ORDER"
+      },
+      "kernel_rerun": false,
+      "structural_aggregate_verify_only": true,
+      "independent_root_readback": "Root matched actual original hashes and diff, 1000 exact ordered baseline IDs, and independently observed candidate baseline child exit 0 / mutant child exit 2; outer PowerShell pipe had a trailing CR shell command failure after both child results, retained as wrapper failure. Engineering seat's standalone real CLI run exited 0 overall."
+    },
+    "notes": "Only structural manifest case membership/order; does not recompute ledger, prove correct assignment of all values to same IDs or implement mid-run recovery. Candidate patch, not applied to original product."
+  },
+  "review": "Independent research seat read exact original source and frozen PRD, proposed profiling and identified verify weakness. Two independent implementation seats used separate directories, shared previously installed venv read-only for CLI; main seat directly checked hashes, code difference and real CLI child outcomes. No comparative evidence of total productivity gain from parallelism.",
+  "remaining": [
+    "FR040 checkpoint still lacks full consumption and hash state for exact midrun continuation; prioritize mature case-shard completion/restart only with equivalent contract and exact manifest binding.",
+    "Step+counter largest measured phase on this small workload. Next isolate step cost and candidate optimization under fixed no-profiler matched inputs, exact digest and parity; do not install a new compiler or scale blindly.",
+    "M7/M8/G2 HOLD unchanged. FR042 original data-import qualification HOLD untouched. No real market data or account operations, no rerun of 1e8 event kernel, no real strategy performance or authorized fees."
+  ]
+}
