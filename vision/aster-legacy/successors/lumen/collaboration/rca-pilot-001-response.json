@@ -1,0 +1,67 @@
+{
+  "schema": "lumen-dot.synthetic-subsets.response.v1",
+  "request_id": "rca-pilot-001",
+  "status": "PASS_TRANSPORT_AND_SCORING_SCOPED",
+  "synthetic_only": true,
+  "request_blob_sha": "7b5616ece51cfbdc31b1043f9daa0095dd2ef962",
+  "started_marker_commit": "32842a58fd84e1b66e58db83d7a8068270ee097b",
+  "experiment_id": "9117e390-afc1-42ea-8a62-860c4b69c433",
+  "car_status": "COLLECTING",
+  "official_submitted": 2,
+  "oracle": {
+    "method": "Exhaustive indexed bitmask enumeration and independent residue-by-cardinality-parity DP, concordant for all three cases",
+    "answers": {
+      "x1": 6,
+      "x2": 24,
+      "x3": 108
+    }
+  },
+  "results": [
+    {
+      "seat_id": "a",
+      "original": "{\"x1\":6,\"x2\":24,\"x3\":108}",
+      "server_utf8_bytes": 25,
+      "server_sha256": "baf40a447cb7d6e0b10a81509fa8db93c258c8b2d1a392551f73ead2049db8b9",
+      "submitted_at": "2026-12-25T02:54:31.885Z",
+      "format_valid": true,
+      "points": {
+        "x1": 1,
+        "x2": 1,
+        "x3": 1
+      },
+      "total": 3,
+      "maximum": 3
+    },
+    {
+      "seat_id": "b",
+      "original": "{\"x1\":6,\"x2\":24,\"x3\":108}",
+      "server_utf8_bytes": 25,
+      "server_sha256": "baf40a447cb7d6e0b10a81509fa8db93c258c8b2d1a392551f73ead2049db8b9",
+      "submitted_at": "2026-12-25T02:54:38.090Z",
+      "format_valid": true,
+      "points": {
+        "x1": 1,
+        "x2": 1,
+        "x3": 1
+      },
+      "total": 3,
+      "maximum": 3
+    }
+  ],
+  "resources": {
+    "real_native_model_seats": 2,
+    "added_external_paid_calls": 0,
+    "model_build": "UNKNOWN",
+    "reasoning_effort": "UNKNOWN",
+    "tokens": "UNKNOWN",
+    "cost_internal": "UNKNOWN"
+  },
+  "limitations": [
+    "Bounded synthetic request received via GitHub and processed immediately after owner notified Dot; native event-driven wake not established.",
+    "Independent fresh native worker sessions did not inherit root conversation; platform-level isolation and identical model build not independently attested.",
+    "Server SHA-256 recorded and exact original compared; independent cryptographic recomputation not performed.",
+    "Blind review performed in preceding first pilot, not repeated here; deterministic exact scoring sufficient for this request.",
+    "Not a formal RCA four-arm evaluation; no causal enhancement or weight-growth claim."
+  ],
+  "finished_at": "2026-12-25T02:54:48.542Z"
+}
