@@ -1,0 +1,61 @@
+{
+  "round": "DF-FR-051",
+  "status": "PASS_SCOPED_M11_LOCAL_M9_M4_SOURCE_JOIN_AND_MOCK_DOM__FORMAL_HOLD",
+  "source_receipt_commit": "12790c9ec4cee9cc4bac60d768a96c3439440217",
+  "outputs": [
+    {
+      "n": "projection.gz.b64",
+      "sha": "85f1678313e31801b8d255eeb9fd7d5da8340118"
+    },
+    {
+      "n": "index.html.gz.b64.1",
+      "sha": "5586678bbfa745ba3fa18c6d1e781eeee2258bff"
+    },
+    {
+      "n": "index.html.gz.b64.2",
+      "sha": "4d3346dd61864fc226cad6f412fcc1bdc6de6c47"
+    }
+  ],
+  "output_manifest": {
+    "candidate/projection.json": {
+      "raw_sha256": "6c27c3c5f66be91537dbc38e914c7324e0ae13b3af9937de179a60af264dd876",
+      "raw_bytes": 765950,
+      "gzip_sha256": "a76c8cbbf80fa9904a99fad08c5f8cd877c8617494a45548517b6de2562ae342",
+      "gzip_bytes": 39858,
+      "b64_length": 53144
+    },
+    "candidate/dist/index.html": {
+      "raw_sha256": "3f96bebeeaa20e144417cc8f2a234f4a6f9b9e887a54a333251bc4e07e1235bf",
+      "raw_bytes": 484940,
+      "gzip_sha256": "1f6cc7749b4cb5349a054f080e85f5c9fd0d994158639322c0b86d4c63c39d13",
+      "gzip_bytes": 43052,
+      "b64_length": 57404
+    }
+  },
+  "encoding": "gzip mtime=0 then base64, concatenate index part1 and part2 without separators; projection newline only transport. Source program, old app.css and app.js fixed hashes in actual receipt.",
+  "actual": {
+    "risk_accounts": 156,
+    "risk_path_points": 18876,
+    "funding_controls_not_spot_accounts": 11,
+    "unique_ids": 20,
+    "exit": 0,
+    "elapsed_seconds": 1.841,
+    "program_sha256": "bc7b091d2d0be34c38ef012488d06d87756f4229402dc6dda74727f7e7d1f584",
+    "receipt_sha256": "4c017396fd3cd2eb2d49fe57bfa87014e915adcfca4a9d83e09d4817c0b5899d",
+    "negative_controls": [
+      "duplicate_case",
+      "wrong_scene_binding",
+      "fee_mismatch",
+      "funding_wallet_mismatch"
+    ],
+    "old_mock_dom": "PASS_MOCK_DOM 124/32/63",
+    "real_data": false,
+    "deployment": "NOT_DONE"
+  },
+  "cold": {
+    "status": "GO_SCOPED",
+    "actual": "5 fixed source hashes matched. FR049 exact 743607-byte source result decoded; 156 unique case IDs match fixed result fields, and FR050 11 native cases match exact 12-line source log. HTMLParser independently matched prior data attrs/script/style; 156 unique risk IDs, 11 separate funding cards, 20 DOM IDs. Only two new local anchors. Old title now explicitly local candidate not deployed. No browser rerun or platform action.",
+    "improvement": "Before actual private preview, explicitly label minute-close t while simulated execution occurs at t+1ms, after-fill marked equity including fees, not instantaneous tradable price, 121 points include initial+5 warmup. This is a label refinement, not a data binding mismatch."
+  },
+  "limits": "Synthetic independent accounts, no combined actual portfolio, Sharpe UNKNOWN, win rate/ranking NOT_RUN, no actual browser/phone/live refresh, no deployment. Formal M4/M9/M11 and prior real market/G2 gates HOLD."
+}
