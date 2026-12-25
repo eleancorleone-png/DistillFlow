@@ -1,0 +1,41 @@
+{
+  "round": "DF-FR-050",
+  "status": "PASS_SCOPED_SYNTHETIC_M1_M4_NATIVE_REPLAY_ONLY__REAL_MARKET_M4_HOLD",
+  "execution": {
+    "host": "standard ubuntu-24.04 GitHub-hosted runner, public repository",
+    "branch": "experiment/fr-funding-native-integration-v1",
+    "staging_commit": "0e663067ddaea15066ee9472c10161a0571d6d53",
+    "run_commit": "4926260f9b86a28b793ed42fbb4d63b2cda2df51",
+    "run_id": 51690373369,
+    "job_id": 159787084437,
+    "conclusion": "success",
+    "exact_source_and_dependencies": "SHA-256 pins verified before official hash-locked rc11 install",
+    "native_cases": 11,
+    "primary_direction_rate_arms": 4,
+    "duplicate_rate_control": 1,
+    "negative_case_rejections": 6,
+    "real_data": false,
+    "real_orders": 0,
+    "python_connect_attempts": 0
+  },
+  "source": {
+    "funding_native_sha256": "f051d2e5dea4eea6a0ce284b8d84276e1eb46276945fb7f2e0e5f12c301d529e",
+    "lock_sha256": "a6e74e29538e0954ddefcd303b3db33201c686df9751adedc517ea56f6dda3da",
+    "fr003_original_sha256": "2127c6ae2bf12ce04ef3d13fc882149bb505dcc1d5cf89493b2c9a00be144794",
+    "frozen_plan_sha256": "83dcf6349a6e9c1015843f3192bdd978cb071ba148478d8ba635638da81d027e",
+    "workflow_sha256": "add7ba994fee2dbf03bce32b9c0fb6ee568051a0bcc3202592c59028c5adc88f"
+  },
+  "case_log": {
+    "git_commit": "0c88639fd806310ad6062f75fa96af41690889a3",
+    "path": "research/financial-lab/DF-FR-050/native-cases.jsonl",
+    "sha256": "85e78cc4f5c81107a730c28a91e75a1348b0ab4a61b363f2c5a89de0a71aeef5",
+    "bytes": 12497,
+    "records": 12
+  },
+  "cold": {
+    "status": "GO_SCOPED_LOG_ORACLE_ONLY",
+    "verified": "Independent read-only exact run logs; Decimal independent wallet/funding oracle across 11 cases matched. Primary wallet 10000.205600/10000.313600/9999.513600/9999.405600; signed funding -0.054/+0.054/+0.054/-0.054. Two native fills per case 0.100 and 0.040 at 1000/1010, fee .100+.0404; all case native boundary visits=1, duplicate rate publication with one settlement, five valid direct duplicate guard passed. Six errors exactly mapped and no settlement."
+  },
+  "history": "Actual old cloud outage; after reconnect official pinned dependency install timed out (not DNS claim), so switched to separately lawful standard public hosted runner after independent static review and fixed negative reason assertions. No larger runner, no secrets, no artifact storage, no repeated failure path.",
+  "limits": "Synthetic rate-independent fixed decision and Oracle Module, no native FundingRateUpdate; no full M1 causal isolation, no native repeated boundary proof, no liquidation/real actual settlement/market calibration, no actual data, no real profit, no independent new native rerun. User-authorized cloud scoped synthetic only; M4 whole remains HOLD."
+}
