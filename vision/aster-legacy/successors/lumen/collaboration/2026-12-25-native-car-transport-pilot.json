@@ -1,0 +1,135 @@
+{
+  "status": "PASS_REAL_NATIVE_MODEL_SYNTHETIC_CAR_ROUNDTRIP",
+  "scope": "two fresh fork_turns=none native research agents and independent blind agent; model build and reasoning resource telemetry UNKNOWN; no additional paid external model calls; no claim of ordinary Chat launch, matched model, formal RCA or long-term autonomous callback",
+  "cases": [
+    {
+      "id": "x1",
+      "a": [
+        2,
+        2,
+        5,
+        8,
+        9,
+        11
+      ],
+      "m": 7,
+      "r": 3,
+      "parity": "any"
+    },
+    {
+      "id": "x2",
+      "a": [
+        1,
+        4,
+        4,
+        6,
+        7,
+        10,
+        12
+      ],
+      "m": 5,
+      "r": 0,
+      "parity": "even"
+    },
+    {
+      "id": "x3",
+      "a": [
+        0,
+        3,
+        3,
+        6,
+        8,
+        10,
+        13,
+        15
+      ],
+      "m": 6,
+      "r": 2,
+      "parity": "even"
+    }
+  ],
+  "oracle": {
+    "bruteforce_vs_dp": "exact 3/3",
+    "answers": {
+      "x1": 8,
+      "x2": 12,
+      "x3": 16
+    }
+  },
+  "results": [
+    {
+      "seat": "a",
+      "original": "{\"x1\":8,\"x2\":12,\"x3\":16}",
+      "sha256": "8e635aa68d60dd35e4dc6296518aa8931632aab8be20e1f603edd1d9781ebed1",
+      "bytes": 24,
+      "submitted_at": "2026-12-25T02:48:39.957Z",
+      "accepted": true,
+      "per_problem": {
+        "x1": 1,
+        "x2": 1,
+        "x3": 1
+      },
+      "score": 3
+    },
+    {
+      "seat": "b",
+      "original": "{\"x1\":8,\"x2\":12,\"x3\":16}",
+      "sha256": "8e635aa68d60dd35e4dc6296518aa8931632aab8be20e1f603edd1d9781ebed1",
+      "bytes": 24,
+      "submitted_at": "2026-12-25T02:48:45.300Z",
+      "accepted": true,
+      "per_problem": {
+        "x1": 1,
+        "x2": 1,
+        "x3": 1
+      },
+      "score": 3
+    }
+  ],
+  "strict_parser_controls": [
+    {
+      "input": "{\"x1\":8,\"x1\":8,\"x3\":16}",
+      "rejected": true
+    },
+    {
+      "input": "{\"x1\":true,\"x2\":12,\"x3\":16}",
+      "rejected": true
+    },
+    {
+      "input": "{\"x1\":8,\"x2\":12}",
+      "rejected": true
+    },
+    {
+      "input": "{\"x1\":8,\"x2\":12,\"x3\":16,\"x4\":1}",
+      "rejected": true
+    },
+    {
+      "input": "{\"x1\":8.0,\"x2\":12,\"x3\":16}",
+      "rejected": true
+    },
+    {
+      "input": "{\"x1\":8,\"x2\":12,\"x3\":16}junk",
+      "rejected": true
+    }
+  ],
+  "blind_review": {
+    "original": "{\"rows\":[{\"anonymous_id\":\"32d2eaa7-7290-4fda-aa08-067181045b69\",\"per_problem\":{\"x1\":1,\"x2\":1,\"x3\":1},\"total\":3},{\"anonymous_id\":\"f4cbcb53-207f-44a5-b9af-9a51ee569dfc\",\"per_problem\":{\"x1\":1,\"x2\":1,\"x3\":1},\"total\":3}]}",
+    "sha256": "5b0d1cf9f5b4cc9d123ff9f524cf5a2208a817233c436f279e161432e1ec936c",
+    "bytes": 216,
+    "lock_sha": "d1575edff0c0a427b0d44a799bc2e4888839566b9d2b64e999bd26918ad30fae",
+    "score_locked_at": "2026-12-25T02:50:06.903Z",
+    "revealed_at": "2026-12-25T02:50:08.080Z",
+    "mapping": [
+      {
+        "seat_id": "b",
+        "alias": "32d2eaa7-7290-4fda-aa08-067181045b69"
+      },
+      {
+        "seat_id": "a",
+        "alias": "f4cbcb53-207f-44a5-b9af-9a51ee569dfc"
+      }
+    ]
+  },
+  "controller_state": "REVEALED",
+  "limitations": "Original byte strings and CAR server hashes matched the independent seat receipts; deterministic scorer sees original after submit, blind review after publish, lock before reveal. No separate actual SHA recomputation outside connector claimed. Model telemetry and context isolation are bounded by fork-none plus instructions; no platform attestation of every internal context. Pilot inputs synthetic and public-safe; no credentials archived."
+}
