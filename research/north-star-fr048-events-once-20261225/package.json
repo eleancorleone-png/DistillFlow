@@ -1,0 +1,1 @@
+{"name":"ns-mcp-events-synthetic","private":true,"type":"module","version":"0.0.1","dependencies":{"@modelcontextprotocol/client":"2.6.0","@modelcontextprotocol/server":"2.6.0"}}

@@ -1,8 +1,0 @@
-{
-  "round": "P256",
-  "base": "3a6aeb084dedc1526e927b377f80ee1b1cb72949",
-  "base_blob": "7831fc91c642dd5772e882024191d972b3290ecf",
-  "scope": "ordinary synthetic-only blind projection/private join separation; no trial, authority, real data, model or fee",
-  "reviewed_task": "Reuse fixed card_plan.validate_plan exact source SHA 7100f26fe547e6d3eebb11c2025f19b1f613e7e42c06c338c32b5e81b4d76ad4; plan 9270B SHA d035c6129a08edf64a65881c9991e8f2193a0446aef0f9718fdd0b0dabdfd598; independent frozen cards/rules/disposition. Reject other inputs, HOLD, unknown, real task or noninstrument/N fixture. Separate reviewer canonical raw list with exact task_id/anonymous_artifact_id/rubric_sha256/tests_sha256 in anonymous order, no metadata or leaks. Separate private join list with task/block/attempt/anonymous/arm, NOT_STARTED and false authority. Both validated bitwise against independent frozen sources. Synthetic mapping publicly known, structural only, not confidentiality or actual blind. Negative tests and cold review; root local export/readback once of existing 8 rows. No ledger events, new plans, seats, scoring or experiment. No new framework. Only after verified separation consider narrow observation join.",
-  "workflow": "P255 cold read fixed archive then drafted; distinct reviewer independently read P254/P255 and refined allowlists, metadata and refusal boundaries. Owner authorized ordinary implementation only. Preparation 2026-12-22T20:07:53.188721+00:00."
-}

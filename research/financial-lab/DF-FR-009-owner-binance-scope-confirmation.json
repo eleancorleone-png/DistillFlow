@@ -1,7 +1,0 @@
-{
-  "date": "2026-12-24 UTC+08",
-  "baseline": "b59b0a1e8db8721454e68ba3deb2ed3ec52680df",
-  "decision": "Binance primary/only near-term real-market target; other source trials deferred. Owner confirmed both eligibility of public market data access in location and third-party cloud processor conditions in reply to explicit two-part question. Not a substitute for demonstrable actual access or technical data handling. No third-party outreach authorized or sent.",
-  "purpose": "Personal financial strategy and market research, no model training, no trading account operations or real trades, no redistribution or fees. Only public official read-only APIs/archive, normal access and limits, stop on denial; do not bypass. Data and derivative research results remain protected by terms; raw never enter model, no public raw/data-derived archival, minimize and restrict processing, only technical qualification evidence.",
-  "prior_evidence": "FR006-A 1453156d24cc7a59a06147554c6bf253840c0538. Vision §4.1/4.6 https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md ; API terms §4.1 https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/357e770240217327e18cb0709bffb5012253c00efaa7b52eb96add4d2fdb99c9.pdf ; actual Vision index HOLD prior and no raw data. Latest user clarification is new scope evidence, not a change in technical access."
-}
