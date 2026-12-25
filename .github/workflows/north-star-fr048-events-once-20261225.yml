@@ -1,0 +1,68 @@
+# Candidate only. Root must review and approve before committing to isolated branch.
+name: One-time scoped FR Events candidate
+on:
+  push:
+    branches: ['experiment/north-star-fr048-events-once-20261225-r2']
+    paths: ['.github/workflows/north-star-fr048-events-once-20261225.yml']
+permissions:
+  contents: read
+concurrency:
+  group: north-star-fr048-events-once-20261225
+  cancel-in-progress: false
+jobs:
+  real-fr-local-effect:
+    if: github.ref == 'refs/heads/experiment/north-star-fr048-events-once-20261225-r2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 3
+      - name: Select preinstalled Node 24 without downloading another runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t versions < <(printf '%s\n' "$RUNNER_TOOL_CACHE"/node/24.*/x64/bin | sort -V)
+          chosen="${versions[-1]}"
+          test -x "$chosen/node"
+          test -x "$chosen/npm"
+          test "$("$chosen/node" -p 'process.versions.node.split(".")[0]')" = 24
+          printf '%s\n' "$chosen" >> "$GITHUB_PATH"
+      - name: Verify fixed non-secret inputs before installing
+        working-directory: research/north-star-fr048-events-once-20261225
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(id -u)" -ne 0
+          test "$(node -p 'process.versions.node.split(".")[0]')" = 24
+          sha256sum -c locked-inputs.sha256
+          python3 -I -B validate_binding.py
+      - name: Restore previously reviewed exact SDK lock
+        working-directory: research/north-star-fr048-events-once-20261225
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -m 700 empty-home npm-cache
+          touch empty-home/user.npmrc empty-home/global.npmrc
+          env -i PATH="$PATH" HOME="$PWD/empty-home" LANG=C.UTF-8 \
+            npm_config_cache="$PWD/npm-cache" \
+            npm_config_userconfig="$PWD/empty-home/user.npmrc" \
+            npm_config_globalconfig="$PWD/empty-home/global.npmrc" \
+            npm ci --ignore-scripts --no-audit --no-fund \
+              --registry=https://registry.npmjs.org/ --fetch-retries=0 --fetch-timeout=20000
+          node -p 'require("./node_modules/@modelcontextprotocol/client/package.json").version' | grep -x 2.6.0
+      - name: Execute reviewed producer and local signed dispatch
+        working-directory: research/north-star-fr048-events-once-20261225
+        shell: bash
+        run: |
+          set -euo pipefail
+          # No shell strings from data. Entrypoint must be a locally reviewed
+          # fixed script with literal task-specific subprocess argv (or only
+          # observes a prior machine receipt). No workflow inputs or secrets.
+          env -i PATH="$PATH" HOME="$PWD/empty-home" LANG=C.UTF-8 python3 -I -B produce_and_sign.py
+          env -i PATH="$PATH" HOME="$PWD/empty-home" LANG=C.UTF-8 node receive_and_index.mjs
+          # Print bounded, redacted machine receipt only; no artifact upload.
+          python3 -I -B short_receipt.py
