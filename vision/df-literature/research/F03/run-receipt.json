@@ -1,0 +1,10 @@
+{
+  "python": "3.12.16",
+  "dependencies": "stdlib only",
+  "execution_seconds": 0.008334226999977545,
+  "replay_seconds": 0.007136503999959132,
+  "raw_sha256": "d5e747d9d9efb139f568f4a8c0a19eff2f4dce9d30e531de739acfc8d9ded4a3",
+  "replay_equal": true,
+  "memory_checks": 174,
+  "common_shock_checks": 24
+}
