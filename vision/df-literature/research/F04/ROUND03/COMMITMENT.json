@@ -1,0 +1,20 @@
+{
+  "status": "FORECAST_LOCKED_AWAITING_READER",
+  "protocol_ref": "e74d0f8a359075f9d2de56e56ee5070b27f11a12",
+  "sample_ref": "cffee431437c50e3727a7f497dc7462b5f6e7145",
+  "score_ref": "d5eda1202424dc2958115bbfecf43c0e3829bc85",
+  "prediction_sha256": "151562f52b37e192671e0cf5f06674157afd3ad8a50d9317622575f5e4be05c3",
+  "sample_sha256": "36a29fe4f6247ce1efd6fcb55cc0ab0e1ae3bf3f0f52e46f7d3ac2010050c364",
+  "author_sha256": "1a97024d0201991e322ddfc6b9015db90737d15c7d42183a48daafecefaec3c9",
+  "review_sha256": "6bf30f32581534ee0c0662548a58008f34c0d0cf97516086ab96aead1b6d433f",
+  "checkpoint_sha256": "ea62a396ab63fdc197a096a14f98cd418b8d200a67c0352f0439ed4cf1ffe901",
+  "valid_forecasts": 8,
+  "checkpoint_storage": "Private durable checkpoint saved; raw author, blind-review and prediction files withheld until feedback.",
+  "review": {
+    "sample_count": 8,
+    "local_edits": 3,
+    "all_retained": true
+  },
+  "method": "SHA-256 exact file bytes; salted forecast; no reader R03 response at commitment",
+  "isolation": "three new sibling agents with no inherited conversation; each task scoped to provided inputs; shared filesystem is procedural not access-control isolation"
+}
