@@ -1,0 +1,20 @@
+{
+  "status": "FORECAST_LOCKED_AWAITING_READER",
+  "protocol_ref": "bb8f3ca7a0f9689541095619ff1e471a184268c8",
+  "score_ref": "d40311ae96842bd6944080e0f5ab8aa373e5419d",
+  "sample_ref": "4c1399e0770f88b83e87867e59d880a68446d578",
+  "author_sha256": "0a975d88be5b599119a5d434e39c91b1fcd6ee77d2bff559b1a935d952ff8cdc",
+  "intent_sha256": "ff2344dc5d568e03bff29de7b5b2d15ffee7a5e34e19f65ad17a4fc3b62d68b0",
+  "review_sha256": "da74db5ad166bb6d65ece987fc2bebc2c71c1e61deaadd293c2e19040524f726",
+  "sample_sha256": "504fd37387daa87a4c492a219ad65c25d22f24d1a6df45f4a2d0aee8437430f7",
+  "prediction_sha256": "16bdb3e9e443ce5d63e8b59dad0364daf31e56ac92f56af25340b71e81841451",
+  "checkpoint_sha256": "7678b3c531d20dc97f3f6e8665c72c5aed92e4376b4619ce8bad10da517b37a2",
+  "valid_forecasts": 6,
+  "review": {
+    "sample_count": 6,
+    "local_edits": 21,
+    "all_retained": true
+  },
+  "storage": "Private durable checkpoint; predictions, author intent, raw review and original withheld until response.",
+  "method": "exact UTF-8 file byte SHA-256; salt in forecast only; no R04 reader responses; separate contexts and procedural read isolation"
+}
