@@ -1,0 +1,49 @@
+{
+  "salt": "726454477dd0b341a8dec55763ce01fed9f267a16f8d72cddaca7dea5acea0a7",
+  "seed": 8712622652162692063,
+  "display_sha256": "a6d45b13cfe2d7644ec71b80d610bf2b3354f6143a6906d86ad6e6b3c628a802",
+  "rows": [
+    {
+      "id": "01",
+      "pair": "02",
+      "condition": "B",
+      "answer": 0,
+      "position": 1
+    },
+    {
+      "id": "02",
+      "pair": "01",
+      "condition": "B",
+      "answer": 1,
+      "position": 2
+    },
+    {
+      "id": "03",
+      "pair": "03",
+      "condition": "A",
+      "answer": 2,
+      "position": 3
+    },
+    {
+      "id": "04",
+      "pair": "02",
+      "condition": "A",
+      "answer": 0,
+      "position": 4
+    },
+    {
+      "id": "05",
+      "pair": "01",
+      "condition": "A",
+      "answer": 1,
+      "position": 5
+    },
+    {
+      "id": "06",
+      "pair": "03",
+      "condition": "B",
+      "answer": 2,
+      "position": 6
+    }
+  ]
+}
