@@ -19,7 +19,7 @@ DistillFlow 面向个人使用，研究如何减少 AI 项目交接的上下文�
 
 | 想看什么 | 为什么去这里 | 固定入口 |
 | --- | --- | --- |
-| 默认分支 | 先读首页；默认分支不代表全部研发成果。 | [提交树](https://github.com/eleancorleone-png/DistillFlow/tree/57aabf891c46703d78d05c30ec677bd0e09a13b6) |
+| 默认分支 | 先读首页；默认分支不代表全部研发成果。 | [提交树](https://github.com/eleancorleone-png/DistillFlow/tree/75875cecbc3b7c6137d613d7e2344bc1033ae850) |
 | 主线冻结基线 W06 R1 | 可审查的候选源码与合成测试；不等于完整产品或 Windows 验收。 | [基线说明](https://github.com/eleancorleone-png/DistillFlow/blob/963685eecf5599109d6c8837c550fdc153bff5fc/README.md) |
 | 工程交接与 AEM | 含历史交接记录及 AEM 本地归档；旧状态文件不是当前任务入口。 | [AEM R4 测试回执](https://github.com/eleancorleone-png/DistillFlow/blob/4dec7872916dd8e0f78d327b28418a844e80a271/.handoff/model-tools/df-aem-001/r1/unattended-archive-r4-result.json)、有入口缺失或尚未复核 |
 | W07 个人版 | 云端 Windows 受控实验与原机复现包；不代替原机实测或验收。 | [原机复现入口](https://github.com/eleancorleone-png/DistillFlow/blob/081b37b0db983b806d2660d10b3c2a75a72716d5/personal/w07-cloud-q01-q04-r1/w07-original-host-handoff-r1/START-HERE.md)、[复现包回执](https://github.com/eleancorleone-png/DistillFlow/blob/081b37b0db983b806d2660d10b3c2a75a72716d5/personal/w07-cloud-q01-q04-r1/w07-original-host-handoff-r1/package-receipt.json) |
