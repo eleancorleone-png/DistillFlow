@@ -1,0 +1,24 @@
+{
+  "status": "sealed before any human reading response",
+  "prior_fixed": "d73afea24acdbe46b27f478d0467832b25b4bef4",
+  "preregistration_fixed": "88065cf266fd54b12056dc08704bfae8a039a2ec",
+  "chapter_display_fixed": "0da2be01613e3a6245433c6fb0f2ea1267349bd9",
+  "sha256": {
+    "F04-R06-X-P2-scaffold.json": "5f9cf45092a29fad3ee8698f756153b9ddca1876093f1f7b970746a595189f6d",
+    "F04-R06-Y-P1-scaffold.json": "2d4af1e9bd4259333e8827e96f5981506c79f777a2ed28e55d6843801b08df17",
+    "F04-R06-Y-P3-scaffold.json": "247bab6d33ec660e6030b12ec30f8d048dff70f0d1718df266d050b2d46e9f63",
+    "F04-R06-writer-X.json": "f442418ee33b88b02f3fd67cde18ecdbba9989714da4bd2e9dcb4e7c9a799a91",
+    "F04-R06-writer-Y.json": "c4102edc0197ea46d01d4c1490c2e7e48675d33c980386852d5a879d509d11e4",
+    "r06/AUTHOR-INSTRUCTIONS.md": "e1f657922281989983f4bb5dbbbe95d035ce9dd8cd86fe9bd04b76303edd9972",
+    "r06/PREREGISTRATION.md": "b367dd89e1b51c991c605eb21daa55f917b1eff925db5303739456e44451349d",
+    "r06/score.py": "7fd5a31ce519d9618824378e5655bcf9a7046ae58971de05e856601ac36fe807",
+    "r06/prepare.py": "986019da27aab06801f8e91870508c9182823899ebf3151dd5c851fa5688aab5",
+    "r06/DISPLAY.json": "c8d8f02c6f08d83692e7a322e931688c0343931fbc63b0ebe978ba3facdf1fee",
+    "r06/MAPPING-PRIVATE.json": "9a3159448973f91f1d50345b4e34e8e697c188364247d359a89a066744af3676",
+    "r06/BLIND-REVIEW.json": "e4d028333cd9f09804b5960ae9d54b096ac7e371163f5dbc77db794c778488ed",
+    "r06/seal.py": "59c67722be2e5b653d84bcb2b9bea57222b542fed687dfcbf5301f4ab3668b07"
+  },
+  "checkpoint_sha256": "6ec54930075ecc2db17e3c84474f569c1c3806c302a61badfea65de0ff05d073",
+  "length_note": "six chapters approximately 2088 to 2318 characters counting punctuation and whitespace, rough 1500-2200 target exceeded slightly; no retrospective cuts",
+  "data_boundary": "Group mapping, author records, scaffolds, reviewer labels and checkpoint retained privately until feedback; normal presentation blind, not true double-blind; no reader result yet."
+}
