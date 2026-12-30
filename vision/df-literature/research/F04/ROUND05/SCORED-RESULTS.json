@@ -1,0 +1,172 @@
+{
+  "metrics": {
+    "clarity": {
+      "n": 3,
+      "wins": 1,
+      "ties": 2,
+      "losses": 0,
+      "mean_B_minus_A": 0.3333333333333333
+    },
+    "correct": {
+      "n": 2,
+      "wins": 0,
+      "ties": 2,
+      "losses": 0,
+      "mean_B_minus_A": 0.0
+    },
+    "rating_ordinal": {
+      "n": 3,
+      "wins": 0,
+      "ties": 3,
+      "losses": 0,
+      "mean_B_minus_A": 0.0
+    },
+    "willing": {
+      "n": 3,
+      "wins": 0,
+      "ties": 3,
+      "losses": 0,
+      "mean_B_minus_A": 0.0
+    }
+  },
+  "pairs": [
+    {
+      "pair": "01",
+      "first": "B",
+      "A": {
+        "id": "05",
+        "pair": "01",
+        "condition": "A",
+        "answer": 1,
+        "position": 5,
+        "actual": {
+          "id": "05",
+          "rating": "一般",
+          "clarity": "没看懂",
+          "chase": "看情况",
+          "answer": 1
+        },
+        "clarity": 0,
+        "rating_ordinal": 3,
+        "willing": 0,
+        "correct": 1
+      },
+      "B": {
+        "id": "02",
+        "pair": "01",
+        "condition": "B",
+        "answer": 1,
+        "position": 2,
+        "actual": {
+          "id": "02",
+          "rating": "一般",
+          "clarity": "没看懂",
+          "chase": "看情况",
+          "answer": null
+        },
+        "clarity": 0,
+        "rating_ordinal": 3,
+        "willing": 0,
+        "correct": null
+      },
+      "delta": {
+        "clarity": 0,
+        "correct": null,
+        "rating_ordinal": 0,
+        "willing": 0
+      }
+    },
+    {
+      "pair": "02",
+      "first": "B",
+      "A": {
+        "id": "04",
+        "pair": "02",
+        "condition": "A",
+        "answer": 0,
+        "position": 4,
+        "actual": {
+          "id": "04",
+          "rating": "还行",
+          "clarity": "大致理解",
+          "chase": "看情况",
+          "answer": 0
+        },
+        "clarity": 1,
+        "rating_ordinal": 4,
+        "willing": 0,
+        "correct": 1
+      },
+      "B": {
+        "id": "01",
+        "pair": "02",
+        "condition": "B",
+        "answer": 0,
+        "position": 1,
+        "actual": {
+          "id": "01",
+          "rating": "还行",
+          "clarity": "大致理解",
+          "chase": "看情况",
+          "answer": 0
+        },
+        "clarity": 1,
+        "rating_ordinal": 4,
+        "willing": 0,
+        "correct": 1
+      },
+      "delta": {
+        "clarity": 0,
+        "correct": 0,
+        "rating_ordinal": 0,
+        "willing": 0
+      }
+    },
+    {
+      "pair": "03",
+      "first": "A",
+      "A": {
+        "id": "03",
+        "pair": "03",
+        "condition": "A",
+        "answer": 2,
+        "position": 3,
+        "actual": {
+          "id": "03",
+          "rating": "有点意思",
+          "clarity": "大致理解",
+          "chase": "愿意",
+          "answer": 2
+        },
+        "clarity": 1,
+        "rating_ordinal": 5,
+        "willing": 1,
+        "correct": 1
+      },
+      "B": {
+        "id": "06",
+        "pair": "03",
+        "condition": "B",
+        "answer": 2,
+        "position": 6,
+        "actual": {
+          "id": "06",
+          "rating": "有点意思",
+          "clarity": "清楚",
+          "chase": "愿意",
+          "answer": 2
+        },
+        "clarity": 2,
+        "rating_ordinal": 5,
+        "willing": 1,
+        "correct": 1
+      },
+      "delta": {
+        "clarity": 1,
+        "correct": 0,
+        "rating_ordinal": 0,
+        "willing": 0
+      }
+    }
+  ]
+}
