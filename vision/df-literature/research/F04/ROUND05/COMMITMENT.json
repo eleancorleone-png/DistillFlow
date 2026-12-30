@@ -1,0 +1,22 @@
+{
+  "status": "LOCKED_AWAITING_READER",
+  "protocol_ref": "75875cecbc3b7c6137d613d7e2344bc1033ae850",
+  "score_ref": "e7873c76926b4fa1928551737616161882880908",
+  "display_ref": "16753801fa129ee92732fc3181ce007c5e456528",
+  "files": {
+    "F04-R05-base.json": "b8fca5600534b95e4fa0b1c8da914abf2f91a31da053468486471d74d7294e63",
+    "F04-R05-facts.json": "7c5ac8b128b0a3ef44c23268009775d0c57e357dbfbdc162f5ab7d1b1059bac6",
+    "F04-R05-edited.json": "f7829c973c6b195732a8339a1b960191cdafe5c57e520b113afb26be66f04581",
+    "F04-R05-editlog.json": "f7cce20d563426bde815d7ab1e02b4c1980d99a6541e8ea022846a7e0a8a7a08",
+    "F04-R05-display.json": "a6d45b13cfe2d7644ec71b80d610bf2b3354f6143a6906d86ad6e6b3c628a802",
+    "F04-R05-mapping-private.json": "6243f878e7bc686abd58ec48ae5096680115be31af352103e06db150ef0bebf5",
+    "F04-R05-blind-review.json": "ad1554c93ac12cdbcd86b365428e893bedbcc005896ad174b031945e3a5f4ffb",
+    "F04-R05-provisional-display.json": "f9698302b6a7a8c0d7573374e40e002f475627c0e58b77a3e96705c589a1a38a",
+    "F04-R05-provisional-mapping.json": "ed4df62ac3f85e4ecc2ef60ce172a34aaa22f81868c622f80c0b9f1166c3d681",
+    "F04-R05-provisional-review-note.json": "eb3bd8fbdcd4551073de6a65e6fa3e6439ae01828af99566785ed4d082baeae1"
+  },
+  "checkpoint_sha256": "7582da7de6530fbf0f801e91d4f5e71ae20922a85c92ecd2a8748f9a05ed10a8",
+  "review": "Six fresh-context blind records, no edits; retained all versions. Earlier reviewer saw provisional display before editor final confirmation, then stopped. New reviewer used final display only. Original random assignment retained. Procedure not hard access isolation; actual content equivalence subject to reveal.",
+  "storage": "Private durable checkpoint contains original, edited, facts, mapping, review and provisional trace; no labels/answers publicly revealed.",
+  "method": "SHA-256 exact bytes; mapping includes salt and random seed; no R05 user answers yet."
+}
