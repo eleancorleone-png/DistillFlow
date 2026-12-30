@@ -1,0 +1,44 @@
+[
+  {
+    "id": "01",
+    "rating": "还行",
+    "clarity": "大致理解",
+    "chase": "看情况",
+    "answer": 0
+  },
+  {
+    "id": "02",
+    "rating": "一般",
+    "clarity": "没看懂",
+    "chase": "看情况",
+    "answer": null
+  },
+  {
+    "id": "03",
+    "rating": "有点意思",
+    "clarity": "大致理解",
+    "chase": "愿意",
+    "answer": 2
+  },
+  {
+    "id": "04",
+    "rating": "还行",
+    "clarity": "大致理解",
+    "chase": "看情况",
+    "answer": 0
+  },
+  {
+    "id": "05",
+    "rating": "一般",
+    "clarity": "没看懂",
+    "chase": "看情况",
+    "answer": 1
+  },
+  {
+    "id": "06",
+    "rating": "有点意思",
+    "clarity": "清楚",
+    "chase": "愿意",
+    "answer": 2
+  }
+]
