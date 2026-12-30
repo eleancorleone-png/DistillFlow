@@ -1,0 +1,321 @@
+{
+  "model": {
+    "metrics": {
+      "rating_match": {
+        "sum": 1,
+        "n": 6,
+        "mean": 0.16666666666666666
+      },
+      "chase_match": {
+        "sum": 2,
+        "n": 6,
+        "mean": 0.3333333333333333
+      },
+      "binary_match": {
+        "sum": 2,
+        "n": 6,
+        "mean": 0.3333333333333333
+      },
+      "ordinal_error": {
+        "sum": 4,
+        "n": 3,
+        "mean": 1.3333333333333333
+      }
+    },
+    "rows": [
+      {
+        "id": "01",
+        "actual_rating": "一般",
+        "predicted_rating": "有点意思",
+        "actual_chase": "看情况",
+        "predicted_chase": "愿意",
+        "rating_match": false,
+        "chase_match": false,
+        "binary_match": false,
+        "ordinal_error": 2
+      },
+      {
+        "id": "02",
+        "actual_rating": "还行",
+        "predicted_rating": "还行",
+        "actual_chase": "看情况",
+        "predicted_chase": "看情况",
+        "rating_match": true,
+        "chase_match": true,
+        "binary_match": true,
+        "ordinal_error": 0
+      },
+      {
+        "id": "03",
+        "actual_rating": "没看懂",
+        "predicted_rating": "有点意思",
+        "actual_chase": "不愿意",
+        "predicted_chase": "愿意",
+        "rating_match": false,
+        "chase_match": false,
+        "binary_match": false,
+        "ordinal_error": null
+      },
+      {
+        "id": "04",
+        "actual_rating": "没看懂",
+        "predicted_rating": "还行",
+        "actual_chase": "看情况",
+        "predicted_chase": "看情况",
+        "rating_match": false,
+        "chase_match": true,
+        "binary_match": true,
+        "ordinal_error": null
+      },
+      {
+        "id": "05",
+        "actual_rating": "有点意思",
+        "predicted_rating": "一般",
+        "actual_chase": "愿意",
+        "predicted_chase": "看情况",
+        "rating_match": false,
+        "chase_match": false,
+        "binary_match": false,
+        "ordinal_error": 2
+      },
+      {
+        "id": "06",
+        "actual_rating": "没看懂",
+        "predicted_rating": "有点意思",
+        "actual_chase": "不愿意",
+        "predicted_chase": "愿意",
+        "rating_match": false,
+        "chase_match": false,
+        "binary_match": false,
+        "ordinal_error": null
+      }
+    ]
+  },
+  "R02_mode": {
+    "metrics": {
+      "rating_match": {
+        "sum": 1,
+        "n": 6,
+        "mean": 0.16666666666666666
+      },
+      "chase_match": {
+        "sum": 1,
+        "n": 6,
+        "mean": 0.16666666666666666
+      },
+      "binary_match": {
+        "sum": 1,
+        "n": 6,
+        "mean": 0.16666666666666666
+      },
+      "ordinal_error": {
+        "sum": 2,
+        "n": 3,
+        "mean": 0.6666666666666666
+      }
+    },
+    "rows": [
+      {
+        "id": "01",
+        "actual_rating": "一般",
+        "predicted_rating": "还行",
+        "actual_chase": "看情况",
+        "predicted_chase": "愿意",
+        "rating_match": false,
+        "chase_match": false,
+        "binary_match": false,
+        "ordinal_error": 1
+      },
+      {
+        "id": "02",
+        "actual_rating": "还行",
+        "predicted_rating": "还行",
+        "actual_chase": "看情况",
+        "predicted_chase": "愿意",
+        "rating_match": true,
+        "chase_match": false,
+        "binary_match": false,
+        "ordinal_error": 0
+      },
+      {
+        "id": "03",
+        "actual_rating": "没看懂",
+        "predicted_rating": "还行",
+        "actual_chase": "不愿意",
+        "predicted_chase": "愿意",
+        "rating_match": false,
+        "chase_match": false,
+        "binary_match": false,
+        "ordinal_error": null
+      },
+      {
+        "id": "04",
+        "actual_rating": "没看懂",
+        "predicted_rating": "还行",
+        "actual_chase": "看情况",
+        "predicted_chase": "愿意",
+        "rating_match": false,
+        "chase_match": false,
+        "binary_match": false,
+        "ordinal_error": null
+      },
+      {
+        "id": "05",
+        "actual_rating": "有点意思",
+        "predicted_rating": "还行",
+        "actual_chase": "愿意",
+        "predicted_chase": "愿意",
+        "rating_match": false,
+        "chase_match": true,
+        "binary_match": true,
+        "ordinal_error": 1
+      },
+      {
+        "id": "06",
+        "actual_rating": "没看懂",
+        "predicted_rating": "还行",
+        "actual_chase": "不愿意",
+        "predicted_chase": "愿意",
+        "rating_match": false,
+        "chase_match": false,
+        "binary_match": false,
+        "ordinal_error": null
+      }
+    ]
+  },
+  "pooled_mode": {
+    "metrics": {
+      "rating_match": {
+        "sum": 1,
+        "n": 6,
+        "mean": 0.16666666666666666
+      },
+      "chase_match": {
+        "sum": 3,
+        "n": 6,
+        "mean": 0.5
+      },
+      "binary_match": {
+        "sum": 5,
+        "n": 6,
+        "mean": 0.8333333333333334
+      },
+      "ordinal_error": {
+        "sum": 2,
+        "n": 3,
+        "mean": 0.6666666666666666
+      }
+    },
+    "rows": [
+      {
+        "id": "01",
+        "actual_rating": "一般",
+        "predicted_rating": "还行",
+        "actual_chase": "看情况",
+        "predicted_chase": "看情况",
+        "rating_match": false,
+        "chase_match": true,
+        "binary_match": true,
+        "ordinal_error": 1
+      },
+      {
+        "id": "02",
+        "actual_rating": "还行",
+        "predicted_rating": "还行",
+        "actual_chase": "看情况",
+        "predicted_chase": "看情况",
+        "rating_match": true,
+        "chase_match": true,
+        "binary_match": true,
+        "ordinal_error": 0
+      },
+      {
+        "id": "03",
+        "actual_rating": "没看懂",
+        "predicted_rating": "还行",
+        "actual_chase": "不愿意",
+        "predicted_chase": "看情况",
+        "rating_match": false,
+        "chase_match": false,
+        "binary_match": true,
+        "ordinal_error": null
+      },
+      {
+        "id": "04",
+        "actual_rating": "没看懂",
+        "predicted_rating": "还行",
+        "actual_chase": "看情况",
+        "predicted_chase": "看情况",
+        "rating_match": false,
+        "chase_match": true,
+        "binary_match": true,
+        "ordinal_error": null
+      },
+      {
+        "id": "05",
+        "actual_rating": "有点意思",
+        "predicted_rating": "还行",
+        "actual_chase": "愿意",
+        "predicted_chase": "看情况",
+        "rating_match": false,
+        "chase_match": false,
+        "binary_match": false,
+        "ordinal_error": 1
+      },
+      {
+        "id": "06",
+        "actual_rating": "没看懂",
+        "predicted_rating": "还行",
+        "actual_chase": "不愿意",
+        "predicted_chase": "看情况",
+        "rating_match": false,
+        "chase_match": false,
+        "binary_match": true,
+        "ordinal_error": null
+      }
+    ]
+  },
+  "use_exploratory": {
+    "sum": 0,
+    "n": 6,
+    "mean": 0.0,
+    "rows": [
+      {
+        "id": "01",
+        "actual_use": "人物关系与成长",
+        "predicted_use": "主线剧情",
+        "match": false
+      },
+      {
+        "id": "02",
+        "actual_use": "支线剧情",
+        "predicted_use": "情绪与氛围",
+        "match": false
+      },
+      {
+        "id": "03",
+        "actual_use": "不值得保留",
+        "predicted_use": "世界观填充",
+        "match": false
+      },
+      {
+        "id": "04",
+        "actual_use": "不值得保留",
+        "predicted_use": "人物关系与成长",
+        "match": false
+      },
+      {
+        "id": "05",
+        "actual_use": "主线剧情",
+        "predicted_use": "支线剧情",
+        "match": false
+      },
+      {
+        "id": "06",
+        "actual_use": "世界观填充",
+        "predicted_use": "主线剧情",
+        "match": false
+      }
+    ]
+  }
+}
