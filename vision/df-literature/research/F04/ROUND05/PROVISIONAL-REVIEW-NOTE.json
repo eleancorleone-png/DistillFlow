@@ -1,0 +1,7 @@
+{
+  "status": "预备版暴露，停止复审",
+  "exposure": "等待脚本成功后，暂停通知到达前已完整看到预备展示文件中的六项；仅限该展示文件。",
+  "provisional_item_count": 6,
+  "preliminary_record": "F04-R05-blind-review-preliminary.json",
+  "final_judgment": "未读取最终冻结版，未对最终版作判断；不得将预读记录纳入最终版独立首读结果。"
+}
